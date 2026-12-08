@@ -1,28 +1,38 @@
 /* ==========================================================================
-   BetterGov Philippines Design System: Interactive Portal & Workbench Engine
+   BetterGov Philippines Design System: PDS v4 Interactive Portal Engine
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  // --------------------------------------------------------------------------
-  // Data Definitions
-  // --------------------------------------------------------------------------
+  const SEARCH_INDEX = [
+    { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
+    { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
+    { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
+    { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
+    { title: "Spacing & Radius", category: "Styles", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
+    { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
+    { title: "Featured Panel", category: "Components", route: "comp-cards", keywords: "card panel hero highlight" },
+    { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
+    { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
+    { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
+  ];
+
   const PH_COLORS = [
     { name: "Sovereign Blue", hex: "#296ef1", token: "--bg-blue", role: "Primary civic action, institutional trust, featured offering panel", text: "#ffffff" },
-    { name: "Valor Red", hex: "#f93b3e", token: "--bg-red", role: "Urgent advisories, emergency banners, destructive confirmations", text: "#ffffff" },
-    { name: "Sun Gold", hex: "#f9cb11", token: "--bg-yellow", role: "Highlights, maintenance warnings, Philippine sun accent (pair with Deep Ink text)", text: "#000d10" },
-    { name: "Parchment White", hex: "#f0ede7", token: "--bg-parchment", role: "Warm editorial secondary surface, official .gov.ph banner", text: "#000d10" },
-    { name: "Obsidian Black", hex: "#100f13", token: "--bg-obsidian", role: "High-contrast reference ink and dark accent neutral", text: "#ffffff" }
+    { name: "Valor Red", hex: "#f93b3e", token: "--bg-red", role: "Urgent advisories, emergency banners, errors, destructive confirmations", text: "#ffffff" },
+    { name: "Sun Gold", hex: "#f9cb11", token: "--bg-yellow", role: "Highlights and warnings (always pair with Deep Ink #000d10 text)", text: "#000d10" },
+    { name: "Parchment White", hex: "#f0ede7", token: "--bg-parchment", role: "Warm secondary surface and official .gov.ph top banner", text: "#000d10" },
+    { name: "Obsidian Black", hex: "#100f13", token: "--bg-obsidian", role: "High-contrast dark ink neutral", text: "#ffffff" }
   ];
 
   const NEUTRAL_COLORS = [
-    { name: "Deep Ink", hex: "#000d10", token: "--color-deep-ink", role: "Primary text, filled CTAs, icon strokes, terminal footer", text: "#ffffff" },
+    { name: "Deep Ink", hex: "#000d10", token: "--color-deep-ink", role: "Primary text, filled CTAs, icon strokes, site footer", text: "#ffffff" },
     { name: "Pure White", hex: "#ffffff", token: "--color-pure-white", role: "Page canvas, standard cards, text on dark surfaces", text: "#000d10" },
-    { name: "Cool Ash", hex: "#8e8e95", token: "--color-cool-ash", role: "Secondary body copy, muted helper labels, footer links", text: "#ffffff" },
+    { name: "Cool Ash", hex: "#8e8e95", token: "--color-cool-ash", role: "Secondary body copy, muted labels, footer links", text: "#ffffff" },
     { name: "Pebble", hex: "#d5d3d4", token: "--color-pebble", role: "1px hairline borders and section dividers", text: "#000d10" },
-    { name: "Midnight Hull", hex: "#0f0f1c", token: "--color-midnight-hull", role: "Full-bleed dark support & multilingual contrast bands", text: "#ffffff" },
-    { name: "Charcoal Deck", hex: "#151623", token: "--color-charcoal-deck", role: "Elevated dark panels with subtle indigo cast", text: "#ffffff" }
+    { name: "Midnight Hull", hex: "#0f0f1c", token: "--color-midnight-hull", role: "Full-width dark support & multilingual sections", text: "#ffffff" },
+    { name: "Charcoal Deck", hex: "#151623", token: "--color-charcoal-deck", role: "Elevated dark panels in dark mode", text: "#ffffff" }
   ];
 
   const TYPE_SCALE = [
@@ -51,7 +61,7 @@
   --bg-parchment: #f0ede7;
   --bg-obsidian: #100f13;
 
-  /* Hyer Editorial Monochrome & Surface Stack */
+  /* Neutral & Dark Surface Stack */
   --color-deep-ink: #000d10;
   --color-pure-white: #ffffff;
   --color-cool-ash: #8e8e95;
@@ -118,8 +128,10 @@
     }
   };
 
+  let currentFramework = "html";
+
   // --------------------------------------------------------------------------
-  // Toast Helper
+  // Toast & Copy Helpers
   // --------------------------------------------------------------------------
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -139,11 +151,49 @@
   }
 
   // --------------------------------------------------------------------------
-  // Client-Side Router (Porsche DS v4 Navigation)
+  // Global Theme Switcher (PDS v4 Light / Dark Mode)
+  // --------------------------------------------------------------------------
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const themeToggleLabel = document.getElementById("themeToggleLabel");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeToggleLabel.textContent = next === "dark" ? "Light" : "Dark";
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Collapsible Sidebar & Sidebar Accordions
+  // --------------------------------------------------------------------------
+  const sidebar = document.getElementById("sidebar");
+  const sidebarToggle = document.getElementById("sidebarToggle");
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener("click", () => {
+      if (window.innerWidth <= 860) {
+        sidebar.classList.toggle("is-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    });
+  }
+
+  document.querySelectorAll(".nav-accordion__btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      btn.querySelector("span:last-child").textContent = expanded ? "+" : "−";
+      const list = btn.nextElementSibling;
+      if (list) list.hidden = expanded;
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // Client-Side Router
   // --------------------------------------------------------------------------
   const sections = document.querySelectorAll(".page-section");
   const navItems = document.querySelectorAll(".nav-item[data-route]");
-  const sidebar = document.getElementById("sidebar");
 
   function navigate(route) {
     const target = document.getElementById("section-" + route);
@@ -166,26 +216,84 @@
     }
   });
 
-  // Mobile Menu Toggle
-  const menuToggle = document.getElementById("menuToggle");
-  if (menuToggle) {
-    menuToggle.addEventListener("click", () => sidebar.classList.toggle("is-open"));
-  }
-
-  // Sidebar Search Filter
-  const navSearch = document.getElementById("navSearch");
-  if (navSearch) {
-    navSearch.addEventListener("input", () => {
-      const q = navSearch.value.trim().toLowerCase();
-      navItems.forEach((item) => {
-        const match = item.textContent.toLowerCase().includes(q);
-        item.style.display = match ? "flex" : "none";
-      });
+  // --------------------------------------------------------------------------
+  // PDS v4 Component Tabs (Configurator | Usage | Props | Accessibility)
+  // --------------------------------------------------------------------------
+  document.querySelectorAll(".pds-tabs").forEach((tabBar) => {
+    tabBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pds-tab[data-tab]");
+      if (!btn) return;
+      tabBar.querySelectorAll(".pds-tab").forEach((t) => t.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const section = tabBar.closest(".page-section");
+      section.querySelectorAll(".pds-tab-panel").forEach((p) => p.classList.remove("is-active"));
+      const panel = document.getElementById("tab-" + btn.dataset.tab);
+      if (panel) panel.classList.add("is-active");
     });
-  }
+  });
 
   // --------------------------------------------------------------------------
-  // Render Swatches
+  // PDS v4 Command Search Modal (Cmd+K)
+  // --------------------------------------------------------------------------
+  const cmdModal = document.getElementById("cmdModal");
+  const cmdInput = document.getElementById("cmdModalInput");
+  const cmdList = document.getElementById("cmdModalList");
+  const openSearchBtn = document.getElementById("openSearchBtn");
+
+  function renderSearchResults(q) {
+    const query = (q || "").trim().toLowerCase();
+    const matches = SEARCH_INDEX.filter(
+      (item) =>
+        item.title.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        item.keywords.includes(query)
+    );
+    cmdList.innerHTML = matches.length
+      ? matches
+          .map(
+            (m) =>
+              `<button class="cmd-modal__item" type="button" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`
+          )
+          .join("")
+      : `<div style="padding:16px;font-size:14px;color:var(--portal-muted);">No matching documentation pages.</div>`;
+  }
+
+  function openSearch() {
+    cmdModal.classList.add("is-open");
+    cmdInput.value = "";
+    renderSearchResults("");
+    cmdInput.focus();
+  }
+
+  function closeSearch() {
+    cmdModal.classList.remove("is-open");
+  }
+
+  if (openSearchBtn) openSearchBtn.addEventListener("click", openSearch);
+  if (cmdModal) {
+    cmdModal.addEventListener("click", (e) => {
+      if (e.target === cmdModal) closeSearch();
+      const item = e.target.closest("[data-search-route]");
+      if (item) {
+        navigate(item.dataset.searchRoute);
+        closeSearch();
+      }
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => renderSearchResults(cmdInput.value));
+  }
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === "Escape" && cmdModal.classList.contains("is-open")) {
+      closeSearch();
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // Render Swatches, Typography, Spacing
   // --------------------------------------------------------------------------
   function renderSwatches(containerId, list) {
     const el = document.getElementById(containerId);
@@ -194,7 +302,7 @@
       .map(
         (c) => `
       <div class="swatch-card" data-copy-hex="${c.hex}" title="Click to copy ${c.hex}">
-        <div class="swatch-card__color" style="background:${c.hex};color:${c.text};${c.hex === "#ffffff" ? "border-bottom:1px solid var(--color-pebble);" : ""}">
+        <div class="swatch-card__color" style="background:${c.hex};color:${c.text};${c.hex === "#ffffff" ? "border-bottom:1px solid var(--portal-border);" : ""}">
           <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;">${c.hex}</span>
           <span class="swatch-card__badge">Copy</span>
         </div>
@@ -216,12 +324,8 @@
   renderSwatches("phSwatchGrid", PH_COLORS);
   renderSwatches("neutralSwatchGrid", NEUTRAL_COLORS);
 
-  // --------------------------------------------------------------------------
-  // Render Typography Specimen + Live Tester
-  // --------------------------------------------------------------------------
   const typeSpecimenList = document.getElementById("typeSpecimenList");
   const typeTesterInput = document.getElementById("typeTesterInput");
-
   function renderTypeSpecimens(sampleText) {
     if (!typeSpecimenList) return;
     const text = sampleText || "Republic of the Philippines.";
@@ -238,15 +342,11 @@
       </div>`
     ).join("");
   }
-
   renderTypeSpecimens(typeTesterInput ? typeTesterInput.value : "");
   if (typeTesterInput) {
     typeTesterInput.addEventListener("input", () => renderTypeSpecimens(typeTesterInput.value));
   }
 
-  // --------------------------------------------------------------------------
-  // Render Spacing Scale
-  // --------------------------------------------------------------------------
   const spacingList = document.getElementById("spacingScaleList");
   if (spacingList) {
     spacingList.innerHTML = SPACING_SCALE.map(
@@ -260,38 +360,96 @@
   }
 
   // --------------------------------------------------------------------------
-  // Interactive Button Workbench
+  // Multi-Framework Code Generator (Synced with Topbar Framework Selector)
   // --------------------------------------------------------------------------
+  const frameworkSelect = document.getElementById("frameworkSelect");
   const wbBtnVariant = document.getElementById("wbBtnVariant");
   const wbBtnSize = document.getElementById("wbBtnSize");
   const wbBtnState = document.getElementById("wbBtnState");
+  const wbBtnLabel = document.getElementById("wbBtnLabel");
   const wbBtnSurface = document.getElementById("wbBtnSurface");
   const wbBtnStage = document.getElementById("wbBtnStage");
   const wbBtnCode = document.getElementById("wbBtnCode");
+  const wbBtnFwLabel = document.getElementById("wbBtnFrameworkLabel");
+
+  function formatButtonCode(cls, label, disabled) {
+    const fw = currentFramework;
+    const disHtml = disabled ? " disabled" : "";
+    const disReact = disabled ? " disabled={true}" : "";
+    if (fw === "react") return `<button className="${cls}"${disReact}>\n  ${label}\n</button>`;
+    if (fw === "vue") return `<template>\n  <button class="${cls}"${disHtml}>${label}</button>\n</template>`;
+    if (fw === "angular") return `<button class="${cls}" [disabled]="${disabled}">${label}</button>`;
+    if (fw === "tailwind") {
+      const bgMap = {
+        blue: "bg-bg-blue text-pure-white",
+        ink: "bg-deep-ink text-pure-white",
+        red: "bg-bg-red text-pure-white",
+        yellow: "bg-bg-yellow text-deep-ink",
+        "ghost-dark": "bg-transparent text-deep-ink border border-deep-ink",
+        "ghost-white": "bg-transparent text-pure-white border border-pure-white"
+      };
+      const v = wbBtnVariant.value;
+      const pad = wbBtnSize.value === "sm" ? "px-[17px] py-[11px] text-[15px]" : "px-[22px] py-[15px] text-[17px]";
+      return `<button class="rounded-pill font-bold leading-none ${pad} ${bgMap[v]}"${disHtml}>\n  ${label}\n</button>`;
+    }
+    return `<button class="${cls}"${disHtml}>${label}</button>`;
+  }
 
   function updateBtnWorkbench() {
     if (!wbBtnStage) return;
     const v = wbBtnVariant.value;
     const s = wbBtnSize.value;
-    const st = wbBtnState.value;
+    const disabled = wbBtnState.value === "disabled";
+    const label = (wbBtnLabel.value || "Action").replace(/</g, "&lt;");
     const classes = ["bg-btn", `bg-btn--${v}`];
     if (s === "sm") classes.push("bg-btn--sm");
-    const disabledAttr = st === "disabled" ? " disabled" : "";
-    const labels = {
-      ink: "Access eGov PH",
-      blue: "Apply for PhilSys ID",
-      red: "Report Emergency",
-      yellow: "View Public Advisory",
-      "ghost-dark": "Browse Agencies",
-      "ghost-white": "View All Services"
-    };
-    const html = `<button class="${classes.join(" ")}"${disabledAttr}>${labels[v] || "Action"}</button>`;
-    wbBtnStage.innerHTML = html;
-    wbBtnCode.textContent = html;
+    const cls = classes.join(" ");
+    wbBtnStage.innerHTML = `<button class="${cls}"${disabled ? " disabled" : ""}>${label}</button>`;
+    wbBtnFwLabel.textContent = currentFramework.toUpperCase();
+    wbBtnCode.textContent = formatButtonCode(cls, label, disabled);
+  }
+
+  const wbCardTone = document.getElementById("wbCardTone");
+  const wbCardTitle = document.getElementById("wbCardTitle");
+  const wbCardStage = document.getElementById("wbCardStage");
+  const wbCardCode = document.getElementById("wbCardCode");
+  const wbCardFwLabel = document.getElementById("wbCardFrameworkLabel");
+
+  function updateCardWorkbench() {
+    if (!wbCardStage) return;
+    const tone = wbCardTone.value;
+    const title = (wbCardTitle.value || "Unified Citizen Portal.").replace(/</g, "&lt;");
+    const cls = tone === "blue" ? "bg-featured-card" : `bg-featured-card bg-featured-card--${tone}`;
+    const btnCls = tone === "yellow" ? "bg-btn bg-btn--ink" : "bg-btn bg-btn--ghost-white";
+    const rawHtml = `<div class="${cls}">
+  <div class="bg-featured-card__eyebrow">Republic of the Philippines · Featured Service</div>
+  <h3 class="bg-featured-card__title">${title}</h3>
+  <p class="bg-featured-card__body">One verified login for PhilSys, PSA civil registry, DFA passports, and local government permits, presented in a clean 0px featured panel.</p>
+  <button class="${btnCls}">Launch Service</button>
+</div>`;
+    wbCardStage.innerHTML = rawHtml;
+    wbCardFwLabel.textContent = currentFramework.toUpperCase();
+    if (currentFramework === "react") {
+      wbCardCode.textContent = rawHtml.replace(/class=/g, "className=");
+    } else if (currentFramework === "vue") {
+      wbCardCode.textContent = `<template>\n${rawHtml}\n</template>`;
+    } else {
+      wbCardCode.textContent = rawHtml;
+    }
+  }
+
+  if (frameworkSelect) {
+    frameworkSelect.addEventListener("change", () => {
+      currentFramework = frameworkSelect.value;
+      updateBtnWorkbench();
+      updateCardWorkbench();
+      showToast(`Code examples switched to ${currentFramework.toUpperCase()}`);
+    });
   }
 
   if (wbBtnVariant) {
     [wbBtnVariant, wbBtnSize, wbBtnState].forEach((el) => el.addEventListener("change", updateBtnWorkbench));
+    wbBtnLabel.addEventListener("input", updateBtnWorkbench);
     wbBtnSurface.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-surface]");
       if (!btn) return;
@@ -304,36 +462,13 @@
     updateBtnWorkbench();
   }
 
-  // --------------------------------------------------------------------------
-  // Interactive Featured Card Workbench
-  // --------------------------------------------------------------------------
-  const wbCardTone = document.getElementById("wbCardTone");
-  const wbCardStage = document.getElementById("wbCardStage");
-  const wbCardCode = document.getElementById("wbCardCode");
-
-  function updateCardWorkbench() {
-    if (!wbCardStage) return;
-    const tone = wbCardTone.value;
-    const cls = tone === "blue" ? "bg-featured-card" : `bg-featured-card bg-featured-card--${tone}`;
-    const btnCls = tone === "yellow" ? "bg-btn bg-btn--ink" : "bg-btn bg-btn--ghost-white";
-    const html = `<div class="${cls}">
-  <div class="bg-featured-card__eyebrow">Republic of the Philippines · Featured Service</div>
-  <h3 class="bg-featured-card__title">Unified Citizen Portal.</h3>
-  <p class="bg-featured-card__body">One verified login for PhilSys, PSA civil registry, DFA passports, and local government permits, presented in a clean 0px featured panel.</p>
-  <button class="${btnCls}">Launch Service</button>
-</div>`;
-    wbCardStage.innerHTML = html;
-    wbCardCode.textContent = html;
-  }
-
   if (wbCardTone) {
     wbCardTone.addEventListener("change", updateCardWorkbench);
+    wbCardTitle.addEventListener("input", updateCardWorkbench);
     updateCardWorkbench();
   }
 
-  // --------------------------------------------------------------------------
-  // Accordion Interaction
-  // --------------------------------------------------------------------------
+  // Accordion
   document.querySelectorAll(".bg-accordion__trigger").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       const expanded = trigger.getAttribute("aria-expanded") === "true";
@@ -344,19 +479,15 @@
     });
   });
 
-  // --------------------------------------------------------------------------
   // Token Export Switcher
-  // --------------------------------------------------------------------------
   const tokenToggle = document.getElementById("tokenFormatToggle");
   const tokenCode = document.getElementById("tokenExportCode");
   const tokenLabel = document.getElementById("tokenFormatLabel");
-
   function renderTokens(fmt) {
     const data = TOKEN_SNIPPETS[fmt] || TOKEN_SNIPPETS.css;
     if (tokenLabel) tokenLabel.textContent = data.label;
     if (tokenCode) tokenCode.textContent = data.code;
   }
-
   if (tokenToggle) {
     tokenToggle.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-format]");
@@ -368,9 +499,7 @@
     renderTokens("css");
   }
 
-  // --------------------------------------------------------------------------
-  // Copy Code Buttons
-  // --------------------------------------------------------------------------
+  // Copy Buttons
   document.addEventListener("click", (e) => {
     const copyBtn = e.target.closest("[data-copy-target]");
     if (!copyBtn) return;
@@ -378,7 +507,6 @@
     if (target) copyText(target.textContent, "Code copied to clipboard");
   });
 
-  // Initial route from URL hash
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
 })();
