@@ -1,11 +1,13 @@
-# BetterGov — Philippines Design System (v1.0)
+# BetterGov: Philippines Design System (v1.0)
 
-**Live Documentation & Interactive Workbench:** [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/)
+**Live Documentation & Component Workbench:** [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/)
 
-BetterGov is a unified design system for Philippine digital public services. It fuses:
-- **Porsche Design System v4** documentation consistency, taxonomy, and live interactive component workbench
-- **Hyer Aviation** editorial typography (`HelveticaNowDisplay` architectural scale, `1000px` pill actions, `0px` hard-edged featured panels, `18px/1.61` body rhythm, zero drop shadows)
-- **Philippine National Primary Palette** (`#296ef1` Sovereign Blue, `#f93b3e` Valor Red, `#f9cb11` Sun Gold, `#f0ede7` Parchment White, `#100f13` Obsidian Black)
+BetterGov is a shared design system for Philippine digital public services. It is built so **designers, developers, product managers, and QA teams** speak the same language and ship consistent, accessible government websites and apps faster.
+
+## Built for Cross-Functional Product Teams
+- **Designers:** Clear color, typography, spacing, and surface rules ready for Figma and design reviews.
+- **Developers:** Copy-paste CSS variables, Tailwind v4 `@theme`, W3C JSON tokens, and accessible HTML/CSS components with zero external dependencies.
+- **Product Managers & Stakeholders:** Faster delivery, predictable UI standards, WCAG 2.1 AA accessibility compliance, and unified citizen trust across national and local portals.
 
 ## Quick Start
 
@@ -23,15 +25,15 @@ Or use Tailwind CSS v4 via [`tokens/tailwind.css`](tokens/tailwind.css) or W3C D
 | Name | Hex | Token | Role |
 |---|---|---|---|
 | Sovereign Blue | `#296ef1` | `--bg-blue` | Primary civic action, featured offering panel |
-| Valor Red | `#f93b3e` | `--bg-red` | Urgent public alerts, destructive actions |
+| Valor Red | `#f93b3e` | `--bg-red` | Urgent public alerts, errors, destructive actions |
 | Sun Gold | `#f9cb11` | `--bg-yellow` | Advisories, highlights (pair with `#000d10` text) |
-| Parchment White | `#f0ede7` | `--bg-parchment` | Warm editorial surface, official `.gov.ph` banner |
+| Parchment White | `#f0ede7` | `--bg-parchment` | Warm secondary surface, official `.gov.ph` banner |
 | Obsidian Black | `#100f13` | `--bg-obsidian` | High-contrast dark ink neutral |
-| Deep Ink | `#000d10` | `--color-deep-ink` | Primary typography, filled pills, terminal footer |
+| Deep Ink | `#000d10` | `--color-deep-ink` | Primary text, filled pills, footer |
 | Pure White | `#ffffff` | `--color-pure-white` | Primary page canvas & cards |
 | Cool Ash | `#8e8e95` | `--color-cool-ash` | Secondary body text, muted labels |
 | Pebble | `#d5d3d4` | `--color-pebble` | 1px hairline borders and dividers |
-| Midnight Hull | `#0f0f1c` | `--color-midnight-hull` | Full-bleed dark support & multilingual bands |
+| Midnight Hull | `#0f0f1c` | `--color-midnight-hull` | Full-width dark support & multilingual bands |
 | Charcoal Deck | `#151623` | `--color-charcoal-deck` | Elevated dark panels |
 
 ## Repository Structure

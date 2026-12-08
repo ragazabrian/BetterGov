@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BetterGov Philippines Design System — Interactive Portal & Workbench Engine
+   BetterGov Philippines Design System: Interactive Portal & Workbench Engine
    ========================================================================== */
 
 (function () {
@@ -319,7 +319,7 @@
     const html = `<div class="${cls}">
   <div class="bg-featured-card__eyebrow">Republic of the Philippines · Featured Service</div>
   <h3 class="bg-featured-card__title">Unified Citizen Portal.</h3>
-  <p class="bg-featured-card__body">One verified identity for PhilSys, PSA civil registry, DFA passports, and local government permits — delivered in a single hard-edged architectural panel.</p>
+  <p class="bg-featured-card__body">One verified login for PhilSys, PSA civil registry, DFA passports, and local government permits, presented in a clean 0px featured panel.</p>
   <button class="${btnCls}">Launch Service</button>
 </div>`;
     wbCardStage.innerHTML = html;
