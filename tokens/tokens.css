@@ -17,25 +17,35 @@
   --bg-obsidian: #100f13;      /* Obsidian Black: high-contrast dark neutral */
 
   /* ------------------------------------------------------------------------
-     Monochrome & Surface Stack
+     Apple White & Black Gallery Surfaces (Zero Drop Shadows, No Gradients)
      ------------------------------------------------------------------------ */
-  --color-deep-ink: #000d10;      /* Primary text, filled CTAs, icon strokes, footer */
+  --color-gallery-white: #ffffff;   /* Primary canvas, hero, and card surface */
+  --color-studio-mist: #f5f5f7;     /* Alternate section backdrop behind white cards */
+  --color-paper-frost: #fafafc;     /* Opened navigation & subtle panel fill */
+  --color-hairline-silver: #d6d6d6; /* 1px dividers and restrained borders */
+  --color-control-gray: #e6e6e8;    /* Disabled controls & subtle edges */
+  --color-ink: #1d1d1f;             /* Primary black headlines, copy, and dark cards */
+  --color-slate: #707070;           /* Secondary copy and muted labels */
+  --color-steel: #86868b;           /* Input outlines and secondary borders */
+
+  /* Monochrome & Surface Stack */
+  --color-deep-ink: #1d1d1f;      /* Primary text, filled CTAs, icon strokes, footer */
   --color-pure-white: #ffffff;    /* Page canvas, card surfaces, button text on dark */
-  --color-cool-ash: #8e8e95;      /* Secondary body text, nav items, muted labels */
-  --color-pebble: #d5d3d4;        /* Hairline borders, 1px dividers */
-  --color-midnight-hull: #0f0f1c; /* Dark section backgrounds (Support & Multilingual bands) */
-  --color-charcoal-deck: #151623; /* Elevated dark panels & deep sections */
+  --color-cool-ash: #707070;      /* Secondary body text, nav items, muted labels */
+  --color-pebble: #d6d6d6;        /* Hairline borders, 1px dividers */
+  --color-midnight-hull: #1d1d1f; /* Dark section backgrounds */
+  --color-charcoal-deck: #2c2c2e; /* Elevated dark panels */
 
   /* Semantic Aliases */
-  --surface-canvas-white: var(--color-pure-white);
-  --surface-card-white: var(--color-pure-white);
-  --surface-parchment: var(--bg-parchment);
-  --surface-featured-primary: var(--bg-blue);
-  --surface-featured-valor: var(--bg-red);
-  --surface-featured-sun: var(--bg-yellow);
+  --surface-canvas-white: var(--color-gallery-white);
+  --surface-studio-mist: var(--color-studio-mist);
+  --surface-card-white: var(--color-gallery-white);
+  --surface-card-black: var(--color-ink);
+  --surface-parchment: var(--color-studio-mist);
+  --surface-featured-primary: var(--color-ink);
   --surface-dark-slate: var(--color-charcoal-deck);
-  --surface-dark-hull: var(--color-midnight-hull);
-  --surface-footer-ink: var(--color-deep-ink);
+  --surface-dark-hull: var(--color-ink);
+  --surface-footer-ink: var(--color-ink);
 
   /* ------------------------------------------------------------------------
      Typography: HelveticaNowDisplay Scale
@@ -118,11 +128,12 @@
   --element-gap: 16px;
 
   /* ------------------------------------------------------------------------
-     Border Radius (Strict Pill vs Hard-Edged Contrast)
+     Border Radius (Apple 28px Gallery Cards + 9999px Pill Buttons)
      ------------------------------------------------------------------------ */
   --radius-none: 0px;
-  --radius-decorative: 45px;
-  --radius-pill: 1000px;
+  --radius-cards: 28px;
+  --radius-decorative: 28px;
+  --radius-pill: 9999px;
   --radius-full: 9999px;
   --radius-circle: 100%;
 

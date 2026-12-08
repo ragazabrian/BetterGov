@@ -488,8 +488,16 @@
 }
 
 /* --------------------------------------------------------------------------
-   Porsche-Inspired Link Tile & Service Tile Cards (Zero Shadow, 0px Sharp)
+   Porsche-Structured Cards with Apple White & Black Gallery Styling
+   Rules: Gallery White (#ffffff) on Studio Mist (#f5f5f7), or Apple Ink (#1d1d1f),
+   28px border-radius, zero gradients, zero drop shadows.
    -------------------------------------------------------------------------- */
+.bg-studio-band {
+  background: var(--color-studio-mist);
+  padding: 56px 40px;
+  border-radius: var(--radius-cards);
+}
+
 .bg-tile-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -505,116 +513,116 @@
   .bg-tile-grid--2 {
     grid-template-columns: 1fr;
   }
+  .bg-studio-band {
+    padding: 32px 20px;
+  }
 }
 
-/* 1. Full-Bleed Media Link Tile (inspired by p-link-tile) */
+/* 1. Porsche Card Structure in Apple White / Black (No Colored Fills, No Gradients) */
 .bg-link-tile {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
   overflow: hidden;
-  border-radius: var(--radius-none);
-  background: var(--color-midnight-hull);
-  color: var(--color-pure-white);
+  border-radius: var(--radius-cards);
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
   text-decoration: none;
-  aspect-ratio: 4 / 3;
+  padding: 28px;
+  min-height: 290px;
   cursor: pointer;
-  border: 1px solid rgba(0, 13, 16, 0.12);
+  border: 1px solid var(--color-hairline-silver);
+  box-shadow: none;
+  transition: border-color 160ms ease, transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bg-link-tile:hover {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.bg-link-tile--mist {
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  border-color: transparent;
+}
+
+.bg-link-tile--mist:hover {
+  border-color: var(--color-steel);
+}
+
+.bg-link-tile--black {
+  background: var(--color-ink);
+  color: var(--color-gallery-white);
+  border-color: var(--color-ink);
+}
+
+.bg-link-tile--black:hover {
+  border-color: var(--color-steel);
 }
 
 .bg-link-tile--top {
-  justify-content: flex-start;
+  flex-direction: column-reverse;
 }
 
-.bg-link-tile--16-9 { aspect-ratio: 16 / 9; }
-.bg-link-tile--4-3 { aspect-ratio: 4 / 3; }
-.bg-link-tile--1-1 { aspect-ratio: 1 / 1; }
-.bg-link-tile--3-4 { aspect-ratio: 3 / 4; }
-
-.bg-link-tile__media {
-  position: absolute;
-  inset: 0;
-  transition: transform 360ms cubic-bezier(0.2, 0, 0, 1);
-  z-index: 0;
-}
-
-.bg-link-tile:hover .bg-link-tile__media {
-  transform: scale(1.045);
-}
-
-/* Architectural geometric Philippine visual surfaces for media tiles */
-.bg-link-tile__media--blue {
-  background:
-    radial-gradient(circle at 82% 24%, rgba(249, 203, 17, 0.32) 0%, transparent 42%),
-    linear-gradient(135deg, #102a6b 0%, #296ef1 62%, #0f0f1c 100%);
-}
-
-.bg-link-tile__media--midnight {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(41, 110, 241, 0.42) 0%, transparent 48%),
-    linear-gradient(145deg, #000d10 0%, #0f0f1c 55%, #1d2647 100%);
-}
-
-.bg-link-tile__media--red {
-  background:
-    radial-gradient(circle at 84% 22%, rgba(249, 203, 17, 0.28) 0%, transparent 40%),
-    linear-gradient(135deg, #5c0c10 0%, #f93b3e 65%, #151623 100%);
-}
-
-.bg-link-tile__media--gold {
-  background:
-    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.4) 0%, transparent 45%),
-    linear-gradient(135deg, #d4a300 0%, #f9cb11 55%, #f0ede7 100%);
-}
-
-.bg-link-tile__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(to top, rgba(0, 13, 16, 0.88) 0%, rgba(0, 13, 16, 0.34) 52%, rgba(0, 13, 16, 0.08) 100%);
-  pointer-events: none;
-}
-
-.bg-link-tile--top .bg-link-tile__scrim {
-  background: linear-gradient(to bottom, rgba(0, 13, 16, 0.86) 0%, rgba(0, 13, 16, 0.32) 52%, rgba(0, 13, 16, 0.08) 100%);
-}
-
-.bg-link-tile--no-scrim .bg-link-tile__scrim {
-  display: none;
-}
+.bg-link-tile--16-9 { aspect-ratio: 16 / 9; min-height: 220px; }
+.bg-link-tile--4-3 { aspect-ratio: 4 / 3; min-height: 260px; }
+.bg-link-tile--1-1 { aspect-ratio: 1 / 1; min-height: 280px; }
+.bg-link-tile--3-4 { aspect-ratio: 3 / 4; min-height: 340px; }
 
 .bg-link-tile__header {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  right: 22px;
-  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.bg-link-tile__kicker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-slate);
+}
+
+.bg-link-tile--black .bg-link-tile__kicker {
+  color: #a1a1a6;
+}
+
+.bg-link-tile__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  display: inline-block;
+  margin-right: 6px;
 }
 
 .bg-link-tile__content {
-  position: relative;
-  z-index: 2;
-  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.bg-link-tile--top .bg-link-tile__content {
-  padding-top: 68px;
+  gap: 12px;
+  margin-top: auto;
 }
 
 .bg-link-tile__title {
-  font-size: var(--text-heading-sm);
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   margin: 0;
   color: inherit;
+}
+
+.bg-link-tile__desc {
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--color-slate);
+  margin: 0;
+}
+
+.bg-link-tile--black .bg-link-tile__desc {
+  color: #a1a1a6;
 }
 
 .bg-link-tile__footer {
@@ -622,13 +630,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-top: 12px;
+}
+
+.bg-link-tile__action-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bg-blue);
+}
+
+.bg-link-tile--black .bg-link-tile__action-text {
+  color: var(--color-gallery-white);
 }
 
 .bg-link-tile__arrow {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--color-hairline-silver);
+  color: var(--color-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -636,41 +656,53 @@
 }
 
 .bg-link-tile:hover .bg-link-tile__arrow {
-  background: var(--color-pure-white);
-  color: var(--color-deep-ink);
-  border-color: var(--color-pure-white);
+  background: var(--color-ink);
+  color: var(--color-gallery-white);
+  border-color: var(--color-ink);
 }
 
-/* 2. Structured Service Tile (inspired by p-link-tile-product) */
+.bg-link-tile--black .bg-link-tile__arrow {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--color-gallery-white);
+}
+
+.bg-link-tile--black:hover .bg-link-tile__arrow {
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  border-color: var(--color-gallery-white);
+}
+
+/* 2. Structured Service Card (Porsche Product Tile x Apple White & Black) */
 .bg-service-tile {
   display: flex;
   flex-direction: column;
-  background: var(--bg-parchment);
-  border: 1px solid var(--color-pebble);
-  border-radius: var(--radius-none);
-  color: var(--color-deep-ink);
+  background: var(--color-gallery-white);
+  border: 1px solid var(--color-hairline-silver);
+  border-radius: var(--radius-cards);
+  color: var(--color-ink);
   transition: border-color 150ms ease;
   overflow: hidden;
+  box-shadow: none;
 }
 
 .bg-service-tile:hover {
-  border-color: var(--color-deep-ink);
+  border-color: var(--color-ink);
 }
 
 .bg-service-tile__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 18px 0 18px;
+  padding: 20px 22px 0 22px;
 }
 
 .bg-service-tile__save {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 100%;
-  border: 1px solid var(--color-pebble);
-  background: var(--color-pure-white);
-  color: var(--color-deep-ink);
+  border: 1px solid var(--color-hairline-silver);
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -679,40 +711,42 @@
 }
 
 .bg-service-tile__save[aria-pressed="true"] {
-  background: var(--bg-red);
-  border-color: var(--bg-red);
-  color: var(--color-pure-white);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-gallery-white);
 }
 
 .bg-service-tile__visual {
-  padding: 28px 24px 20px 24px;
+  padding: 24px 22px 16px 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 150px;
+  min-height: 120px;
 }
 
 .bg-service-tile__emblem {
-  width: 72px;
-  height: 72px;
-  border-radius: 0px;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline-silver);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
   transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .bg-service-tile:hover .bg-service-tile__emblem {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .bg-service-tile__body {
-  padding: 20px 22px 24px 22px;
-  background: var(--color-pure-white);
-  border-top: 1px solid var(--color-pebble);
+  padding: 16px 24px 26px 24px;
+  background: var(--color-gallery-white);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -720,23 +754,23 @@
 }
 
 .bg-service-tile__heading {
-  font-size: var(--text-subheading);
+  font-size: 21px;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: var(--tracking-subheading);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   margin: 0;
-  color: var(--color-deep-ink);
+  color: var(--color-ink);
 }
 
 .bg-service-tile__meta {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--bg-blue);
+  color: var(--color-slate);
 }
 
 .bg-service-tile__desc {
   font-size: 15px;
-  line-height: 1.5;
-  color: var(--color-cool-ash);
-  margin: 0 0 12px 0;
+  line-height: 1.47;
+  color: var(--color-slate);
+  margin: 0 0 14px 0;
 }

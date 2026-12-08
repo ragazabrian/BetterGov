@@ -441,7 +441,7 @@
   const wbTileTheme = document.getElementById("wbTileTheme");
   const wbTileRatio = document.getElementById("wbTileRatio");
   const wbTileAlign = document.getElementById("wbTileAlign");
-  const wbTileScrim = document.getElementById("wbTileScrim");
+  const wbTileDot = document.getElementById("wbTileDot");
   const wbTileTitle = document.getElementById("wbTileTitle");
   const wbTileCta = document.getElementById("wbTileCta");
   const wbTileStage = document.getElementById("wbTileStage");
@@ -453,36 +453,38 @@
     const theme = wbTileTheme.value;
     const ratio = wbTileRatio.value;
     const align = wbTileAlign.value;
-    const scrim = wbTileScrim.value === "on";
+    const dot = wbTileDot.value;
     const title = (wbTileTitle.value || "PhilSys Digital National ID").replace(/</g, "&lt;");
     const cta = (wbTileCta.value || "Explore Service").replace(/</g, "&lt;");
 
-    const tileClasses = ["bg-link-tile", `bg-link-tile--${ratio}`];
+    const tileClasses = ["bg-link-tile"];
+    if (theme === "mist") tileClasses.push("bg-link-tile--mist");
+    if (theme === "black") tileClasses.push("bg-link-tile--black");
+    if (ratio !== "auto") tileClasses.push(`bg-link-tile--${ratio}`);
     if (align === "top") tileClasses.push("bg-link-tile--top");
-    if (!scrim) tileClasses.push("bg-link-tile--no-scrim");
 
-    const badgeMap = {
-      blue: `<span class="bg-badge bg-badge--yellow">Flagship</span>`,
-      midnight: `<span class="bg-badge bg-badge--blue">24/7 Online</span>`,
-      red: `<span class="bg-badge bg-badge--red">Live Alert</span>`,
-      gold: `<span class="bg-badge bg-badge--ink">Advisory</span>`
+    const dotMap = {
+      blue: `<span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>`,
+      red: `<span class="bg-link-tile__dot" style="background:var(--bg-red);"></span>`,
+      yellow: `<span class="bg-link-tile__dot" style="background:var(--bg-yellow);"></span>`,
+      none: ""
     };
 
     const rawHtml = `<a href="#service" class="${tileClasses.join(" ")}">
-  <div class="bg-link-tile__media bg-link-tile__media--${theme}"></div>
-  <div class="bg-link-tile__scrim"></div>
   <div class="bg-link-tile__header">
-    ${badgeMap[theme]}
+    <span class="bg-link-tile__kicker">${dotMap[dot]}Flagship Service</span>
   </div>
   <div class="bg-link-tile__content">
     <h3 class="bg-link-tile__title">${title}</h3>
+    <p class="bg-link-tile__desc">Clean white and black card surface with 28px corners, zero gradients, and zero drop shadows.</p>
     <div class="bg-link-tile__footer">
-      <span class="bg-btn bg-btn--ghost-white bg-btn--sm">${cta}</span>
+      <span class="bg-link-tile__action-text">${cta}</span>
       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
     </div>
   </div>
 </a>`;
 
+    wbTileStage.style.background = theme === "mist" ? "#ffffff" : "#f5f5f7";
     wbTileStage.innerHTML = `<div style="max-width:440px;margin:0 auto;">${rawHtml}</div>`;
     wbTileFwLabel.textContent = currentFramework.toUpperCase();
     if (currentFramework === "react") {
@@ -505,7 +507,7 @@
   }
 
   if (wbTileTheme) {
-    [wbTileTheme, wbTileRatio, wbTileAlign, wbTileScrim].forEach((el) =>
+    [wbTileTheme, wbTileRatio, wbTileAlign, wbTileDot].forEach((el) =>
       el.addEventListener("change", updateTileWorkbench)
     );
     [wbTileTitle, wbTileCta].forEach((el) => el.addEventListener("input", updateTileWorkbench));
