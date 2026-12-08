@@ -12,7 +12,7 @@
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
     { title: "Spacing & Radius", category: "Styles", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
     { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
-    { title: "Featured Panel", category: "Components", route: "comp-cards", keywords: "card panel hero highlight" },
+    { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
     { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
@@ -438,14 +438,89 @@
     }
   }
 
+  const wbTileTheme = document.getElementById("wbTileTheme");
+  const wbTileRatio = document.getElementById("wbTileRatio");
+  const wbTileAlign = document.getElementById("wbTileAlign");
+  const wbTileScrim = document.getElementById("wbTileScrim");
+  const wbTileTitle = document.getElementById("wbTileTitle");
+  const wbTileCta = document.getElementById("wbTileCta");
+  const wbTileStage = document.getElementById("wbTileStage");
+  const wbTileCode = document.getElementById("wbTileCode");
+  const wbTileFwLabel = document.getElementById("wbTileFrameworkLabel");
+
+  function updateTileWorkbench() {
+    if (!wbTileStage) return;
+    const theme = wbTileTheme.value;
+    const ratio = wbTileRatio.value;
+    const align = wbTileAlign.value;
+    const scrim = wbTileScrim.value === "on";
+    const title = (wbTileTitle.value || "PhilSys Digital National ID").replace(/</g, "&lt;");
+    const cta = (wbTileCta.value || "Explore Service").replace(/</g, "&lt;");
+
+    const tileClasses = ["bg-link-tile", `bg-link-tile--${ratio}`];
+    if (align === "top") tileClasses.push("bg-link-tile--top");
+    if (!scrim) tileClasses.push("bg-link-tile--no-scrim");
+
+    const badgeMap = {
+      blue: `<span class="bg-badge bg-badge--yellow">Flagship</span>`,
+      midnight: `<span class="bg-badge bg-badge--blue">24/7 Online</span>`,
+      red: `<span class="bg-badge bg-badge--red">Live Alert</span>`,
+      gold: `<span class="bg-badge bg-badge--ink">Advisory</span>`
+    };
+
+    const rawHtml = `<a href="#service" class="${tileClasses.join(" ")}">
+  <div class="bg-link-tile__media bg-link-tile__media--${theme}"></div>
+  <div class="bg-link-tile__scrim"></div>
+  <div class="bg-link-tile__header">
+    ${badgeMap[theme]}
+  </div>
+  <div class="bg-link-tile__content">
+    <h3 class="bg-link-tile__title">${title}</h3>
+    <div class="bg-link-tile__footer">
+      <span class="bg-btn bg-btn--ghost-white bg-btn--sm">${cta}</span>
+      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+    </div>
+  </div>
+</a>`;
+
+    wbTileStage.innerHTML = `<div style="max-width:440px;margin:0 auto;">${rawHtml}</div>`;
+    wbTileFwLabel.textContent = currentFramework.toUpperCase();
+    if (currentFramework === "react") {
+      wbTileCode.textContent = rawHtml.replace(/class=/g, "className=");
+    } else if (currentFramework === "vue") {
+      wbTileCode.textContent = `<template>\n${rawHtml}\n</template>`;
+    } else {
+      wbTileCode.textContent = rawHtml;
+    }
+  }
+
   if (frameworkSelect) {
     frameworkSelect.addEventListener("change", () => {
       currentFramework = frameworkSelect.value;
       updateBtnWorkbench();
       updateCardWorkbench();
+      updateTileWorkbench();
       showToast(`Code examples switched to ${currentFramework.toUpperCase()}`);
     });
   }
+
+  if (wbTileTheme) {
+    [wbTileTheme, wbTileRatio, wbTileAlign, wbTileScrim].forEach((el) =>
+      el.addEventListener("change", updateTileWorkbench)
+    );
+    [wbTileTitle, wbTileCta].forEach((el) => el.addEventListener("input", updateTileWorkbench));
+    updateTileWorkbench();
+  }
+
+  // Service Tile Bookmark Toggle
+  document.addEventListener("click", (e) => {
+    const saveBtn = e.target.closest(".bg-service-tile__save");
+    if (!saveBtn) return;
+    const pressed = saveBtn.getAttribute("aria-pressed") === "true";
+    saveBtn.setAttribute("aria-pressed", String(!pressed));
+    const name = saveBtn.dataset.serviceName || "Service";
+    showToast(!pressed ? `Saved ${name}` : `Removed ${name} from saved`);
+  });
 
   if (wbBtnVariant) {
     [wbBtnVariant, wbBtnSize, wbBtnState].forEach((el) => el.addEventListener("change", updateBtnWorkbench));

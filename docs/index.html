@@ -86,7 +86,7 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="comp-buttons">Button</button>
-          <button class="nav-item" data-route="comp-cards">Featured Panel</button>
+          <button class="nav-item" data-route="comp-cards">Cards &amp; Tiles</button>
           <button class="nav-item" data-route="comp-forms">Forms, Alerts &amp; Table</button>
         </div>
       </div>
@@ -189,6 +189,60 @@
         </div>
 
         <div class="content-container">
+          <!-- Porsche-Style Link Tile Cards Showcase -->
+          <div class="section-block">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+              <h2 class="section-heading" style="margin:0;">Porsche-Style Civic Cards.</h2>
+              <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-route="comp-cards">Open Cards Configurator</button>
+            </div>
+            <div class="bg-tile-grid">
+              <a href="#comp-cards" class="bg-link-tile bg-link-tile--4-3" data-route="comp-cards">
+                <div class="bg-link-tile__media bg-link-tile__media--blue"></div>
+                <div class="bg-link-tile__scrim"></div>
+                <div class="bg-link-tile__header">
+                  <span class="bg-badge bg-badge--yellow">Flagship</span>
+                </div>
+                <div class="bg-link-tile__content">
+                  <h3 class="bg-link-tile__title">PhilSys Digital National ID</h3>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-btn bg-btn--ghost-white bg-btn--sm">Explore Service</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#comp-cards" class="bg-link-tile bg-link-tile--4-3" data-route="comp-cards">
+                <div class="bg-link-tile__media bg-link-tile__media--midnight"></div>
+                <div class="bg-link-tile__scrim"></div>
+                <div class="bg-link-tile__header">
+                  <span class="bg-badge bg-badge--blue">24/7 Online</span>
+                </div>
+                <div class="bg-link-tile__content">
+                  <h3 class="bg-link-tile__title">PSA Civil Registry &amp; Passports</h3>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-btn bg-btn--ghost-white bg-btn--sm">Book Appointment</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#comp-cards" class="bg-link-tile bg-link-tile--4-3" data-route="comp-cards">
+                <div class="bg-link-tile__media bg-link-tile__media--red"></div>
+                <div class="bg-link-tile__scrim"></div>
+                <div class="bg-link-tile__header">
+                  <span class="bg-badge bg-badge--red">Live Alert</span>
+                </div>
+                <div class="bg-link-tile__content">
+                  <h3 class="bg-link-tile__title">PAGASA &amp; NDRRMC Bulletins</h3>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-btn bg-btn--ghost-white bg-btn--sm">View Advisories</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+
           <!-- Single Featured Hard-Edged Card (0px Radius, Sovereign Blue) -->
           <div class="section-block">
             <div class="bg-featured-card">
@@ -547,52 +601,208 @@
       </section>
 
       <!-- ================================================================
-           6. COMPONENT: FEATURED PANEL (PDS v4 Tabbed Page)
+           6. COMPONENT: CARDS & TILES (Porsche Link Tile + Service Tile + Featured Panel)
            ================================================================ -->
       <section class="page-section" id="section-comp-cards">
         <div class="content-container">
           <div class="doc-header">
-            <div class="doc-header__eyebrow">Components · Featured Panel</div>
-            <h1 class="doc-header__title">Featured Panel.</h1>
+            <div class="doc-header__eyebrow">Components · Cards &amp; Tiles</div>
+            <h1 class="doc-header__title">Cards &amp; Tiles.</h1>
             <p class="doc-header__lead">
-              A sharp-cornered (0px radius) highlight container with 53px 59px padding. Use once per page
-              to call attention to a flagship public service or announcement.
+              Built on the Porsche Design System v4 tile architecture (Link Tile and Service Tile) and
+              styled with BetterGov Philippine colors, sharp 0px corners, subtle hover zoom, and zero drop shadows.
             </p>
           </div>
 
-          <div class="pds-configurator">
-            <div class="pds-configurator__grid">
-              <div class="pds-configurator__canvas-wrap">
-                <div class="pds-configurator__canvas-bar">
-                  <span>Live Preview (0px Radius)</span>
-                  <span style="font-size:12px;color:var(--portal-muted);">Single-use per viewport</span>
+          <!-- PDS v4 Tabs -->
+          <div class="pds-tabs" data-tab-group="cards">
+            <button class="pds-tab is-active" data-tab="cards-tile">Link Tile Configurator</button>
+            <button class="pds-tab" data-tab="cards-service">Service Tiles</button>
+            <button class="pds-tab" data-tab="cards-featured">Featured Panel</button>
+            <button class="pds-tab" data-tab="cards-usage">Usage &amp; Accessibility</button>
+          </div>
+
+          <!-- Tab 1: Porsche Link Tile Configurator -->
+          <div class="pds-tab-panel is-active" id="tab-cards-tile">
+            <div class="pds-configurator">
+              <div class="pds-configurator__grid">
+                <div class="pds-configurator__canvas-wrap">
+                  <div class="pds-configurator__canvas-bar">
+                    <span>Link Tile Preview (Hover to test zoom)</span>
+                    <span style="font-size:12px;color:var(--portal-muted);">bg-link-tile</span>
+                  </div>
+                  <div class="pds-configurator__stage" id="wbTileStage" style="display:block;padding:28px;"></div>
                 </div>
-                <div class="pds-configurator__stage" id="wbCardStage" style="display:block;padding:28px;"></div>
+
+                <div class="pds-configurator__controls">
+                  <div class="pds-ctrl-row">
+                    <label for="wbTileTheme">Media Theme</label>
+                    <select id="wbTileTheme">
+                      <option value="blue" selected>Sovereign Blue</option>
+                      <option value="midnight">Midnight Hull</option>
+                      <option value="red">Valor Red</option>
+                      <option value="gold">Sun Gold</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbTileRatio">Aspect Ratio</label>
+                    <select id="wbTileRatio">
+                      <option value="16-9">16 / 9 (Widescreen)</option>
+                      <option value="4-3" selected>4 / 3 (Standard)</option>
+                      <option value="1-1">1 / 1 (Square)</option>
+                      <option value="3-4">3 / 4 (Portrait)</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbTileAlign">Content Alignment</label>
+                    <select id="wbTileAlign">
+                      <option value="bottom" selected>Bottom (Default)</option>
+                      <option value="top">Top</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbTileScrim">Gradient Scrim</label>
+                    <select id="wbTileScrim">
+                      <option value="on" selected>Enabled (Recommended)</option>
+                      <option value="off">Disabled</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbTileTitle">Headline</label>
+                    <input id="wbTileTitle" type="text" value="PhilSys Digital National ID" />
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbTileCta">Action Label</label>
+                    <input id="wbTileCta" type="text" value="Explore Service" />
+                  </div>
+                </div>
               </div>
 
-              <div class="pds-configurator__controls">
-                <div class="pds-ctrl-row">
-                  <label for="wbCardTone">Surface Color</label>
-                  <select id="wbCardTone">
-                    <option value="blue" selected>Sovereign Blue (#296ef1)</option>
-                    <option value="red">Valor Red (#f93b3e)</option>
-                    <option value="yellow">Sun Gold (#f9cb11)</option>
-                    <option value="ink">Deep Ink (#000d10)</option>
-                  </select>
+              <div class="workbench__code">
+                <div class="workbench__code-bar">
+                  <span id="wbTileFrameworkLabel">HTML</span>
+                  <button class="copy-btn" data-copy-target="wbTileCode">Copy Code</button>
                 </div>
-                <div class="pds-ctrl-row">
-                  <label for="wbCardTitle">Headline</label>
-                  <input id="wbCardTitle" type="text" value="Unified Citizen Portal." />
-                </div>
+                <pre><code id="wbTileCode"></code></pre>
               </div>
             </div>
+          </div>
 
-            <div class="workbench__code">
-              <div class="workbench__code-bar">
-                <span id="wbCardFrameworkLabel">HTML</span>
-                <button class="copy-btn" data-copy-target="wbCardCode">Copy Code</button>
+          <!-- Tab 2: Porsche Product/Service Tiles -->
+          <div class="pds-tab-panel" id="tab-cards-service">
+            <p style="margin:0 0 28px 0;color:var(--portal-muted);max-width:68ch;">
+              Modeled after Porsche's <code>p-link-tile-product</code>. Ideal for agency catalogs, citizen
+              service directories, and permit listings with status badges and bookmarking.
+            </p>
+            <div class="bg-tile-grid">
+              <article class="bg-service-tile">
+                <div class="bg-service-tile__top">
+                  <span class="bg-badge bg-badge--blue">Online</span>
+                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save PhilSys service" data-service-name="PhilSys National ID">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <div class="bg-service-tile__visual">
+                  <div class="bg-service-tile__emblem" style="background:var(--bg-blue);color:#ffffff;">ID</div>
+                </div>
+                <div class="bg-service-tile__body">
+                  <h3 class="bg-service-tile__heading">PhilSys National ID</h3>
+                  <div class="bg-service-tile__meta">Free · Instant Digital Copy</div>
+                  <p class="bg-service-tile__desc">Verify your identity and download your official ePhilID for government and banking use.</p>
+                  <div><a href="#comp-forms" class="bg-btn bg-btn--ink bg-btn--sm" data-route="comp-forms">Start Application</a></div>
+                </div>
+              </article>
+
+              <article class="bg-service-tile">
+                <div class="bg-service-tile__top">
+                  <span class="bg-badge bg-badge--yellow">Appointment</span>
+                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save DFA Passport service" data-service-name="DFA Passport Renewal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <div class="bg-service-tile__visual">
+                  <div class="bg-service-tile__emblem" style="background:var(--color-deep-ink);color:#ffffff;">DFA</div>
+                </div>
+                <div class="bg-service-tile__body">
+                  <h3 class="bg-service-tile__heading">DFA Passport Renewal</h3>
+                  <div class="bg-service-tile__meta">PHP 950 · 10 Working Days</div>
+                  <p class="bg-service-tile__desc">Schedule an online passport renewal slot at consular offices across the Philippines.</p>
+                  <div><a href="#comp-forms" class="bg-btn bg-btn--ink bg-btn--sm" data-route="comp-forms">Book Slot</a></div>
+                </div>
+              </article>
+
+              <article class="bg-service-tile">
+                <div class="bg-service-tile__top">
+                  <span class="bg-badge bg-badge--red">Priority</span>
+                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save PSA Certificate service" data-service-name="PSA Birth Certificate">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <div class="bg-service-tile__visual">
+                  <div class="bg-service-tile__emblem" style="background:var(--bg-red);color:#ffffff;">PSA</div>
+                </div>
+                <div class="bg-service-tile__body">
+                  <h3 class="bg-service-tile__heading">PSA Birth Certificate</h3>
+                  <div class="bg-service-tile__meta">PHP 365 · Door-to-Door Delivery</div>
+                  <p class="bg-service-tile__desc">Order security-paper civil registry documents online with nationwide courier tracking.</p>
+                  <div><a href="#comp-forms" class="bg-btn bg-btn--ink bg-btn--sm" data-route="comp-forms">Request Copy</a></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tab 3: Featured Panel (Hyer 0px Single Accent) -->
+          <div class="pds-tab-panel" id="tab-cards-featured">
+            <div class="pds-configurator">
+              <div class="pds-configurator__grid">
+                <div class="pds-configurator__canvas-wrap">
+                  <div class="pds-configurator__canvas-bar">
+                    <span>Featured Panel Preview (0px Radius)</span>
+                    <span style="font-size:12px;color:var(--portal-muted);">Single-use per viewport</span>
+                  </div>
+                  <div class="pds-configurator__stage" id="wbCardStage" style="display:block;padding:28px;"></div>
+                </div>
+
+                <div class="pds-configurator__controls">
+                  <div class="pds-ctrl-row">
+                    <label for="wbCardTone">Surface Color</label>
+                    <select id="wbCardTone">
+                      <option value="blue" selected>Sovereign Blue (#296ef1)</option>
+                      <option value="red">Valor Red (#f93b3e)</option>
+                      <option value="yellow">Sun Gold (#f9cb11)</option>
+                      <option value="ink">Deep Ink (#000d10)</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbCardTitle">Headline</label>
+                    <input id="wbCardTitle" type="text" value="Unified Citizen Portal." />
+                  </div>
+                </div>
               </div>
-              <pre><code id="wbCardCode"></code></pre>
+
+              <div class="workbench__code">
+                <div class="workbench__code-bar">
+                  <span id="wbCardFrameworkLabel">HTML</span>
+                  <button class="copy-btn" data-copy-target="wbCardCode">Copy Code</button>
+                </div>
+                <pre><code id="wbCardCode"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Usage & Accessibility -->
+          <div class="pds-tab-panel" id="tab-cards-usage">
+            <div class="dodont-grid">
+              <div class="dodont-card dodont-card--do">
+                <div class="dodont-card__label">When to use each card</div>
+                <h3 class="dodont-card__title">Match Card Type to User Goal</h3>
+                <p class="dodont-card__body">Use Link Tiles for visual navigation and featured campaigns. Use Service Tiles for scannable agency catalogs with fees and save actions. Use Featured Panels once per page for top-priority announcements.</p>
+              </div>
+              <div class="dodont-card dodont-card--dont">
+                <div class="dodont-card__label">Accessibility &amp; Layout Rules</div>
+                <h3 class="dodont-card__title">Always Keep Gradient Scrim On</h3>
+                <p class="dodont-card__body">Keep the dark gradient scrim enabled on Link Tiles so white headlines meet WCAG 2.1 AA contrast. Never add drop shadows or round tile corners.</p>
+              </div>
             </div>
           </div>
         </div>
