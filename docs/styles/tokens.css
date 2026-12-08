@@ -1,0 +1,141 @@
+/* ==========================================================================
+   BetterGov Philippines Design System — v1.0.0
+   Editorial structure inspired by Hyer Aviation & Porsche Design System v4
+   Palette anchored in the Philippine National Colors
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     Philippine Primary Palette (Sampled from Reference)
+     ------------------------------------------------------------------------ */
+  --bg-blue: #296ef1;          /* Sovereign Blue — primary civic action, trust, featured panel */
+  --bg-blue-hover: #1d5bd6;    /* Sovereign Blue hover */
+  --bg-red: #f93b3e;           /* Valor Red — urgent alerts, destructive actions, civic accent */
+  --bg-red-hover: #e0282b;     /* Valor Red hover */
+  --bg-yellow: #f9cb11;        /* Sun Gold — warnings, highlights, civic star accent */
+  --bg-yellow-hover: #e3b706;  /* Sun Gold hover */
+  --bg-parchment: #f0ede7;     /* Parchment White — warm editorial surface from reference */
+  --bg-obsidian: #100f13;      /* Obsidian Black — reference deep neutral */
+
+  /* ------------------------------------------------------------------------
+     Hyer Editorial Monochrome & Surface Stack
+     ------------------------------------------------------------------------ */
+  --color-deep-ink: #000d10;      /* Primary text, filled CTAs, icon strokes, terminal footer */
+  --color-pure-white: #ffffff;    /* Page canvas, card surfaces, button text on dark */
+  --color-cool-ash: #8e8e95;      /* Secondary body text, nav items, muted labels */
+  --color-pebble: #d5d3d4;        /* Hairline borders, 1px dividers */
+  --color-midnight-hull: #0f0f1c; /* Dark section backgrounds (Support & Multilingual bands) */
+  --color-charcoal-deck: #151623; /* Elevated dark panels & deep sections */
+
+  /* Semantic Aliases */
+  --surface-canvas-white: var(--color-pure-white);
+  --surface-card-white: var(--color-pure-white);
+  --surface-parchment: var(--bg-parchment);
+  --surface-featured-primary: var(--bg-blue);
+  --surface-featured-valor: var(--bg-red);
+  --surface-featured-sun: var(--bg-yellow);
+  --surface-dark-slate: var(--color-charcoal-deck);
+  --surface-dark-hull: var(--color-midnight-hull);
+  --surface-footer-ink: var(--color-deep-ink);
+
+  /* ------------------------------------------------------------------------
+     Typography — HelveticaNowDisplay Scale
+     ------------------------------------------------------------------------ */
+  --font-display: 'HelveticaNowDisplay', 'Helvetica Neue', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'HelveticaNowDisplay', 'Helvetica Neue', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --text-caption: 17px;
+  --leading-caption: 1;
+  --tracking-caption: 0px;
+
+  --text-body: 18px;
+  --leading-body: 1.61;
+  --tracking-body: 0px;
+
+  --text-nav: 20px;
+  --leading-nav: 1;
+  --tracking-nav: 0px;
+
+  --text-subheading: 23px;
+  --leading-subheading: 1;
+  --tracking-subheading: -0.23px;
+
+  --text-heading-sm: 30px;
+  --leading-heading-sm: 1;
+  --tracking-heading-sm: 0px;
+
+  --text-heading: 37px;
+  --leading-heading: 1;
+  --tracking-heading: -0.37px;
+
+  --text-heading-lg: 52px;
+  --leading-heading-lg: 1;
+  --tracking-heading-lg: -0.52px;
+
+  --text-display: 63px;
+  --leading-display: 1;
+  --tracking-display: -1.26px;
+
+  --text-display-xl: 131px;
+  --leading-display-xl: 1;
+  --tracking-display-xl: -2.62px;
+
+  --text-hero: 187px;
+  --leading-hero: 0.8;
+  --tracking-hero: -3.74px;
+
+  /* Weights */
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  /* ------------------------------------------------------------------------
+     Spacing Scale (Base unit: 4px, Density: spacious)
+     ------------------------------------------------------------------------ */
+  --spacing-unit: 4px;
+  --spacing-11: 11px;
+  --spacing-13: 13px;
+  --spacing-15: 15px;
+  --spacing-16: 16px;
+  --spacing-17: 17px;
+  --spacing-21: 21px;
+  --spacing-22: 22px;
+  --spacing-23: 23px;
+  --spacing-31: 31px;
+  --spacing-34: 34px;
+  --spacing-38: 38px;
+  --spacing-52: 52px;
+  --spacing-53: 53px;
+  --spacing-59: 59px;
+  --spacing-68: 68px;
+  --spacing-80: 80px;
+  --spacing-119: 119px;
+
+  /* Layout */
+  --page-max-width: 1200px;
+  --section-gap: 80px;
+  --card-padding: 22px;
+  --element-gap: 16px;
+
+  /* ------------------------------------------------------------------------
+     Border Radius (Strict Pill vs Hard-Edged Contrast)
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-decorative: 45px;
+  --radius-pill: 1000px;
+  --radius-full: 9999px;
+  --radius-circle: 100%;
+
+  --radius-nav: var(--radius-pill);
+  --radius-buttons: var(--radius-pill);
+  --radius-heropanels: var(--radius-none);
+  --radius-iconbuttons: var(--radius-circle);
+
+  /* Elevation — Zero Shadows by Design */
+  --shadow-none: none;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0, 0, 1);
+}

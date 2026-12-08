@@ -1,0 +1,488 @@
+/* ==========================================================================
+   BetterGov Philippines Design System — Core Components (v1.0.0)
+   Rules:
+   - Zero box-shadows (elevation via surface contrast & 1px #d5d3d4 hairlines)
+   - 1000px pill radius on all buttons, nav pills, and badges
+   - 100% radius on circular icon buttons
+   - 0px radius on featured panels & standard cards
+   - 18px / 1.61 body rhythm; weight 700 on all headings >= 23px
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Official Republic of the Philippines Civic Banner */
+.bg-gov-banner {
+  background: var(--bg-parchment);
+  border-bottom: 1px solid var(--color-pebble);
+  color: var(--color-deep-ink);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bg-gov-banner--dark {
+  background: var(--color-midnight-hull);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-pure-white);
+}
+
+.bg-gov-banner__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.bg-flag-bar {
+  display: inline-flex;
+  width: 22px;
+  height: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 13, 16, 0.15);
+}
+
+.bg-flag-bar span:nth-child(1) { flex: 1; background: var(--bg-blue); }
+.bg-flag-bar span:nth-child(2) { flex: 1; background: var(--bg-red); }
+.bg-flag-bar span:nth-child(3) { flex: 1; background: var(--bg-yellow); }
+
+/* --------------------------------------------------------------------------
+   Buttons (Strict 1000px Pill Radius, Zero Shadow)
+   -------------------------------------------------------------------------- */
+.bg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--radius-buttons);
+  padding: 15px 22px 16px 22px;
+  font-family: var(--font-display);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: 0px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.bg-btn:focus-visible {
+  outline: 2px solid var(--bg-blue);
+  outline-offset: 3px;
+}
+
+.bg-btn:disabled,
+.bg-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary Filled Deep Ink Pill (Hyer signature CTA) */
+.bg-btn--ink {
+  background: var(--color-deep-ink);
+  color: var(--color-pure-white);
+  border-color: var(--color-deep-ink);
+}
+.bg-btn--ink:hover {
+  background: var(--color-charcoal-deck);
+  border-color: var(--color-charcoal-deck);
+}
+
+/* Primary Civic Blue Pill */
+.bg-btn--blue {
+  background: var(--bg-blue);
+  color: var(--color-pure-white);
+  border-color: var(--bg-blue);
+}
+.bg-btn--blue:hover {
+  background: var(--bg-blue-hover);
+  border-color: var(--bg-blue-hover);
+}
+
+/* Valor Red Destructive / Urgent Pill */
+.bg-btn--red {
+  background: var(--bg-red);
+  color: var(--color-pure-white);
+  border-color: var(--bg-red);
+}
+.bg-btn--red:hover {
+  background: var(--bg-red-hover);
+  border-color: var(--bg-red-hover);
+}
+
+/* Sun Gold Accent Pill */
+.bg-btn--yellow {
+  background: var(--bg-yellow);
+  color: var(--color-deep-ink);
+  border-color: var(--bg-yellow);
+}
+.bg-btn--yellow:hover {
+  background: var(--bg-yellow-hover);
+  border-color: var(--bg-yellow-hover);
+}
+
+/* Ghost Dark Pill (on Light) */
+.bg-btn--ghost-dark {
+  background: transparent;
+  color: var(--color-deep-ink);
+  border-color: var(--color-deep-ink);
+}
+.bg-btn--ghost-dark:hover {
+  background: var(--color-deep-ink);
+  color: var(--color-pure-white);
+}
+
+/* Ghost White Pill (on Dark) */
+.bg-btn--ghost-white {
+  background: transparent;
+  color: var(--color-pure-white);
+  border-color: var(--color-pure-white);
+}
+.bg-btn--ghost-white:hover {
+  background: var(--color-pure-white);
+  color: var(--color-deep-ink);
+}
+
+/* Compact size */
+.bg-btn--sm {
+  padding: 11px 17px;
+  font-size: 15px;
+}
+
+/* Circular Icon Button (100% Radius) */
+.bg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-iconbuttons);
+  background: var(--color-deep-ink);
+  color: var(--color-pure-white);
+  border: 1px solid transparent;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.bg-icon-btn:hover {
+  background: var(--bg-blue);
+}
+
+.bg-icon-btn--white {
+  background: var(--color-pure-white);
+  color: var(--color-deep-ink);
+}
+.bg-icon-btn--white:hover {
+  background: var(--bg-parchment);
+}
+
+.bg-icon-btn--outline {
+  background: transparent;
+  color: var(--color-deep-ink);
+  border-color: var(--color-pebble);
+}
+.bg-icon-btn--outline:hover {
+  border-color: var(--color-deep-ink);
+  background: transparent;
+}
+
+.bg-icon-btn:focus-visible {
+  outline: 2px solid var(--bg-blue);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Featured Panels (Strict 0px Radius, Zero Shadow)
+   -------------------------------------------------------------------------- */
+.bg-featured-card {
+  border-radius: var(--radius-none);
+  padding: var(--spacing-53) var(--spacing-59);
+  background: var(--bg-blue);
+  color: var(--color-pure-white);
+  border: none;
+  box-shadow: none;
+}
+
+.bg-featured-card--red {
+  background: var(--bg-red);
+  color: var(--color-pure-white);
+}
+
+.bg-featured-card--yellow {
+  background: var(--bg-yellow);
+  color: var(--color-deep-ink);
+}
+
+.bg-featured-card--ink {
+  background: var(--color-deep-ink);
+  color: var(--color-pure-white);
+}
+
+.bg-featured-card__eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.bg-featured-card__title {
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 21px 0;
+}
+
+.bg-featured-card__body {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  margin: 0 0 31px 0;
+  max-width: 52ch;
+}
+
+/* Standard White Card / Feature Block (Hairline Top Rule, Zero Border/Shadow) */
+.bg-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px 80px;
+}
+
+@media (max-width: 768px) {
+  .bg-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+
+.bg-feature-block {
+  border-radius: var(--radius-none);
+  border-top: 1px solid var(--color-pebble);
+  padding-top: var(--spacing-22);
+  background: transparent;
+}
+
+.bg-feature-block--dark {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.bg-feature-block__title {
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-subheading);
+  color: var(--color-deep-ink);
+  margin: 0 0 13px 0;
+}
+
+.bg-feature-block--dark .bg-feature-block__title {
+  color: var(--color-pure-white);
+}
+
+.bg-feature-block__body {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-cool-ash);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Badges & Civic Status Pills (1000px Radius)
+   -------------------------------------------------------------------------- */
+.bg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.bg-badge--blue { background: var(--bg-blue); color: var(--color-pure-white); }
+.bg-badge--red { background: var(--bg-red); color: var(--color-pure-white); }
+.bg-badge--yellow { background: var(--bg-yellow); color: var(--color-deep-ink); }
+.bg-badge--ink { background: var(--color-deep-ink); color: var(--color-pure-white); }
+.bg-badge--neutral { background: var(--bg-parchment); color: var(--color-deep-ink); border: 1px solid var(--color-pebble); }
+
+/* --------------------------------------------------------------------------
+   Civic Alerts / Banners (0px Panel + 4px Left Accent Bar)
+   -------------------------------------------------------------------------- */
+.bg-alert {
+  border-radius: var(--radius-none);
+  padding: 21px 23px;
+  border: 1px solid var(--color-pebble);
+  border-left-width: 4px;
+  background: var(--color-pure-white);
+  color: var(--color-deep-ink);
+}
+
+.bg-alert--info { border-left-color: var(--bg-blue); }
+.bg-alert--warning { border-left-color: var(--bg-yellow); background: #fffdf4; }
+.bg-alert--danger { border-left-color: var(--bg-red); background: #fff6f6; }
+
+.bg-alert__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.bg-alert__text {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3a3a42;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Form Controls (Clean Architectural Lines + Pill Search)
+   -------------------------------------------------------------------------- */
+.bg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bg-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-deep-ink);
+}
+
+.bg-input,
+.bg-select {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--color-deep-ink);
+  background: var(--color-pure-white);
+  border: 1px solid var(--color-pebble);
+  border-radius: var(--radius-none);
+  transition: border-color var(--transition-fast);
+}
+
+.bg-input--pill {
+  border-radius: var(--radius-pill);
+  padding: 13px 22px;
+}
+
+.bg-input:focus,
+.bg-select:focus {
+  outline: none;
+  border-color: var(--bg-blue);
+  box-shadow: inset 0 0 0 1px var(--bg-blue);
+}
+
+.bg-input--error {
+  border-color: var(--bg-red);
+}
+
+.bg-helper {
+  font-size: 14px;
+  color: var(--color-cool-ash);
+}
+
+.bg-helper--error {
+  color: var(--bg-red);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Data Table (eGov Service Registry Style)
+   -------------------------------------------------------------------------- */
+.bg-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  text-align: left;
+}
+
+.bg-table th {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-cool-ash);
+  padding: 15px 16px;
+  border-bottom: 2px solid var(--color-deep-ink);
+}
+
+.bg-table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid var(--color-pebble);
+  color: var(--color-deep-ink);
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Accordion (Hairline Minimalism)
+   -------------------------------------------------------------------------- */
+.bg-accordion {
+  border-top: 1px solid var(--color-pebble);
+}
+
+.bg-accordion__item {
+  border-bottom: 1px solid var(--color-pebble);
+}
+
+.bg-accordion__trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: var(--text-subheading);
+  font-weight: 700;
+  letter-spacing: var(--tracking-subheading);
+  color: var(--color-deep-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.bg-accordion__panel {
+  padding: 0 0 23px 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-cool-ash);
+}
+
+/* --------------------------------------------------------------------------
+   Dark Content Band & Terminal Footer (Hyer Signature Sections)
+   -------------------------------------------------------------------------- */
+.bg-dark-band {
+  background: var(--color-midnight-hull);
+  color: var(--color-pure-white);
+  padding: 80px 59px;
+}
+
+.bg-footer-terminal {
+  background: var(--color-deep-ink);
+  color: var(--color-pure-white);
+  padding: 68px 59px 38px 59px;
+}
