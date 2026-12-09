@@ -8,7 +8,6 @@
   const SEARCH_INDEX = [
     { title: "Welcome", category: "Start", route: "welcome", keywords: "welcome home bettergov.ph landing pillars updates" },
     { title: "Get Started", category: "Start", route: "overview", keywords: "get started overview designers developers pm civic cards" },
-    { title: "Changelog", category: "Start", route: "doc-changelog", keywords: "changelog release notes version history updates v1.0" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
