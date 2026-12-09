@@ -833,6 +833,77 @@
   if (triggerToastBtn) {
     triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov.PH profile"));
   }
+  const triggerSuccessToastBtn = document.getElementById("triggerSuccessToastBtn");
+  if (triggerSuccessToastBtn) {
+    triggerSuccessToastBtn.addEventListener("click", () => showToast("PhilSys digital ID verified successfully"));
+  }
+  const triggerUndoToastBtn = document.getElementById("triggerUndoToastBtn");
+  if (triggerUndoToastBtn) {
+    triggerUndoToastBtn.addEventListener("click", () => showToast("Draft archived · Undo available for 10s"));
+  }
+
+  // Destructive Alert Dialog
+  const demoDestructiveSheet = document.getElementById("demoDestructiveSheet");
+  const openDestructiveSheetBtn = document.getElementById("openDestructiveSheetBtn");
+  const closeDestructive = () => demoDestructiveSheet && demoDestructiveSheet.classList.remove("is-open");
+  if (openDestructiveSheetBtn && demoDestructiveSheet) {
+    openDestructiveSheetBtn.addEventListener("click", () => demoDestructiveSheet.classList.add("is-open"));
+    ["closeDestructiveBtn", "cancelDestructiveBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", closeDestructive);
+    });
+    const confirmDestructiveBtn = document.getElementById("confirmDestructiveBtn");
+    if (confirmDestructiveBtn) {
+      confirmDestructiveBtn.addEventListener("click", () => {
+        closeDestructive();
+        showToast("Digital credential revoked");
+      });
+    }
+    demoDestructiveSheet.addEventListener("click", (e) => {
+      if (e.target === demoDestructiveSheet) closeDestructive();
+    });
+  }
+
+  // Side Inspector Drawer
+  const demoSideDrawer = document.getElementById("demoSideDrawer");
+  const openSideDrawerBtn = document.getElementById("openSideDrawerBtn");
+  const closeDrawer = () => demoSideDrawer && demoSideDrawer.classList.remove("is-open");
+  if (openSideDrawerBtn && demoSideDrawer) {
+    openSideDrawerBtn.addEventListener("click", () => demoSideDrawer.classList.add("is-open"));
+    ["closeDrawerBtn", "closeDrawerFooterBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", closeDrawer);
+    });
+    const drawerDownloadBtn = document.getElementById("drawerDownloadBtn");
+    if (drawerDownloadBtn) {
+      drawerDownloadBtn.addEventListener("click", () => {
+        closeDrawer();
+        showToast("Downloaded official receipt PDF");
+      });
+    }
+    demoSideDrawer.addEventListener("click", (e) => {
+      if (e.target === demoSideDrawer) closeDrawer();
+    });
+  }
+
+  // Context Action Zone
+  const demoContextZone = document.getElementById("demoContextZone");
+  if (demoContextZone) {
+    const triggerCtx = (e) => {
+      e.preventDefault();
+      showToast("Quick actions: View Case · Download PDF · Copy Reference");
+    };
+    demoContextZone.addEventListener("contextmenu", triggerCtx);
+    demoContextZone.addEventListener("click", triggerCtx);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeSheet();
+      closeDestructive();
+      closeDrawer();
+    }
+  });
 
   // 3D Dotted Particle Sphere AI Orb (Adapted from Figma Thinking Orb Reference)
   const orbCanvas = document.getElementById("demoAiOrbCanvas");

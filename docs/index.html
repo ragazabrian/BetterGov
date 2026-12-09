@@ -1425,18 +1425,96 @@
           </div>
 
           <div class="section-block">
+            <h2 class="section-heading">Dialogs, Sheets &amp; Side Drawers</h2>
             <div class="bg-studio-band">
-              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-                <button class="bg-btn bg-btn--blue" id="openSheetBtn" type="button">Open Modal Dialog</button>
-                <button class="bg-btn bg-btn--ink" id="openBottomSheetBtn" type="button">Open Bottom Action Sheet</button>
-                <div class="bg-popover-wrap">
-                  <button class="bg-btn bg-btn--ghost-dark" id="togglePopoverBtn" type="button">Toggle Popover</button>
-                  <div class="bg-popover" id="demoPopover">
-                    <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Agency Verification</div>
-                    <p style="margin:0;font-size:13px;line-height:1.5;color:var(--color-slate);">This portal is verified under the Republic of the Philippines .gov.ph registry.</p>
+              <div class="bg-tile-grid">
+                <!-- 1. Confirmation Modal -->
+                <div class="bg-link-tile" style="cursor:default;min-height:190px;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Modal Dialog</span></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Standard Confirmation</h3>
+                    <p style="margin:0 0 16px 0;font-size:14px;color:var(--portal-muted);">Centered dialog with backdrop blur, focus trap, and Escape dismiss for critical submissions.</p>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="openSheetBtn" type="button">Open Modal Dialog</button>
                   </div>
                 </div>
-                <button class="bg-btn bg-btn--ink" id="triggerToastBtn" type="button">Show Toast Notification</button>
+
+                <!-- 2. Destructive Alert Dialog -->
+                <div class="bg-link-tile" style="cursor:default;min-height:190px;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Alert Dialog</span></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Destructive Confirmation</h3>
+                    <p style="margin:0 0 16px 0;font-size:14px;color:var(--portal-muted);">Explicit Valor Red confirmation before cancelling an appointment or revoking a credential.</p>
+                    <button class="bg-btn bg-btn--red bg-btn--sm" id="openDestructiveSheetBtn" type="button">Revoke Credential</button>
+                  </div>
+                </div>
+
+                <!-- 3. Mobile Bottom Action Sheet -->
+                <div class="bg-link-tile" style="cursor:default;min-height:190px;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Bottom Sheet</span></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Mobile Action Sheet</h3>
+                    <p style="margin:0 0 16px 0;font-size:14px;color:var(--portal-muted);">Thumb-reachable bottom sheet with drag handle for sharing or downloading ePhilID files.</p>
+                    <button class="bg-btn bg-btn--ink bg-btn--sm" id="openBottomSheetBtn" type="button">Open Bottom Sheet</button>
+                  </div>
+                </div>
+
+                <!-- 4. Side Inspector Drawer -->
+                <div class="bg-link-tile" style="cursor:default;min-height:190px;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Side Drawer</span></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Case Inspector Drawer</h3>
+                    <p style="margin:0 0 16px 0;font-size:14px;color:var(--portal-muted);">Right-edge slide-over panel for viewing full citizen records without losing table scroll.</p>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="openSideDrawerBtn" type="button">Open Side Drawer</button>
+                  </div>
+                </div>
+
+                <!-- 5. Anchored Popover -->
+                <div class="bg-link-tile bg-card--overflow" style="cursor:default;min-height:220px;justify-content:flex-start;gap:14px;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Anchored Popover</span></div>
+                  <p style="margin:0;font-size:14px;color:var(--portal-muted);">Lightweight contextual explanation anchored to its trigger button.</p>
+                  <div class="bg-popover-wrap">
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="togglePopoverBtn" type="button">Toggle Popover</button>
+                    <div class="bg-popover" id="demoPopover">
+                      <div style="font-size:14px;font-weight:500;margin-bottom:6px;">Agency Verification</div>
+                      <p style="margin:0;font-size:13px;line-height:1.5;color:var(--color-slate);">This portal is verified under the Republic of the Philippines .gov.ph registry.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. Toast Notifications & Context Menu -->
+                <div class="bg-link-tile" style="cursor:default;min-height:220px;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Toasts &amp; Context Actions</span></div>
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                      <button class="bg-btn bg-btn--ink bg-btn--sm" id="triggerToastBtn" type="button">Default Toast</button>
+                      <button class="bg-btn bg-btn--blue bg-btn--sm" id="triggerSuccessToastBtn" type="button">Verified Toast</button>
+                      <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="triggerUndoToastBtn" type="button">Undo Toast</button>
+                    </div>
+                    <div class="bg-context-zone" id="demoContextZone" tabindex="0">Right-click or click here to inspect quick citizen record actions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">When to Use Each Overlay</h2>
+            <div class="bg-feature-grid">
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Modal Dialog vs Alert Dialog</h3>
+                <p class="bg-feature-block__body">Use a Modal Dialog for short multi-field confirmations. Reserve Alert Dialogs with Valor Red buttons strictly for irreversible actions.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Side Drawer vs Bottom Sheet</h3>
+                <p class="bg-feature-block__body">Use Side Drawers on desktop to inspect detailed agency records alongside a table; use Bottom Sheets on mobile for thumb-friendly action lists.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Popover vs Tooltip</h3>
+                <p class="bg-feature-block__body">Tooltips display a single line of passive text. Popovers support structured headings, links, or interactive controls.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Non-Blocking Toasts</h3>
+                <p class="bg-feature-block__body">Use aria-live="polite" toasts for brief status confirmations that dismiss automatically without interrupting keyboard focus.</p>
               </div>
             </div>
           </div>
@@ -3139,6 +3217,68 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
       <div style="display:flex;justify-content:flex-end;gap:12px;">
         <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="cancelSheetBtn" type="button">Cancel</button>
         <button class="bg-btn bg-btn--blue bg-btn--sm" id="confirmSheetBtn" type="button">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destructive Alert Dialog -->
+  <div class="bg-sheet-backdrop" id="demoDestructiveSheet" role="alertdialog" aria-modal="true" aria-label="Revoke Digital Credential">
+    <div class="bg-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;font-size:22px;font-weight:600;">Revoke Digital Credential?</h3>
+        <button class="bg-icon-btn bg-icon-btn--outline" id="closeDestructiveBtn" type="button" style="width:36px;height:36px;border:none;background:var(--color-studio-mist);" aria-label="Close">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <p style="margin:0 0 22px 0;font-size:15px;line-height:1.55;color:var(--portal-muted);">
+        This immediately invalidates your current ePhilID QR pass on all agency verifiers. You will need to re-verify via PhilSys to generate a new pass.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="cancelDestructiveBtn" type="button">Keep Active</button>
+        <button class="bg-btn bg-btn--red bg-btn--sm" id="confirmDestructiveBtn" type="button">Revoke Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Inspector Drawer -->
+  <div class="bg-drawer-backdrop" id="demoSideDrawer" role="dialog" aria-modal="true" aria-label="Citizen Case Details">
+    <div class="bg-drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+          <span class="bg-badge bg-badge--blue">Case Inspector</span>
+          <button class="bg-icon-btn bg-icon-btn--outline" id="closeDrawerBtn" type="button" style="width:36px;height:36px;border:none;background:var(--sem-bg-surface);" aria-label="Close drawer">
+            <i data-lucide="x" width="18" height="18"></i>
+          </button>
+        </div>
+        <h3 style="margin:0 0 6px 0;font-size:24px;font-weight:600;">PSA Birth Certificate</h3>
+        <p style="margin:0 0 20px 0;font-size:14px;color:var(--portal-muted);">Reference: BG-2026-84192 · Submitted Dec 8, 2026</p>
+        <div class="bg-timeline" style="margin-bottom:24px;">
+          <div class="bg-timeline__item is-done">
+            <span class="bg-timeline__dot"></span>
+            <div>
+              <div style="font-size:14px;font-weight:600;">Identity Verified (PhilSys)</div>
+              <div style="font-size:12px;color:var(--portal-muted);">Dec 8 · 09:14 AM PST</div>
+            </div>
+          </div>
+          <div class="bg-timeline__item is-done">
+            <span class="bg-timeline__dot"></span>
+            <div>
+              <div style="font-size:14px;font-weight:600;">Printed &amp; Sealed by PSA</div>
+              <div style="font-size:12px;color:var(--portal-muted);">Dec 9 · 02:40 PM PST</div>
+            </div>
+          </div>
+          <div class="bg-timeline__item">
+            <span class="bg-timeline__dot"></span>
+            <div>
+              <div style="font-size:14px;font-weight:500;">Out for Nationwide Delivery</div>
+              <div style="font-size:12px;color:var(--portal-muted);">Estimated arrival: Dec 11, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="closeDrawerFooterBtn" type="button">Close</button>
+        <button class="bg-btn bg-btn--blue bg-btn--sm" id="drawerDownloadBtn" type="button">Download Receipt</button>
       </div>
     </div>
   </div>
