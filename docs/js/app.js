@@ -727,12 +727,95 @@
     triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov profile"));
   }
 
-  // Libraries.dev Inspired AI & Motion UI Interactions (3 Distinct Orb Identities)
-  const demoAiOrb = document.getElementById("demoAiOrb");
+  // 3D Dotted Particle Sphere AI Orb (Adapted from Figma Thinking Orb Reference)
+  const orbCanvas = document.getElementById("demoAiOrbCanvas");
   const aiOrbStateBadge = document.getElementById("aiOrbStateBadge");
   const aiOrbCaption = document.getElementById("aiOrbCaption");
   const aiOrbControls = document.getElementById("aiOrbControls");
-  if (aiOrbControls && demoAiOrb) {
+  let orbMode = "thinking";
+
+  if (orbCanvas && orbCanvas.getContext) {
+    const ctx = orbCanvas.getContext("2d");
+    const N = 110;
+    const pts = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const theta = golden * i;
+      pts.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r, idx: i });
+    }
+
+    let t = 0;
+    function drawOrb() {
+      const w = orbCanvas.width;
+      const h = orbCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const speed = orbMode === "idle" ? 0.008 : orbMode === "thinking" ? 0.032 : 0.02;
+      t += speed;
+
+      const cosY = Math.cos(t);
+      const sinY = Math.sin(t);
+      const tilt = orbMode === "thinking" ? 0.45 : 0.2;
+      const cosX = Math.cos(tilt);
+      const sinX = Math.sin(tilt);
+      const baseR = 52;
+
+      const projected = pts.map((p) => {
+        let x = p.x * cosY - p.z * sinY;
+        let z = p.x * sinY + p.z * cosY;
+        let y = p.y * cosX - z * sinX;
+        z = p.y * sinX + z * cosX;
+
+        let radial = 1;
+        if (orbMode === "listening") {
+          radial = 1 + 0.14 * Math.sin(t * 4.5 + p.y * 5);
+        } else if (orbMode === "thinking") {
+          radial = 1 + 0.06 * Math.sin(t * 3 + p.idx * 0.25);
+        }
+        return { sx: w / 2 + x * baseR * radial, sy: h / 2 + y * baseR * radial, z, y: p.y, idx: p.idx };
+      });
+
+      projected.sort((a, b) => a.z - b.z);
+
+      projected.forEach((p) => {
+        const depth = (p.z + 1.2) / 2.2;
+        let rad = 1.1 + depth * 2.2;
+        let color = isDark ? `rgba(255,255,255,${0.18 + depth * 0.82})` : `rgba(29,29,31,${0.14 + depth * 0.86})`;
+
+        if (orbMode === "idle") {
+          if (p.idx % 7 === 0) color = `rgba(41,110,241,${0.35 + depth * 0.65})`;
+        } else if (orbMode === "thinking") {
+          const wave = Math.sin(t * 4 - p.y * 3.5);
+          if (wave > 0.55) {
+            color = `rgba(41,110,241,${0.4 + depth * 0.6})`;
+            rad *= 1.25;
+          }
+        } else if (orbMode === "listening") {
+          const band = Math.abs(p.y);
+          if (band < 0.28) {
+            color = `rgba(249,59,62,${0.4 + depth * 0.6})`;
+            rad *= 1.3;
+          } else if (band < 0.55) {
+            color = `rgba(249,203,17,${0.4 + depth * 0.6})`;
+          } else {
+            color = `rgba(41,110,241,${0.35 + depth * 0.65})`;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawOrb);
+    }
+    requestAnimationFrame(drawOrb);
+  }
+
+  if (aiOrbControls) {
     const orbMeta = {
       idle: { label: "Idle", badge: "bg-badge bg-badge--neutral", caption: "Ready and waiting for your request." },
       thinking: { label: "Thinking", badge: "bg-badge bg-badge--blue", caption: "Checking Philippine agency records..." },
@@ -743,10 +826,8 @@
       if (!btn) return;
       aiOrbControls.querySelectorAll("button").forEach((b) => b.classList.remove("is-selected"));
       btn.classList.add("is-selected");
-      const mode = btn.dataset.orb;
-      demoAiOrb.classList.remove("is-idle", "is-thinking", "is-listening");
-      demoAiOrb.classList.add(`is-${mode}`);
-      const meta = orbMeta[mode] || orbMeta.idle;
+      orbMode = btn.dataset.orb;
+      const meta = orbMeta[orbMode] || orbMeta.idle;
       if (aiOrbStateBadge) {
         aiOrbStateBadge.textContent = meta.label;
         aiOrbStateBadge.className = meta.badge;

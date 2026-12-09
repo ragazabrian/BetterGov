@@ -1469,14 +1469,14 @@
           <div class="section-block">
             <div class="bg-studio-band">
               <div class="bg-tile-grid bg-tile-grid--2">
-                <!-- Thinking Orb -->
+                <!-- 3D Dotted Particle Thinking Orb (Adapted from Figma Reference) -->
                 <div class="bg-link-tile" style="cursor:default;min-height:auto;">
                   <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker">AI Thinking Orb</span>
+                    <span class="bg-link-tile__kicker">AI Thinking Orb (3D Particle Sphere)</span>
                     <span class="bg-badge bg-badge--blue" id="aiOrbStateBadge">Thinking</span>
                   </div>
                   <div class="bg-ai-orb-wrap">
-                    <div class="bg-ai-orb is-thinking" id="demoAiOrb" aria-label="AI status indicator"></div>
+                    <canvas id="demoAiOrbCanvas" width="140" height="140" style="width:120px;height:120px;" aria-label="AI 3D dotted orb"></canvas>
                     <span id="aiOrbCaption" style="font-size:13px;color:var(--portal-muted);">Checking Philippine agency records...</span>
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" id="aiOrbControls">
@@ -1486,13 +1486,27 @@
                   </div>
                 </div>
 
-                <!-- Voice Waveform Visualizer -->
+                <!-- Bot Avatar States (Adapted Directly from Figma Reference Assets) -->
                 <div class="bg-link-tile" style="cursor:default;min-height:auto;">
                   <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker">Voice Visualizer</span>
-                    <span style="font-size:12px;color:var(--color-slate);">Filipino / English</span>
+                    <span class="bg-link-tile__kicker">Bot Avatar States</span>
+                    <span style="font-size:12px;color:var(--color-slate);">Idle · Thinking · Done</span>
                   </div>
-                  <div style="display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px 0;">
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 0;text-align:center;">
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                      <img src="assets/ai/bot-idle.svg" alt="Bot avatar idle" width="60" height="60" style="width:60px;height:60px;" />
+                      <span style="font-size:13px;font-weight:500;">Idle</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                      <img src="assets/ai/bot-thinking.svg" alt="Bot avatar thinking" width="60" height="60" style="width:60px;height:60px;" />
+                      <span style="font-size:13px;font-weight:500;">Thinking</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                      <img src="assets/ai/bot-done.svg" alt="Bot avatar done" width="60" height="60" style="width:60px;height:60px;" />
+                      <span style="font-size:13px;font-weight:500;">Done</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px;">
                     <div class="bg-voice-wave is-active" id="demoVoiceWave" aria-label="Voice waveform">
                       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                     </div>
@@ -1600,7 +1614,7 @@
                   <button class="bg-tab-pill__btn" type="button" role="tab" aria-label="Agencies"><i data-lucide="users" width="20" height="20"></i></button>
                 </div>
                 <button class="bg-ai-fab" type="button" id="demoAiFab" aria-label="Ask BetterGov AI">
-                  <span class="bg-ai-orb is-thinking" style="width:32px;height:32px;"></span>
+                  <img src="assets/ai/orb-working.svg" alt="AI working orb" width="32" height="32" style="width:32px;height:32px;animation:bgOrbSpin 8s linear infinite;" />
                 </button>
               </div>
             </div>
