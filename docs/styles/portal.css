@@ -1,7 +1,7 @@
 /* ==========================================================================
    BetterGov Documentation Portal Shell
-   Exact presentation architecture of Porsche Design System v4
-   Styled with Hyer editorial typography & Philippine National Palette
+   Exact presentation architecture of BetterGov.PH Documentation Architecture
+   Owned by Brian Jess Ragaza · Copyright (c) 2026 Brian Jess Ragaza. All Rights Reserved.
    ========================================================================== */
 
 :root {
@@ -257,7 +257,7 @@ body.sidebar-collapsed .portal-main {
   margin-left: 0;
 }
 
-/* Collapsible Nav Groups (PDS v4 exact sidebar accordions) */
+/* Collapsible Nav Groups (Collapsible sidebar navigation groups) */
 .nav-accordion {
   margin-bottom: 8px;
   border-bottom: 1px solid var(--portal-border);
@@ -367,7 +367,7 @@ body.sidebar-collapsed .portal-main {
 }
 
 /* --------------------------------------------------------------------------
-   PDS v4 Homepage Presentation (Hero + Quick Entry Cards + Live Preview)
+   Get Started Overview Presentation (Hero + Quick Entry Cards + Live Preview)
    -------------------------------------------------------------------------- */
 .pds-hero {
   background: var(--portal-bg);
@@ -1564,7 +1564,7 @@ body.sidebar-collapsed .portal-main {
 }
 
 /* ==========================================================================
-   Radix 12-Step Color Ramps & Refero Split-Panel Token Inspector
+   12-Step Functional Color Scales & Split-Panel Token Inspector
    ========================================================================== */
 .radix-ramp-group {
   overflow-x: auto;
@@ -2022,7 +2022,7 @@ canvas {
 
 
 /* ==========================================================================
-   Vibe v4 Exact Welcome Landing Page (#section-welcome)
+   Welcome Landing Canvas (#section-welcome)
    Open centered canvas + subtle top announcement bar + floating PH shapes
    ========================================================================== */
 .vibe-announce-bar {
@@ -2489,7 +2489,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 
 
 /* ==========================================================================
-   Vibe-Style Sidebar Live Component Filter & Engineering Docs
+   Sidebar Live Component Filter & Engineering Docs
    ========================================================================== */
 .sidebar-search-wrap {
   position: relative;
@@ -2696,7 +2696,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 /* ==========================================================================
-   AXA-Inspired Editorial Presentation (Ethos Split, Visual Gateway Cards, Support Bar)
+   Editorial Overview Presentation (Ethos Split, Visual Gateway Cards, Support Bar)
    ========================================================================== */
 .axa-kicker {
   font-size: 12px;

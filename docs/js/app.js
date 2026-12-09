@@ -1,5 +1,6 @@
+/* BetterGov.PH Design System · Copyright (c) 2026 Brian Jess Ragaza. All Rights Reserved. */
 /* ==========================================================================
-   BetterGov Philippines Design System: PDS v4 Interactive Portal Engine
+   BetterGov Philippines Design System: BetterGov.PH Interactive Portal Engine
    ========================================================================== */
 
 (function () {
@@ -13,15 +14,15 @@
     { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface glass blur" },
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
     { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
-    { title: "UX Writing & Content", category: "Foundations", route: "found-writing", keywords: "ux writing handbook content voice tone wise plain language microcopy" },
+    { title: "UX Writing & Content", category: "Foundations", route: "found-writing", keywords: "ux writing handbook content voice tone plain language microcopy" },
     { title: "Buttons & Actions", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
-    { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
+    { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile featured panel hero highlight" },
     { title: "Accessible Primitives", category: "Components", route: "comp-primitives", keywords: "radix primitives headless aria dropdown menu tooltip radio avatar" },
     { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list mobile controls" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet drawer popover toast dialog alert" },
     { title: "AI & Conversational UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream chat animation" },
     { title: "Adaptive Effects", category: "Components", route: "comp-effects", keywords: "border beam voice glow mood recognition adaptive ui" },
-    { title: "Motion Vault", category: "Components", route: "comp-motion-vault", keywords: "hyperiux vault animation split text odometer phantom cursor trail particle galaxy stacking cards orbit carousel block transition tunnel loader 3d flip card" },
+    { title: "Motion Vault", category: "Components", route: "comp-motion-vault", keywords: "motion vault animation split text odometer phantom cursor trail particle galaxy stacking cards orbit carousel block transition tunnel loader 3d flip card" },
     { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
     { title: "Data Display & Workspace", category: "Components", route: "comp-catalog", keywords: "kpi metric tag input star rating csat radial progress timeline avatar stack privacy ra 10173 attentionbox editableheading tipseen counter colorpicker" },
     { title: "Enterprise & Civic Flows", category: "Patterns", route: "pat-enterprise", keywords: "sortable table fee calculator checkout onboarding checklist helpful feedback" },
@@ -333,7 +334,7 @@
   });
 
   // --------------------------------------------------------------------------
-  // PDS v4 Component Tabs (Configurator | Usage | Props | Accessibility)
+  // Component Documentation Tabs (Configurator | Usage | Props | Accessibility)
   // --------------------------------------------------------------------------
   document.querySelectorAll(".pds-tabs").forEach((tabBar) => {
     tabBar.addEventListener("click", (e) => {
@@ -440,7 +441,7 @@
   renderSwatches("phSwatchGrid", PH_COLORS);
   renderSwatches("neutralSwatchGrid", NEUTRAL_COLORS);
 
-  // Render Radix-style 12-Step Color Ramps (Click any step to copy hex)
+  // Render 12-Step Functional Color Scales (Click any step to copy hex)
   const RADIX_RAMPS = [
     { name: "Gray", steps: ["#ffffff", "#fafafc", "#f5f5f7", "#ebebef", "#e1e1e6", "#d6d6d6", "#c7c7cc", "#aeaeb2", "#86868b", "#707070", "#48484a", "#1d1d1f"], darkFrom: 8 },
     { name: "PH Blue", steps: ["#fbfdff", "#f4f8ff", "#e8f0fe", "#d7e5fd", "#c1d6fc", "#a4c3fa", "#7fa9f7", "#538af4", "#296ef1", "#1d5bd6", "#1648b3", "#0d2a6b"], darkFrom: 7 },
@@ -527,7 +528,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 1,600-Variant M3 Expressive Button Configurator (Multi-Framework)
+  // 1,600-Variant Interactive Button Configurator (Multi-Framework)
   // --------------------------------------------------------------------------
   const frameworkSelect = document.getElementById("frameworkSelect");
   const wbBtnStyle = document.getElementById("wbBtnStyle");
@@ -1010,7 +1011,7 @@
     }
   });
 
-  // 3D Dotted Particle Sphere AI Orb (Adapted from Figma Thinking Orb Reference)
+  // 3D Dotted Particle Sphere AI Orb (3D Particle Sphere Thinking Orb)
   const orbCanvas = document.getElementById("demoAiOrbCanvas");
   const aiOrbStateBadge = document.getElementById("aiOrbStateBadge");
   const aiOrbCaption = document.getElementById("aiOrbCaption");
@@ -1186,7 +1187,7 @@
       hero_title: "BetterGov.PH<br>Design System.",
       hero_desc: "The shared UI foundation for Philippine government websites and digital apps. Use one consistent palette, type scale, and interactive component library so every team ships accessible citizen services faster.",
       hero_cta_1: "Explore Components", hero_cta_2: "Get Design Tokens",
-      tile_1_kicker: "Designing", tile_1_title: "For Designers", tile_1_desc: "Philippine primary colors, type scale, spacing grid, and clear surface rules ready for Figma.", tile_1_link: "View Styles &rarr;",
+      tile_1_kicker: "Designing", tile_1_title: "For Designers", tile_1_desc: "Philippine primary colors, type scale, spacing grid, and clear surface rules ready for design workflows.", tile_1_link: "View Styles &rarr;",
       tile_2_kicker: "Developing", tile_2_title: "For Developers", tile_2_desc: "Copy-paste HTML, React, Vue, Angular, and Tailwind v4 snippets synced with CSS tokens.", tile_2_link: "Get Tokens &rarr;",
       tile_3_kicker: "Product & QA", tile_3_title: "For Product Managers", tile_3_desc: "Clear Do's & Don'ts, WCAG 2.1 AA checklists, and predictable agency UI standards.", tile_3_link: "Read Guidelines &rarr;",
       tile_4_kicker: "Interactive", tile_4_title: "Configurator", tile_4_desc: "Test components live across Light, Mist, and Dark surfaces and export clean code.", tile_4_link: "Open Workbench &rarr;",
@@ -1547,7 +1548,7 @@
     "8 Philippine Languages": { fil: "8 Wika ng Pilipinas", ceb: "8 Pinulongan sa Pilipinas", ilo: "8 Pagsasao ti Pilipinas", hil: "8 Pulong sang Pilipinas", bik: "8 Tataramon kan Pilipinas", war: "8 Yinaknan han Pilipinas", pam: "8 Amanu ning Pilipinas" },
     "12-Step Color System": { fil: "12-Hakbang na Sistema ng Kulay", ceb: "12-Lakang nga Sistema sa Kolor", ilo: "12-Addang a Sistema ti Maris", hil: "12-Tikang nga Sistema sang Duag", bik: "12-Lakang na Sistema nin Kolor", war: "12-Pitad nga Sistema han Kolor", pam: "12-Takbang a Sistema ning Kule" },
 
-    // Get Started (AXA Presentation)
+    // Get Started (Editorial Overview Presentation)
     "01 · Design Ethos": { fil: "01 · Prinsipyo sa Disenyo", ceb: "01 · Prinsipyo sa Disenyo", ilo: "01 · Prinsipio ti Disenio", hil: "01 · Prinsipyo sang Disenyo", bik: "01 · Prinsipyo sa Disenyo", war: "01 · Prinsipyo han Disenyo", pam: "01 · Prinsipyu king Disenyu" },
     "More than guidelines. A unified civic foundation.": {
       fil: "Higit pa sa mga gabay. Isang pinag-isang pundasyong sibiko.",
@@ -1663,7 +1664,64 @@
     "Enterprise & Civic Flows": { fil: "Enterprise at Daloy ng Gobyerno", ceb: "Enterprise ug Dagan sa Gobyerno", ilo: "Enterprise ken Taray ti Gobierno", hil: "Enterprise kag Dalagan sang Gobyerno", bik: "Enterprise asin Daloy kan Gobyerno", war: "Enterprise ngan Dalagan han Gobyerno", pam: "Enterprise at Agos ning Gubyernu" },
     "Layout, Text & A11y": { fil: "Layout, Teksto at A11y", ceb: "Layout, Teksto ug A11y", ilo: "Layout, Teksto ken A11y", hil: "Layout, Teksto kag A11y", bik: "Layout, Teksto asin A11y", war: "Layout, Teksto ngan A11y", pam: "Layout, Tekstu at A11y" },
     "Do": { fil: "Dapat", ceb: "Angay", ilo: "Rumbeng", hil: "Dapat", bik: "Dapat", war: "Angay", pam: "Dapat" },
-    "Don't": { fil: "Hindi Dapat", ceb: "Dili Angay", ilo: "Saan a Rumbeng", hil: "Indi Dapat", bik: "Dai Dapat", war: "Diri Angay", pam: "E Dapat" }
+    "Don't": { fil: "Hindi Dapat", ceb: "Dili Angay", ilo: "Saan a Rumbeng", hil: "Indi Dapat", bik: "Dai Dapat", war: "Diri Angay", pam: "E Dapat" },
+
+    // Inner Page Titles & Section Headings (All 8 Philippine Languages)
+    "Primitives.": { fil: "Mga Primitive.", ceb: "Mga Primitive.", ilo: "Dagiti Primitive.", hil: "Mga Primitive.", bik: "Mga Primitive.", war: "Mga Primitive.", pam: "Deng Primitive." },
+    "Civic Portal Kit.": { fil: "Civic Portal Kit.", ceb: "Civic Portal Kit.", ilo: "Civic Portal Kit.", hil: "Civic Portal Kit.", bik: "Civic Portal Kit.", war: "Civic Portal Kit.", pam: "Civic Portal Kit." },
+    "Forms, Auth & Upload.": { fil: "Form, Auth at Upload.", ceb: "Form, Auth ug Upload.", ilo: "Form, Auth ken Upload.", hil: "Form, Auth kag Upload.", bik: "Form, Auth asin Upload.", war: "Form, Auth ngan Upload.", pam: "Form, Auth at Upload." },
+    "Data Display & Workspace.": { fil: "Pagpapakita ng Datos at Workspace.", ceb: "Pagpakita sa Datos ug Workspace.", ilo: "Panagipakita ti Datos ken Workspace.", hil: "Pagpakita sang Datos kag Workspace.", bik: "Pagpahiling kan Datos asin Workspace.", war: "Pagpakita han Datos ngan Workspace.", pam: "Pamagpakit Datos at Workspace." },
+    "Enterprise & Civic Flows.": { fil: "Enterprise at Daloy ng Gobyerno.", ceb: "Enterprise ug Dagan sa Gobyerno.", ilo: "Enterprise ken Taray ti Gobierno.", hil: "Enterprise kag Dalagan sang Gobyerno.", bik: "Enterprise asin Daloy kan Gobyerno.", war: "Enterprise ngan Dalagan han Gobyerno.", pam: "Enterprise at Agos ning Gubyernu." },
+    "Effects & Models.": { fil: "Mga Epekto at Modelo.", ceb: "Mga Epekto ug Modelo.", ilo: "Dagiti Epekto ken Modelo.", hil: "Mga Epekto kag Modelo.", bik: "Mga Epekto asin Modelo.", war: "Mga Epekto ngan Modelo.", pam: "Deng Epekto at Modelu." },
+    "Motion Vault.": { fil: "Motion Vault.", ceb: "Motion Vault.", ilo: "Motion Vault.", hil: "Motion Vault.", bik: "Motion Vault.", war: "Motion Vault.", pam: "Motion Vault." },
+    "Developer Guide.": { fil: "Gabay ng Developer.", ceb: "Giya sa Developer.", ilo: "Pagsurotan ti Developer.", hil: "Giya sang Developer.", bik: "Giya kan Developer.", war: "Giya han Developer.", pam: "Giya ning Developer." },
+    "Layout, Text & A11y.": { fil: "Layout, Teksto at A11y.", ceb: "Layout, Teksto ug A11y.", ilo: "Layout, Teksto ken A11y.", hil: "Layout, Teksto kag A11y.", bik: "Layout, Teksto asin A11y.", war: "Layout, Teksto ngan A11y.", pam: "Layout, Tekstu at A11y." },
+    "12-Step Custom Color Scales": { fil: "12-Hakbang na Iskala ng Kulay", ceb: "12-Lakang nga Iskala sa Kolor", ilo: "12-Addang nga Iskala ti Maris", hil: "12-Tikang nga Iskala sang Duag", bik: "12-Lakang na Iskala nin Kolor", war: "12-Pitad nga Iskala han Kolor", pam: "12-Takbang a Iskala ning Kule" },
+    "Semantic Color Tokens (Light & Dark)": { fil: "Semantikong Token ng Kulay (Maliwanag at Madilim)", ceb: "Semantikong Token sa Kolor (Hayag ug Ngitngit)", ilo: "Semantiko a Token ti Maris (Nalawag ken Nasipnget)", hil: "Semantiko nga Token sang Duag (Sanag kag Dulom)", bik: "Semantikong Token nin Kolor (Maliwanag asin Madiklom)", war: "Semantiko nga Token han Kolor (Lamrag ngan Madulom)", pam: "Semantikong Token ning Kule (Masala at Madalumdum)" },
+    "Surface Layer Order (No Drop Shadows)": { fil: "Ayos ng mga Layer (Walang Drop Shadow)", ceb: "Han-ay sa mga Layer (Walay Drop Shadow)", ilo: "Urnos dagiti Layer (Awan ti Drop Shadow)", hil: "Pasunod sang mga Layer (Wala Drop Shadow)", bik: "Orden kan mga Layer (Mayong Drop Shadow)", war: "Han-ay han mga Layer (Waray Drop Shadow)", pam: "Ayus dareng Layer (Alang Drop Shadow)" },
+    "Corner Radius Rules": { fil: "Mga Panuntunan sa Corner Radius", ceb: "Mga Lagda sa Corner Radius", ilo: "Pagannurotan iti Corner Radius", hil: "Mga Talaksan sa Corner Radius", bik: "Mga Pamantayan sa Corner Radius", war: "Mga Surundon ha Corner Radius", pam: "Deng Pamantayan king Corner Radius" },
+    "Spacing Scale (Base 4px)": { fil: "Iskala ng Espasyo (Base 4px)", ceb: "Iskala sa Espasyo (Base 4px)", ilo: "Iskala ti Espasio (Base 4px)", hil: "Iskala sang Espasyo (Base 4px)", bik: "Iskala nin Espasyo (Base 4px)", war: "Iskala han Espasyo (Base 4px)", pam: "Iskala ning Espasyu (Base 4px)" },
+    "Responsive Breakpoints & Grid": { fil: "Responsive Breakpoint at Grid", ceb: "Responsive Breakpoint ug Grid", ilo: "Responsive Breakpoint ken Grid", hil: "Responsive Breakpoint kag Grid", bik: "Responsive Breakpoint asin Grid", war: "Responsive Breakpoint ngan Grid", pam: "Responsive Breakpoint at Grid" },
+    "Button Groups, Split Button & Extended FAB": { fil: "Grupo ng Pindutan, Split Button at Extended FAB", ceb: "Grupo sa Butones, Split Button ug Extended FAB", ilo: "Grupo ti Buton, Split Button ken Extended FAB", hil: "Grupo sang Buton, Split Button kag Extended FAB", bik: "Grupo nin Buton, Split Button asin Extended FAB", war: "Grupo han Buton, Split Button ngan Extended FAB", pam: "Grupu dareng Butones, Split Button at Extended FAB" },
+    "Official Republic Banner (Light & Dark)": { fil: "Opisyal na Banner ng Republika (Maliwanag at Madilim)", ceb: "Opisyal nga Banner sa Republika (Hayag ug Ngitngit)", ilo: "Opisial a Banner ti Republika (Nalawag ken Nasipnget)", hil: "Opisyal nga Banner sang Republika (Sanag kag Dulom)", bik: "Opisyal na Banner kan Republika (Maliwanag asin Madiklom)", war: "Opisyal nga Banner han Republika (Lamrag ngan Madulom)", pam: "Opisyal a Banner ning Republika (Masala at Madalumdum)" },
+    "Common Product Team Questions": { fil: "Karaniwang Tanong ng Product Team", ceb: "Kasagarang Pangutana sa Product Team", ilo: "Kadawyan a Saludsod ti Product Team", hil: "Masami nga Pamangkot sang Product Team", bik: "Karaniwang Hapot kan Product Team", war: "Kasagaran nga Pakiana han Product Team", pam: "Karaniwang Kutang ning Product Team" },
+    "Translucent Glass Materials (Light & Dark)": { fil: "Malinaw na Salaming Materyales (Maliwanag at Madilim)", ceb: "Tin-aw nga Bildong Materyales (Hayag ug Ngitngit)", ilo: "Nalawag a Sarming a Materyales (Nalawag ken Nasipnget)", hil: "Tin-aw nga Salamin nga Materyales (Sanag kag Dulom)", bik: "Malinaw na Salming na Materyales (Maliwanag asin Madiklom)", war: "Tin-aw nga Salamin nga Materyales (Lamrag ngan Madulom)", pam: "Malino a Salaming Materyales (Masala at Madalumdum)" },
+    "Adaptive Solid Surface Stack": { fil: "Adaptive na Solid Surface Stack", ceb: "Adaptive nga Solid Surface Stack", ilo: "Adaptive a Solid Surface Stack", hil: "Adaptive nga Solid Surface Stack", bik: "Adaptive na Solid Surface Stack", war: "Adaptive nga Solid Surface Stack", pam: "Adaptive a Solid Surface Stack" },
+    "Dialogs, Sheets & Side Drawers": { fil: "Mga Dialog, Sheet at Side Drawer", ceb: "Mga Dialog, Sheet ug Side Drawer", ilo: "Dagiti Dialog, Sheet ken Side Drawer", hil: "Mga Dialog, Sheet kag Side Drawer", bik: "Mga Dialog, Sheet asin Side Drawer", war: "Mga Dialog, Sheet ngan Side Drawer", pam: "Deng Dialog, Sheet at Side Drawer" },
+    "When to Use Each Overlay": { fil: "Kailan Gagamitin ang Bawat Overlay", ceb: "Kanus-a Gamiton ang Matag Overlay", ilo: "Kaano nga Usaren ti Tunggal Overlay", hil: "San-o Gamiton ang Kada Overlay", bik: "Nuarin Gagamiton an Lambang Overlay", war: "San-o Gagamiton an Kada Overlay", pam: "Kapilan Gamitan ing Balang Overlay" },
+    "Scoped Instant Search": { fil: "Mabilisang Paghahanap ayon sa Saklaw", ceb: "Dali nga Pangita sumala sa Sakop", ilo: "Daras a Panagbirok segun iti Sakop", hil: "Madasig nga Pagpangita suno sa Sakop", bik: "Marikas na Paghanap susog sa Sakop", war: "Madali nga Pamiling sumala ha Sakop", pam: "Mabilis a Pamanyaliksik agpang king Sakup" },
+    "Breadcrumbs": { fil: "Breadcrumbs", ceb: "Breadcrumbs", ilo: "Breadcrumbs", hil: "Breadcrumbs", bik: "Breadcrumbs", war: "Breadcrumbs", pam: "Breadcrumbs" },
+    "Pagination": { fil: "Pagpapahina", ceb: "Pagpahina", ilo: "Panagpanid", hil: "Pagpahina", bik: "Pagpahina", war: "Pagpahina", pam: "Pamagpahina" },
+    "Empty State & Error Recovery": { fil: "Walang Laman at Pagbawi sa Error", ceb: "Walay Sulod ug Pagbawi sa Error", ilo: "Awan Linaon ken Panagsubli manipud Error", hil: "Wala Unod kag Pagbawi sa Error", bik: "Mayong Laog asin Pagbawi sa Error", war: "Waray Sulod ngan Pagbawi ha Error", pam: "Alang Laman at Pamagbawi king Error" },
+    "Interactive Citizen Input Patterns": { fil: "Interactive na Input para sa Mamamayan", ceb: "Interactive nga Input sa Katawhan", ilo: "Interactive nga Input ti Umili", hil: "Interactive nga Input sang Pumuluyo", bik: "Interactive na Input kan Namamanwaan", war: "Interactive nga Input han Katawhan", pam: "Interactive a Input para kareng Memalen" },
+    "Modality Standards": { fil: "Pamantayan sa Input Modality", ceb: "Sumbanan sa Input Modality", ilo: "Pagannurotan ti Input Modality", hil: "Talaksan sang Input Modality", bik: "Pamantayan sa Input Modality", war: "Surundon han Input Modality", pam: "Pamantayan king Input Modality" },
+    "Processing Beam Card": { fil: "Processing Beam Card", ceb: "Processing Beam Card", ilo: "Processing Beam Card", hil: "Processing Beam Card", bik: "Processing Beam Card", war: "Processing Beam Card", pam: "Processing Beam Card" },
+    "Generative Streaming Response": { fil: "Streaming na Tugon ng AI", ceb: "Streaming nga Tubag sa AI", ilo: "Streaming a Sungbat ti AI", hil: "Streaming nga Sabat sang AI", bik: "Streaming na Simbag kan AI", war: "Streaming nga Baton han AI", pam: "Streaming a Pakibat ning AI" },
+    "Keyboard Interactions": { fil: "Interaksyon sa Keyboard", ceb: "Interaksyon sa Keyboard", ilo: "Interaksion iti Keyboard", hil: "Interaksyon sa Keyboard", bik: "Interaksyon sa Keyboard", war: "Interaksyon ha Keyboard", pam: "Interaksyun king Keyboard" },
+    "Live Philippine Date, 4-City Weather & Global FX": { fil: "Live na Petsa sa Pilipinas, Panahon sa 4 Lungsod at Global FX", ceb: "Live nga Petsa sa Pilipinas, Panahon sa 4 Siyudad ug Global FX", ilo: "Live a Petsa ti Pilipinas, Panawen iti 4 Siudad ken Global FX", hil: "Live nga Petsa sang Pilipinas, Panahon sa 4 Siyudad kag Global FX", bik: "Live na Petsa sa Pilipinas, Panahon sa 4 Siyudad asin Global FX", war: "Live nga Petsa ha Pilipinas, Panahon ha 4 Syudad ngan Global FX", pam: "Live a Petsa king Pilipinas, Panaun kareng 4 Siyudad at Global FX" },
+    "Searchable Government Services Directory": { fil: "Direktoryo ng mga Serbisyo ng Gobyerno", ceb: "Direktoryo sa mga Serbisyo sa Gobyerno", ilo: "Direktorio dagiti Serbisio ti Gobierno", hil: "Direktoryo sang mga Serbisyo sang Gobyerno", bik: "Direktoryo kan mga Serbisyo kan Gobyerno", war: "Direktoryo han mga Serbisyo han Gobyerno", pam: "Direktoryu dareng Serbisyu ning Gubyernu" },
+    "Emergency & Citizen Hotlines (Click to Copy)": { fil: "Mga Hotline sa Emerhensya (I-click para Kopyahin)", ceb: "Mga Hotline sa Emerhensya (I-click aron Kopyahon)", ilo: "Dagiti Hotline ti Emerhensia (I-click tapno Kopiaen)", hil: "Mga Hotline sa Emerhensya (I-click agud Kopyahon)", bik: "Mga Hotline sa Emerhensya (I-click tanganing Kopyahon)", war: "Mga Hotline ha Emerhensya (I-click basi Kopyahon)", pam: "Deng Hotline king Emerhensya (I-click ban Kopyan)" },
+    "Transparency & Budget Tracker": { fil: "Tagasubaybay ng Badyet at Transparency", ceb: "Tracker sa Badyet ug Transparency", ilo: "Mangibantay ti Badyet ken Transparency", hil: "Tracker sang Badyet kag Transparency", bik: "Tagasubaybay kan Badyet asin Transparency", war: "Tracker han Badyet ngan Transparency", pam: "Tagasubaybay ning Badyet at Transparency" },
+    "Multi-Step Application Wizard": { fil: "Hakbang-hakbang na Aplikasyon", ceb: "Lakang-lakang nga Aplikasyon", ilo: "Addang-addang nga Aplikasion", hil: "Tikang-tikang nga Aplikasyon", bik: "Lakang-lakang na Aplikasyon", war: "Pitad-pitad nga Aplikasyon", pam: "Takbang-takbang a Aplikasyun" },
+    "Notification Inbox": { fil: "Inbox ng mga Abiso", ceb: "Inbox sa mga Pahibalo", ilo: "Inbox dagiti Pakaammo", hil: "Inbox sang mga Pahibalo", bik: "Inbox kan mga Paisi", war: "Inbox han mga Pahibaro", pam: "Inbox dareng Pabalu" },
+    "KPI Metric Cards": { fil: "Mga Card ng KPI Metric", ceb: "Mga Card sa KPI Metric", ilo: "Dagiti Card ti KPI Metric", hil: "Mga Card sang KPI Metric", bik: "Mga Card kan KPI Metric", war: "Mga Card han KPI Metric", pam: "Deng Card ning KPI Metric" },
+    "Data Privacy Consent Banner (RA 10173)": { fil: "Banner ng Pahintulot sa Data Privacy (RA 10173)", ceb: "Banner sa Pagtugot sa Data Privacy (RA 10173)", ilo: "Banner ti Pammalubos iti Data Privacy (RA 10173)", hil: "Banner sang Pahanugot sa Data Privacy (RA 10173)", bik: "Banner kan Pagtugot sa Data Privacy (RA 10173)", war: "Banner han Pagtugot ha Data Privacy (RA 10173)", pam: "Banner ning Kapahintulutan king Data Privacy (RA 10173)" },
+    "Workspace & Productivity Components": { fil: "Mga Component ng Workspace at Produktibidad", ceb: "Mga Component sa Workspace ug Produktibidad", ilo: "Dagiti Component ti Workspace ken Produktibidad", hil: "Mga Component sang Workspace kag Produktibidad", bik: "Mga Component kan Workspace asin Produktibidad", war: "Mga Component han Workspace ngan Produktibidad", pam: "Deng Component ning Workspace at Produktibidad" },
+    "Interactive Sortable Data Table": { fil: "Interactive na Talahanayan ng Datos", ceb: "Interactive nga Talaan sa Datos", ilo: "Interactive a Tabla ti Datos", hil: "Interactive nga Talaan sang Datos", bik: "Interactive na Talaan kan Datos", war: "Interactive nga Talaan han Datos", pam: "Interactive a Talaan ning Datos" },
+    "Page Helpfulness Feedback": { fil: "Tugon kung Nakatulong ang Pahina", ceb: "Tubag kon Nakatabang ang Panid", ilo: "Sungbat no Nakatulong ti Panid", hil: "Sabat kon Nakabulig ang Pahina", bik: "Simbag kun Nakatabang an Pahina", war: "Baton kon Nakabulig an Pahina", pam: "Pakibat nung Mekasaup ing Pahina" },
+    "UI Effect Libraries": { fil: "Mga UI Effect Library", ceb: "Mga UI Effect Library", ilo: "Dagiti UI Effect Library", hil: "Mga UI Effect Library", bik: "Mga UI Effect Library", war: "Mga UI Effect Library", pam: "Deng UI Effect Library" },
+    "On-Device Adaptive Models": { fil: "Mga On-Device Adaptive Model", ceb: "Mga On-Device Adaptive Model", ilo: "Dagiti On-Device Adaptive Model", hil: "Mga On-Device Adaptive Model", bik: "Mga On-Device Adaptive Model", war: "Mga On-Device Adaptive Model", pam: "Deng On-Device Adaptive Model" },
+    "Kinetic Typography & Numeric Roll": { fil: "Kinetic Typography at Numeric Roll", ceb: "Kinetic Typography ug Numeric Roll", ilo: "Kinetic Typography ken Numeric Roll", hil: "Kinetic Typography kag Numeric Roll", bik: "Kinetic Typography asin Numeric Roll", war: "Kinetic Typography ngan Numeric Roll", pam: "Kinetic Typography at Numeric Roll" },
+    "Cursor Trail & Particle Atmosphere": { fil: "Cursor Trail at Particle Atmosphere", ceb: "Cursor Trail ug Particle Atmosphere", ilo: "Cursor Trail ken Particle Atmosphere", hil: "Cursor Trail kag Particle Atmosphere", bik: "Cursor Trail asin Particle Atmosphere", war: "Cursor Trail ngan Particle Atmosphere", pam: "Cursor Trail at Particle Atmosphere" },
+    "Stacking Deck & 3D Orbit Slider": { fil: "Stacking Deck at 3D Orbit Slider", ceb: "Stacking Deck ug 3D Orbit Slider", ilo: "Stacking Deck ken 3D Orbit Slider", hil: "Stacking Deck kag 3D Orbit Slider", bik: "Stacking Deck asin 3D Orbit Slider", war: "Stacking Deck ngan 3D Orbit Slider", pam: "Stacking Deck at 3D Orbit Slider" },
+    "Transitions, Loaders & 3D Flip": { fil: "Mga Transition, Loader at 3D Flip", ceb: "Mga Transition, Loader ug 3D Flip", ilo: "Dagiti Transition, Loader ken 3D Flip", hil: "Mga Transition, Loader kag 3D Flip", bik: "Mga Transition, Loader asin 3D Flip", war: "Mga Transition, Loader ngan 3D Flip", pam: "Deng Transition, Loader at 3D Flip" },
+    "1. Load Tokens & Component Styles": { fil: "1. I-load ang mga Token at Estilo ng Component", ceb: "1. I-load ang mga Token ug Estilo sa Component", ilo: "1. I-load dagiti Token ken Estilo ti Component", hil: "1. I-load ang mga Token kag Estilo sang Component", bik: "1. I-load an mga Token asin Estilo kan Component", war: "1. I-load an mga Token ngan Estilo han Component", pam: "1. I-load deng Token at Estilu ning Component" },
+    "2. Framework & Tailwind v4 Integration": { fil: "2. Integrasyon sa Framework at Tailwind v4", ceb: "2. Integrasyon sa Framework ug Tailwind v4", ilo: "2. Integrasion iti Framework ken Tailwind v4", hil: "2. Integrasyon sa Framework kag Tailwind v4", bik: "2. Integrasyon sa Framework asin Tailwind v4", war: "2. Integrasyon ha Framework ngan Tailwind v4", pam: "2. Integrasyun king Framework at Tailwind v4" },
+    "3. Semantic Tokens & Production Checklist": { fil: "3. Semantikong Token at Production Checklist", ceb: "3. Semantikong Token ug Production Checklist", ilo: "3. Semantiko a Token ken Production Checklist", hil: "3. Semantiko nga Token kag Production Checklist", bik: "3. Semantikong Token asin Production Checklist", war: "3. Semantiko nga Token ngan Production Checklist", pam: "3. Semantikong Token at Production Checklist" },
+    "4 Civic Voice & Tone Principles": { fil: "4 Prinsipyo sa Boses at Tono ng Serbisyo", ceb: "4 Prinsipyo sa Tingog ug Tono sa Serbisyo", ilo: "4 Prinsipio ti Timek ken Tono ti Serbisio", hil: "4 Prinsipyo sang Tingog kag Tono sang Serbisyo", bik: "4 Prinsipyo kan Tingog asin Tono kan Serbisyo", war: "4 Prinsipyo han Tingog ngan Tono han Serbisyo", pam: "4 Prinsipyu ning Siwala at Tonu ning Serbisyu" },
+    "Before & After Microcopy": { fil: "Bago at Pagkatapos ng Microcopy", ceb: "Sa Wala pa ug Human sa Microcopy", ilo: "Sakbay ken Kalpasan ti Microcopy", hil: "Antes kag Pagkatapos sang Microcopy", bik: "Bago asin Pagkatapos kan Microcopy", war: "Antes ngan Kahuman han Microcopy", pam: "Bayu at Kayari ning Microcopy" },
+    "Interactive TextWithHighlight & Flex Primitive": { fil: "Interactive na TextWithHighlight at Flex Primitive", ceb: "Interactive nga TextWithHighlight ug Flex Primitive", ilo: "Interactive a TextWithHighlight ken Flex Primitive", hil: "Interactive nga TextWithHighlight kag Flex Primitive", bik: "Interactive na TextWithHighlight asin Flex Primitive", war: "Interactive nga TextWithHighlight ngan Flex Primitive", pam: "Interactive a TextWithHighlight at Flex Primitive" },
+    "Theming & Accessibility Helpers": { fil: "Mga Helper sa Tema at Aksesibilidad", ceb: "Mga Helper sa Tema ug Aksesibilidad", ilo: "Dagiti Helper ti Tema ken Aksesibilidad", hil: "Mga Helper sang Tema kag Aksesibilidad", bik: "Mga Helper sa Tema asin Aksesibilidad", war: "Mga Helper ha Tema ngan Aksesibilidad", pam: "Deng Helper king Tema at Aksesibilidad" }
   };
 
   // Capture original English text once on all translatable leaf elements (including <br> headings)
@@ -1722,7 +1780,7 @@
   try { savedLang = localStorage.getItem("bettergov_lang") || "en"; } catch (e) { }
   applyLanguage(savedLang, true);
 
-  // Figma Playground Interactive Patterns (Checklist, VoiceBeam Composer, Floating Tab Pill)
+  // Conversational & Interactive UI Patterns (Checklist, VoiceBeam Composer, Floating Tab Pill)
   const demoChecklist = document.getElementById("demoChecklist");
   const checklistCounter = document.getElementById("checklistCounter");
   if (demoChecklist && checklistCounter) {
@@ -3041,7 +3099,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Motion Vault Interactive Playgrounds (Hyperiux-Inspired Suite)
+  // Motion Vault Interactive Playgrounds
   // --------------------------------------------------------------------------
   // 1. Split Text Stagger Reveal (Configurable Text, Split Mode, Style, Stagger, Easing)
   const demoSplitText = document.getElementById("demoSplitText");
@@ -3587,7 +3645,7 @@
     });
   }
 
-  // Vibe-Style Sidebar Live Component Filter
+  // Sidebar Live Component Filter
   const sidebarSearchInput = document.getElementById("sidebarSearchInput");
   if (sidebarSearchInput && sidebar) {
     sidebarSearchInput.addEventListener("input", () => {

@@ -1,3 +1,4 @@
+/* BetterGov.PH Design System · Copyright (c) 2026 Brian Jess Ragaza. All Rights Reserved. */
 /* ==========================================================================
    BetterGov.PH Master Component & Pattern Registry (200+ Interactive Entries)
    Zero-shadow, WCAG 2.1 AA, Light & Dark Mode, Multi-Framework Code Export

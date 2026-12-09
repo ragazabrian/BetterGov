@@ -1,3 +1,4 @@
+/* BetterGov.PH Design System · Copyright (c) 2026 Brian Jess Ragaza. All Rights Reserved. */
 /* ==========================================================================
    BetterGov Philippines Design System: Core Components (v1.0.0)
    Rules:
@@ -110,7 +111,7 @@
   pointer-events: none;
 }
 
-/* Primary Filled Deep Ink Pill (Hyer signature CTA) */
+/* Primary Filled Deep Ink Pill (High-Contrast Civic CTA) */
 .bg-btn--ink {
   background: var(--color-deep-ink);
   color: var(--color-pure-white);
@@ -547,7 +548,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Dark Content Band & Terminal Footer (Hyer Signature Sections)
+   Dark Content Band & Terminal Footer
    -------------------------------------------------------------------------- */
 .bg-dark-band {
   background: var(--color-midnight-hull);
@@ -562,7 +563,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Porsche-Structured Cards with White & Black Gallery Styling
+   Editorial Cards with Monochrome Gallery Styling
    Rules: Gallery White (#ffffff) on Studio Mist (#f5f5f7), or Ink Black (#1d1d1f),
    28px border-radius, zero gradients, zero drop shadows.
    -------------------------------------------------------------------------- */
@@ -594,7 +595,7 @@
   }
 }
 
-/* 1. Porsche Card Structure in White / Black (No Colored Fills, No Gradients, No Hover Stroke) */
+/* 1. Editorial Link Card (Monochrome Surfaces, Zero Gradients, Zero Hover Stroke) */
 .bg-link-tile {
   position: relative;
   display: flex;
@@ -755,7 +756,7 @@
   border-color: var(--color-gallery-white);
 }
 
-/* 2. Structured Service Card (Porsche Product Tile x White & Black, Zero Hover Stroke) */
+/* 2. Structured Civic Service Card (Monochrome Surfaces, Zero Hover Stroke) */
 .bg-service-tile {
   display: flex;
   flex-direction: column;
@@ -2173,7 +2174,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Material 3 Expressive Button Matrix (1,600+ Combinatorial Variants)
+   Multi-Variant Interactive Button Matrix
    5 Styles x 5 Sizes x 2 Shapes x 4 Colors x 4 Icon Modes x 4 States
    -------------------------------------------------------------------------- */
 .bg-m3-btn {
@@ -3345,7 +3346,7 @@
 
 
 /* ==========================================================================
-   Motion Vault (Hyperiux-Inspired Production Animations & Interactions)
+   Motion Vault (Production Micro-Interactions & Animations)
    ========================================================================== */
 .bg-split-text {
   display: flex;
@@ -4011,7 +4012,7 @@
 
 
 /* ==========================================================================
-   Vibe-Inspired Welcome Quick Start & Interactive Components
+   Welcome Quick Start & Interactive Workspace Components
    (AttentionBox, EditableHeading, Tipseen Coachmark, Counter, ColorPicker)
    ========================================================================== */
 .bg-welcome-install {

@@ -1,3 +1,4 @@
+/* BetterGov.PH Design System · Copyright (c) 2026 Brian Jess Ragaza. All Rights Reserved. */
 /* ==========================================================================
    BetterGov Philippines Design System (v1.0.0)
    Structured documentation with clean typography and Philippine National Colors
@@ -189,7 +190,7 @@ strong, b {
 }
 
 /* --------------------------------------------------------------------------
-   Radix-Style 12-Step Color Scales (Light Mode)
+   12-Step Custom Color Scales (Light Mode)
    Steps 1-2: Backgrounds | 3-5: UI Surfaces | 6-8: Borders | 9-10: Solid | 11-12: Text
    -------------------------------------------------------------------------- */
 :root {

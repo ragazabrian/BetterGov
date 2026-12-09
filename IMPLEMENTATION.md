@@ -1,5 +1,7 @@
 # BetterGov.PH Developer Implementation Guide
 
+**Owner:** Brian Jess Ragaza · Copyright © 2026 Brian Jess Ragaza. All Rights Reserved.
+
 This guide explains how engineering, design, product, and QA teams apply the **BetterGov.PH Design System** in production Philippine government portals and civic web applications.
 
 ---
@@ -10,7 +12,7 @@ This guide explains how engineering, design, product, and QA teams apply the **B
 | :--- | :--- |
 | `tokens/tokens.css` | Core CSS Custom Properties (Philippine palette, 12-step neutral/color scales, semantic Light/Dark tokens, typography, spacing, radii) |
 | `tokens/tailwind.css` | Tailwind CSS v4 `@theme` configuration mapped 1:1 to BetterGov.PH tokens |
-| `tokens/tokens.json` | W3C DTCG JSON tokens for Figma Tokens Studio, Style Dictionary, iOS, and Android |
+| `tokens/tokens.json` | W3C DTCG JSON tokens for design tools, Style Dictionary, and native mobile platforms |
 | `docs/styles/components.css` | Production component styles (Buttons, Cards, Forms, Primitives, Overlays, Civic Portal Kit, AI & Motion) |
 | `docs/styles/portal.css` | Responsive application shell (top bar, collapsible 280px sidebar, aligned `--page-gutter` container) |
 

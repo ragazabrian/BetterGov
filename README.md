@@ -1,62 +1,91 @@
-# BetterGov.PH: Philippines Design System (v1.0)
+# BetterGov.PH Design System (v1.0)
 
-**Live Documentation & Component Workbench:** [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/)
+**Live Documentation & Interactive Workbench:** [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/)
 
-BetterGov.PH is a shared design system for Philippine digital public services. It is built so **designers, developers, product managers, and QA teams** speak the same language and ship consistent, accessible government websites and apps faster.
+**Author & Owner:** Brian Jess Ragaza  
+**Copyright:** Copyright © 2026 Brian Jess Ragaza. All Rights Reserved.
 
-## Built for Cross-Functional Product Teams
-- **Designers:** Clear color, typography, spacing, and surface rules ready for Figma and design reviews.
-- **Developers:** Copy-paste CSS variables, Tailwind v4 `@theme`, W3C JSON tokens, and accessible HTML/CSS components with zero external dependencies.
-- **Product Managers & Stakeholders:** Faster delivery, predictable UI standards, WCAG 2.1 AA accessibility compliance, and unified citizen trust across national and local portals.
+---
+
+## Overview
+
+**BetterGov.PH** is a unified, production-grade design system engineered for Philippine national government agencies and local government units (LGUs). It establishes a single source of truth across design tokens, accessible UI primitives, interactive components, civic patterns, and 8-language Philippine localization.
+
+### Designed for Cross-Functional Teams
+
+- **Product Managers & QA:** Contextual Do's & Don'ts embedded on every documentation page, verifiable WCAG 2.1 AA accessibility standards, predictable agency UX patterns, and consistent multilingual support across 8 major Philippine languages.
+- **Designers:** Structured 12-step color ramps, Philippine primary civic palette, responsive H1-H6 (500/600) and P1-P6 (400) typography scales, 4px spacing system, flat zero-shadow elevation rules, and interactive component previews.
+- **Developers:** Framework-agnostic CSS Custom Properties (`tokens/tokens.css`), Tailwind CSS v4 `@theme` configuration (`tokens/tailwind.css`), W3C DTCG JSON (`tokens/tokens.json`), zero-flash Light/Dark theme persistence, and multi-framework code snippets (HTML, React, Vue, Angular, Tailwind v4).
+
+---
+
+## Core Design Principles
+
+| # | Principle | Implementation Standard |
+|---|---|---|
+| `01` | **Clarity Over Decoration** | Zero drop shadows; hierarchy relies on surface shifts and 1px hairline dividers. |
+| `02` | **Accessible by Default** | WCAG 2.1 AA contrast ratios, 44px touch targets, visible keyboard focus, and `prefers-reduced-motion` support. |
+| `03` | **Single Token Source** | Synchronized CSS variables, semantic Light/Dark tokens, Tailwind v4 theme, and W3C JSON. |
+| `04` | **Multilingual by Design** | Live translation support across English, Filipino/Tagalog, Cebuano/Bisaya, Ilocano, Hiligaynon/Ilonggo, Bikol, Waray, and Kapampangan. |
+
+---
 
 ## Quick Start
 
-Include the design tokens and component stylesheet:
+Include the core design tokens and component stylesheet in your application:
 
 ```html
 <link rel="stylesheet" href="tokens/tokens.css" />
 <link rel="stylesheet" href="docs/styles/components.css" />
 ```
 
-Or use Tailwind CSS v4 via [`tokens/tailwind.css`](tokens/tailwind.css) or W3C Design Tokens via [`tokens/tokens.json`](tokens/tokens.json).
+For full framework integration instructions (HTML, React, Next.js, Vue, Angular, and Tailwind CSS v4), see [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
-## Color Tokens
+---
 
-| Name | Hex | Token | Role |
+## Color Architecture
+
+| Name | Hex | CSS Token | Role |
 |---|---|---|---|
-| Sovereign Blue | `#296ef1` | `--bg-blue` | Primary civic action, featured offering panel |
-| Valor Red | `#f93b3e` | `--bg-red` | Urgent public alerts, errors, destructive actions |
-| Sun Gold | `#f9cb11` | `--bg-yellow` | Advisories, highlights (pair with `#000d10` text) |
-| Parchment White | `#f0ede7` | `--bg-parchment` | Warm secondary surface, official `.gov.ph` banner |
+| Sovereign Blue | `#296ef1` | `--bg-blue` | Primary civic actions, links, active navigation |
+| Valor Red | `#f93b3e` | `--bg-red` | Urgent public alerts, validation errors, destructive actions |
+| Sun Gold | `#f9cb11` | `--bg-yellow` | Advisories and highlights (pair with `#000d10` ink) |
+| Parchment White | `#f0ede7` | `--bg-parchment` | Warm secondary surface and official civic banners |
 | Obsidian Black | `#100f13` | `--bg-obsidian` | High-contrast dark ink neutral |
-| Deep Ink | `#000d10` | `--color-deep-ink` | Primary text, filled pills, footer |
-| Pure White | `#ffffff` | `--color-pure-white` | Primary page canvas & cards |
-| Cool Ash | `#8e8e95` | `--color-cool-ash` | Secondary body text, muted labels |
-| Pebble | `#d5d3d4` | `--color-pebble` | 1px hairline borders and dividers |
-| Midnight Hull | `#0f0f1c` | `--color-midnight-hull` | Full-width dark support & multilingual bands |
-| Charcoal Deck | `#151623` | `--color-charcoal-deck` | Elevated dark panels |
+| Gallery White | `#ffffff` | `--color-gallery-white` | Primary light canvas and card surfaces |
+| Studio Mist | `#f5f5f7` | `--color-studio-mist` | Alternate section bands and muted surfaces |
+| Ink | `#1d1d1f` | `--color-ink` | Primary headings, body copy, and interface labels |
+
+---
 
 ## Repository Structure
 
 ```text
 BetterGov/
-├── README.md
+├── README.md                 # System overview and team guide
+├── IMPLEMENTATION.md         # Developer integration & deployment guide
+├── LICENSE                   # Proprietary copyright notice
 ├── tokens/
-│   ├── tokens.css        # CSS Custom Properties
-│   ├── tailwind.css      # Tailwind v4 @theme
-│   └── tokens.json       # W3C Design Tokens JSON
-└── docs/                 # GitHub Pages Interactive Documentation Portal
+│   ├── tokens.css            # CSS Custom Properties & 12-step color scales
+│   ├── tailwind.css          # Tailwind CSS v4 @theme mapping
+│   └── tokens.json           # W3C Design Tokens JSON
+└── docs/                     # Interactive Documentation Portal (GitHub Pages)
     ├── .nojekyll
     ├── index.html
-    ├── js/app.js
+    ├── assets/ai/
+    ├── js/
+    │   ├── app.js
+    │   └── catalog.js
     └── styles/
         ├── tokens.css
         ├── components.css
         └── portal.css
 ```
 
-## Copyright & Ownership
+---
 
-Copyright © 2026 Brian Jess Ragaza (`ragazabrian`). **All Rights Reserved.**
+## Intellectual Property & Licensing
 
-This design system, including its tokens, components, and documentation, is proprietary. Unauthorized copying, cloning, modification, or redistribution without prior written permission is prohibited. See [LICENSE](LICENSE).
+Copyright © 2026 **Brian Jess Ragaza**. **All Rights Reserved.**
+
+This design system, including its visual language, design tokens, component architecture, source code, and documentation, is proprietary and confidential. Unauthorized copying, cloning, modification, redistribution, or commercial use without prior written permission from Brian Jess Ragaza is strictly prohibited. See [LICENSE](LICENSE).

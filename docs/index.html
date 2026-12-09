@@ -27,7 +27,7 @@
     <span></span><span></span><span></span>
   </div>
 
-  <!-- PDS v4 Top Navigation Bar -->
+  <!-- Primary Top Navigation Bar -->
   <header class="portal-topbar">
     <div class="portal-topbar__left">
       <button class="sidebar-collapse-btn" id="sidebarToggle" aria-label="Toggle navigation sidebar"
@@ -86,7 +86,7 @@
   </header>
 
   <div class="portal-shell">
-    <!-- Collapsible PDS v4 Left Sidebar -->
+    <!-- Collapsible Left Navigation Sidebar -->
     <aside class="portal-sidebar" id="sidebar" aria-label="Design System Navigation">
       <!-- Mobile-only Language & Framework Controls inside Drawer (<= 640px) -->
       <div class="mobile-drawer-prefs" id="mobileDrawerPrefs">
@@ -113,7 +113,7 @@
         </label>
       </div>
 
-      <!-- Vibe-Style Live Sidebar Search Filter -->
+      <!-- Live Sidebar Component Filter -->
       <div class="sidebar-search-wrap">
         <i class="sidebar-search-icon" data-lucide="search" width="15" height="15"></i>
         <input class="sidebar-search-input" id="sidebarSearchInput" type="search" placeholder="Search for components..." autocomplete="off" aria-label="Filter navigation" />
@@ -274,7 +274,7 @@
       </section>
 
       <!-- ================================================================
-           1. GET STARTED (PDS v4 Role-Based Entry & Overview)
+           1. GET STARTED (Role-Based Entry & System Overview)
            ================================================================ -->
       <section class="page-section is-active" id="section-overview">
         <div class="pds-hero">
@@ -300,7 +300,7 @@
               </div>
             </div>
 
-            <!-- PDS v4 Quick-Access Entry Tiles -->
+            <!-- Role-Based Quick-Access Entry Tiles -->
             <div class="pds-entry-grid">
               <button class="pds-entry-tile" type="button" data-route="colors">
                 <div>
@@ -308,7 +308,7 @@
                   <div class="pds-entry-tile__kicker" data-i18n="tile_1_kicker">Designing</div>
                   <h2 class="pds-entry-tile__title" data-i18n="tile_1_title">For Designers</h2>
                   <p class="pds-entry-tile__desc" data-i18n="tile_1_desc">Philippine primary colors, type scale, spacing
-                    grid, and clear surface rules ready for Figma.</p>
+                    grid, and clear surface rules ready for design workflows.</p>
                 </div>
                 <span class="pds-entry-tile__link" data-i18n="tile_1_link">View Styles &rarr;</span>
               </button>
@@ -354,7 +354,7 @@
         </div>
 
         <div class="content-container" id="overviewExploreAnchor">
-          <!-- Porsche Card Architecture in Gallery White & Black (Hidden on Get Started) -->
+          <!-- Editorial Card Architecture in Gallery White & Black (Hidden on Get Started) -->
           <div class="section-block" hidden>
             <div class="bg-studio-band">
               <div
@@ -428,7 +428,7 @@
             </div>
           </div>
 
-          <!-- 01. AXA-Style Design Ethos (Asymmetric Editorial Split) -->
+          <!-- 01. Design Ethos (Asymmetric Editorial Split) -->
           <div class="section-block">
             <div class="axa-split">
               <div class="axa-split__intro">
@@ -481,7 +481,7 @@
             </div>
           </div>
 
-          <!-- 02. AXA-Style Visual Gateway Cards (Explore the System) -->
+          <!-- 02. Visual System Gateway Cards (Explore the System) -->
           <div class="section-block">
             <div class="axa-section-head">
               <div>
@@ -998,7 +998,7 @@
             </p>
           </div>
 
-          <!-- PDS v4 Component Tabs -->
+          <!-- Component Documentation Tabs -->
           <div class="pds-tabs" data-tab-group="btn">
             <button class="pds-tab is-active" data-tab="btn-config">Configurator</button>
             <button class="pds-tab" data-tab="btn-usage">Usage</button>
@@ -1006,7 +1006,7 @@
             <button class="pds-tab" data-tab="btn-a11y">Accessibility</button>
           </div>
 
-          <!-- Tab 1: 1,600-Variant M3 Expressive Button Configurator -->
+          <!-- Tab 1: 1,600-Variant Interactive Button Configurator -->
           <div class="pds-tab-panel is-active" id="tab-btn-config">
             <div class="pds-configurator">
               <div class="pds-configurator__grid">
@@ -1221,7 +1221,7 @@
       </section>
 
       <!-- ================================================================
-           6. COMPONENT: CARDS & TILES (Porsche Link Tile + Service Tile + Featured Panel)
+           6. COMPONENT: CARDS & TILES (Editorial Link Tile, Service Tile & Featured Panel)
            ================================================================ -->
       <section class="page-section" id="section-comp-cards">
         <div class="content-container">
@@ -1229,7 +1229,7 @@
             <div class="doc-header__eyebrow">Components · Cards &amp; Tiles</div>
             <h1 class="doc-header__title">Cards &amp; Tiles.</h1>
             <p class="doc-header__lead">
-              Built on the Porsche Design System v4 tile architecture (Link Tile and Service Tile) and
+              Built on the BetterGov.PH Documentation Architecture tile architecture (Link Tile and Service Tile) and
               styled with BetterGov.PH Philippine colors, sharp 0px corners, subtle hover zoom, and zero drop shadows.
             </p>
           </div>
@@ -1242,7 +1242,7 @@
             <button class="pds-tab" data-tab="cards-usage">Usage &amp; Accessibility</button>
           </div>
 
-          <!-- Tab 1: Porsche Card Configurator (White & Black) -->
+          <!-- Tab 1: Interactive Card Configurator (Monochrome Surfaces) -->
           <div class="pds-tab-panel is-active" id="tab-cards-tile">
             <div class="pds-configurator">
               <div class="pds-configurator__grid">
@@ -1300,10 +1300,10 @@
             </div>
           </div>
 
-          <!-- Tab 2: Porsche Product/Service Tiles -->
+          <!-- Tab 2: Structured Civic Service Tiles -->
           <div class="pds-tab-panel" id="tab-cards-service">
             <p style="margin:0 0 28px 0;color:var(--portal-muted);max-width:68ch;">
-              Modeled after Porsche's <code>p-link-tile-product</code>. Ideal for agency catalogs, citizen
+              Structured vertical catalog tile ideal for agency directories, citizen
               service directories, and permit listings with status badges and bookmarking.
             </p>
             <div class="bg-tile-grid">
@@ -1381,7 +1381,7 @@
             </div>
           </div>
 
-          <!-- Tab 3: Featured Panel (Hyer 0px Single Accent) -->
+          <!-- Tab 3: Featured Panel (0px Single Accent Surface) -->
           <div class="pds-tab-panel" id="tab-cards-featured">
             <div class="pds-configurator">
               <div class="pds-configurator__grid">
@@ -1669,7 +1669,7 @@
       </section>
 
       <!-- ================================================================
-           10. DEVELOPING: DESIGN TOKENS (Refero Split-Panel Preview + Code)
+           10. DEVELOPING: DESIGN TOKENS (Live Component Preview & Token Inspector)
            ================================================================ -->
       <section class="page-section" id="section-tokens">
         <div class="content-container">
@@ -2627,7 +2627,7 @@
       </section>
 
       <!-- ================================================================
-           20. COMPONENTS: ACCESSIBLE PRIMITIVES (Radix-Style Headless Architecture)
+           20. COMPONENTS: ACCESSIBLE PRIMITIVES (Headless ARIA Architecture)
            ================================================================ -->
       <section class="page-section" id="section-comp-primitives">
         <div class="content-container">
@@ -3340,7 +3340,7 @@
             </div>
           </div>
 
-          <!-- Workspace & Productivity Components (Vibe-Inspired) -->
+          <!-- Workspace & Productivity Components -->
           <div class="section-block">
             <h2 class="section-heading">Workspace &amp; Productivity Components</h2>
             <div class="bg-studio-band">
@@ -4414,7 +4414,7 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                       <span style="font-size:15px;font-weight:600;">December 2026 · Public Release</span>
                     </div>
                     <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
-                      Launched Vibe-style Welcome canvas, Radix 12-Step Color Scales, Data Display &amp; Workspace Kit (AttentionBox, EditableHeading, Tipseen, Counter, ColorPicker, Modern CSAT Stars), Scoped Instant Search, Side Inspector Drawer, Destructive Alert Dialog, Developer Guide, UX Writing Handbook, Layout/Text Primitives, Hooks Reference, and Desktop/Tablet/Native Mobile views.
+                      Launched 12-Step Functional Color Scales, Data Display &amp; Workspace Kit (AttentionBox, EditableHeading, Tipseen, Counter, ColorPicker, Modern CSAT Stars), Scoped Instant Search, Side Inspector Drawer, Destructive Alert Dialog, Developer Guide, UX Writing Handbook, Layout/Text Primitives, Hooks Reference, and Desktop/Tablet/Native Mobile views.
                     </p>
                   </div>
                 </div>
@@ -4449,7 +4449,7 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
       </section>
 
       <!-- ================================================================
-           32. FOUNDATIONS: UX WRITING & CONTENT (Vibe + Wise Voice & Tone)
+           32. FOUNDATIONS: UX WRITING & CONTENT (BetterGov.PH Content Standards Voice & Tone)
            ================================================================ -->
       <section class="page-section" id="section-found-writing">
         <div class="content-container">
@@ -4457,8 +4457,8 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
             <div class="doc-header__eyebrow">Foundations · UX Writing &amp; Content</div>
             <h1 class="doc-header__title">UX Writing &amp; Content.</h1>
             <p class="doc-header__lead">
-              Plain-language, transparent, and human-first writing principles inspired by Vibe UX Writing
-              and Wise Content guidelines for bilingual Philippine public services.
+              Plain-language, transparent, and citizen-first writing principles designed for
+              and Plain-Language Content Standards for bilingual Philippine public services.
             </p>
           </div>
 
