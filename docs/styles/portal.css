@@ -2502,21 +2502,18 @@ body.is-welcome-page .vibe-welcome-canvas {
 
 .pds-hero__scroll-cue {
   position: absolute;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 24px;
+  right: var(--page-gutter, 32px);
+  width: 40px;
+  height: 40px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  justify-content: center;
   border-radius: var(--radius-pill);
   border: 1px solid var(--portal-border);
   background: var(--portal-surface);
   color: var(--portal-muted);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
   cursor: pointer;
   opacity: 1;
   transition:
@@ -2529,7 +2526,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 
 .pds-hero__scroll-cue.is-hidden {
   opacity: 0;
-  transform: translate(-50%, 8px);
+  transform: translateY(8px);
   pointer-events: none;
 }
 
@@ -2597,8 +2594,9 @@ body.is-welcome-page .vibe-welcome-canvas {
 
   .pds-hero__scroll-cue {
     bottom: 16px;
-    font-size: 12px;
-    padding: 7px 14px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
   }
 }
 
