@@ -4252,8 +4252,10 @@
     });
   }
 
-  // Card icon tap rebound animation on click
+  // Card icon tap rebound animation on click (Get Started page only)
   document.addEventListener("click", (e) => {
+    const overview = e.target.closest("#section-overview");
+    if (!overview) return;
     const card = e.target.closest(".pds-entry-tile, .axa-principle-card, .bg-link-tile");
     if (!card) return;
     const icon = card.querySelector(".vibe-pillar-icon");

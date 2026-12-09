@@ -3621,26 +3621,32 @@ body.is-welcome-page .vibe-welcome-canvas {
   transform-origin: center;
 }
 
-.pds-entry-tile:hover .vibe-pillar-icon,
-.pds-entry-tile:focus-visible .vibe-pillar-icon,
-.axa-principle-card:hover .vibe-pillar-icon,
-.bg-link-tile:hover .vibe-pillar-icon,
-.bg-link-tile:focus-visible .vibe-pillar-icon,
-.bg-dir-card:hover .vibe-pillar-icon,
-.bg-hotline-card:hover .vibe-pillar-icon {
+#section-overview .pds-entry-tile:hover .vibe-pillar-icon,
+#section-overview .pds-entry-tile:focus-visible .vibe-pillar-icon,
+#section-overview .axa-principle-card:hover .vibe-pillar-icon,
+#section-overview .bg-link-tile:hover .vibe-pillar-icon,
+#section-overview .bg-link-tile:focus-visible .vibe-pillar-icon {
   background: var(--bg-blue);
   color: #ffffff;
   transform: translateY(-2px) scale(1.06);
 }
 
-.pds-entry-tile:hover .vibe-pillar-icon svg,
-.pds-entry-tile:focus-visible .vibe-pillar-icon svg,
-.axa-principle-card:hover .vibe-pillar-icon svg,
-.bg-link-tile:hover .vibe-pillar-icon svg,
-.bg-link-tile:focus-visible .vibe-pillar-icon svg,
-.bg-dir-card:hover .vibe-pillar-icon svg,
-.bg-hotline-card:hover .vibe-pillar-icon svg {
+#section-overview .pds-entry-tile:hover .vibe-pillar-icon svg,
+#section-overview .pds-entry-tile:focus-visible .vibe-pillar-icon svg,
+#section-overview .axa-principle-card:hover .vibe-pillar-icon svg,
+#section-overview .bg-link-tile:hover .vibe-pillar-icon svg,
+#section-overview .bg-link-tile:focus-visible .vibe-pillar-icon svg {
   animation: bgIconPop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#section-overview .pds-entry-tile:active .vibe-pillar-icon,
+#section-overview .axa-principle-card:active .vibe-pillar-icon,
+#section-overview .bg-link-tile:active .vibe-pillar-icon {
+  transform: scale(0.92);
+}
+
+#section-overview .vibe-pillar-icon.is-tapped svg {
+  animation: bgIconTap 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Civic Currency Converter Circular Flag SVGs */
@@ -3804,16 +3810,6 @@ body.is-welcome-page .vibe-welcome-canvas {
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-}
-
-.pds-entry-tile:active .vibe-pillar-icon,
-.axa-principle-card:active .vibe-pillar-icon,
-.bg-link-tile:active .vibe-pillar-icon {
-  transform: scale(0.92);
-}
-
-.vibe-pillar-icon.is-tapped svg {
-  animation: bgIconTap 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .pds-entry-tile:hover .pds-entry-tile__link,
