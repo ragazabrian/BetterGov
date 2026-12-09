@@ -1470,64 +1470,156 @@
   // --------------------------------------------------------------------------
   // BetterGov.PH Civic Portal Kit Interactive Widgets
   // --------------------------------------------------------------------------
-  // 1. Live Philippine Standard Time Clock (Asia/Manila)
+  // 1. Live Philippine Date & Standard Time Clock (Asia/Manila)
   const pstClockEl = document.getElementById("livePstClock");
+  const phDateEl = document.getElementById("livePhDate");
   function tickPst() {
+    const now = new Date();
+    if (phDateEl) {
+      try {
+        phDateEl.textContent = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Manila",
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }).format(now);
+      } catch (e) {}
+    }
     if (!pstClockEl) return;
     try {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat("en-PH", {
-        timeZone: "Asia/Manila",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      }).format(now);
-      pstClockEl.textContent = formatted + " PHT";
+      pstClockEl.textContent =
+        new Intl.DateTimeFormat("en-PH", {
+          timeZone: "Asia/Manila",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now) + " PHT";
     } catch (e) {
-      pstClockEl.textContent = new Date().toLocaleTimeString() + " PHT";
+      pstClockEl.textContent = now.toLocaleTimeString() + " PHT";
     }
   }
   tickPst();
   setInterval(tickPst, 1000);
 
-  // 2. PAGASA Regional Weather Switcher
-  const WEATHER_DATA = {
-    manila: { city: "Metro Manila", temp: "31°C", cond: "Partly Cloudy", meta: "Humidity 68% · Heat Index 35°C · No active storm signal" },
-    cebu: { city: "Cebu City", temp: "29°C", cond: "Light Breeze", meta: "Humidity 74% · Heat Index 33°C · Clear coastal waters" },
-    davao: { city: "Davao City", temp: "30°C", cond: "Isolated Showers", meta: "Humidity 78% · Heat Index 34°C · Afternoon rain possible" },
-    baguio: { city: "Baguio City", temp: "20°C", cond: "Cool & Misty", meta: "Humidity 82% · Light fog along mountain roads" }
-  };
-  const weatherSwitch = document.getElementById("weatherCitySwitch");
-  if (weatherSwitch) {
-    weatherSwitch.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-city]");
-      if (!btn) return;
-      weatherSwitch.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      const d = WEATHER_DATA[btn.dataset.city] || WEATHER_DATA.manila;
-      document.getElementById("weatherCityName").textContent = d.city;
-      document.getElementById("weatherTemp").textContent = d.temp;
-      document.getElementById("weatherCond").textContent = d.cond;
-      document.getElementById("weatherMeta").textContent = d.meta;
-    });
-  }
+  // 2. Real-Time 4-City Weather (Manila, Cebu, Davao, Baguio via Open-Meteo)
+  const PH_CITIES = [
+    { id: "manila", lat: 14.5995, lon: 120.9842 },
+    { id: "cebu", lat: 10.3157, lon: 123.8854 },
+    { id: "davao", lat: 7.1907, lon: 125.4553 },
+    { id: "baguio", lat: 16.4023, lon: 120.596 }
+  ];
+  PH_CITIES.forEach((c) => {
+    const el = document.getElementById(`temp-${c.id}`);
+    if (!el) return;
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.current && typeof data.current.temperature_2m === "number") {
+          el.textContent = `${Math.round(data.current.temperature_2m)}°C`;
+        }
+      })
+      .catch(() => {});
+  });
 
-  // 3. BSP Reference Forex Calculator
-  const FOREX_RATES = { USD: 58.2, JPY: 0.38, EUR: 62.9, SGD: 43.4 };
+  // 3. Real-Time Global Currency -> Philippine Peso (₱) Rates (open.er-api.com)
+  const FOREX_RATES = {
+    USD: 58.2, EUR: 62.9, GBP: 73.8, JPY: 0.38, SGD: 43.4, AUD: 37.9,
+    CAD: 41.2, CHF: 65.4, CNY: 8.05, HKD: 7.48, KRW: 0.041, AED: 15.85,
+    SAR: 15.52, MYR: 13.1, THB: 1.69, TWD: 1.79, NZD: 34.4, QAR: 15.98
+  };
+  const stripCur = document.getElementById("stripCurrencySelect");
+  const stripRate = document.getElementById("stripFxRate");
   const forexAmt = document.getElementById("forexAmount");
   const forexCur = document.getElementById("forexCurrency");
   const forexRes = document.getElementById("forexResult");
+  const fxLiveBadge = document.getElementById("fxLiveBadge");
+
   function calcForex() {
-    if (!forexAmt || !forexCur || !forexRes) return;
-    const val = parseFloat(forexAmt.value) || 0;
-    const php = val * (FOREX_RATES[forexCur.value] || 58.2);
-    forexRes.textContent = "PHP " + php.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const cur = (forexCur && forexCur.value) || (stripCur && stripCur.value) || "USD";
+    const rate = FOREX_RATES[cur] || 58.2;
+    if (stripRate) {
+      stripRate.textContent = "₱" + rate.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: rate < 1 ? 4 : 2 });
+    }
+    if (forexAmt && forexRes) {
+      const val = parseFloat(forexAmt.value) || 0;
+      const php = val * rate;
+      forexRes.textContent = "₱" + php.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
   }
-  if (forexAmt && forexCur) {
-    forexAmt.addEventListener("input", calcForex);
-    forexCur.addEventListener("change", calcForex);
-    calcForex();
+
+  if (stripCur && forexCur) {
+    stripCur.addEventListener("change", () => { forexCur.value = stripCur.value; calcForex(); });
+    forexCur.addEventListener("change", () => { stripCur.value = forexCur.value; calcForex(); });
+  }
+  if (forexAmt) forexAmt.addEventListener("input", calcForex);
+  calcForex();
+
+  // Fetch live global exchange rates against PHP
+  fetch("https://open.er-api.com/v6/latest/PHP")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data && data.rates) {
+        Object.keys(FOREX_RATES).forEach((code) => {
+          if (data.rates[code] && data.rates[code] > 0) {
+            FOREX_RATES[code] = 1 / data.rates[code];
+          }
+        });
+        calcForex();
+        if (fxLiveBadge) fxLiveBadge.textContent = "Live Today";
+      }
+    })
+    .catch(() => {});
+
+  // 3B. BetterGov.PH Open Datasets Explorer (Hugging Face API + Verified Fallback)
+  const HF_FALLBACK = [
+    { id: "bettergovph/project-noah-hazard-maps", downloads: 8062, desc: "High-resolution Philippine flood, landslide, and storm-surge hazard maps." },
+    { id: "bettergovph/open-customs-data", downloads: 2179, desc: "Open Bureau of Customs trade, tariff, and import records." },
+    { id: "bettergovph/gaa-2000-2026", downloads: 1147, desc: "26 years of Philippine General Appropriations Act national budget data." },
+    { id: "bettergovph/dpwh-transparency-data", downloads: 850, desc: "DPWH national infrastructure and flood-control project records." },
+    { id: "bettergovph/philgeps-data", downloads: 457, desc: "Philippine Government Electronic Procurement System contract notices." },
+    { id: "bettergovph/bir-tax-collection", downloads: 265, desc: "Bureau of Internal Revenue tax collection and revenue statistics." }
+  ];
+  const hfGrid = document.getElementById("hfDatasetsGrid");
+  function renderHfDatasets(list) {
+    if (!hfGrid) return;
+    hfGrid.innerHTML = list
+      .map((d) => {
+        const shortName = d.id.replace("bettergovph/", "");
+        return `<div class="bg-dir-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="bg-badge bg-badge--neutral">Dataset</span>
+              <span style="font-size:12px;color:var(--bg-blue);font-weight:500;">${(d.downloads || 0).toLocaleString()} downloads</span>
+            </div>
+            <h3 style="margin:0 0 6px 0;font-size:17px;font-weight:600;word-break:break-word;">${shortName}</h3>
+            <p style="margin:0;font-size:13px;color:var(--portal-muted);line-height:1.45;">${d.desc || "Open Philippine civic dataset published by BetterGov.PH."}</p>
+          </div>
+          <div style="padding-top:8px;">
+            <a class="bg-btn bg-btn--ghost-dark bg-btn--sm" href="https://huggingface.co/datasets/${d.id}" target="_blank" rel="noopener">Open Dataset</a>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+  renderHfDatasets(HF_FALLBACK);
+  if (hfGrid) {
+    fetch("https://huggingface.co/api/datasets?author=bettergovph&limit=6")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length) {
+          const descMap = Object.fromEntries(HF_FALLBACK.map((x) => [x.id, x.desc]));
+          renderHfDatasets(
+            data.map((d) => ({
+              id: d.id,
+              downloads: d.downloads || 0,
+              desc: descMap[d.id] || "Open Philippine government dataset on Hugging Face."
+            }))
+          );
+        }
+      })
+      .catch(() => {});
   }
 
   // 4. Searchable Government Services Directory
