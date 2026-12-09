@@ -8,7 +8,6 @@
   const SEARCH_INDEX = [
     { title: "Welcome", category: "Start", route: "welcome", keywords: "welcome home bettergov.ph landing pillars updates" },
     { title: "Get Started", category: "Start", route: "overview", keywords: "get started overview designers developers pm civic cards" },
-    { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
     { title: "Spacing & Radius", category: "Foundations", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
@@ -3543,6 +3542,203 @@
     }
     drawLiquidGrid();
   }
+
+  // --------------------------------------------------------------------------
+  // Contextual Do's & Don'ts for Every Foundation, Component, Pattern & Input
+  // --------------------------------------------------------------------------
+  const PAGE_DODONTS = {
+    "section-colors": {
+      lead: "Apply Philippine primary accents selectively over neutral monochrome surfaces so alerts and primary actions stay unmistakable.",
+      items: [
+        { type: "do", title: "Reserve Sovereign Blue for primary actions", body: "Use Sovereign Blue (#296ef1) for links, active navigation, and one primary CTA per section against clean white or neutral surfaces." },
+        { type: "dont", title: "Avoid saturating entire layouts with brand colors", body: "Do not stack competing blue, red, and yellow panels side by side or use Sun Gold text on light backgrounds where contrast fails WCAG AA." }
+      ]
+    },
+    "section-typography": {
+      lead: "Keep headings structured with Semibold/Medium hierarchy and comfortable body leading for bilingual Philippine content.",
+      items: [
+        { type: "do", title: "Use H1 to H6 (500/600) and P1 to P6 (400)", body: "Maintain clear typographic hierarchy with 17px to 18px body copy and generous line-height so Filipino, Cebuano, and English instructions scan effortlessly." },
+        { type: "dont", title: "Avoid weight 700 bold or cramped tracking", body: "Do not use heavy 700 bold weights on headings or drop body copy below 14px for primary citizen instructions." }
+      ]
+    },
+    "section-spacing": {
+      lead: "Use the 4px spacing scale and consistent corner radii so pages feel airy without looking like a dense dashboard.",
+      items: [
+        { type: "do", title: "Pair 1000px pills with 28px cards", body: "Use 1000px radius for interactive buttons and filter pills, 28px for feature cards, and 0px only for a single full-width featured banner." },
+        { type: "dont", title: "Avoid mixing arbitrary radii or tight card padding", body: "Do not mix 6px, 8px, and 14px corners on sibling controls or leave less than 20px of breathing room inside multi-column cards." }
+      ]
+    },
+    "section-materials": {
+      lead: "Build visual hierarchy through surface shifts and hairline dividers rather than heavy drop shadows.",
+      items: [
+        { type: "do", title: "Separate surfaces with tone and 1px hairlines", body: "Pair Gallery White (#ffffff) cards over Studio Mist (#f5f5f7) bands in light mode, and elevated charcoal surfaces in dark mode." },
+        { type: "dont", title: "Avoid drop shadows or unreadable glass layers", body: "Do not add cast shadows to cards or place translucent blur surfaces over busy photography without checking 4.5:1 text contrast." }
+      ]
+    },
+    "section-accessibility": {
+      lead: "Every national and local government service must be usable via keyboard, screen reader, and touch devices.",
+      items: [
+        { type: "do", title: "Keep 44px touch targets and visible focus rings", body: "Ensure all interactive controls meet WCAG 2.1 AA contrast, preserve keyboard focus order, and respect prefers-reduced-motion." },
+        { type: "dont", title: "Avoid color-only status indicators", body: "Never rely on red or green alone to signal errors or approvals; always pair color with clear text labels or recognizable icons." }
+      ]
+    },
+    "section-icons": {
+      lead: "Use consistent Lucide stroke weights and clear labels so icons clarify actions rather than adding visual noise.",
+      items: [
+        { type: "do", title: "Pair icons with clear labels at 16px to 20px", body: "Keep stroke width uniform (1.75px to 2px) and include aria-label on icon-only buttons such as mobile search or theme toggles." },
+        { type: "dont", title: "Avoid mixing filled icon packs or decorative clutter", body: "Do not mix different icon libraries in the same bar or place icons inside black circular badges on light mobile navigation." }
+      ]
+    },
+    "section-found-writing": {
+      lead: "Write concise, plain-language civic copy that translates cleanly across all eight Philippine languages.",
+      items: [
+        { type: "do", title: "Lead with the citizen's action and outcome", body: "Use direct verb-object labels like 'Book Passport Appointment' and explain required documents upfront in plain language." },
+        { type: "dont", title: "Avoid bureaucratic jargon or ambiguous buttons", body: "Never use vague labels like 'Submit' or 'Click Here' when a specific action is expected, and avoid walls of legal prose before the first step." }
+      ]
+    },
+    "section-comp-buttons": {
+      lead: "Maintain a clear action hierarchy so citizens always know which button moves their application forward.",
+      items: [
+        { type: "do", title: "Limit each section to one primary filled pill", body: "Use a single Sovereign Blue or Deep Ink 1000px pill for the main action, and pair secondary actions with outlined or ghost pills." },
+        { type: "dont", title: "Avoid placing competing filled buttons side by side", body: "Do not place multiple filled blue or red buttons together or replace pill corners with square/8px buttons." }
+      ]
+    },
+    "section-comp-cards": {
+      lead: "Use cards to group scannable civic services and keep hover states calm and predictable.",
+      items: [
+        { type: "do", title: "Keep card surfaces flat, clean, and scannable", body: "Use subtle background tone shifts on hover, consistent 28px corners, and concise kicker + title + single-action structure." },
+        { type: "dont", title: "Avoid hover border strokes or decorative status dots", body: "Do not add thick hover outlines, cast drop shadows, or decorative dots before category kickers." }
+      ]
+    },
+    "section-comp-forms": {
+      lead: "Design forms and tables for accuracy on both desktop and mobile networks.",
+      items: [
+        { type: "do", title: "Use persistent labels and inline validation", body: "Place clear labels above every field, show format hints for IDs/dates, and keep tables horizontally scrollable on narrow viewports." },
+        { type: "dont", title: "Avoid placeholder-only inputs or vague errors", body: "Never hide field labels inside placeholders that vanish on focus, and never show 'Invalid input' without explaining how to fix it." }
+      ]
+    },
+    "section-comp-controls": {
+      lead: "Choose the right selection control based on how many options a citizen needs to compare.",
+      items: [
+        { type: "do", title: "Match control type to option count", body: "Use toggles for immediate on/off settings, radios for 2 to 5 mutually exclusive options, and custom dropdowns for longer lists." },
+        { type: "dont", title: "Avoid overlapping dropdown chevrons or cramped pills", body: "Ensure select controls always reserve right padding for the chevron icon and never clip dropdown menus inside short containers." }
+      ]
+    },
+    "section-comp-catalog": {
+      lead: "Present metrics, ratings, and workspace callouts cleanly so citizens can track progress at a glance.",
+      items: [
+        { type: "do", title: "Keep workspace badges and ratings lightweight", body: "Use modern rounded SVG star ratings, concise KPI cards, and clear RA 10173 privacy notices where personal data is collected." },
+        { type: "dont", title: "Avoid turning service pages into noisy dashboards", body: "Do not overload a single screen with competing counters, coachmarks, and alert banners at the same time." }
+      ]
+    },
+    "section-comp-overlays": {
+      lead: "Use dialogs, sheets, and drawers sparingly for focused confirmations and secondary context.",
+      items: [
+        { type: "do", title: "Trap focus and provide an obvious dismiss path", body: "Use bottom sheets on mobile, side drawers for multi-field inspectors, and support Escape plus backdrop dismissal for non-blocking overlays." },
+        { type: "dont", title: "Avoid stacking modals or hiding critical forms in popovers", body: "Never open a modal on top of another modal, and keep destructive alert dialogs strictly for irreversible actions." }
+      ]
+    },
+    "section-comp-primitives": {
+      lead: "Build custom interactive widgets on accessible ARIA primitives with full keyboard support.",
+      items: [
+        { type: "do", title: "Support Arrow keys, Escape, Home, and End", body: "Sync aria-expanded, aria-selected, and aria-controls states dynamically and ensure menus stay fully visible inside their viewport." },
+        { type: "dont", title: "Avoid clickable divs without keyboard semantics", body: "Never ship accordions, tabs, or dropdowns that only respond to mouse clicks or lose focus when closed." }
+      ]
+    },
+    "section-comp-civic": {
+      lead: "Display live Philippine civic utilities with reliable fallbacks and clear timestamps.",
+      items: [
+        { type: "do", title: "Show timezone, source, and live refresh context", body: "Keep Philippine Standard Time (PST), 4-city PAGASA/Open-Meteo weather, and PHP exchange rates concise and readable in both themes." },
+        { type: "dont", title: "Avoid blocking page load on third-party feeds", body: "Never leave empty blank boxes if a live weather or FX endpoint is slow; always render graceful fallback values." }
+      ]
+    },
+    "section-comp-ai": {
+      lead: "Make conversational assistants transparent, calm, and clearly distinguishable from official legal rulings.",
+      items: [
+        { type: "do", title: "Differentiate idle, listening, and thinking states", body: "Keep orb motion smooth and unhurried, show streaming progress clearly, and cite official agency sources for every answer." },
+        { type: "dont", title: "Avoid distracting or overly rapid AI animations", body: "Do not animate chat backgrounds aggressively or hide the user's input bar behind floating overlays on mobile." }
+      ]
+    },
+    "section-comp-effects": {
+      lead: "Use subtle adaptive effects to reinforce state changes without sacrificing legibility or battery life.",
+      items: [
+        { type: "do", title: "Tie visual accents to active interaction states", body: "Use subtle border beams or voice glow only when a surface is actively focused, listening, or processing." },
+        { type: "dont", title: "Avoid continuous decorative effects on reading pages", body: "Never run high-motion visual shaders behind long-form citizen forms or ignore prefers-reduced-motion." }
+      ]
+    },
+    "section-comp-motion-vault": {
+      lead: "Keep motion purposeful, snappy, and consistent across desktop and mobile devices.",
+      items: [
+        { type: "do", title: "Use short, eased durations (180ms to 420ms)", body: "Favor smooth cubic-bezier easing for route transitions and reveals, and let teams preview timing parameters before shipping." },
+        { type: "dont", title: "Avoid bouncy delays that block user input", body: "Never force citizens to wait for decorative text animations before they can click a button or fill a form." }
+      ]
+    },
+    "section-pat-nav": {
+      lead: "Help citizens locate any agency service within two clicks using predictable navigation and scoped search.",
+      items: [
+        { type: "do", title: "Adapt navigation cleanly by breakpoint", body: "Use persistent sidebar + topbar on desktop, slide-over drawer on tablet, and a 5-tab bottom bar with icon-only search/theme triggers on mobile." },
+        { type: "dont", title: "Avoid deep nested menus or unlabelled search bars", body: "Do not bury top citizen services three levels deep or hide search scopes when filtering across agencies." }
+      ]
+    },
+    "section-pat-flows": {
+      lead: "Break complex government applications into calm, resumable steps with clear progress feedback.",
+      items: [
+        { type: "do", title: "Validate each step and show upload requirements early", body: "List accepted file formats and size limits before citizens upload IDs, and display clear OTP resend timers and review summaries." },
+        { type: "dont", title: "Avoid losing form progress on validation errors", body: "Never clear entered fields when one input fails validation or force citizens through a 30-field single-page form." }
+      ]
+    },
+    "section-pat-enterprise": {
+      lead: "Keep high-volume agency dashboards and approval queues fast, filterable, and auditable.",
+      items: [
+        { type: "do", title: "Provide bulk filters, clear statuses, and audit trails", body: "Pair compact filter pills with explicit status badges and confirmation steps before approving or rejecting citizen records." },
+        { type: "dont", title: "Avoid dense ungrouped action columns", body: "Do not cram five icon buttons into every table row without tooltips or overflow menus." }
+      ]
+    },
+    "section-pat-feedback": {
+      lead: "Communicate system status immediately so citizens never wonder if a submission went through.",
+      items: [
+        { type: "do", title: "Use skeletons for layout stability and toasts for confirmations", body: "Match skeleton shapes to the incoming content and show clear reference numbers on successful civic submissions." },
+        { type: "dont", title: "Avoid auto-dismissing critical error messages", body: "Never put legal warnings or failed payment instructions inside a 2-second toast that disappears before the user can read it." }
+      ]
+    },
+    "section-patterns": {
+      lead: "Assemble full agency pages with clear visual rhythm and a single focal point per viewport.",
+      items: [
+        { type: "do", title: "Start with the official RP banner and clear hero hierarchy", body: "Keep one primary focal callout per page, pair Gallery White and Studio Mist bands, and end with the unified terminal footer." },
+        { type: "dont", title: "Avoid duplicating global banners or cluttering templates", body: "Never stack multiple competing announcements above the fold or break the shared 1200px page gutter alignment." }
+      ]
+    },
+    "section-inputs": {
+      lead: "Support touch, keyboard shortcuts, and voice input equally across all interactive surfaces.",
+      items: [
+        { type: "do", title: "Honor platform input conventions and shortcuts", body: "Provide Command/Ctrl+K for global search, spacious 44px touch targets on mobile, and clear visual feedback during voice capture." },
+        { type: "dont", title: "Avoid hover-only interactions", body: "Never hide essential actions or explanations inside hover tooltips that touch and keyboard users cannot reach." }
+      ]
+    }
+  };
+
+  Object.entries(PAGE_DODONTS).forEach(([sectionId, cfg]) => {
+    const sec = document.getElementById(sectionId);
+    if (!sec) return;
+    const container = sec.querySelector(":scope > .content-container");
+    if (!container) return;
+    const block = document.createElement("div");
+    block.className = "section-block";
+    block.innerHTML = `
+      <h2 class="section-heading">Do's &amp; Don'ts.</h2>
+      <p style="font-size:15px;color:var(--portal-muted);margin:-10px 0 22px 0;max-width:720px;line-height:1.6;">${cfg.lead}</p>
+      <div class="dodont-grid">
+        ${cfg.items.map((item) => `
+          <div class="dodont-card dodont-card--${item.type}">
+            <div class="dodont-card__label">${item.type === "do" ? "Do" : "Don't"}</div>
+            <h3 class="dodont-card__title">${item.title}</h3>
+            <p class="dodont-card__body">${item.body}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    container.appendChild(block);
+  });
 
   // --------------------------------------------------------------------------
   // Get Started Hero Scroll Cue & Global Page Scroll-Reveal Animations
