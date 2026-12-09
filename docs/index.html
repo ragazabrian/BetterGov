@@ -2100,11 +2100,11 @@
                 </div>
 
                 <!-- 6. Toast Notifications & Context Menu -->
-                <div class="bg-link-tile" style="cursor:default;min-height:220px;">
+                <div class="bg-link-tile" style="cursor:default;min-height:220px;overflow:visible;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Toasts &amp; Context
                       Actions</span></div>
-                  <div style="display:flex;flex-direction:column;gap:10px;">
-                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
                       <button class="bg-btn bg-btn--ink bg-btn--sm" id="triggerToastBtn" type="button">Default
                         Toast</button>
                       <button class="bg-btn bg-btn--blue bg-btn--sm" id="triggerSuccessToastBtn" type="button">Verified
@@ -2112,8 +2112,31 @@
                       <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="triggerUndoToastBtn" type="button">Undo
                         Toast</button>
                     </div>
-                    <div class="bg-context-zone" id="demoContextZone" tabindex="0">Right-click or click here to inspect
-                      quick citizen record actions</div>
+                    <div class="bg-context-wrap">
+                      <button class="bg-context-zone" id="demoContextZone" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="demoContextMenu">
+                        <i data-lucide="mouse-pointer-click" width="16" height="16"></i>
+                        <span>Click or right-click for citizen record actions</span>
+                      </button>
+                      <div class="bg-context-menu" id="demoContextMenu" role="menu" hidden>
+                        <button class="bg-context-menu__item" type="button" role="menuitem" data-ctx-action="Opened Citizen Case #PH-2026-0419">
+                          <i data-lucide="file-text" width="15" height="15"></i>
+                          <span>View Citizen Case</span>
+                        </button>
+                        <button class="bg-context-menu__item" type="button" role="menuitem" data-ctx-action="Downloaded official receipt PDF">
+                          <i data-lucide="download" width="15" height="15"></i>
+                          <span>Download Official PDF</span>
+                        </button>
+                        <button class="bg-context-menu__item" type="button" role="menuitem" data-ctx-action="Copied Ref: PH-2026-0419">
+                          <i data-lucide="copy" width="15" height="15"></i>
+                          <span>Copy Reference ID</span>
+                        </button>
+                        <div class="bg-context-menu__sep" role="separator"></div>
+                        <button class="bg-context-menu__item bg-context-menu__item--danger" type="button" role="menuitem" data-ctx-action="Record archived">
+                          <i data-lucide="archive" width="15" height="15"></i>
+                          <span>Archive Record</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

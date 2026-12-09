@@ -185,11 +185,32 @@
   // --------------------------------------------------------------------------
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
+  function showToast(msg, opts) {
+    const o = opts || {};
+    toastEl.innerHTML = "";
+    if (o.variant === "success") {
+      const dot = document.createElement("span");
+      dot.className = "toast__dot";
+      dot.setAttribute("aria-hidden", "true");
+      toastEl.appendChild(dot);
+    }
+    const textNode = document.createElement("span");
+    textNode.textContent = msg;
+    toastEl.appendChild(textNode);
+    if (o.actionLabel && typeof o.onAction === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast__undo-btn";
+      btn.textContent = o.actionLabel;
+      btn.addEventListener("click", () => {
+        clearTimeout(toastTimer);
+        o.onAction();
+      });
+      toastEl.appendChild(btn);
+    }
     toastEl.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2000);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), o.duration || 2600);
   }
 
   function copyText(text, label) {
@@ -881,11 +902,19 @@
   }
   const triggerSuccessToastBtn = document.getElementById("triggerSuccessToastBtn");
   if (triggerSuccessToastBtn) {
-    triggerSuccessToastBtn.addEventListener("click", () => showToast("PhilSys digital ID verified successfully"));
+    triggerSuccessToastBtn.addEventListener("click", () =>
+      showToast("PhilSys digital ID verified successfully", { variant: "success" })
+    );
   }
   const triggerUndoToastBtn = document.getElementById("triggerUndoToastBtn");
   if (triggerUndoToastBtn) {
-    triggerUndoToastBtn.addEventListener("click", () => showToast("Draft archived · Undo available for 10s"));
+    triggerUndoToastBtn.addEventListener("click", () =>
+      showToast("Draft archived", {
+        actionLabel: "Undo",
+        duration: 5000,
+        onAction: () => showToast("Draft restored", { variant: "success" })
+      })
+    );
   }
 
   // Destructive Alert Dialog
@@ -932,15 +961,44 @@
     });
   }
 
-  // Context Action Zone
+  // Interactive Context Action Menu
   const demoContextZone = document.getElementById("demoContextZone");
-  if (demoContextZone) {
-    const triggerCtx = (e) => {
+  const demoContextMenu = document.getElementById("demoContextMenu");
+  const closeContextMenu = () => {
+    if (!demoContextMenu || !demoContextZone) return;
+    demoContextMenu.hidden = true;
+    demoContextZone.setAttribute("aria-expanded", "false");
+  };
+  if (demoContextZone && demoContextMenu) {
+    const toggleCtx = (e) => {
       e.preventDefault();
-      showToast("Quick actions: View Case · Download PDF · Copy Reference");
+      e.stopPropagation();
+      const willOpen = demoContextMenu.hidden;
+      demoContextMenu.hidden = !willOpen;
+      demoContextZone.setAttribute("aria-expanded", String(willOpen));
     };
-    demoContextZone.addEventListener("contextmenu", triggerCtx);
-    demoContextZone.addEventListener("click", triggerCtx);
+    demoContextZone.addEventListener("contextmenu", toggleCtx);
+    demoContextZone.addEventListener("click", toggleCtx);
+    demoContextMenu.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-ctx-action]");
+      if (!item) return;
+      const actionMsg = item.getAttribute("data-ctx-action");
+      closeContextMenu();
+      if (actionMsg === "Record archived") {
+        showToast("Record archived", {
+          actionLabel: "Undo",
+          duration: 5000,
+          onAction: () => showToast("Record restored", { variant: "success" })
+        });
+      } else {
+        showToast(actionMsg, { variant: "success" });
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!demoContextMenu.hidden && !e.target.closest(".bg-context-wrap")) {
+        closeContextMenu();
+      }
+    });
   }
 
   document.addEventListener("keydown", (e) => {
@@ -948,6 +1006,7 @@
       closeSheet();
       closeDestructive();
       closeDrawer();
+      closeContextMenu();
     }
   });
 

@@ -1047,6 +1047,9 @@ body.sidebar-collapsed .portal-main {
 .portal-toast.is-visible {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
 }
 
 @media (max-width: 1024px) {
