@@ -41,6 +41,16 @@
   font-weight: 400;
 }
 
+.bg-ph-flag {
+  display: inline-block;
+  width: 24px;
+  height: 15px;
+  border-radius: 2px;
+  border: 1px solid rgba(128, 128, 134, 0.25);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
 .bg-flag-bar {
   display: inline-flex;
   width: 22px;

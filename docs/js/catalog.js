@@ -364,7 +364,7 @@
       case "empty":
         return `<div style="${cardWrap}text-align:center;"><div style="font-size:14px;font-weight:600;margin-bottom:4px;">No Records Yet</div><div style="font-size:12px;color:var(--portal-muted);">Start a new request to track it here.</div></div>`;
       case "gov-banner":
-        return `<div style="${cardWrap}display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;"><span class="bg-flag-bar"><span></span><span></span><span></span></span><span>Republic of the Philippines · BetterGov.PH</span></div>`;
+        return `<div style="${cardWrap}display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;"><svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg><span>Republic of the Philippines · BetterGov.PH</span></div>`;
       case "privacy":
         return `<div style="${cardWrap}display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13px;"><span>RA 10173 Privacy Consent</span><button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-prev-copy>Accept</button></div>`;
       case "fees":
