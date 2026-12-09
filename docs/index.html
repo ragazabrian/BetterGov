@@ -145,6 +145,7 @@
           <button class="nav-item" data-route="accessibility" data-i18n="nav_a11y">Accessibility</button>
           <button class="nav-item" data-route="icons" data-i18n="nav_icons">Icons</button>
           <button class="nav-item" data-route="found-writing">UX Writing &amp; Content</button>
+          <button class="nav-item" data-route="found-token-arch">Token Architecture</button>
         </div>
       </div>
 
@@ -204,6 +205,8 @@
           <button class="nav-item" data-route="dev-guide">Developer Guide</button>
           <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
           <button class="nav-item" data-route="dev-layout-text">Layout, Text &amp; A11y</button>
+          <button class="nav-item" data-route="dev-anatomy">Component Anatomy</button>
+          <button class="nav-item" data-route="dev-governance">Governance &amp; Metrics</button>
           <button class="nav-item" data-route="dev-hooks" hidden>Hooks</button>
           <button class="nav-item" data-route="dev-skill" hidden>Agent Skill <span
               class="nav-item__tag">AI</span></button>
@@ -4607,6 +4610,186 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                 <div class="bg-hook-card"><code>useIsOverflowing</code><span style="font-size:13px;color:var(--portal-muted);">Detects truncated text to show tooltips only when needed.</span></div>
                 <div class="bg-hook-card"><code>useHover</code><span style="font-size:13px;color:var(--portal-muted);">Tracks pointer hover state with touch-device safety.</span></div>
                 <div class="bg-hook-card"><code>usePrevious</code><span style="font-size:13px;color:var(--portal-muted);">Retains prior prop or theme value for transition comparisons.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           34. FOUNDATIONS: TOKEN ARCHITECTURE (3-Layer Token Pipeline)
+           ================================================================ -->
+      <section class="page-section" id="section-found-token-arch">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Token Architecture.</h1>
+            <p class="doc-header__lead">
+              BetterGov.PH organizes every visual value into three decoupled token layers so Light and Dark modes,
+              multi-framework builds, and agency themes stay synchronized from one source of truth.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">3-Layer Token Hierarchy</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 1 · Primitives</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Raw Scale Values</h3>
+                    <p class="bg-link-tile__desc">Uncontextualized hex values, 4px spacing increments, and font sizes (`--blue-9`, `--gray-1`, `--spacing-24`). Never applied directly in feature code.</p>
+                  </div>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 2 · Semantic</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Intent &amp; Mode Aliases</h3>
+                    <p class="bg-link-tile__desc">Role-based aliases (`--sem-bg-canvas`, `--sem-action-primary`, `--sem-text-primary`) that automatically remap between Light and Dark modes.</p>
+                  </div>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 3 · Component</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Scoped Component Slots</h3>
+                    <p class="bg-link-tile__desc">Targeted overrides (`--radius-cards`, `--radius-pill`, `--topbar-height`) that keep buttons, cards, and inputs predictable across teams.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Live Token Trace Inspector</h2>
+            <div class="bg-studio-band">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="tokenTraceTabs">
+                <button class="bg-chip is-selected" type="button" data-trace="action">Primary Action</button>
+                <button class="bg-chip" type="button" data-trace="surface">Elevated Card</button>
+                <button class="bg-chip" type="button" data-trace="danger">Urgent Alert</button>
+                <button class="bg-chip" type="button" data-trace="border">Hairline Divider</button>
+              </div>
+              <div class="ds-trace-grid" id="tokenTracePanel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           35. DEVELOPING: COMPONENT ANATOMY & SPECS
+           ================================================================ -->
+      <section class="page-section" id="section-dev-anatomy">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Component Anatomy.</h1>
+            <p class="doc-header__lead">
+              Inspect the exact structural slots, 4px padding geometry, and property API contract for core BetterGov.PH
+              components before implementing them in design files or code.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive Redline Inspector</h2>
+            <div class="bg-studio-band">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="anatomySwitch">
+                <button class="bg-chip is-selected" type="button" data-anatomy="button">Pill Button</button>
+                <button class="bg-chip" type="button" data-anatomy="card">Civic Service Card</button>
+                <button class="bg-chip" type="button" data-anatomy="input">Form Field</button>
+              </div>
+              <div class="ds-anatomy-stage" id="anatomyStage"></div>
+              <div style="margin-top:20px;overflow-x:auto;">
+                <table class="bg-table" id="anatomySpecTable">
+                  <thead>
+                    <tr>
+                      <th>Slot</th>
+                      <th>Token / Rule</th>
+                      <th>Property API</th>
+                      <th>Accessibility Requirement</th>
+                    </tr>
+                  </thead>
+                  <tbody id="anatomySpecBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           36. DEVELOPING: GOVERNANCE & SYSTEM HEALTH METRICS
+           ================================================================ -->
+      <section class="page-section" id="section-dev-governance">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Governance &amp; Metrics.</h1>
+            <p class="doc-header__lead">
+              Operational standards, contribution workflow, and measurable health gates for product managers,
+              designers, and engineers maintaining national and LGU portals.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">System Health Benchmarks</h2>
+            <div class="bg-studio-band">
+              <div class="bg-feature-grid">
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <div style="font-size:32px;font-weight:600;color:var(--bg-blue);font-variant-numeric:tabular-nums;">100%</div>
+                  <h3 class="bg-feature-block__title">Token Parity</h3>
+                  <p class="bg-feature-block__body">Zero hardcoded colors or arbitrary radii across CSS, Tailwind v4, and W3C JSON.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <div style="font-size:32px;font-weight:600;color:var(--bg-blue);font-variant-numeric:tabular-nums;">AA</div>
+                  <h3 class="bg-feature-block__title">WCAG 2.1 Coverage</h3>
+                  <p class="bg-feature-block__body">Verified 4.5:1 text contrast, 44px touch targets, and full keyboard focus rings.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <div style="font-size:32px;font-weight:600;color:var(--bg-blue);font-variant-numeric:tabular-nums;">8</div>
+                  <h3 class="bg-feature-block__title">Philippine Languages</h3>
+                  <p class="bg-feature-block__body">Live translation parity across English, Filipino, Cebuano, Ilocano, Hiligaynon, Bikol, Waray, and Kapampangan.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <div style="font-size:32px;font-weight:600;color:var(--bg-blue);font-variant-numeric:tabular-nums;">5</div>
+                  <h3 class="bg-feature-block__title">Framework Targets</h3>
+                  <p class="bg-feature-block__body">Production copy-paste patterns for HTML, React, Vue, Angular, and Tailwind v4.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Contribution Lifecycle</h2>
+            <div class="bg-studio-band">
+              <div class="bg-feature-grid">
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <h3 class="bg-feature-block__title">1. Proposal &amp; Audit</h3>
+                  <p class="bg-feature-block__body">Verify that no existing component or pattern solves the citizen need before proposing a new primitive.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <h3 class="bg-feature-block__title">2. Token &amp; A11y Gate</h3>
+                  <p class="bg-feature-block__body">Validate semantic Light/Dark tokens, WCAG contrast ratios, and reduced-motion behavior.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <h3 class="bg-feature-block__title">3. Multi-Device QA</h3>
+                  <p class="bg-feature-block__body">Test across Desktop (&gt;1024px), Tablet, and Mobile (&lt;=640px) with localized copy expansion.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:24px;">
+                  <h3 class="bg-feature-block__title">4. Release &amp; Documentation</h3>
+                  <p class="bg-feature-block__body">Publish with interactive preview, contextual Do's &amp; Don'ts, and zero breaking token removals.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+              <h2 class="section-heading" style="margin:0;">Interactive PR &amp; Design Readiness Gate</h2>
+              <span class="bg-badge bg-badge--blue" id="govReadinessBadge">0 of 5 Verified</span>
+            </div>
+            <div class="bg-studio-band">
+              <div class="bg-checklist" id="govReadinessList">
+                <label class="bg-checklist__row"><input type="checkbox" class="gov-gate-check" /><span>All colors reference semantic CSS variables (`--portal-*` or `--sem-*`) with Dark Mode verified</span></label>
+                <label class="bg-checklist__row"><input type="checkbox" class="gov-gate-check" /><span>Typography uses H1-H6 (500/600) and P1-P6 (400) with zero weight 700 bold headings</span></label>
+                <label class="bg-checklist__row"><input type="checkbox" class="gov-gate-check" /><span>Zero drop shadows; elevation relies strictly on surface shifts and 1px hairline dividers</span></label>
+                <label class="bg-checklist__row"><input type="checkbox" class="gov-gate-check" /><span>All interactive controls pass keyboard Tab, Enter/Space, and Escape navigation</span></label>
+                <label class="bg-checklist__row"><input type="checkbox" class="gov-gate-check" /><span>Tested across Desktop, Tablet, and Mobile viewports with zero horizontal overflow</span></label>
               </div>
             </div>
           </div>

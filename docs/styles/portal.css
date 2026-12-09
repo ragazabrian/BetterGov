@@ -3914,73 +3914,150 @@ body.is-welcome-page .vibe-welcome-canvas {
   }
 }
 
-/* ==========================================================================
+    /* ==========================================================================
    Impeccable Craft Floor: Browser Surfaces, Typographic Balance & Tabular Data
    ========================================================================== */
-html {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    html {
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(41, 110, 241, 0.2);
+      color: inherit;
+    }
+
+    [data-theme="dark"] ::selection {
+      background: rgba(41, 110, 241, 0.42);
+      color: #ffffff;
+    }
+
+    input,
+    textarea {
+      caret-color: var(--bg-blue);
+    }
+
+    [data-theme="dark"] input::placeholder,
+    [data-theme="dark"] textarea::placeholder {
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    a {
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bg-blue);
+      outline-offset: 2px;
+    }
+
+    h1,
+    h2,
+    h3,
+    .doc-header__title,
+    .section-heading,
+    .axa-section-title {
+      text-wrap: balance;
+    }
+
+    p,
+    .doc-header__lead,
+    .pds-hero__desc,
+    .dodont-lead {
+      text-wrap: pretty;
+    }
+
+    .doc-header__lead,
+    .dodont-lead {
+      max-width: 64ch;
+    }
+
+    table,
+    .bg-pst-clock,
+    .bg-live-fx__rate,
+    .bg-fx-result-pill,
+    .bg-hotline-card__num,
+    .bg-kpi-val,
+    .bg-counter-val,
+    .bg-tunnel-pct {
+      font-variant-numeric: tabular-nums;
+    }
+
+
+/* ==========================================================================
+   Token Architecture Trace & Component Anatomy Redline Inspector
+   ========================================================================== */
+.ds-trace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-::selection {
-  background: rgba(41, 110, 241, 0.2);
-  color: inherit;
+.ds-trace-card {
+  background: var(--portal-bg);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-[data-theme="dark"] ::selection {
-  background: rgba(41, 110, 241, 0.42);
+[data-theme="dark"] .ds-trace-card {
+  background: #1c1c1e;
+}
+
+.ds-anatomy-stage {
+  background: var(--portal-bg);
+  border-radius: 22px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border: 1px solid var(--portal-border);
+}
+
+[data-theme="dark"] .ds-anatomy-stage {
+  background: #141416;
+}
+
+.ds-callout-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ds-callout-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--portal-surface);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--portal-text);
+}
+
+.ds-callout-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-blue);
   color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-input,
-textarea {
-  caret-color: var(--bg-blue);
-}
-
-[data-theme="dark"] input::placeholder,
-[data-theme="dark"] textarea::placeholder {
-  color: rgba(255, 255, 255, 0.54);
-}
-
-a {
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--bg-blue);
-  outline-offset: 2px;
-}
-
-h1,
-h2,
-h3,
-.doc-header__title,
-.section-heading,
-.axa-section-title {
-  text-wrap: balance;
-}
-
-p,
-.doc-header__lead,
-.pds-hero__desc,
-.dodont-lead {
-  text-wrap: pretty;
-}
-
-.doc-header__lead,
-.dodont-lead {
-  max-width: 64ch;
-}
-
-table,
-.bg-pst-clock,
-.bg-live-fx__rate,
-.bg-fx-result-pill,
-.bg-hotline-card__num,
-.bg-kpi-val,
-.bg-counter-val,
-.bg-tunnel-pct {
-  font-variant-numeric: tabular-nums;
+@media (max-width: 768px) {
+  .ds-trace-grid {
+    grid-template-columns: 1fr;
+  }
 }

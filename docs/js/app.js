@@ -15,6 +15,9 @@
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
     { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "UX Writing & Content", category: "Foundations", route: "found-writing", keywords: "ux writing handbook content voice tone plain language microcopy" },
+    { title: "Token Architecture", category: "Foundations", route: "found-token-arch", keywords: "token architecture primitives semantic component layers modes dark light" },
+    { title: "Component Anatomy", category: "Developing", route: "dev-anatomy", keywords: "component anatomy specs redline slots properties api accessibility" },
+    { title: "Governance & Metrics", category: "Developing", route: "dev-governance", keywords: "governance metrics adoption health contribution lifecycle pr readiness" },
     { title: "Buttons & Actions", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile featured panel hero highlight" },
     { title: "Accessible Primitives", category: "Components", route: "comp-primitives", keywords: "radix primitives headless aria dropdown menu tooltip radio avatar" },
@@ -4164,6 +4167,27 @@
         { type: "do", title: "Honor platform input conventions and shortcuts", body: "Provide Command/Ctrl+K for global search, spacious 44px touch targets on mobile, and clear visual feedback during voice capture." },
         { type: "dont", title: "Avoid hover-only interactions", body: "Never hide essential actions or explanations inside hover tooltips that touch and keyboard users cannot reach." }
       ]
+    },
+    "section-found-token-arch": {
+      lead: "Keep primitive values decoupled from semantic roles so theme modes and agency brands scale without rewrites.",
+      items: [
+        { type: "do", title: "Reference semantic tokens in product code", body: "Use --sem-bg-canvas, --sem-action-primary, and --portal-text so Light and Dark themes switch automatically with zero overrides." },
+        { type: "dont", title: "Avoid hardcoding raw hex values or primitives in components", body: "Never write raw #ffffff or --gray-1 directly in feature components where semantic aliases exist." }
+      ]
+    },
+    "section-dev-anatomy": {
+      lead: "Align design slots with engineering props so components stay composable and avoid variant explosion.",
+      items: [
+        { type: "do", title: "Compose components with predictable slots and booleans", body: "Expose clean leading-icon, label, and state props instead of duplicating separate components for every minor visual tweak." },
+        { type: "dont", title: "Avoid absolute positioning inside flexible UI containers", body: "Always rely on flex/grid flow and 4px padding tokens so translated Philippine copy expands without overlapping." }
+      ]
+    },
+    "section-dev-governance": {
+      lead: "Protect system consistency through lightweight PR gates, accessibility verification, and clear ownership.",
+      items: [
+        { type: "do", title: "Audit existing patterns before creating new components", body: "Check Foundations, Components, and Patterns first, and validate every addition against WCAG 2.1 AA and mobile breakpoints." },
+        { type: "dont", title: "Avoid shipping undocumented one-off components", body: "Never merge undocumented custom styles or silently break existing semantic token names without a migration path." }
+      ]
     }
   };
 
@@ -4296,6 +4320,129 @@
     icon.classList.add("is-tapped");
     setTimeout(() => icon.classList.remove("is-tapped"), 460);
   });
+
+  // --------------------------------------------------------------------------
+  // Token Architecture Trace, Component Anatomy Inspector & Governance Gate
+  // --------------------------------------------------------------------------
+  const TOKEN_TRACES = {
+    action: [
+      { layer: "1. Primitive", token: "--blue-9", light: "#296ef1", dark: "#296ef1", note: "Core Philippine Sovereign Blue scale step." },
+      { layer: "2. Semantic", token: "--sem-action-primary", light: "var(--blue-9)", dark: "var(--blue-9)", note: "Primary CTA fill and active navigation state." },
+      { layer: "3. Component", token: ".bg-btn--blue", light: "#296ef1 / #ffffff", dark: "#296ef1 / #ffffff", note: "Applied to 1000px pill primary actions." }
+    ],
+    surface: [
+      { layer: "1. Primitive", token: "--gray-1 / --gray-12", light: "#ffffff", dark: "#1d1d1f", note: "Neutral monochrome base steps." },
+      { layer: "2. Semantic", token: "--sem-bg-elevated", light: "#ffffff", dark: "#1d1d1f", note: "Elevated card surface with zero drop shadow." },
+      { layer: "3. Component", token: ".bg-link-tile", light: "#ffffff on #f5f5f7", dark: "#1d1d1f on #141416", note: "28px radius card container with 26px padding." }
+    ],
+    danger: [
+      { layer: "1. Primitive", token: "--red-9", light: "#f93b3e", dark: "#f93b3e", note: "Philippine Valor Red alert step." },
+      { layer: "2. Semantic", token: "--sem-status-danger-fg", light: "#b81d20", dark: "#ff6b6d", note: "WCAG AA high-contrast alert foreground." },
+      { layer: "3. Component", token: ".dodont-card--dont", light: "rgba(249,59,62,0.1)", dark: "rgba(249,59,62,0.22)", note: "Tinted pill badge and destructive confirmation CTA." }
+    ],
+    border: [
+      { layer: "1. Primitive", token: "--gray-6", light: "#d6d6d6", dark: "rgba(255,255,255,0.14)", note: "1px hairline neutral step." },
+      { layer: "2. Semantic", token: "--portal-border", light: "#d6d6d6", dark: "rgba(255,255,255,0.14)", note: "Dividers, input outlines, and modal boundaries." },
+      { layer: "3. Component", token: ".cmd-modal", light: "1px solid #d6d6d6", dark: "1px solid rgba(255,255,255,0.14)", note: "Replaces cast drop shadows on overlays." }
+    ]
+  };
+
+  const tracePanel = document.getElementById("tokenTracePanel");
+  const traceTabs = document.getElementById("tokenTraceTabs");
+  function renderTokenTrace(key) {
+    if (!tracePanel) return;
+    const rows = TOKEN_TRACES[key] || TOKEN_TRACES.action;
+    tracePanel.innerHTML = rows
+      .map(
+        (r) => `<div class="ds-trace-card">
+          <span class="bg-badge bg-badge--blue" style="width:fit-content;">${r.layer}</span>
+          <code style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--portal-text);">${r.token}</code>
+          <div style="font-size:12px;color:var(--portal-muted);">Light: <strong>${r.light}</strong> · Dark: <strong>${r.dark}</strong></div>
+          <p style="margin:0;font-size:13px;color:var(--portal-muted);line-height:1.5;">${r.note}</p>
+        </div>`
+      )
+      .join("");
+  }
+  renderTokenTrace("action");
+  if (traceTabs) {
+    traceTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-trace]");
+      if (!btn) return;
+      traceTabs.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      renderTokenTrace(btn.dataset.trace);
+    });
+  }
+
+  const ANATOMY_SPECS = {
+    button: {
+      preview: `<button class="bg-btn bg-btn--blue" type="button" style="pointer-events:none;"><span>Submit Application</span><span aria-hidden="true">&rarr;</span></button>`,
+      callouts: ["1. 1000px Pill Container", "2. 14px/500 Label", "3. 8px Icon Gap", "4. 44px Touch Height"],
+      rows: [
+        ["1. Container", "--radius-pill (1000px) · min-height: 44px", "variant: filled | outline | ghost", "44px minimum touch target"],
+        ["2. Label", "14px / 500 · --font-body", "label: string", "Verb-object clarity; no generic 'Click here'"],
+        ["3. Icon Slot", "16px stroke 1.75px · gap: 8px", "leadingIcon / trailingIcon", "aria-hidden='true' when paired with text"],
+        ["4. Focus Ring", "2px solid --bg-blue · offset 2px", ":focus-visible", "Always visible for keyboard Tab navigation"]
+      ]
+    },
+    card: {
+      preview: `<div class="bg-link-tile" style="max-width:320px;width:100%;cursor:default;min-height:auto;"><div class="bg-link-tile__header"><span class="bg-link-tile__kicker">PSA · Civil Registry</span></div><div class="bg-link-tile__content"><h3 class="bg-link-tile__title" style="font-size:18px;">PhilSys National ID</h3><p class="bg-link-tile__desc">Official digital identity accepted across all agencies.</p></div></div>`,
+      callouts: ["1. 28px Surface Radius", "2. 26px Inner Padding", "3. Kicker & Title Stack", "4. Zero Drop Shadow"],
+      rows: [
+        ["1. Surface", "--sem-bg-elevated · border-radius: 28px", "surface: gallery | mist | dark", "4.5:1 text contrast in both Light and Dark"],
+        ["2. Padding", "26px desktop · 20px mobile", "density: default | compact", "Consistent 4px grid rhythm"],
+        ["3. Header Slot", "Kicker 12px/600 uppercase · 14px gap", "kicker, badge, icon", "No decorative leading dots"],
+        ["4. Interaction", "Subtle surface shift · zero hover border", "href / onClick", "Full-card link or single primary CTA"]
+      ]
+    },
+    input: {
+      preview: `<div style="width:100%;max-width:320px;text-align:left;"><label style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">PhilSys Common Reference Number</label><input class="bg-input" type="text" value="4812-9045-3118-0294" readonly /></div>`,
+      callouts: ["1. Persistent Label", "2. 1px Hairline Border", "3. 44px Field Height", "4. Tabular Numerals"],
+      rows: [
+        ["1. Label", "13px/500 above field · 6px gap", "label: string (required)", "Explicit for/id association; never placeholder-only"],
+        ["2. Control", "height: 44px · border: 1px --portal-border", "type, value, disabled, error", "caret-color: --bg-blue; visible focus ring"],
+        ["3. Helper / Error", "12px · --portal-muted or --bg-red", "helperText, errorMessage", "Linked via aria-describedby and aria-invalid"]
+      ]
+    }
+  };
+
+  const anatomyStage = document.getElementById("anatomyStage");
+  const anatomySpecBody = document.getElementById("anatomySpecBody");
+  const anatomySwitch = document.getElementById("anatomySwitch");
+  function renderAnatomy(key) {
+    const spec = ANATOMY_SPECS[key] || ANATOMY_SPECS.button;
+    if (anatomyStage) {
+      anatomyStage.innerHTML = `${spec.preview}<div class="ds-callout-row">${spec.callouts
+        .map((c, i) => `<span class="ds-callout-pill"><span class="ds-callout-num">${i + 1}</span><span>${c.replace(/^\d+\.\s*/, "")}</span></span>`)
+        .join("")}</div>`;
+    }
+    if (anatomySpecBody) {
+      anatomySpecBody.innerHTML = spec.rows
+        .map((r) => `<tr><td><strong>${r[0]}</strong></td><td><code>${r[1]}</code></td><td>${r[2]}</td><td>${r[3]}</td></tr>`)
+        .join("");
+    }
+  }
+  renderAnatomy("button");
+  if (anatomySwitch) {
+    anatomySwitch.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-anatomy]");
+      if (!btn) return;
+      anatomySwitch.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      renderAnatomy(btn.dataset.anatomy);
+    });
+  }
+
+  const govList = document.getElementById("govReadinessList");
+  const govBadge = document.getElementById("govReadinessBadge");
+  if (govList && govBadge) {
+    const syncGov = () => {
+      const checks = govList.querySelectorAll(".gov-gate-check");
+      const done = Array.from(checks).filter((c) => c.checked).length;
+      govBadge.textContent = `${done} of ${checks.length} Verified`;
+    };
+    govList.addEventListener("change", syncGov);
+  }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
