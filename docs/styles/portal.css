@@ -2490,10 +2490,10 @@ body.is-welcome-page .vibe-welcome-canvas {
   min-height: calc(100dvh - var(--topbar-height) - 42px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   position: relative;
-  padding-top: 56px;
-  padding-bottom: 84px;
+  padding-top: 48px;
+  padding-bottom: 88px;
 }
 
 #section-overview .pds-hero__inner {
@@ -2518,7 +2518,19 @@ body.is-welcome-page .vibe-welcome-canvas {
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  opacity: 1;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.pds-hero__scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
 }
 
 .pds-hero__scroll-cue:hover {
@@ -2578,7 +2590,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 @media (max-width: 640px) {
   #section-overview .pds-hero {
     min-height: calc(100dvh - 56px - 36px - 68px);
-    justify-content: flex-start;
+    justify-content: flex-end;
     padding-top: 28px;
     padding-bottom: 72px;
   }

@@ -295,6 +295,9 @@
     });
     setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (typeof syncOverviewScrollCue === "function") {
+      syncOverviewScrollCue();
+    }
     if (typeof triggerSectionReveals === "function") {
       triggerSectionReveals(target);
     }
@@ -3547,10 +3550,16 @@
   // --------------------------------------------------------------------------
   const overviewScrollCue = document.getElementById("overviewScrollCue");
   const overviewExploreAnchor = document.getElementById("overviewExploreAnchor");
+  function syncOverviewScrollCue() {
+    if (!overviewScrollCue) return;
+    overviewScrollCue.classList.toggle("is-hidden", window.scrollY > 24);
+  }
   if (overviewScrollCue && overviewExploreAnchor) {
     overviewScrollCue.addEventListener("click", () => {
       overviewExploreAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    window.addEventListener("scroll", syncOverviewScrollCue, { passive: true });
+    syncOverviewScrollCue();
   }
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
