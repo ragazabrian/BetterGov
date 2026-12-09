@@ -851,7 +851,7 @@
       const h = orbCanvas.height;
       ctx.clearRect(0, 0, w, h);
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const speed = orbMode === "idle" ? 0.008 : orbMode === "thinking" ? 0.032 : 0.02;
+      const speed = orbMode === "idle" ? 0.006 : orbMode === "thinking" ? 0.012 : 0.015;
       t += speed;
 
       const cosY = Math.cos(t);
@@ -869,9 +869,9 @@
 
         let radial = 1;
         if (orbMode === "listening") {
-          radial = 1 + 0.14 * Math.sin(t * 4.5 + p.y * 5);
+          radial = 1 + 0.14 * Math.sin(t * 3.2 + p.y * 5);
         } else if (orbMode === "thinking") {
-          radial = 1 + 0.06 * Math.sin(t * 3 + p.idx * 0.25);
+          radial = 1 + 0.05 * Math.sin(t * 1.6 + p.idx * 0.25);
         }
         return { sx: w / 2 + x * baseR * radial, sy: h / 2 + y * baseR * radial, z, y: p.y, idx: p.idx };
       });
@@ -897,7 +897,7 @@
           }
         } else if (orbMode === "thinking") {
           // Kinetic spiral wave sweeping Blue -> Sun Gold -> Valor Red across the 3D sphere
-          const wave = Math.sin(t * 4.2 - p.y * 4.0 + p.idx * 0.12);
+          const wave = Math.sin(t * 2.0 - p.y * 4.0 + p.idx * 0.12);
           if (wave > 0.65) {
             color = `rgba(249,59,62,${alpha})`;
             rad *= 1.32;
@@ -1506,13 +1506,13 @@
       const w = fabOrbCanvas.width;
       const h = fabOrbCanvas.height;
       fCtx.clearRect(0, 0, w, h);
-      ft += 0.024;
+      ft += 0.014;
       const cY = Math.cos(ft);
       const sY = Math.sin(ft);
       const proj = fPts.map((p) => {
         const x = p.x * cY - p.z * sY;
         const z = p.x * sY + p.z * cY;
-        const radial = 1 + 0.12 * Math.sin(ft * 4.2 + p.y * 5);
+        const radial = 1 + 0.1 * Math.sin(ft * 2.4 + p.y * 5);
         return { sx: w / 2 + x * 15 * radial, sy: h / 2 + p.y * 15 * radial, z, y: p.y };
       });
       proj.sort((a, b) => a.z - b.z);
