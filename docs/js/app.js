@@ -31,6 +31,7 @@
     { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
     { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
+    { title: "Developer Guide", category: "Developing", route: "dev-guide", keywords: "developer implementation guide setup install react vue angular tailwind dark mode checklist" },
     { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
   ];
 

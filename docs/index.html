@@ -167,6 +167,7 @@
           <span data-i18n="nav_developing">Developing</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
+          <button class="nav-item" data-route="dev-guide">Developer Guide</button>
           <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
           <button class="nav-item" data-route="dev-skill" hidden>Agent Skill <span
               class="nav-item__tag">AI</span></button>
@@ -3995,6 +3996,110 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
         </div>
       </section>
 
+
+      <!-- ================================================================
+           30. DEVELOPING: DEVELOPER IMPLEMENTATION GUIDE
+           ================================================================ -->
+      <section class="page-section" id="section-dev-guide">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · Implementation Guide</div>
+            <h1 class="doc-header__title">Developer Guide.</h1>
+            <p class="doc-header__lead">
+              Step-by-step instructions for integrating BetterGov.PH tokens, Light and Dark theming,
+              responsive layouts, and accessible components in HTML, React, Vue, Angular, or Tailwind v4.
+            </p>
+          </div>
+
+          <!-- Step 1: Load Tokens & Styles -->
+          <div class="section-block">
+            <h2 class="section-heading">1. Load Tokens &amp; Component Styles</h2>
+            <div class="bg-studio-band">
+              <div class="workbench__code" style="margin:0;">
+                <div class="workbench__code-bar">
+                  <span>HTML / CSS Entry Point (with Zero-Flash Theme Script)</span>
+                  <button class="copy-btn" data-copy-target="devGuideHtmlCode">Copy Snippet</button>
+                </div>
+                <pre><code id="devGuideHtmlCode">&lt;script&gt;
+  (function () {
+    var t = localStorage.getItem("bettergov_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  })();
+&lt;/script&gt;
+&lt;link rel="stylesheet" href="tokens/tokens.css" /&gt;
+&lt;link rel="stylesheet" href="styles/components.css" /&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Framework Integration -->
+          <div class="section-block">
+            <h2 class="section-heading">2. Framework &amp; Tailwind v4 Integration</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">React / Next.js</span></div>
+                  <div class="workbench__code" style="margin:10px 0 0;">
+                    <div class="workbench__code-bar">
+                      <span>app/layout.tsx</span>
+                      <button class="copy-btn" data-copy-target="devGuideReactCode">Copy</button>
+                    </div>
+                    <pre><code id="devGuideReactCode">import "./tokens/tokens.css";
+import "./styles/components.css";
+
+export function SubmitButton() {
+  return (
+    &lt;button className="bg-btn bg-btn--blue" type="button"&gt;
+      Submit Application
+    &lt;/button&gt;
+  );
+}</code></pre>
+                  </div>
+                </div>
+
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Tailwind CSS v4</span></div>
+                  <div class="workbench__code" style="margin:10px 0 0;">
+                    <div class="workbench__code-bar">
+                      <span>src/app.css</span>
+                      <button class="copy-btn" data-copy-target="devGuideTwCode">Copy</button>
+                    </div>
+                    <pre><code id="devGuideTwCode">@import "tailwindcss";
+@import "./tokens/tailwind.css";
+
+/* Toggle dark mode via JS */
+document.documentElement.setAttribute("data-theme", "dark");
+localStorage.setItem("bettergov_theme", "dark");</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Core Semantic Tokens & Layout Rules -->
+          <div class="section-block">
+            <h2 class="section-heading">3. Semantic Tokens &amp; Production Checklist</h2>
+            <div class="bg-feature-grid">
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Always Use Semantic Variables</h3>
+                <p class="bg-feature-block__body">Use var(--portal-bg), var(--portal-surface), var(--sem-bg-elevated), and var(--portal-text) instead of hardcoded hex values so every screen adapts cleanly to Dark Mode.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Shared 1200px + Gutter Grid</h3>
+                <p class="bg-feature-block__body">Wrap page content in .content-container using --page-max-width (1200px) and --page-gutter so headers, cards, and footers align pixel-identically across all viewports.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Zero Shadows, Zero Bold 700</h3>
+                <p class="bg-feature-block__body">Maintain H1-H6 at weight 500 or 600, P1-P6 at weight 400, 1000px pill buttons, 28px cards without hover border strokes, and zero drop shadows.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">WCAG 2.1 AA &amp; RA 10173 Ready</h3>
+                <p class="bg-feature-block__body">Verify 4.5:1 contrast, 44px touch targets, Escape/keyboard support on overlays, reduced-motion media queries, and Philippine Data Privacy consent notices.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Terminal Footer (Global across all pages) -->
       <footer class="bg-footer-terminal">
