@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BetterGov Design System v1.0 | Philippines</title>
-  <meta name="description" content="BetterGov is the shared design system for Philippine digital public services. Built for designers, developers, product managers, and civic teams." />
+  <meta name="description" content="BetterGov is the unified design system for Philippine digital public services, with Figma Auto Layout primitives, Apple UI Kit alignment, Hugeicons-style iconography, and multi-framework code." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/components.css" />
   <link rel="stylesheet" href="styles/portal.css" />
@@ -18,816 +18,702 @@
     <span></span><span></span><span></span>
   </div>
 
-  <!-- PDS v4 Top Navigation Bar -->
-  <header class="portal-topbar">
-    <div class="portal-topbar__left">
-      <button class="sidebar-collapse-btn" id="sidebarToggle" aria-label="Toggle navigation sidebar" title="Toggle navigation">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <!-- Material 3 Left Navigation Rail (Hugeicons 1.5px Rounded Stroke Icons) -->
+  <nav class="m3-rail" id="m3Rail" aria-label="Primary Navigation">
+    <div class="m3-rail__top">
+      <button class="m3-rail__fab" id="openSearchBtn" type="button" title="Search (Cmd+K)" aria-label="Search documentation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>
       </button>
-      <a href="#overview" class="portal-brand" data-route="overview">
-        <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="portal-brand__wordmark">BetterGov<span class="portal-brand__dot">.</span></span>
-        <span class="portal-brand__sub">Design System v1.0</span>
-      </a>
-    </div>
 
-    <div class="portal-topbar__right">
-      <button class="cmd-search-btn" id="openSearchBtn" type="button" aria-label="Search documentation">
-        <span style="display:inline-flex;align-items:center;gap:8px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          Search docs...
+      <button class="m3-rail__item is-active" data-route="overview" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5"/></svg>
         </span>
-        <kbd>⌘K</kbd>
+        <span>Home</span>
       </button>
 
-      <select class="topbar-select" id="frameworkSelect" aria-label="Code framework">
-        <option value="html" selected>HTML</option>
-        <option value="react">React</option>
-        <option value="vue">Vue</option>
-        <option value="angular">Angular</option>
-        <option value="tailwind">Tailwind v4</option>
-      </select>
-
-      <button class="theme-pill-btn" id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme">
-        <span id="themeToggleLabel">Dark</span>
+      <button class="m3-rail__item" data-route="autolayout" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2.5"/><rect x="14" y="4" width="7" height="16" rx="2.5"/></svg>
+        </span>
+        <span>Layout</span>
       </button>
 
-      <a class="bg-btn bg-btn--ink bg-btn--sm" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">GitHub</a>
+      <button class="m3-rail__item" data-route="styles" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg>
+        </span>
+        <span>Styles</span>
+      </button>
+
+      <button class="m3-rail__item" data-route="components" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
+        </span>
+        <span>Components</span>
+      </button>
+
+      <button class="m3-rail__item" data-route="icons" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z"/></svg>
+        </span>
+        <span>Icons</span>
+      </button>
+
+      <button class="m3-rail__item" data-route="patterns" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18"/><path d="M9 9.5V20"/></svg>
+        </span>
+        <span>Patterns</span>
+      </button>
+
+      <button class="m3-rail__item" data-route="tokens" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M13.5 6l-3 12"/></svg>
+        </span>
+        <span>Tokens</span>
+      </button>
+
+      <button class="m3-rail__item" data-route="guidelines" type="button">
+        <span class="m3-rail__pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        </span>
+        <span>Rules</span>
+      </button>
     </div>
-  </header>
 
-  <div class="portal-shell">
-    <!-- Collapsible PDS v4 Left Sidebar -->
-    <aside class="portal-sidebar" id="sidebar" aria-label="Design System Navigation">
-      <div class="nav-accordion">
-        <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Start</span><span>−</span>
+    <div class="m3-rail__bottom">
+      <button class="m3-rail__theme-btn" id="themeToggleBtn" type="button" title="Toggle light and dark theme" aria-label="Toggle light and dark theme">
+        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Shell -->
+  <div class="portal-main">
+    <!-- Lightweight Top Bar -->
+    <header class="portal-topbar">
+      <div class="portal-topbar__left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <div class="nav-accordion__list">
-          <button class="nav-item is-active" data-route="overview">Overview</button>
-          <button class="nav-item" data-route="guidelines">Do's &amp; Don'ts</button>
-        </div>
+        <a href="#overview" class="portal-brand" data-route="overview">
+          <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="portal-brand__wordmark">BetterGov<span class="portal-brand__dot">.</span></span>
+          <span class="portal-brand__ver">v1.0</span>
+        </a>
       </div>
 
-      <div class="nav-accordion">
-        <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Styles</span><span>−</span>
-        </button>
-        <div class="nav-accordion__list">
-          <button class="nav-item" data-route="colors">Color <span class="nav-item__tag">PH</span></button>
-          <button class="nav-item" data-route="typography">Typography</button>
-          <button class="nav-item" data-route="spacing">Spacing &amp; Radius</button>
-        </div>
+      <div class="portal-topbar__right">
+        <select class="topbar-select" id="frameworkSelect" aria-label="Code framework">
+          <option value="html" selected>HTML</option>
+          <option value="react">React</option>
+          <option value="vue">Vue</option>
+          <option value="angular">Angular</option>
+          <option value="tailwind">Tailwind v4</option>
+        </select>
+        <a class="bg-btn bg-btn--ink bg-btn--sm" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">GitHub</a>
       </div>
+    </header>
 
-      <div class="nav-accordion">
-        <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Components</span><span>−</span>
-        </button>
-        <div class="nav-accordion__list">
-          <button class="nav-item" data-route="comp-buttons">Button</button>
-          <button class="nav-item" data-route="comp-cards">Cards &amp; Tiles</button>
-          <button class="nav-item" data-route="comp-forms">Forms, Alerts &amp; Table</button>
-        </div>
-      </div>
-
-      <div class="nav-accordion">
-        <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Patterns</span><span>−</span>
-        </button>
-        <div class="nav-accordion__list">
-          <button class="nav-item" data-route="patterns">Civic Page Templates</button>
-        </div>
-      </div>
-
-      <div class="nav-accordion">
-        <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Developing</span><span>−</span>
-        </button>
-        <div class="nav-accordion__list">
-          <button class="nav-item" data-route="tokens">Design Tokens</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="portal-main">
-
-      <!-- ================================================================
-           1. OVERVIEW (PDS v4 Homepage Structure)
-           ================================================================ -->
-      <section class="page-section is-active" id="section-overview">
-        <div class="bg-gov-banner">
-          <div class="bg-gov-banner__flag">
-            <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span><strong>Republic of the Philippines:</strong> BetterGov Unified Design System</span>
-          </div>
-          <span style="color:var(--color-cool-ash);font-size:13px;">WCAG 2.1 AA · Zero-Shadow System</span>
-        </div>
-
-        <div class="pds-hero">
-          <div class="pds-hero__inner">
-            <div class="pds-hero__eyebrow">
-              <span class="bg-badge bg-badge--blue">v1.0 Release</span>
-              <span>Built for Designers, Developers &amp; Product Managers</span>
-            </div>
-
-            <div class="pds-hero__grid">
-              <h1 class="pds-hero__title">BetterGov<br>Design System.</h1>
-              <div>
-                <p class="pds-hero__desc">
-                  The shared UI foundation for Philippine government websites and digital apps.
-                  Use one consistent palette, type scale, and interactive component library so every team
-                  ships accessible citizen services faster.
-                </p>
-                <div class="pds-hero__actions">
-                  <button class="bg-btn bg-btn--blue" data-route="comp-buttons">Explore Components</button>
-                  <button class="bg-btn bg-btn--ink" data-route="tokens">Get Design Tokens</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- PDS v4 Quick-Access Entry Tiles -->
-            <div class="pds-entry-grid">
-              <button class="pds-entry-tile" type="button" data-route="colors">
-                <div>
-                  <div class="pds-entry-tile__kicker">Designing</div>
-                  <h2 class="pds-entry-tile__title">For Designers</h2>
-                  <p class="pds-entry-tile__desc">Philippine primary colors, type scale, spacing grid, and clear surface rules ready for Figma.</p>
-                </div>
-                <span class="pds-entry-tile__link">View Styles &rarr;</span>
-              </button>
-
-              <button class="pds-entry-tile" type="button" data-route="tokens">
-                <div>
-                  <div class="pds-entry-tile__kicker">Developing</div>
-                  <h2 class="pds-entry-tile__title">For Developers</h2>
-                  <p class="pds-entry-tile__desc">Copy-paste HTML, React, Vue, Angular, and Tailwind v4 snippets synced with CSS tokens.</p>
-                </div>
-                <span class="pds-entry-tile__link">Get Tokens &rarr;</span>
-              </button>
-
-              <button class="pds-entry-tile" type="button" data-route="guidelines">
-                <div>
-                  <div class="pds-entry-tile__kicker">Product &amp; QA</div>
-                  <h2 class="pds-entry-tile__title">For Product Managers</h2>
-                  <p class="pds-entry-tile__desc">Clear Do's &amp; Don'ts, WCAG 2.1 AA checklists, and predictable agency UI standards.</p>
-                </div>
-                <span class="pds-entry-tile__link">Read Guidelines &rarr;</span>
-              </button>
-
-              <button class="pds-entry-tile" type="button" data-route="comp-buttons">
-                <div>
-                  <div class="pds-entry-tile__kicker">Interactive</div>
-                  <h2 class="pds-entry-tile__title">Configurator</h2>
-                  <p class="pds-entry-tile__desc">Test components live across Light, Parchment, and Dark surfaces and export clean code.</p>
-                </div>
-                <span class="pds-entry-tile__link">Open Workbench &rarr;</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-container">
-          <!-- Porsche Card Architecture in Apple Gallery White & Black -->
-          <div class="section-block">
-            <div class="bg-studio-band">
-              <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
-                <h2 class="section-heading" style="margin:0;color:#1d1d1f;">Civic Service Cards.</h2>
-                <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-route="comp-cards">Open Cards Configurator</button>
-              </div>
-              <div class="bg-tile-grid">
-                <a href="#comp-cards" class="bg-link-tile" data-route="comp-cards">
-                  <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>Flagship Service</span>
-                  </div>
-                  <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">PhilSys Digital National ID</h3>
-                    <p class="bg-link-tile__desc">Verify your identity and access official government portals with one national digital ID.</p>
-                    <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Explore Service</span>
-                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                    </div>
-                  </div>
-                </a>
-
-                <a href="#comp-cards" class="bg-link-tile bg-link-tile--black" data-route="comp-cards">
-                  <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-yellow);"></span>24/7 Online</span>
-                  </div>
-                  <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">PSA Civil Registry &amp; Passports</h3>
-                    <p class="bg-link-tile__desc">Book consular appointments and order official certificates with nationwide delivery.</p>
-                    <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Book Appointment</span>
-                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                    </div>
-                  </div>
-                </a>
-
-                <a href="#comp-cards" class="bg-link-tile" data-route="comp-cards">
-                  <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-red);"></span>Public Advisory</span>
-                  </div>
-                  <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">PAGASA &amp; NDRRMC Bulletins</h3>
-                    <p class="bg-link-tile__desc">Real-time weather warnings, flood alerts, and LGU suspension announcements.</p>
-                    <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">View Advisories</span>
-                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Single Featured Hard-Edged Card (0px Radius, Sovereign Blue) -->
-          <div class="section-block">
-            <div class="bg-featured-card">
-              <div class="bg-featured-card__eyebrow">Core Design Rule · One Highlighted Panel Per Page</div>
-              <h2 class="bg-featured-card__title">Consistent Across Every National and Local Portal.</h2>
-              <p class="bg-featured-card__body">
-                BetterGov removes UI ambiguity between product, design, and engineering. Interactive buttons
-                always use a 1000px pill shape, featured announcements always use a sharp 0px panel, and body
-                copy stays at 18px with 1.61 line-height for effortless reading on any device.
-              </p>
-              <button class="bg-btn bg-btn--ghost-white" data-route="patterns">Inspect Page Templates</button>
-            </div>
-          </div>
-
-          <!-- Key System Numbers -->
-          <div class="section-block">
-            <h2 class="section-heading">System Highlights.</h2>
-            <div class="bg-feature-grid">
-              <div class="bg-feature-block">
-                <h3 class="bg-feature-block__title">5 Philippine Primary Colors</h3>
-                <p class="bg-feature-block__body">
-                  Sovereign Blue (#296ef1), Valor Red (#f93b3e), Sun Gold (#f9cb11), Parchment White (#f0ede7),
-                  and Obsidian Black (#100f13), paired with high-contrast monochrome surfaces.
-                </p>
-              </div>
-              <div class="bg-feature-block">
-                <h3 class="bg-feature-block__title">Multi-Framework Ready</h3>
-                <p class="bg-feature-block__body">
-                  Switch the framework selector in the top bar (HTML, React, Vue, Angular, or Tailwind v4)
-                  to update every code example across the documentation instantly.
-                </p>
-              </div>
-              <div class="bg-feature-block">
-                <h3 class="bg-feature-block__title">Zero Drop Shadows</h3>
-                <p class="bg-feature-block__body">
-                  Visual hierarchy relies on surface shifts and 1px Pebble hairlines instead of blurry shadows,
-                  keeping government portals clean, fast, and accessible.
-                </p>
-              </div>
-              <div class="bg-feature-block">
-                <h3 class="bg-feature-block__title">WCAG 2.1 AA by Default</h3>
-                <p class="bg-feature-block__body">
-                  Every component includes verified color contrast, visible keyboard focus outlines,
-                  and spacious sizing for multilingual Philippine content.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Full-Bleed Dark Band -->
-        <div class="bg-dark-band">
-          <div style="max-width:var(--page-max-width);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
-            <div>
-              <span class="bg-badge bg-badge--yellow" style="margin-bottom:20px;">Multilingual Citizen Access</span>
-              <h2 style="font-size:var(--text-heading);font-weight:700;line-height:1;letter-spacing:-0.37px;margin:0 0 18px 0;">Built for Every Filipino.</h2>
-            </div>
-            <div>
-              <p style="font-size:18px;line-height:1.61;color:#d5d3d4;margin:0 0 24px 0;">
-                Layouts and button labels allow generous room for longer translations across Philippine
-                languages, while maintaining fast load times on provincial mobile networks.
-              </p>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Filipino / Tagalog</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">English</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Cebuano</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Ilocano</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Hiligaynon</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Bikol</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Terminal Footer -->
-        <footer class="bg-footer-terminal">
-          <div style="max-width:var(--page-max-width);margin:0 auto;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);">
-              <div style="font-size:52px;font-weight:700;letter-spacing:-1.2px;line-height:1;">BetterGov<span style="color:var(--bg-blue);">.</span></div>
-              <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:17px;">
-                <a href="#colors" data-route="colors" style="color:var(--color-cool-ash);text-decoration:none;">Color</a>
-                <a href="#typography" data-route="typography" style="color:var(--color-cool-ash);text-decoration:none;">Typography</a>
-                <a href="#comp-buttons" data-route="comp-buttons" style="color:var(--color-cool-ash);text-decoration:none;">Components</a>
-                <a href="#tokens" data-route="tokens" style="color:var(--color-cool-ash);text-decoration:none;">Tokens</a>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;font-size:14px;color:var(--color-cool-ash);">
-              <span>BetterGov Philippines Design System · Open Source</span>
-              <span>Maintained by ragazabrian</span>
-            </div>
-          </div>
-        </footer>
-      </section>
-
-      <!-- ================================================================
-           2. STYLES: COLOR
-           ================================================================ -->
-      <section class="page-section" id="section-colors">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Styles · Color</div>
-            <h1 class="doc-header__title">Color.</h1>
-            <p class="doc-header__lead">
-              Click any swatch to copy its hex value. Designers and developers use the exact same token
-              names so Figma handoffs match production CSS directly.
+    <!-- ================================================================
+         1. HOME (Material 3 Layout + Apple White & Black Gallery)
+         ================================================================ -->
+    <section class="page-section is-active" id="section-overview">
+      <div class="m3-page-wrap">
+        <div class="m3-hero">
+          <div>
+            <h1 class="m3-hero__title">BetterGov.</h1>
+            <p class="m3-hero__desc">
+              The unified design system for Philippine digital public services. Built with Figma Auto Layout
+              primitives in code, Apple-aligned UI components, Hugeicons-style stroke icons, and the Philippine national palette.
             </p>
+            <div class="bg-hstack bg-gap-12 bg-wrap">
+              <button class="bg-btn bg-btn--blue" data-route="components">Get started</button>
+              <button class="bg-btn bg-btn--ghost-dark" data-route="autolayout">Auto Layout in Code</button>
+            </div>
           </div>
 
+          <!-- Live Interactive Apple-Aligned UI Preview inside Hero -->
+          <div class="m3-hero__visual">
+            <div class="bg-hstack" style="justify-content:space-between;">
+              <span style="font-size:13px;font-weight:700;color:var(--portal-muted);">Live UI Kit Preview</span>
+              <span class="bg-badge bg-badge--blue">PH .gov.ph</span>
+            </div>
+
+            <div class="bg-segmented" id="heroSegmented">
+              <button class="bg-segmented__btn is-active" type="button">Citizen</button>
+              <button class="bg-segmented__btn" type="button">Business</button>
+              <button class="bg-segmented__btn" type="button">LGU</button>
+            </div>
+
+            <div class="bg-vstack bg-gap-12">
+              <label class="bg-switch">
+                <input type="checkbox" checked />
+                <span class="bg-switch__track"><span class="bg-switch__thumb"></span></span>
+                <span>PhilSys Digital Verification</span>
+              </label>
+              <div class="bg-vstack bg-gap-4">
+                <div class="bg-hstack" style="justify-content:space-between;font-size:13px;">
+                  <span style="font-weight:700;">Application Progress</span>
+                  <span style="color:var(--portal-muted);">72%</span>
+                </div>
+                <div class="bg-progress"><div class="bg-progress__fill" style="width:72%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M3 Quick Navigation Grid (Zero Hover Stroke) -->
+        <div class="section-block">
+          <h2 class="section-heading">Explore the System</h2>
+          <div class="m3-grid-3">
+            <button class="m3-card" type="button" data-route="autolayout">
+              <div class="m3-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2.5"/><rect x="14" y="4" width="7" height="16" rx="2.5"/></svg>
+              </div>
+              <h3 class="m3-card__title">Figma Auto Layout in Code</h3>
+              <p class="m3-card__desc">Map Horizontal/Vertical stacks, Gap, Padding, Hug, and Fill directly to CSS Flexbox and Tailwind.</p>
+            </button>
+
+            <button class="m3-card m3-card--black" type="button" data-route="components">
+              <div class="m3-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
+              </div>
+              <h3 class="m3-card__title">Apple-Aligned Components</h3>
+              <p class="m3-card__desc">Buttons, Cards, Segmented Controls, Switches, Inset Lists, Alerts, Tables, and Sheet Modals.</p>
+            </button>
+
+            <button class="m3-card" type="button" data-route="icons">
+              <div class="m3-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z"/></svg>
+              </div>
+              <h3 class="m3-card__title">Hugeicons-Style Icon Set</h3>
+              <p class="m3-card__desc">Consistent 24x24 icons with 1.5px rounded strokes ready to click and copy as inline SVG.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio Mist Showcase Band: Apple White & Black Cards (Zero Hover Stroke) -->
+        <div class="section-block">
+          <div class="bg-studio-band">
+            <div class="bg-hstack bg-wrap" style="justify-content:space-between;gap:16px;margin-bottom:24px;">
+              <h2 class="section-heading" style="margin:0;color:#1d1d1f;">Civic Service Cards</h2>
+              <button class="bg-btn bg-btn--ink bg-btn--sm" data-route="components">View All Components</button>
+            </div>
+            <div class="bg-tile-grid">
+              <a href="#components" class="bg-link-tile" data-route="components">
+                <div class="bg-link-tile__header">
+                  <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>Flagship Service</span>
+                </div>
+                <div class="bg-link-tile__content">
+                  <h3 class="bg-link-tile__title">PhilSys Digital National ID</h3>
+                  <p class="bg-link-tile__desc">Verify your identity and access official government portals with one national digital ID.</p>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">Explore Service</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#components" class="bg-link-tile bg-link-tile--black" data-route="components">
+                <div class="bg-link-tile__header">
+                  <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-yellow);"></span>24/7 Online</span>
+                </div>
+                <div class="bg-link-tile__content">
+                  <h3 class="bg-link-tile__title">PSA Civil Registry &amp; Passports</h3>
+                  <p class="bg-link-tile__desc">Book consular appointments and order official certificates with nationwide delivery.</p>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">Book Appointment</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#components" class="bg-link-tile" data-route="components">
+                <div class="bg-link-tile__header">
+                  <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-red);"></span>Public Advisory</span>
+                </div>
+                <div class="bg-link-tile__content">
+                  <h3 class="bg-link-tile__title">PAGASA &amp; NDRRMC Bulletins</h3>
+                  <p class="bg-link-tile__desc">Real-time weather warnings, flood alerts, and local government announcements.</p>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">View Advisories</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Footer -->
+      <footer class="bg-footer-terminal">
+        <div style="max-width:1240px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.14);">
+            <div style="font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1;">BetterGov<span style="color:var(--bg-blue);">.</span></div>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;">
+              <a href="#autolayout" data-route="autolayout" style="color:#a1a1a6;text-decoration:none;">Auto Layout</a>
+              <a href="#styles" data-route="styles" style="color:#a1a1a6;text-decoration:none;">Styles</a>
+              <a href="#components" data-route="components" style="color:#a1a1a6;text-decoration:none;">Components</a>
+              <a href="#icons" data-route="icons" style="color:#a1a1a6;text-decoration:none;">Icons</a>
+              <a href="#tokens" data-route="tokens" style="color:#a1a1a6;text-decoration:none;">Tokens</a>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:20px;font-size:13px;color:#a1a1a6;">
+            <span>BetterGov Philippines Design System · Open Source</span>
+            <span>Maintained by ragazabrian</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ================================================================
+         2. FIGMA AUTO LAYOUT IN CODE (Interactive Inspector)
+         ================================================================ -->
+    <section class="page-section" id="section-autolayout">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Foundations · Figma Auto Layout in Code</div>
+          <h1 class="doc-header__title">Auto Layout.</h1>
+          <p class="doc-header__lead">
+            Figma Auto Layout maps 1-to-1 to CSS Flexbox. Use this interactive inspector to configure
+            Direction, Alignment, Gap, Padding, and Resizing (Hug vs Fill) and copy the exact production CSS or Tailwind code.
+          </p>
+        </div>
+
+        <div class="pds-configurator">
+          <div class="pds-configurator__grid">
+            <div class="pds-configurator__canvas-wrap">
+              <div class="pds-configurator__canvas-bar">
+                <span>Live Auto Layout Frame</span>
+                <span style="font-size:12px;">Flexbox Container</span>
+              </div>
+              <div class="pds-configurator__stage" style="display:flex;align-items:stretch;justify-content:stretch;padding:24px;background:#f5f5f7;">
+                <div id="alPreviewFrame" style="width:100%;min-height:240px;background:#ffffff;border-radius:20px;display:flex;"></div>
+              </div>
+            </div>
+
+            <div class="pds-configurator__controls">
+              <div class="pds-ctrl-row">
+                <label for="alDirection">Direction (Figma Stack)</label>
+                <select id="alDirection">
+                  <option value="row" selected>Horizontal (.bg-hstack / flex-row)</option>
+                  <option value="column">Vertical (.bg-vstack / flex-col)</option>
+                </select>
+              </div>
+
+              <div class="pds-ctrl-row">
+                <label>Alignment (9-Point Matrix)</label>
+                <div class="figma-align-grid" id="alAlignGrid">
+                  <button type="button" class="figma-align-cell" data-justify="flex-start" data-align="flex-start" title="Top Left"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="center" data-align="flex-start" title="Top Center"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="flex-end" data-align="flex-start" title="Top Right"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="flex-start" data-align="center" title="Center Left"><span></span></button>
+                  <button type="button" class="figma-align-cell is-active" data-justify="center" data-align="center" title="Center"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="flex-end" data-align="center" title="Center Right"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="flex-start" data-align="flex-end" title="Bottom Left"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="center" data-align="flex-end" title="Bottom Center"><span></span></button>
+                  <button type="button" class="figma-align-cell" data-justify="flex-end" data-align="flex-end" title="Bottom Right"><span></span></button>
+                </div>
+              </div>
+
+              <div class="pds-ctrl-row">
+                <label for="alGap">Item Spacing (Gap)</label>
+                <select id="alGap">
+                  <option value="8">8px (.bg-gap-8)</option>
+                  <option value="12">12px (.bg-gap-12)</option>
+                  <option value="16" selected>16px (.bg-gap-16)</option>
+                  <option value="24">24px (.bg-gap-24)</option>
+                  <option value="32">32px (.bg-gap-32)</option>
+                </select>
+              </div>
+
+              <div class="pds-ctrl-row">
+                <label for="alPadding">Frame Padding</label>
+                <select id="alPadding">
+                  <option value="12">12px</option>
+                  <option value="20">20px</option>
+                  <option value="28" selected>28px (Standard Card)</option>
+                  <option value="40">40px</option>
+                </select>
+              </div>
+
+              <div class="pds-ctrl-row">
+                <label for="alResize">Child Resizing</label>
+                <select id="alResize">
+                  <option value="hug" selected>Hug contents (.bg-hug / fit-content)</option>
+                  <option value="fill">Fill container (.bg-fill / flex: 1)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="workbench__code">
+            <div class="workbench__code-bar">
+              <span id="alCodeLabel">CSS + HTML</span>
+              <button class="copy-btn" data-copy-target="alCodeOut">Copy Code</button>
+            </div>
+            <pre><code id="alCodeOut"></code></pre>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h2 class="section-heading">Figma to CSS Reference Table</h2>
+          <div class="bg-table-wrap">
+            <table class="bg-table">
+              <thead>
+                <tr><th>Figma Auto Layout Setting</th><th>CSS Property</th><th>BetterGov Utility</th><th>Tailwind v4</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Horizontal Layout</td><td><code>display: flex; flex-direction: row;</code></td><td><code>.bg-hstack</code></td><td><code>flex flex-row</code></td></tr>
+                <tr><td>Vertical Layout</td><td><code>display: flex; flex-direction: column;</code></td><td><code>.bg-vstack</code></td><td><code>flex flex-col</code></td></tr>
+                <tr><td>Gap between items</td><td><code>gap: 16px;</code></td><td><code>.bg-gap-16</code></td><td><code>gap-4</code></td></tr>
+                <tr><td>Hug contents</td><td><code>width: fit-content; flex: 0 0 auto;</code></td><td><code>.bg-hug</code></td><td><code>w-fit shrink-0</code></td></tr>
+                <tr><td>Fill container</td><td><code>flex: 1 1 0%; min-width: 0;</code></td><td><code>.bg-fill</code></td><td><code>flex-1 min-w-0</code></td></tr>
+                <tr><td>Space between</td><td><code>justify-content: space-between;</code></td><td><code>justify-content: space-between</code></td><td><code>justify-between</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. STYLES (Color | Typography | Spacing & Radius)
+         ================================================================ -->
+    <section class="page-section" id="section-styles">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Foundations · Styles</div>
+          <h1 class="doc-header__title">Styles.</h1>
+          <p class="doc-header__lead">
+            Apple White &amp; Black gallery surfaces paired with the five Philippine primary colors,
+            a clear typographic scale, and a 4px spatial grid.
+          </p>
+        </div>
+
+        <div class="pds-tabs">
+          <button class="pds-tab is-active" data-tab="style-color">Color</button>
+          <button class="pds-tab" data-tab="style-type">Typography</button>
+          <button class="pds-tab" data-tab="style-space">Spacing &amp; Radius</button>
+        </div>
+
+        <div class="pds-tab-panel is-active" id="tab-style-color">
           <div class="section-block">
-            <h2 class="section-heading">Philippine Primary Colors</h2>
+            <h2 class="section-heading">Philippine Primary Accents</h2>
             <div class="swatch-grid" id="phSwatchGrid"></div>
           </div>
-
           <div class="section-block">
-            <h2 class="section-heading">Neutral &amp; Dark Surfaces</h2>
+            <h2 class="section-heading">Apple White &amp; Black Surfaces</h2>
             <div class="swatch-grid" id="neutralSwatchGrid"></div>
           </div>
-
-          <div class="section-block">
-            <h2 class="section-heading">Surface Layer Order (No Drop Shadows)</h2>
-            <div class="bg-table-wrap">
-              <table class="bg-table">
-                <thead>
-                  <tr><th>Level</th><th>Surface</th><th>Token</th><th>Hex</th><th>When to Use</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>0</td><td>Canvas White</td><td><code>--surface-canvas-white</code></td><td><code>#ffffff</code></td><td>Default page background for main content</td></tr>
-                  <tr><td>1</td><td>Parchment Surface</td><td><code>--surface-parchment</code></td><td><code>#f0ede7</code></td><td>Top official .gov.ph banner and subtle toolbars</td></tr>
-                  <tr><td>2</td><td>Featured Civic Panel</td><td><code>--surface-featured-primary</code></td><td><code>#296ef1</code></td><td>One featured 0px panel per page to highlight a key service</td></tr>
-                  <tr><td>3</td><td>Dark Support Band</td><td><code>--color-midnight-hull</code></td><td><code>#0f0f1c</code></td><td>Full-width dark sections for support and language access</td></tr>
-                  <tr><td>4</td><td>Footer Ink</td><td><code>--color-deep-ink</code></td><td><code>#000d10</code></td><td>Bottom site footer across all government portals</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
-      </section>
 
-      <!-- ================================================================
-           3. STYLES: TYPOGRAPHY
-           ================================================================ -->
-      <section class="page-section" id="section-typography">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Styles · Typography</div>
-            <h1 class="doc-header__title">Typography.</h1>
-            <p class="doc-header__lead">
-              One font family (HelveticaNowDisplay with Helvetica Neue and Inter fallbacks) keeps pages fast
-              and consistent. Headings 23px and above use weight 700 with tight letter spacing. Body text
-              stays at 18px with 1.61 line-height.
-            </p>
+        <div class="pds-tab-panel" id="tab-style-type">
+          <div class="bg-field" style="max-width:480px;margin-bottom:28px;">
+            <label class="bg-label" for="typeTesterInput">Preview Your Own Headline</label>
+            <input class="bg-input bg-input--pill" id="typeTesterInput" type="text" value="Republic of the Philippines." />
           </div>
-
-          <div class="section-block">
-            <div class="bg-field" style="max-width:520px;margin-bottom:34px;">
-              <label class="bg-label" for="typeTesterInput">Preview Your Own Headline or Copy</label>
-              <input class="bg-input bg-input--pill" id="typeTesterInput" type="text" value="Republic of the Philippines." />
-            </div>
-            <div id="typeSpecimenList"></div>
-          </div>
+          <div id="typeSpecimenList"></div>
         </div>
-      </section>
 
-      <!-- ================================================================
-           4. STYLES: SPACING & RADIUS
-           ================================================================ -->
-      <section class="page-section" id="section-spacing">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Styles · Spacing &amp; Radius</div>
-            <h1 class="doc-header__title">Spacing &amp; Radius.</h1>
-            <p class="doc-header__lead">
-              Spacing follows a 4px base unit with 80px section gaps and a 1200px max page width.
-              Pills (1000px) are interactive actions; sharp corners (0px) are content containers.
-            </p>
-          </div>
-
+        <div class="pds-tab-panel" id="tab-style-space">
           <div class="section-block">
-            <h2 class="section-heading">Corner Radius Rules</h2>
-            <div class="swatch-grid">
-              <div style="border:1px solid var(--portal-border);padding:28px;">
-                <div style="height:54px;background:var(--color-deep-ink);border-radius:1000px;margin-bottom:16px;"></div>
-                <strong>Buttons &amp; Nav Pills</strong>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);margin-top:4px;">1000px (--radius-pill)</div>
+            <h2 class="section-heading">Corner Radius Tokens</h2>
+            <div class="m3-grid-3">
+              <div class="m3-card" style="cursor:default;">
+                <div style="height:48px;background:var(--color-ink);border-radius:9999px;"></div>
+                <strong>Buttons &amp; Pills</strong>
+                <code style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);">9999px (--radius-pill)</code>
               </div>
-              <div style="border:1px solid var(--portal-border);padding:28px;">
-                <div style="width:54px;height:54px;background:var(--bg-blue);border-radius:100%;margin-bottom:16px;"></div>
+              <div class="m3-card" style="cursor:default;">
+                <div style="height:48px;background:var(--color-ink);border-radius:28px;"></div>
+                <strong>Gallery Cards &amp; Sheets</strong>
+                <code style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);">28px (--radius-cards)</code>
+              </div>
+              <div class="m3-card" style="cursor:default;">
+                <div style="width:48px;height:48px;background:var(--bg-blue);border-radius:100%;"></div>
                 <strong>Circular Icon Buttons</strong>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);margin-top:4px;">100% (--radius-circle)</div>
-              </div>
-              <div style="border:1px solid var(--portal-border);padding:28px;">
-                <div style="height:54px;background:var(--bg-red);border-radius:0px;margin-bottom:16px;"></div>
-                <strong>Featured &amp; Content Panels</strong>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);margin-top:4px;">0px (--radius-none)</div>
-              </div>
-              <div style="border:1px solid var(--portal-border);padding:28px;">
-                <div style="height:54px;background:var(--bg-yellow);border-radius:45px;margin-bottom:16px;"></div>
-                <strong>Decorative Containers</strong>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);margin-top:4px;">45px (--radius-decorative)</div>
+                <code style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);">100% (--radius-circle)</code>
               </div>
             </div>
           </div>
-
           <div class="section-block">
             <h2 class="section-heading">Spacing Scale (Base 4px)</h2>
             <div id="spacingScaleList"></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================================================================
-           5. COMPONENT: BUTTON (PDS v4 Tabbed Page)
-           ================================================================ -->
-      <section class="page-section" id="section-comp-buttons">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Components · Button</div>
-            <h1 class="doc-header__title">Button.</h1>
-            <p class="doc-header__lead">
-              Buttons trigger primary and secondary citizen actions. Every BetterGov button uses a 1000px
-              pill radius, 17px bold label, and zero drop shadow.
-            </p>
-          </div>
-
-          <!-- PDS v4 Component Tabs -->
-          <div class="pds-tabs" data-tab-group="btn">
-            <button class="pds-tab is-active" data-tab="btn-config">Configurator</button>
-            <button class="pds-tab" data-tab="btn-usage">Usage</button>
-            <button class="pds-tab" data-tab="btn-props">Props &amp; Tokens</button>
-            <button class="pds-tab" data-tab="btn-a11y">Accessibility</button>
-          </div>
-
-          <!-- Tab 1: Configurator -->
-          <div class="pds-tab-panel is-active" id="tab-btn-config">
-            <div class="pds-configurator">
-              <div class="pds-configurator__grid">
-                <div class="pds-configurator__canvas-wrap">
-                  <div class="pds-configurator__canvas-bar">
-                    <span>Live Preview</span>
-                    <div class="wb-toggle" id="wbBtnSurface">
-                      <button type="button" class="is-active" data-surface="light">White</button>
-                      <button type="button" data-surface="parchment">Parchment</button>
-                      <button type="button" data-surface="dark">Midnight</button>
-                    </div>
-                  </div>
-                  <div class="pds-configurator__stage" id="wbBtnStage"></div>
-                </div>
-
-                <div class="pds-configurator__controls">
-                  <div class="pds-ctrl-row">
-                    <label for="wbBtnVariant">Variant</label>
-                    <select id="wbBtnVariant">
-                      <option value="blue" selected>Sovereign Blue (Primary)</option>
-                      <option value="ink">Deep Ink (Default)</option>
-                      <option value="red">Valor Red (Destructive)</option>
-                      <option value="yellow">Sun Gold (Highlight)</option>
-                      <option value="ghost-dark">Ghost Dark (Secondary)</option>
-                      <option value="ghost-white">Ghost White (On Dark)</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbBtnSize">Size</label>
-                    <select id="wbBtnSize">
-                      <option value="default">Default (15px 22px)</option>
-                      <option value="sm">Compact (11px 17px)</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbBtnState">State</label>
-                    <select id="wbBtnState">
-                      <option value="default">Enabled</option>
-                      <option value="disabled">Disabled</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbBtnLabel">Button Label</label>
-                    <input id="wbBtnLabel" type="text" value="Apply for PhilSys ID" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="workbench__code">
-                <div class="workbench__code-bar">
-                  <span id="wbBtnFrameworkLabel">HTML</span>
-                  <button class="copy-btn" data-copy-target="wbBtnCode">Copy Code</button>
-                </div>
-                <pre><code id="wbBtnCode"></code></pre>
-              </div>
-            </div>
-
-            <div class="section-block">
-              <h2 class="section-heading">Circular Icon Buttons (100% Radius)</h2>
-              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:32px;border:1px solid var(--portal-border);">
-                <button class="bg-icon-btn" aria-label="Menu">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-                </button>
-                <button class="bg-icon-btn" style="background:var(--bg-blue);" aria-label="Search">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </button>
-                <button class="bg-icon-btn bg-icon-btn--outline" aria-label="Next">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 2: Usage -->
-          <div class="pds-tab-panel" id="tab-btn-usage">
-            <div class="dodont-grid">
-              <div class="dodont-card dodont-card--do">
-                <div class="dodont-card__label">When to use</div>
-                <h3 class="dodont-card__title">Clear Action Hierarchy</h3>
-                <p class="dodont-card__body">Use Sovereign Blue or Deep Ink for one main action per section. Pair with a Ghost pill for secondary choices like Cancel or Learn More.</p>
-              </div>
-              <div class="dodont-card dodont-card--dont">
-                <div class="dodont-card__label">When not to use</div>
-                <h3 class="dodont-card__title">Avoid Competing Filled Buttons</h3>
-                <p class="dodont-card__body">Do not place two filled red or blue buttons side by side. Keep button labels concise (2 to 4 action words).</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 3: Props & Tokens -->
-          <div class="pds-tab-panel" id="tab-btn-props">
-            <div class="bg-table-wrap">
-              <table class="bg-table">
-                <thead>
-                  <tr><th>Class / Variant</th><th>Token</th><th>Background</th><th>Text</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>.bg-btn--blue</code></td><td><code>--bg-blue</code></td><td><code>#296ef1</code></td><td><code>#ffffff</code></td></tr>
-                  <tr><td><code>.bg-btn--ink</code></td><td><code>--color-deep-ink</code></td><td><code>#000d10</code></td><td><code>#ffffff</code></td></tr>
-                  <tr><td><code>.bg-btn--red</code></td><td><code>--bg-red</code></td><td><code>#f93b3e</code></td><td><code>#ffffff</code></td></tr>
-                  <tr><td><code>.bg-btn--yellow</code></td><td><code>--bg-yellow</code></td><td><code>#f9cb11</code></td><td><code>#000d10</code></td></tr>
-                  <tr><td><code>.bg-btn--ghost-dark</code></td><td><code>--color-deep-ink</code></td><td><code>transparent</code></td><td><code>#000d10</code></td></tr>
-                  <tr><td><code>.bg-btn--ghost-white</code></td><td><code>--color-pure-white</code></td><td><code>transparent</code></td><td><code>#ffffff</code></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 4: Accessibility -->
-          <div class="pds-tab-panel" id="tab-btn-a11y">
-            <div class="bg-feature-grid">
-              <div class="bg-feature-block">
-                <h3 class="bg-feature-block__title">Keyboard &amp; Focus</h3>
-                <p class="bg-feature-block__body">Use native <code>&lt;button&gt;</code> for actions and <code>&lt;a&gt;</code> for navigation. Focus rings render a 2px Sovereign Blue outline with 3px offset.</p>
-              </div>
-              <div class="bg-feature-block">
-                <h3 class="bg-feature-block__title">Contrast &amp; Touch Targets</h3>
-                <p class="bg-feature-block__body">Default padding (15px 22px) guarantees a 48px+ touch target height. Sun Gold buttons always pair with Deep Ink (#000d10) text for WCAG AAA contrast.</p>
-              </div>
-            </div>
-          </div>
+    <!-- ================================================================
+         4. COMPONENTS (Apple UI Kit + Porsche Cards + Configurator)
+         ================================================================ -->
+    <section class="page-section" id="section-components">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Components · UI Kit</div>
+          <h1 class="doc-header__title">Components.</h1>
+          <p class="doc-header__lead">
+            Complete component library combining Apple iOS/iPadOS UI Kit controls, Porsche card structure,
+            and BetterGov Philippine tokens. Zero hover strokes and zero drop shadows.
+          </p>
         </div>
-      </section>
 
-      <!-- ================================================================
-           6. COMPONENT: CARDS & TILES (Porsche Link Tile + Service Tile + Featured Panel)
-           ================================================================ -->
-      <section class="page-section" id="section-comp-cards">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Components · Cards &amp; Tiles</div>
-            <h1 class="doc-header__title">Cards &amp; Tiles.</h1>
-            <p class="doc-header__lead">
-              Built on the Porsche Design System v4 tile architecture (Link Tile and Service Tile) and
-              styled with BetterGov Philippine colors, sharp 0px corners, subtle hover zoom, and zero drop shadows.
-            </p>
-          </div>
+        <div class="pds-tabs">
+          <button class="pds-tab is-active" data-tab="comp-cards">Cards &amp; Tiles</button>
+          <button class="pds-tab" data-tab="comp-buttons">Buttons</button>
+          <button class="pds-tab" data-tab="comp-ios">Apple UI Kit Controls</button>
+          <button class="pds-tab" data-tab="comp-forms">Forms, Alerts &amp; Table</button>
+        </div>
 
-          <!-- PDS v4 Tabs -->
-          <div class="pds-tabs" data-tab-group="cards">
-            <button class="pds-tab is-active" data-tab="cards-tile">Link Tile Configurator</button>
-            <button class="pds-tab" data-tab="cards-service">Service Tiles</button>
-            <button class="pds-tab" data-tab="cards-featured">Featured Panel</button>
-            <button class="pds-tab" data-tab="cards-usage">Usage &amp; Accessibility</button>
-          </div>
-
-          <!-- Tab 1: Porsche Card Configurator (Apple White & Black) -->
-          <div class="pds-tab-panel is-active" id="tab-cards-tile">
-            <div class="pds-configurator">
-              <div class="pds-configurator__grid">
-                <div class="pds-configurator__canvas-wrap">
-                  <div class="pds-configurator__canvas-bar">
-                    <span>Card Preview (Apple White &amp; Black, 28px Radius)</span>
-                    <span style="font-size:12px;color:var(--portal-muted);">bg-link-tile</span>
-                  </div>
-                  <div class="pds-configurator__stage" id="wbTileStage" style="display:block;padding:28px;background:#f5f5f7;"></div>
+        <!-- Tab 1: Cards -->
+        <div class="pds-tab-panel is-active" id="tab-comp-cards">
+          <div class="pds-configurator">
+            <div class="pds-configurator__grid">
+              <div class="pds-configurator__canvas-wrap">
+                <div class="pds-configurator__canvas-bar">
+                  <span>Card Preview (28px, Zero Hover Stroke)</span>
+                  <span>bg-link-tile</span>
                 </div>
-
-                <div class="pds-configurator__controls">
-                  <div class="pds-ctrl-row">
-                    <label for="wbTileTheme">Card Surface</label>
-                    <select id="wbTileTheme">
-                      <option value="white" selected>Gallery White (#ffffff)</option>
-                      <option value="mist">Studio Mist (#f5f5f7)</option>
-                      <option value="black">Apple Ink Black (#1d1d1f)</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbTileRatio">Aspect Ratio</label>
-                    <select id="wbTileRatio">
-                      <option value="auto" selected>Auto (Flexible)</option>
-                      <option value="16-9">16 / 9 (Widescreen)</option>
-                      <option value="4-3">4 / 3 (Standard)</option>
-                      <option value="1-1">1 / 1 (Square)</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbTileAlign">Content Alignment</label>
-                    <select id="wbTileAlign">
-                      <option value="bottom" selected>Bottom (Default)</option>
-                      <option value="top">Top</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbTileDot">Status Dot Accent</label>
-                    <select id="wbTileDot">
-                      <option value="blue" selected>Philippine Blue (#296ef1)</option>
-                      <option value="red">Philippine Red (#f93b3e)</option>
-                      <option value="yellow">Philippine Yellow (#f9cb11)</option>
-                      <option value="none">None (Pure Monochrome)</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbTileTitle">Headline</label>
-                    <input id="wbTileTitle" type="text" value="PhilSys Digital National ID" />
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbTileCta">Action Label</label>
-                    <input id="wbTileCta" type="text" value="Explore Service" />
-                  </div>
+                <div class="pds-configurator__stage" id="wbTileStage" style="display:block;padding:28px;background:#f5f5f7;"></div>
+              </div>
+              <div class="pds-configurator__controls">
+                <div class="pds-ctrl-row">
+                  <label for="wbTileTheme">Card Surface</label>
+                  <select id="wbTileTheme">
+                    <option value="white" selected>Gallery White (#ffffff)</option>
+                    <option value="mist">Studio Mist (#f5f5f7)</option>
+                    <option value="black">Apple Ink Black (#1d1d1f)</option>
+                  </select>
+                </div>
+                <div class="pds-ctrl-row">
+                  <label for="wbTileDot">Status Dot Accent</label>
+                  <select id="wbTileDot">
+                    <option value="blue" selected>Philippine Blue (#296ef1)</option>
+                    <option value="red">Philippine Red (#f93b3e)</option>
+                    <option value="yellow">Philippine Yellow (#f9cb11)</option>
+                    <option value="none">None (Monochrome)</option>
+                  </select>
+                </div>
+                <div class="pds-ctrl-row">
+                  <label for="wbTileTitle">Headline</label>
+                  <input id="wbTileTitle" type="text" value="PhilSys Digital National ID" />
+                </div>
+                <div class="pds-ctrl-row">
+                  <label for="wbTileCta">Action Label</label>
+                  <input id="wbTileCta" type="text" value="Explore Service" />
                 </div>
               </div>
-
-              <div class="workbench__code">
-                <div class="workbench__code-bar">
-                  <span id="wbTileFrameworkLabel">HTML</span>
-                  <button class="copy-btn" data-copy-target="wbTileCode">Copy Code</button>
-                </div>
-                <pre><code id="wbTileCode"></code></pre>
+            </div>
+            <div class="workbench__code">
+              <div class="workbench__code-bar">
+                <span id="wbTileFrameworkLabel">HTML</span>
+                <button class="copy-btn" data-copy-target="wbTileCode">Copy Code</button>
               </div>
+              <pre><code id="wbTileCode"></code></pre>
             </div>
           </div>
 
-          <!-- Tab 2: Porsche Product/Service Tiles -->
-          <div class="pds-tab-panel" id="tab-cards-service">
-            <p style="margin:0 0 28px 0;color:var(--portal-muted);max-width:68ch;">
-              Modeled after Porsche's <code>p-link-tile-product</code>. Ideal for agency catalogs, citizen
-              service directories, and permit listings with status badges and bookmarking.
-            </p>
+          <h2 class="section-heading">Service Cards (With Save Action)</h2>
+          <div class="bg-studio-band">
             <div class="bg-tile-grid">
               <article class="bg-service-tile">
                 <div class="bg-service-tile__top">
                   <span class="bg-badge bg-badge--blue">Online</span>
-                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save PhilSys service" data-service-name="PhilSys National ID">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save PhilSys" data-service-name="PhilSys National ID">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </button>
                 </div>
-                <div class="bg-service-tile__visual">
-                  <div class="bg-service-tile__emblem">ID</div>
-                </div>
+                <div class="bg-service-tile__visual"><div class="bg-service-tile__emblem">ID</div></div>
                 <div class="bg-service-tile__body">
                   <h3 class="bg-service-tile__heading">PhilSys National ID</h3>
                   <div class="bg-service-tile__meta">Free · Instant Digital Copy</div>
-                  <p class="bg-service-tile__desc">Verify your identity and download your official ePhilID for government and banking use.</p>
-                  <div><a href="#comp-forms" class="bg-btn bg-btn--ink bg-btn--sm" data-route="comp-forms">Start Application</a></div>
+                  <p class="bg-service-tile__desc">Download your verified ePhilID for national and local services.</p>
+                  <div><button class="bg-btn bg-btn--ink bg-btn--sm" type="button">Start Application</button></div>
                 </div>
               </article>
 
               <article class="bg-service-tile">
                 <div class="bg-service-tile__top">
                   <span class="bg-badge bg-badge--yellow">Appointment</span>
-                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save DFA Passport service" data-service-name="DFA Passport Renewal">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save DFA" data-service-name="DFA Passport Renewal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </button>
                 </div>
-                <div class="bg-service-tile__visual">
-                  <div class="bg-service-tile__emblem">DFA</div>
-                </div>
+                <div class="bg-service-tile__visual"><div class="bg-service-tile__emblem">DFA</div></div>
                 <div class="bg-service-tile__body">
                   <h3 class="bg-service-tile__heading">DFA Passport Renewal</h3>
                   <div class="bg-service-tile__meta">PHP 950 · 10 Working Days</div>
-                  <p class="bg-service-tile__desc">Schedule an online passport renewal slot at consular offices across the Philippines.</p>
-                  <div><a href="#comp-forms" class="bg-btn bg-btn--ink bg-btn--sm" data-route="comp-forms">Book Slot</a></div>
+                  <p class="bg-service-tile__desc">Schedule an online passport slot at consular offices nationwide.</p>
+                  <div><button class="bg-btn bg-btn--ink bg-btn--sm" type="button">Book Slot</button></div>
                 </div>
               </article>
 
               <article class="bg-service-tile">
                 <div class="bg-service-tile__top">
                   <span class="bg-badge bg-badge--red">Priority</span>
-                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save PSA Certificate service" data-service-name="PSA Birth Certificate">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <button class="bg-service-tile__save" type="button" aria-pressed="false" aria-label="Save PSA" data-service-name="PSA Birth Certificate">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </button>
                 </div>
-                <div class="bg-service-tile__visual">
-                  <div class="bg-service-tile__emblem">PSA</div>
-                </div>
+                <div class="bg-service-tile__visual"><div class="bg-service-tile__emblem">PSA</div></div>
                 <div class="bg-service-tile__body">
                   <h3 class="bg-service-tile__heading">PSA Birth Certificate</h3>
-                  <div class="bg-service-tile__meta">PHP 365 · Door-to-Door Delivery</div>
-                  <p class="bg-service-tile__desc">Order security-paper civil registry documents online with nationwide courier tracking.</p>
-                  <div><a href="#comp-forms" class="bg-btn bg-btn--ink bg-btn--sm" data-route="comp-forms">Request Copy</a></div>
+                  <div class="bg-service-tile__meta">PHP 365 · Door-to-Door</div>
+                  <p class="bg-service-tile__desc">Order official security-paper certificates with courier tracking.</p>
+                  <div><button class="bg-btn bg-btn--ink bg-btn--sm" type="button">Request Copy</button></div>
                 </div>
               </article>
             </div>
           </div>
+        </div>
 
-          <!-- Tab 3: Featured Panel (Hyer 0px Single Accent) -->
-          <div class="pds-tab-panel" id="tab-cards-featured">
-            <div class="pds-configurator">
-              <div class="pds-configurator__grid">
-                <div class="pds-configurator__canvas-wrap">
-                  <div class="pds-configurator__canvas-bar">
-                    <span>Featured Panel Preview (0px Radius)</span>
-                    <span style="font-size:12px;color:var(--portal-muted);">Single-use per viewport</span>
+        <!-- Tab 2: Buttons -->
+        <div class="pds-tab-panel" id="tab-comp-buttons">
+          <div class="pds-configurator">
+            <div class="pds-configurator__grid">
+              <div class="pds-configurator__canvas-wrap">
+                <div class="pds-configurator__canvas-bar">
+                  <span>Button Preview</span>
+                  <div class="wb-toggle" id="wbBtnSurface">
+                    <button type="button" class="is-active" data-surface="light">White</button>
+                    <button type="button" data-surface="parchment">Mist</button>
+                    <button type="button" data-surface="dark">Black</button>
                   </div>
-                  <div class="pds-configurator__stage" id="wbCardStage" style="display:block;padding:28px;"></div>
                 </div>
-
-                <div class="pds-configurator__controls">
-                  <div class="pds-ctrl-row">
-                    <label for="wbCardTone">Surface Color</label>
-                    <select id="wbCardTone">
-                      <option value="blue" selected>Sovereign Blue (#296ef1)</option>
-                      <option value="red">Valor Red (#f93b3e)</option>
-                      <option value="yellow">Sun Gold (#f9cb11)</option>
-                      <option value="ink">Deep Ink (#000d10)</option>
-                    </select>
-                  </div>
-                  <div class="pds-ctrl-row">
-                    <label for="wbCardTitle">Headline</label>
-                    <input id="wbCardTitle" type="text" value="Unified Citizen Portal." />
-                  </div>
+                <div class="pds-configurator__stage" id="wbBtnStage"></div>
+              </div>
+              <div class="pds-configurator__controls">
+                <div class="pds-ctrl-row">
+                  <label for="wbBtnVariant">Variant</label>
+                  <select id="wbBtnVariant">
+                    <option value="blue" selected>Philippine Blue (Primary)</option>
+                    <option value="ink">Apple Ink (Default)</option>
+                    <option value="red">Philippine Red (Destructive)</option>
+                    <option value="yellow">Philippine Yellow (Highlight)</option>
+                    <option value="ghost-dark">Outlined Dark</option>
+                    <option value="ghost-white">Outlined White</option>
+                  </select>
+                </div>
+                <div class="pds-ctrl-row">
+                  <label for="wbBtnSize">Size</label>
+                  <select id="wbBtnSize">
+                    <option value="default">Default</option>
+                    <option value="sm">Compact</option>
+                  </select>
+                </div>
+                <div class="pds-ctrl-row">
+                  <label for="wbBtnState">State</label>
+                  <select id="wbBtnState">
+                    <option value="default">Enabled</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                </div>
+                <div class="pds-ctrl-row">
+                  <label for="wbBtnLabel">Label</label>
+                  <input id="wbBtnLabel" type="text" value="Apply for PhilSys ID" />
                 </div>
               </div>
+            </div>
+            <div class="workbench__code">
+              <div class="workbench__code-bar">
+                <span id="wbBtnFrameworkLabel">HTML</span>
+                <button class="copy-btn" data-copy-target="wbBtnCode">Copy Code</button>
+              </div>
+              <pre><code id="wbBtnCode"></code></pre>
+            </div>
+          </div>
+        </div>
 
-              <div class="workbench__code">
-                <div class="workbench__code-bar">
-                  <span id="wbCardFrameworkLabel">HTML</span>
-                  <button class="copy-btn" data-copy-target="wbCardCode">Copy Code</button>
+        <!-- Tab 3: Apple UI Kit Controls (Segmented, Switches, Chips, Inset List, Sheet Modal) -->
+        <div class="pds-tab-panel" id="tab-comp-ios">
+          <div class="m3-grid-2" style="margin-bottom:32px;">
+            <div class="m3-card" style="cursor:default;">
+              <h3 class="m3-card__title">Segmented Control &amp; Chips</h3>
+              <p class="m3-card__desc">iOS-style pill track for switching views and compact filter chips.</p>
+              <div class="bg-vstack bg-gap-16">
+                <div class="bg-segmented" id="demoSegmented">
+                  <button class="bg-segmented__btn is-active" type="button">All</button>
+                  <button class="bg-segmented__btn" type="button">National</button>
+                  <button class="bg-segmented__btn" type="button">Local</button>
                 </div>
-                <pre><code id="wbCardCode"></code></pre>
+                <div class="bg-hstack bg-gap-8 bg-wrap" id="demoChips">
+                  <button class="bg-chip is-selected" type="button">Online Only</button>
+                  <button class="bg-chip" type="button">No Fee</button>
+                  <button class="bg-chip" type="button">Verified .gov.ph</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="m3-card" style="cursor:default;">
+              <h3 class="m3-card__title">Toggle Switches &amp; Sheet Modal</h3>
+              <p class="m3-card__desc">Native-feeling switches and a 28px rounded confirmation sheet.</p>
+              <div class="bg-vstack bg-gap-16">
+                <label class="bg-switch">
+                  <input type="checkbox" checked />
+                  <span class="bg-switch__track"><span class="bg-switch__thumb"></span></span>
+                  <span>SMS Emergency Alerts (NDRRMC)</span>
+                </label>
+                <label class="bg-switch">
+                  <input type="checkbox" />
+                  <span class="bg-switch__track"><span class="bg-switch__thumb"></span></span>
+                  <span>Auto-fill PhilSys Profile</span>
+                </label>
+                <div>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" id="openSheetBtn" type="button">Open Sheet Modal</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Tab 4: Usage & Accessibility -->
-          <div class="pds-tab-panel" id="tab-cards-usage">
-            <div class="dodont-grid">
-              <div class="dodont-card dodont-card--do">
-                <div class="dodont-card__label">When to use each card</div>
-                <h3 class="dodont-card__title">Match Card Type to User Goal</h3>
-                <p class="dodont-card__body">Use Link Tiles for visual navigation and featured campaigns. Use Service Tiles for scannable agency catalogs with fees and save actions. Use Featured Panels once per page for top-priority announcements.</p>
+          <div class="bg-studio-band">
+            <h3 class="section-heading" style="color:#1d1d1f;">Inset Grouped List (iOS Settings Pattern)</h3>
+            <div class="bg-list-group">
+              <div class="bg-list-row">
+                <div class="bg-list-row__left">
+                  <div class="bg-list-row__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div>
+                    <div class="bg-list-row__title">eGov PH Single Sign-On</div>
+                    <div class="bg-list-row__sub">Connected via PhilSys Biometric Passkey</div>
+                  </div>
+                </div>
+                <span class="bg-badge bg-badge--blue">Verified</span>
               </div>
-              <div class="dodont-card dodont-card--dont">
-                <div class="dodont-card__label">Accessibility &amp; Layout Rules</div>
-                <h3 class="dodont-card__title">Always Keep Gradient Scrim On</h3>
-                <p class="dodont-card__body">Keep the dark gradient scrim enabled on Link Tiles so white headlines meet WCAG 2.1 AA contrast. Never add drop shadows or round tile corners.</p>
+              <div class="bg-list-row">
+                <div class="bg-list-row__left">
+                  <div class="bg-list-row__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+                  </div>
+                  <div>
+                    <div class="bg-list-row__title">Preferred Language</div>
+                    <div class="bg-list-row__sub">English, Filipino, Cebuano, Ilocano</div>
+                  </div>
+                </div>
+                <span style="font-size:14px;color:var(--color-slate);font-weight:600;">English &rsaquo;</span>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ================================================================
-           7. COMPONENT: FORMS, ALERTS & TABLE
-           ================================================================ -->
-      <section class="page-section" id="section-comp-forms">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Components · Forms, Alerts &amp; Data</div>
-            <h1 class="doc-header__title">Forms, Alerts &amp; Table.</h1>
-            <p class="doc-header__lead">
-              Standardized form fields, semantic alerts using Philippine flag colors, and agency status
-              tables ready for citizen applications and internal dashboards.
-            </p>
-          </div>
-
+        <!-- Tab 4: Forms, Alerts & Table -->
+        <div class="pds-tab-panel" id="tab-comp-forms">
           <div class="section-block">
             <h2 class="section-heading">Public Service Alerts</h2>
-            <div style="display:grid;gap:16px;">
+            <div class="bg-vstack bg-gap-12">
               <div class="bg-alert bg-alert--info">
                 <div class="bg-alert__title">PhilSys Digital ID Verification Live</div>
-                <p class="bg-alert__text">Citizens can now verify their National ID online through the unified BetterGov login gateway.</p>
+                <p class="bg-alert__text">Citizens can verify their National ID online through the unified BetterGov gateway.</p>
               </div>
               <div class="bg-alert bg-alert--warning">
                 <div class="bg-alert__title">Scheduled Maintenance: BIR eFPS</div>
@@ -835,40 +721,13 @@
               </div>
               <div class="bg-alert bg-alert--danger">
                 <div class="bg-alert__title">PAGASA Tropical Cyclone Wind Signal No. 3</div>
-                <p class="bg-alert__text">Work and classes are suspended in affected Luzon provinces. Follow official LGU evacuation bulletins.</p>
+                <p class="bg-alert__text">Follow official local government evacuation advisories.</p>
               </div>
             </div>
           </div>
 
           <div class="section-block">
-            <h2 class="section-heading">Form Controls</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;padding:32px;border:1px solid var(--portal-border);">
-              <div class="bg-field">
-                <label class="bg-label" for="demoPc">PhilSys Card Number (PCN)</label>
-                <input class="bg-input" id="demoPc" type="text" placeholder="1234-5678-9012-3456" />
-                <span class="bg-helper">16-digit National ID reference number</span>
-              </div>
-              <div class="bg-field">
-                <label class="bg-label" for="demoRegion">Region</label>
-                <select class="bg-select" id="demoRegion">
-                  <option>NCR (National Capital Region)</option>
-                  <option>Region III (Central Luzon)</option>
-                  <option>Region IV-A (CALABARZON)</option>
-                  <option>Region VII (Central Visayas)</option>
-                  <option>Region XI (Davao Region)</option>
-                </select>
-                <span class="bg-helper">Used to route LGU services</span>
-              </div>
-              <div class="bg-field">
-                <label class="bg-label" for="demoErr">TIN (Validation Error)</label>
-                <input class="bg-input bg-input--error" id="demoErr" type="text" value="000-12" />
-                <span class="bg-helper bg-helper--error">Enter a valid 9- or 12-digit TIN.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="section-block">
-            <h2 class="section-heading">Agency Service Status Table</h2>
+            <h2 class="section-heading">Agency Status Table</h2>
             <div class="bg-table-wrap">
               <table class="bg-table">
                 <thead>
@@ -884,163 +743,192 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================================================================
-           8. PATTERNS: CIVIC TEMPLATES
-           ================================================================ -->
-      <section class="page-section" id="section-patterns">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Patterns · Civic Templates</div>
-            <h1 class="doc-header__title">Civic Page Templates.</h1>
-            <p class="doc-header__lead">
-              Every BetterGov website follows the same predictable flow: an official top verification banner,
-              white content sections, one featured service panel, a dark support band, and a Deep Ink footer.
-            </p>
-          </div>
+    <!-- ================================================================
+         5. HUGEICONS-STYLE ICON LIBRARY
+         ================================================================ -->
+    <section class="page-section" id="section-icons">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Foundations · Iconography</div>
+          <h1 class="doc-header__title">Icons.</h1>
+          <p class="doc-header__lead">
+            Hugeicons-style rounded stroke icons built on a 24x24 grid with 1.5px stroke weight, round
+            caps, and round joins. Click any icon to copy its inline SVG.
+          </p>
+        </div>
 
-          <div class="section-block">
-            <h2 class="section-heading">Official Republic Banner (Light &amp; Dark)</h2>
-            <div style="display:grid;gap:16px;">
-              <div class="bg-gov-banner" style="border:1px solid var(--portal-border);">
-                <div class="bg-gov-banner__flag">
-                  <span class="bg-flag-bar"><span></span><span></span><span></span></span>
-                  <span>An official website of the <strong>Republic of the Philippines</strong></span>
-                </div>
-                <span class="bg-badge bg-badge--neutral">.gov.ph verified</span>
+        <div class="bg-field" style="max-width:420px;margin-bottom:24px;">
+          <input class="bg-input bg-input--pill" id="iconSearchInput" type="search" placeholder="Filter icons (e.g. shield, user, map)..." />
+        </div>
+
+        <div class="icon-grid" id="iconLibraryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. PATTERNS
+         ================================================================ -->
+    <section class="page-section" id="section-patterns">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Patterns · Civic Templates</div>
+          <h1 class="doc-header__title">Patterns.</h1>
+          <p class="doc-header__lead">
+            Standard page structures for Philippine government portals, including the official .gov.ph
+            verification banner and expandable FAQ accordions.
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h2 class="section-heading">Official Republic Banner</h2>
+          <div class="bg-vstack bg-gap-16">
+            <div class="bg-gov-banner" style="border-radius:16px;border:none;">
+              <div class="bg-gov-banner__flag">
+                <span class="bg-flag-bar"><span></span><span></span><span></span></span>
+                <span>An official website of the <strong>Republic of the Philippines</strong></span>
               </div>
-              <div class="bg-gov-banner bg-gov-banner--dark">
-                <div class="bg-gov-banner__flag">
-                  <span class="bg-flag-bar"><span></span><span></span><span></span></span>
-                  <span>An official website of the <strong>Republic of the Philippines</strong></span>
-                </div>
-                <span class="bg-badge bg-badge--blue">.gov.ph verified</span>
+              <span class="bg-badge bg-badge--neutral">.gov.ph verified</span>
+            </div>
+            <div class="bg-gov-banner bg-gov-banner--dark" style="border-radius:16px;border:none;">
+              <div class="bg-gov-banner__flag">
+                <span class="bg-flag-bar"><span></span><span></span><span></span></span>
+                <span>An official website of the <strong>Republic of the Philippines</strong></span>
               </div>
+              <span class="bg-badge bg-badge--blue">.gov.ph verified</span>
             </div>
           </div>
+        </div>
 
-          <div class="section-block">
-            <h2 class="section-heading">Common Product Team Questions</h2>
-            <div class="bg-accordion" id="demoAccordion">
-              <div class="bg-accordion__item">
-                <button class="bg-accordion__trigger" type="button" aria-expanded="true">
-                  <span>Why does BetterGov avoid drop shadows?</span>
-                  <span>−</span>
-                </button>
-                <div class="bg-accordion__panel">
-                  Surface color shifts (White, Parchment, Featured Panel, Midnight Hull, Deep Ink) and 1px
-                  hairline borders create cleaner visual hierarchy, simplify CSS maintenance, and render
-                  reliably on older phones and browsers.
-                </div>
+        <div class="section-block">
+          <h2 class="section-heading">FAQ Accordion</h2>
+          <div class="bg-accordion">
+            <div class="bg-accordion__item">
+              <button class="bg-accordion__trigger" type="button" aria-expanded="true">
+                <span>How does Auto Layout translate from Figma to BetterGov code?</span>
+                <span>−</span>
+              </button>
+              <div class="bg-accordion__panel">
+                Horizontal and Vertical frames map to .bg-hstack and .bg-vstack (CSS Flexbox), item spacing
+                maps to .bg-gap-*, and Hug/Fill resizing maps to .bg-hug and .bg-fill.
               </div>
-              <div class="bg-accordion__item">
-                <button class="bg-accordion__trigger" type="button" aria-expanded="false">
-                  <span>When should teams use Blue, Red, and Yellow?</span>
-                  <span>+</span>
-                </button>
-                <div class="bg-accordion__panel" hidden>
-                  Use Sovereign Blue (#296ef1) for primary CTAs and featured service panels, Valor Red
-                  (#f93b3e) only for emergencies, errors, or destructive actions, and Sun Gold (#f9cb11)
-                  for advisories and highlights paired with Deep Ink (#000d10) text for accessible contrast.
-                </div>
+            </div>
+            <div class="bg-accordion__item">
+              <button class="bg-accordion__trigger" type="button" aria-expanded="false">
+                <span>Why are cards white and black with no hover border?</span>
+                <span>+</span>
+              </button>
+              <div class="bg-accordion__panel" hidden>
+                Keeping cards in Gallery White (#ffffff), Studio Mist (#f5f5f7), and Ink Black (#1d1d1f)
+                with zero hover strokes keeps the interface calm and lets Philippine Blue, Red, and Yellow
+                accents signal real actions and alerts.
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================================================================
-           9. GUIDELINES: DO'S & DON'TS
-           ================================================================ -->
-      <section class="page-section" id="section-guidelines">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Governance · Team Standards</div>
-            <h1 class="doc-header__title">Do's &amp; Don'ts.</h1>
-            <p class="doc-header__lead">
-              A shared checklist for design reviews, pull requests, and PM sign-off across all agencies.
-            </p>
+    <!-- ================================================================
+         7. TOKENS
+         ================================================================ -->
+    <section class="page-section" id="section-tokens">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Engineering · Design Tokens</div>
+          <h1 class="doc-header__title">Design Tokens.</h1>
+          <p class="doc-header__lead">
+            Copy CSS Custom Properties, Tailwind CSS v4 themes, or W3C JSON tokens directly into your project.
+          </p>
+        </div>
+
+        <div class="pds-configurator">
+          <div class="pds-configurator__canvas-bar">
+            <span>Token Format</span>
+            <div class="wb-toggle" id="tokenFormatToggle">
+              <button type="button" class="is-active" data-format="css">CSS Variables</button>
+              <button type="button" data-format="tailwind">Tailwind v4</button>
+              <button type="button" data-format="json">W3C JSON</button>
+            </div>
           </div>
-
-          <div class="dodont-grid">
-            <div class="dodont-card dodont-card--do">
-              <div class="dodont-card__label">Do</div>
-              <h3 class="dodont-card__title">Use 1000px Pill Buttons Everywhere</h3>
-              <p class="dodont-card__body">Every button, filter pill, and active nav item uses 1000px border-radius so citizens immediately recognize clickable actions.</p>
+          <div class="workbench__code">
+            <div class="workbench__code-bar">
+              <span id="tokenFormatLabel">tokens/tokens.css</span>
+              <button class="copy-btn" data-copy-target="tokenExportCode">Copy Tokens</button>
             </div>
-            <div class="dodont-card dodont-card--dont">
-              <div class="dodont-card__label">Don't</div>
-              <h3 class="dodont-card__title">Avoid Square or 8px Buttons</h3>
-              <p class="dodont-card__body">Mixing rounded corners with sharp buttons breaks visual consistency across agency portals.</p>
-            </div>
-
-            <div class="dodont-card dodont-card--do">
-              <div class="dodont-card__label">Do</div>
-              <h3 class="dodont-card__title">Limit Featured Panels to One Per Page</h3>
-              <p class="dodont-card__body">Keep featured panels at 0px corner radius with 53px 59px padding, and use only one saturated accent block per viewport.</p>
-            </div>
-            <div class="dodont-card dodont-card--dont">
-              <div class="dodont-card__label">Don't</div>
-              <h3 class="dodont-card__title">Avoid Stacking Multiple Colored Cards</h3>
-              <p class="dodont-card__body">Do not crowd a screen with competing blue, red, and yellow cards or add drop shadows to fake depth.</p>
-            </div>
-
-            <div class="dodont-card dodont-card--do">
-              <div class="dodont-card__label">Do</div>
-              <h3 class="dodont-card__title">Keep Body Copy at 18px / 1.61 Line-Height</h3>
-              <p class="dodont-card__body">Generous line spacing makes forms, policies, and bilingual instructions easy to scan on mobile and desktop.</p>
-            </div>
-            <div class="dodont-card dodont-card--dont">
-              <div class="dodont-card__label">Don't</div>
-              <h3 class="dodont-card__title">Avoid Light Font Weights on Headings</h3>
-              <p class="dodont-card__body">Use weight 700 for all headings 23px and larger, and end hero headlines with a period.</p>
-            </div>
+            <pre><code id="tokenExportCode"></code></pre>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ================================================================
-           10. DEVELOPING: DESIGN TOKENS
-           ================================================================ -->
-      <section class="page-section" id="section-tokens">
-        <div class="content-container">
-          <div class="doc-header">
-            <div class="doc-header__eyebrow">Developing · Design Tokens</div>
-            <h1 class="doc-header__title">Design Tokens.</h1>
-            <p class="doc-header__lead">
-              Copy production-ready CSS Custom Properties, Tailwind CSS v4 <code>@theme</code>, or W3C JSON
-              tokens directly into React, Vue, Angular, Svelte, or plain HTML projects.
-            </p>
+    <!-- ================================================================
+         8. RULES (Do's & Don'ts)
+         ================================================================ -->
+    <section class="page-section" id="section-guidelines">
+      <div class="m3-page-wrap">
+        <div class="doc-header">
+          <div class="doc-header__eyebrow">Governance · Team Standards</div>
+          <h1 class="doc-header__title">Do's &amp; Don'ts.</h1>
+          <p class="doc-header__lead">
+            Shared standards for design reviews, pull requests, and product sign-off.
+          </p>
+        </div>
+
+        <div class="dodont-grid">
+          <div class="dodont-card dodont-card--do">
+            <div class="dodont-card__label">Do</div>
+            <h3 class="dodont-card__title">Use Flat White &amp; Black 28px Cards</h3>
+            <p class="dodont-card__body">Place #ffffff cards on #f5f5f7 Studio Mist bands (or #1d1d1f dark cards) with zero drop shadows and no hover border strokes.</p>
+          </div>
+          <div class="dodont-card dodont-card--dont">
+            <div class="dodont-card__label">Don't</div>
+            <h3 class="dodont-card__title">Avoid Colored Card Backgrounds or Gradients</h3>
+            <p class="dodont-card__body">Keep Philippine Blue, Red, and Yellow focused on primary buttons, status dots, and alerts rather than flooding entire cards.</p>
           </div>
 
-          <div class="pds-configurator">
-            <div class="pds-configurator__canvas-bar">
-              <span>Token Format</span>
-              <div class="wb-toggle" id="tokenFormatToggle">
-                <button type="button" class="is-active" data-format="css">CSS Variables</button>
-                <button type="button" data-format="tailwind">Tailwind v4</button>
-                <button type="button" data-format="json">W3C JSON</button>
-              </div>
-            </div>
-            <div class="workbench__code" style="border-top:none;">
-              <div class="workbench__code-bar">
-                <span id="tokenFormatLabel">tokens/tokens.css</span>
-                <button class="copy-btn" data-copy-target="tokenExportCode">Copy Tokens</button>
-              </div>
-              <pre><code id="tokenExportCode"></code></pre>
-            </div>
+          <div class="dodont-card dodont-card--do">
+            <div class="dodont-card__label">Do</div>
+            <h3 class="dodont-card__title">Build Layouts with Auto Layout Flexbox</h3>
+            <p class="dodont-card__body">Use .bg-hstack, .bg-vstack, .bg-gap-*, .bg-hug, and .bg-fill so code matches Figma Auto Layout frames 1-to-1.</p>
+          </div>
+          <div class="dodont-card dodont-card--dont">
+            <div class="dodont-card__label">Don't</div>
+            <h3 class="dodont-card__title">Avoid Mixing Icon Stroke Weights</h3>
+            <p class="dodont-card__body">Keep all icons on a 24x24 viewBox with 1.5px rounded strokes matching the Hugeicons style.</p>
           </div>
         </div>
-      </section>
-
-    </main>
+      </div>
+    </section>
   </div>
 
-  <!-- PDS v4 Command Search Modal (Cmd+K) -->
+  <!-- Apple Sheet Modal Demo -->
+  <div class="bg-sheet-backdrop" id="demoSheet" role="dialog" aria-modal="true" aria-label="Confirm Submission">
+    <div class="bg-sheet">
+      <div class="bg-vstack bg-gap-16">
+        <div class="bg-hstack" style="justify-content:space-between;">
+          <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;">Confirm Application</h3>
+          <button class="bg-icon-btn bg-icon-btn--outline" id="closeSheetBtn" type="button" style="width:36px;height:36px;border:none;background:var(--color-studio-mist);" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p style="margin:0;font-size:16px;line-height:1.55;color:var(--color-slate);">
+          Your PhilSys Digital ID request is ready to submit. You will receive an SMS confirmation on your registered mobile number.
+        </p>
+        <div class="bg-hstack bg-gap-12" style="justify-content:flex-end;padding-top:8px;">
+          <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="cancelSheetBtn" type="button">Cancel</button>
+          <button class="bg-btn bg-btn--blue bg-btn--sm" id="confirmSheetBtn" type="button">Submit Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Search Modal (Cmd+K) -->
   <div class="cmd-modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Search documentation">
     <div class="cmd-modal">
-      <input class="cmd-modal__input" id="cmdModalInput" type="search" placeholder="Search styles, components, tokens, guidelines..." autocomplete="off" />
+      <input class="cmd-modal__input" id="cmdModalInput" type="search" placeholder="Search layout, styles, components, icons, tokens..." autocomplete="off" />
       <div class="cmd-modal__list" id="cmdModalList"></div>
     </div>
   </div>
