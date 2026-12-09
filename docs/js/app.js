@@ -3305,6 +3305,32 @@
     });
   }
 
+  // Sync Mobile Drawer Language & Framework selectors with Topbar selectors
+  const mobileLangSelect = document.getElementById("mobileLangSelect");
+  const mobileFrameworkSelect = document.getElementById("mobileFrameworkSelect");
+  const topLangSelect = document.getElementById("langSelect");
+  const topFwSelect = document.getElementById("frameworkSelect");
+  if (mobileLangSelect && topLangSelect) {
+    mobileLangSelect.value = topLangSelect.value;
+    mobileLangSelect.addEventListener("change", () => {
+      topLangSelect.value = mobileLangSelect.value;
+      topLangSelect.dispatchEvent(new Event("change"));
+    });
+    topLangSelect.addEventListener("change", () => {
+      mobileLangSelect.value = topLangSelect.value;
+    });
+  }
+  if (mobileFrameworkSelect && topFwSelect) {
+    mobileFrameworkSelect.value = topFwSelect.value;
+    mobileFrameworkSelect.addEventListener("change", () => {
+      topFwSelect.value = mobileFrameworkSelect.value;
+      topFwSelect.dispatchEvent(new Event("change"));
+    });
+    topFwSelect.addEventListener("change", () => {
+      mobileFrameworkSelect.value = topFwSelect.value;
+    });
+  }
+
   const initialRoute = (window.location.hash || "#welcome").replace("#", "");
   navigate(initialRoute);
   refreshLucide();

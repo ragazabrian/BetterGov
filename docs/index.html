@@ -88,6 +88,31 @@
   <div class="portal-shell">
     <!-- Collapsible PDS v4 Left Sidebar -->
     <aside class="portal-sidebar" id="sidebar" aria-label="Design System Navigation">
+      <!-- Mobile-only Language & Framework Controls inside Drawer (<= 640px) -->
+      <div class="mobile-drawer-prefs" id="mobileDrawerPrefs">
+        <label class="bg-motion-ctrl">Language
+          <select id="mobileLangSelect" aria-label="Mobile Language Switcher">
+            <option value="en" selected>English (PH)</option>
+            <option value="fil">Filipino / Tagalog</option>
+            <option value="ceb">Cebuano / Bisaya</option>
+            <option value="ilo">Ilocano</option>
+            <option value="hil">Hiligaynon / Ilonggo</option>
+            <option value="bik">Bikol</option>
+            <option value="war">Waray</option>
+            <option value="pam">Kapampangan</option>
+          </select>
+        </label>
+        <label class="bg-motion-ctrl">Framework
+          <select id="mobileFrameworkSelect" aria-label="Mobile Framework Switcher">
+            <option value="html" selected>HTML / CSS</option>
+            <option value="react">React</option>
+            <option value="vue">Vue</option>
+            <option value="angular">Angular</option>
+            <option value="tailwind">Tailwind v4</option>
+          </select>
+        </label>
+      </div>
+
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_start">Start</span><span>−</span>
