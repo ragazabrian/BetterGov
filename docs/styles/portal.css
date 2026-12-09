@@ -1602,3 +1602,45 @@ body.sidebar-collapsed .portal-main {
     grid-template-columns: 1fr;
   }
 }
+
+/* Component Configurator Preview Stages in Dark Mode */
+[data-theme="dark"] .pds-configurator__stage:not(.is-light-force) {
+  background: #000000 !important;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .pds-configurator__stage.is-parchment {
+  background: #141416 !important;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .pds-configurator__stage.is-dark {
+  background: #1d1d1f !important;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bg-m3-btn--ink,
+.pds-configurator__stage.is-dark .bg-m3-btn--ink {
+  --btn-solid: #ffffff;
+  --btn-solid-fg: #1d1d1f;
+  --btn-tonal: #2c2c2e;
+  --btn-tonal-fg: #ffffff;
+}
+
+[data-theme="dark"] .bg-m3-btn--blue,
+.pds-configurator__stage.is-dark .bg-m3-btn--blue {
+  --btn-tonal: rgba(41, 110, 241, 0.24);
+  --btn-tonal-fg: #8bb4ff;
+}
+
+[data-theme="dark"] .bg-m3-btn--red,
+.pds-configurator__stage.is-dark .bg-m3-btn--red {
+  --btn-tonal: rgba(249, 59, 62, 0.22);
+  --btn-tonal-fg: #ff8a8c;
+}
+
+[data-theme="dark"] .bg-m3-btn--yellow,
+.pds-configurator__stage.is-dark .bg-m3-btn--yellow {
+  --btn-tonal: rgba(249, 203, 17, 0.2);
+  --btn-tonal-fg: #ffe175;
+}

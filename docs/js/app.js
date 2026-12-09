@@ -211,6 +211,8 @@
       html.setAttribute("data-theme", next);
       try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
       syncThemeLabel();
+      if (typeof updateTileWorkbench === "function") updateTileWorkbench();
+      if (typeof updateBtnWorkbench === "function") updateBtnWorkbench();
     });
   }
 
@@ -592,8 +594,9 @@
   </div>
 </a>`;
 
-    wbTileStage.style.background = theme === "mist" ? "#ffffff" : "#f5f5f7";
-    wbTileStage.innerHTML = `<div style="max-width:440px;margin:0 auto;">${rawHtml}</div>`;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    wbTileStage.style.background = isDark ? "#000000" : (theme === "mist" ? "#ffffff" : "#f5f5f7");
+    wbTileStage.innerHTML = `<div style="max-width:420px;margin:0 auto;">${rawHtml}</div>`;
     wbTileFwLabel.textContent = currentFramework.toUpperCase();
     if (currentFramework === "react") {
       wbTileCode.textContent = rawHtml.replace(/class=/g, "className=");
