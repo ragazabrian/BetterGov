@@ -93,7 +93,8 @@
           <span data-i18n="nav_start">Start</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Welcome</button>
+          <button class="nav-item is-active" data-route="welcome" data-i18n="nav_welcome">Welcome</button>
+          <button class="nav-item" data-route="overview" data-i18n="nav_overview">Get Started</button>
           <button class="nav-item" data-route="ecosystem-hub" hidden>Products &amp; AI Hub</button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
@@ -191,9 +192,145 @@
       </div>
 
       <!-- ================================================================
-           1. OVERVIEW (PDS v4 Homepage Structure)
+           0. WELCOME (Vibe-Inspired Design System Landing Hub)
            ================================================================ -->
-      <section class="page-section is-active" id="section-overview">
+      <section class="page-section is-active" id="section-welcome">
+        <div class="content-container">
+          <!-- Vibe-Style Welcome Hero Banner -->
+          <div class="vibe-welcome-banner">
+            <div>
+              <span class="bg-badge bg-badge--blue" style="margin-bottom:16px;">BetterGov.PH Design System · v1.0</span>
+              <h1 class="vibe-welcome-banner__title">Welcome to BetterGov.PH.</h1>
+              <p class="vibe-welcome-banner__desc">
+                The unified design system for Philippine digital public services. Build consistent, accessible,
+                and multilingual citizen experiences faster with shared foundations, interactive components, and patterns.
+              </p>
+              <div class="pds-hero__actions">
+                <button class="bg-btn bg-btn--blue" type="button" data-route="overview">Get Started</button>
+                <button class="bg-btn bg-btn--ghost-dark" type="button" data-route="comp-buttons">Explore Components</button>
+              </div>
+            </div>
+            <div class="vibe-welcome-art" aria-hidden="true">
+              <div class="vibe-welcome-art__row">
+                <span class="vibe-welcome-art__pill" style="width:42%;background:var(--bg-blue);"></span>
+                <span class="vibe-welcome-art__pill" style="width:24%;background:var(--bg-yellow);"></span>
+                <span class="vibe-welcome-art__pill" style="width:18%;background:var(--bg-red);"></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
+                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Tokens</div>
+                  <div style="font-size:20px;font-weight:600;">12-Step</div>
+                </div>
+                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
+                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Accessibility</div>
+                  <div style="font-size:20px;font-weight:600;">WCAG AA</div>
+                </div>
+                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
+                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Languages</div>
+                  <div style="font-size:20px;font-weight:600;">8 PH</div>
+                </div>
+                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
+                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Themes</div>
+                  <div style="font-size:20px;font-weight:600;">Light &amp; Dark</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Pillars (Vibe-Style 3-Up Navigation Cards) -->
+          <div class="section-block">
+            <h2 class="section-heading">Explore the System</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+                <a href="#colors" class="bg-link-tile" data-route="colors">
+                  <div>
+                    <div class="vibe-pillar-icon"><i data-lucide="palette" width="22" height="22"></i></div>
+                    <h3 class="bg-link-tile__title">Foundations</h3>
+                    <p class="bg-link-tile__desc">Philippine primary palette, 12-step color ramps, H1-H6 typography, spacing grid, glass materials, icons, and accessibility.</p>
+                  </div>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">Browse Foundations</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </a>
+
+                <a href="#comp-buttons" class="bg-link-tile" data-route="comp-buttons">
+                  <div>
+                    <div class="vibe-pillar-icon"><i data-lucide="layers" width="22" height="22"></i></div>
+                    <h3 class="bg-link-tile__title">Components</h3>
+                    <p class="bg-link-tile__desc">Interactive buttons, cards, forms, primitives, overlays, workspace controls, civic kits, AI assistant, and motion vault.</p>
+                  </div>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">Explore Components</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </a>
+
+                <a href="#pat-nav" class="bg-link-tile" data-route="pat-nav">
+                  <div>
+                    <div class="vibe-pillar-icon"><i data-lucide="layout-grid" width="22" height="22"></i></div>
+                    <h3 class="bg-link-tile__title">Patterns &amp; Guides</h3>
+                    <p class="bg-link-tile__desc">Scoped search, multi-step wizards, enterprise civic flows, developer implementation guide, and multi-framework tokens.</p>
+                  </div>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">View Patterns</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- What's New & Resources (Vibe-Style Highlights) -->
+          <div class="section-block">
+            <h2 class="section-heading">What's New in BetterGov.PH</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+                <a href="#comp-catalog" class="bg-link-tile" data-route="comp-catalog">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Components</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Workspace &amp; CSAT Kit</h3>
+                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading, Tipseen coachmarks, counters, and palette pickers.</p>
+                    <div class="bg-link-tile__footer">
+                      <span class="bg-link-tile__action-text">Inspect Kit</span>
+                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                  </div>
+                </a>
+
+                <a href="#dev-guide" class="bg-link-tile" data-route="dev-guide">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Developing</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Developer Implementation Guide</h3>
+                    <p class="bg-link-tile__desc">Step-by-step setup for HTML, React, Vue, Angular, and Tailwind v4 with zero-flash theme persistence and WCAG checklists.</p>
+                    <div class="bg-link-tile__footer">
+                      <span class="bg-link-tile__action-text">Read Guide</span>
+                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                  </div>
+                </a>
+
+                <a href="#overview" class="bg-link-tile" data-route="overview">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Start Here</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Get Started &amp; Role Entry</h3>
+                    <p class="bg-link-tile__desc">Dedicated entry points for Designers, Developers, and Product Managers alongside Civic Service Cards and 8 PH languages.</p>
+                    <div class="bg-link-tile__footer">
+                      <span class="bg-link-tile__action-text">Go to Get Started</span>
+                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           1. GET STARTED (PDS v4 Role-Based Entry & Overview)
+           ================================================================ -->
+      <section class="page-section" id="section-overview">
         <div class="pds-hero">
           <div class="pds-hero__inner">
             <div class="pds-hero__eyebrow">
@@ -4249,7 +4386,7 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
 
   <!-- Native Mobile Bottom Tab Navigation (Visible only on Mobile <= 640px) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
-    <button class="mobile-bottom-nav__btn is-active" type="button" data-route="overview">
+    <button class="mobile-bottom-nav__btn is-active" type="button" data-route="welcome">
       <i data-lucide="home" width="20" height="20"></i>
       <span>Welcome</span>
     </button>

@@ -6,7 +6,8 @@
   "use strict";
 
   const SEARCH_INDEX = [
-    { title: "Welcome", category: "Start", route: "overview", keywords: "welcome home overview start designers developers pm" },
+    { title: "Welcome", category: "Start", route: "welcome", keywords: "welcome home bettergov.ph landing pillars updates" },
+    { title: "Get Started", category: "Start", route: "overview", keywords: "get started overview designers developers pm civic cards" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -270,8 +271,8 @@
   function navigate(route) {
     let target = document.getElementById("section-" + route);
     if (!target || target.hidden) {
-      route = "overview";
-      target = document.getElementById("section-overview");
+      route = "welcome";
+      target = document.getElementById("section-welcome");
     }
     if (!target) return;
     sections.forEach((s) => s.classList.remove("is-active"));
@@ -282,6 +283,7 @@
       const r = b.dataset.route;
       const match =
         r === route ||
+        (r === "welcome" && ["welcome", "overview", "guidelines"].includes(route)) ||
         (r === "colors" && ["colors", "typography", "spacing", "materials", "accessibility", "icons"].includes(route)) ||
         (r === "comp-buttons" && route.startsWith("comp-")) ||
         (r === "pat-nav" && (route.startsWith("pat-") || route === "patterns"));
@@ -1088,7 +1090,7 @@
   const I18N = {
     en: {
       name: "English",
-      nav_start: "Start", nav_overview: "Welcome", nav_rules: "Do's & Don'ts",
+      nav_start: "Start", nav_welcome: "Welcome", nav_overview: "Get Started", nav_rules: "Do's & Don'ts",
       nav_foundations: "Foundations", nav_color: "Color", nav_typography: "Typography",
       nav_spacing: "Layout & Spacing", nav_materials: "Materials & Surfaces",
       nav_a11y: "Accessibility", nav_icons: "Icons",
@@ -1118,7 +1120,7 @@
     },
     fil: {
       name: "Filipino (Tagalog)",
-      nav_start: "Simula", nav_overview: "Maligayang Pagdating", nav_rules: "Mga Alituntunin",
+      nav_start: "Simula", nav_welcome: "Maligayang Pagdating", nav_overview: "Magsimula", nav_rules: "Mga Alituntunin",
       nav_foundations: "Pundasyon", nav_color: "Kulay", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo at Layout", nav_materials: "Materyales at Ibabaw",
       nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
@@ -1148,7 +1150,7 @@
     },
     ceb: {
       name: "Cebuano (Bisaya)",
-      nav_start: "Sugod", nav_overview: "Maayong Pag-abot", nav_rules: "Mga Lagda",
+      nav_start: "Sugod", nav_welcome: "Maayong Pag-abot", nav_overview: "Pagsugod", nav_rules: "Mga Lagda",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo ug Layout", nav_materials: "Materyales",
       nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
@@ -3303,7 +3305,7 @@
     });
   }
 
-  const initialRoute = (window.location.hash || "#overview").replace("#", "");
+  const initialRoute = (window.location.hash || "#welcome").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
 })();

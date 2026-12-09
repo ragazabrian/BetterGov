@@ -1992,3 +1992,77 @@ canvas {
     font-size: 32px !important;
   }
 }
+
+
+/* ==========================================================================
+   Vibe-Inspired Welcome Landing Page (#section-welcome)
+   ========================================================================== */
+.vibe-welcome-banner {
+  border-radius: var(--radius-cards);
+  background: var(--portal-surface);
+  padding: clamp(28px, 4.5vw, 52px);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.vibe-welcome-banner__title {
+  font-size: clamp(34px, 4.8vw, 58px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px 0;
+  color: var(--portal-text);
+}
+
+.vibe-welcome-banner__desc {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--portal-muted);
+  margin: 0 0 24px 0;
+  max-width: 54ch;
+}
+
+.vibe-welcome-art {
+  border-radius: 22px;
+  background: var(--sem-bg-elevated);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vibe-welcome-art__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vibe-welcome-art__pill {
+  height: 14px;
+  border-radius: 9999px;
+}
+
+.vibe-pillar-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--portal-surface);
+  color: var(--bg-blue);
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .vibe-pillar-icon {
+  background: #2c2c2e;
+}
+
+@media (max-width: 900px) {
+  .vibe-welcome-banner {
+    grid-template-columns: 1fr;
+  }
+}
