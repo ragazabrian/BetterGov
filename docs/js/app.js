@@ -776,7 +776,7 @@
 
   const triggerToastBtn = document.getElementById("triggerToastBtn");
   if (triggerToastBtn) {
-    triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov profile"));
+    triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov.PH profile"));
   }
 
   // 3D Dotted Particle Sphere AI Orb (Adapted from Figma Thinking Orb Reference)
@@ -932,10 +932,10 @@
       nav_pat_feedback: "Loading & Feedback", nav_pat_templates: "Civic Page Templates",
       nav_inputs: "Inputs", nav_input_modes: "Touch, Keyboard & Voice",
       nav_developing: "Developing", nav_tokens: "Design Tokens",
-      gov_banner: "<strong>Republic of the Philippines:</strong> BetterGov Unified Design System",
+      gov_banner: "<strong>Republic of the Philippines:</strong> BetterGov.PH Unified Design System",
       gov_meta: "WCAG 2.1 AA · Zero-Shadow System",
       hero_badge: "v1.0 Release",
-      hero_title: "BetterGov<br>Design System.",
+      hero_title: "BetterGov.PH<br>Design System.",
       hero_desc: "The shared UI foundation for Philippine government websites and digital apps. Use one consistent palette, type scale, and interactive component library so every team ships accessible citizen services faster.",
       hero_cta_1: "Explore Components", hero_cta_2: "Get Design Tokens",
       tile_1_kicker: "Designing", tile_1_title: "For Designers", tile_1_desc: "Philippine primary colors, type scale, spacing grid, and clear surface rules ready for Figma.", tile_1_link: "View Styles &rarr;",
@@ -962,10 +962,10 @@
       nav_pat_feedback: "Pag-load at Tugon", nav_pat_templates: "Template ng Pahina",
       nav_inputs: "Pagpasok", nav_input_modes: "Pindot, Keyboard at Boses",
       nav_developing: "Pagbuo", nav_tokens: "Mga Design Token",
-      gov_banner: "<strong>Republika ng Pilipinas:</strong> Pinag-isang Sistema ng Disenyo ng BetterGov",
+      gov_banner: "<strong>Republika ng Pilipinas:</strong> Pinag-isang Sistema ng Disenyo ng BetterGov.PH",
       gov_meta: "WCAG 2.1 AA · Walang Anino",
       hero_badge: "Bersyon 1.0",
-      hero_title: "BetterGov<br>Sistema ng Disenyo.",
+      hero_title: "BetterGov.PH<br>Sistema ng Disenyo.",
       hero_desc: "Ang pinag-isang pundasyon ng UI para sa mga website at digital na app ng gobyerno ng Pilipinas. Gumamit ng iisang kulay, laki ng teksto, at mga handang bahagi upang mas mabilis makapaghatid ng serbisyo sa mamamayan.",
       hero_cta_1: "Tingnan ang mga Bahagi", hero_cta_2: "Kunin ang mga Token",
       tile_1_kicker: "Pagdidisenyo", tile_1_title: "Para sa mga Designer", tile_1_desc: "Mga pangunahing kulay ng Pilipinas, tipograpiya, at malinaw na panuntunan para sa Figma.", tile_1_link: "Tingnan ang Estilo &rarr;",
@@ -992,10 +992,10 @@
       nav_pat_feedback: "Pag-load ug Tubag", nav_pat_templates: "Template sa Panid",
       nav_inputs: "Pagsulod", nav_input_modes: "Hikap, Keyboard ug Tingog",
       nav_developing: "Paghimo", nav_tokens: "Mga Design Token",
-      gov_banner: "<strong>Republika sa Pilipinas:</strong> Nahiusang Sistema sa Disenyo sa BetterGov",
+      gov_banner: "<strong>Republika sa Pilipinas:</strong> Nahiusang Sistema sa Disenyo sa BetterGov.PH",
       gov_meta: "WCAG 2.1 AA · Walay Anino",
       hero_badge: "Bersyon 1.0",
-      hero_title: "BetterGov<br>Sistema sa Disenyo.",
+      hero_title: "BetterGov.PH<br>Sistema sa Disenyo.",
       hero_desc: "Ang hiniusang pundasyon sa UI alang sa mga website ug digital app sa gobyerno sa Pilipinas. Gamita ang usa ka paleta sa kolor ug mga andam nga bahin aron mas paspas ang serbisyo sa katawhan.",
       hero_cta_1: "Tan-awa ang mga Bahin", hero_cta_2: "Kuhaa ang mga Token",
       tile_1_kicker: "Pagdisenyo", tile_1_title: "Alang sa mga Designer", tile_1_desc: "Mga nag-unang kolor sa Pilipinas, tipograpiya, ug tin-aw nga lagda nga andam alang sa Figma.", tile_1_link: "Tan-awa ang Estilo &rarr;",
@@ -1022,10 +1022,10 @@
       nav_pat_feedback: "Panag-load ken Sungbat", nav_pat_templates: "Template ti Panid",
       nav_inputs: "Panagiserrek", nav_input_modes: "Sagid, Keyboard ken Timek",
       nav_developing: "Panagaramid", nav_tokens: "Dagiti Design Token",
-      gov_banner: "<strong>Republika ti Pilipinas:</strong> Nagkaykaysa a Sistema ti Disenio ti BetterGov",
+      gov_banner: "<strong>Republika ti Pilipinas:</strong> Nagkaykaysa a Sistema ti Disenio ti BetterGov.PH",
       gov_meta: "WCAG 2.1 AA · Awan Anniniwan",
       hero_badge: "Bersion 1.0",
-      hero_title: "BetterGov<br>Sistema ti Disenio.",
+      hero_title: "BetterGov.PH<br>Sistema ti Disenio.",
       hero_desc: "Ti nagkaykaysa a pundasion ti UI para kadagiti website ken app ti gobierno ti Pilipinas. Agaramat iti maysa a maris ken komponente tapno napardas ti serbisio iti umili.",
       hero_cta_1: "Kitaen dagiti Paset", hero_cta_2: "Alaen dagiti Token",
       tile_1_kicker: "Panagdisenio", tile_1_title: "Para kadagiti Designer", tile_1_desc: "Dagiti kangrunaan a maris ti Pilipinas, tipograpia, ken nalawag a pagannurotan para iti Figma.", tile_1_link: "Kitaen ti Estilo &rarr;",
@@ -1052,10 +1052,10 @@
       nav_pat_feedback: "Pag-load kag Sabat", nav_pat_templates: "Template sang Pahina",
       nav_inputs: "Pagsulod", nav_input_modes: "Tandog, Keyboard kag Tingog",
       nav_developing: "Paghimo", nav_tokens: "Mga Design Token",
-      gov_banner: "<strong>Republika sang Pilipinas:</strong> Nahiusa nga Sistema sang Disenyo sang BetterGov",
+      gov_banner: "<strong>Republika sang Pilipinas:</strong> Nahiusa nga Sistema sang Disenyo sang BetterGov.PH.PH",
       gov_meta: "WCAG 2.1 AA · Wala Landong",
       hero_badge: "Bersyon 1.0",
-      hero_title: "BetterGov<br>Sistema sang Disenyo.",
+      hero_title: "BetterGov.PH<br>Sistema sang Disenyo.",
       hero_desc: "Ang nahiusa nga pundasyon sang UI para sa mga website kag digital app sang gobyerno sang Pilipinas. Gamita ang isa ka duag kag mga handa nga bahin para mas madasig ang serbisyo sa pumuluyo.",
       hero_cta_1: "Lantawa ang mga Bahin", hero_cta_2: "Kuhaa ang mga Token",
       tile_1_kicker: "Pagdisenyo", tile_1_title: "Para sa mga Designer", tile_1_desc: "Mga panguna nga duag sang Pilipinas, tipograpiya, kag maathag nga sulundan para sa Figma.", tile_1_link: "Lantawa ang Estilo &rarr;",
@@ -1082,10 +1082,10 @@
       nav_pat_feedback: "Pag-load asin Simbag", nav_pat_templates: "Template kan Pahina",
       nav_inputs: "Paglaog", nav_input_modes: "Duta, Keyboard asin Tingog",
       nav_developing: "Paggibo", nav_tokens: "Mga Design Token",
-      gov_banner: "<strong>Republika kan Pilipinas:</strong> Sararong Sistema nin Disenyo kan BetterGov",
+      gov_banner: "<strong>Republika kan Pilipinas:</strong> Sararong Sistema nin Disenyo kan BetterGov.PH",
       gov_meta: "WCAG 2.1 AA · Mayong Anino",
       hero_badge: "Bersyon 1.0",
-      hero_title: "BetterGov<br>Sistema nin Disenyo.",
+      hero_title: "BetterGov.PH<br>Sistema nin Disenyo.",
       hero_desc: "An sararong pundasyon nin UI para sa mga website asin digital app kan gobyerno kan Pilipinas. Maggamit nin sarong paleta asin andam na parte tanganing mas marikas an serbisyo sa namamanwaan.",
       hero_cta_1: "Hilingon an mga Parte", hero_cta_2: "Kuanon an mga Token",
       tile_1_kicker: "Pagdisenyo", tile_1_title: "Para sa mga Designer", tile_1_desc: "Mga panginot na kolor kan Pilipinas, tipograpiya, asin malinaw na patakaran para sa Figma.", tile_1_link: "Hilingon an Estilo &rarr;",
@@ -1112,10 +1112,10 @@
       nav_pat_feedback: "Pag-load ngan Baton", nav_pat_templates: "Template han Pahina",
       nav_inputs: "Pagsulod", nav_input_modes: "Kapot, Keyboard ngan Tingog",
       nav_developing: "Paghimo", nav_tokens: "Mga Design Token",
-      gov_banner: "<strong>Republika han Pilipinas:</strong> Nahiusa nga Sistema han Disenyo han BetterGov",
+      gov_banner: "<strong>Republika han Pilipinas:</strong> Nahiusa nga Sistema han Disenyo han BetterGov.PH",
       gov_meta: "WCAG 2.1 AA · Waray Lambong",
       hero_badge: "Bersyon 1.0",
-      hero_title: "BetterGov<br>Sistema han Disenyo.",
+      hero_title: "BetterGov.PH<br>Sistema han Disenyo.",
       hero_desc: "An nahiusa nga pundasyon han UI para han mga website ngan digital app han gobyerno han Pilipinas. Gamita an usa nga kolor ngan andam nga bahin para mas malaksi an serbisyo ha katawhan.",
       hero_cta_1: "Kitaa an mga Bahin", hero_cta_2: "Kuhaa an mga Token",
       tile_1_kicker: "Pagdisenyo", tile_1_title: "Para han mga Designer", tile_1_desc: "Mga nangunguna nga kolor han Pilipinas, tipograpiya, ngan klaro nga surundon para ha Figma.", tile_1_link: "Kitaa an Estilo &rarr;",
@@ -1142,10 +1142,10 @@
       nav_pat_feedback: "Pag-load at Pakibat", nav_pat_templates: "Template ning Pahina",
       nav_inputs: "Pamanlub", nav_input_modes: "Tapik, Keyboard at Siwala",
       nav_developing: "Pamangawa", nav_tokens: "Deng Design Token",
-      gov_banner: "<strong>Republika ning Pilipinas:</strong> Makisanmetung a Sistema ning Disenyu ning BetterGov",
+      gov_banner: "<strong>Republika ning Pilipinas:</strong> Makisanmetung a Sistema ning Disenyu ning BetterGov.PH.PH",
       gov_meta: "WCAG 2.1 AA · Alang Anino",
       hero_badge: "Bersyun 1.0",
-      hero_title: "BetterGov<br>Sistema ning Disenyu.",
+      hero_title: "BetterGov.PH<br>Sistema ning Disenyu.",
       hero_desc: "Ing makisanmetung a pundasyun ning UI para kareng website at digital app ning gubyernu ning Pilipinas. Gumamit metung a kule at makasadyang dake ban mas mabilis ing serbisyu kareng memalen.",
       hero_cta_1: "Lawen deng Dake", hero_cta_2: "Kuanan deng Token",
       tile_1_kicker: "Pamagdisenyu", tile_1_title: "Para kareng Designer", tile_1_desc: "Deng pekamaragul a kule ning Pilipinas, tipograpiya, at malino a tuntunan para king Figma.", tile_1_link: "Lawen ing Estilo &rarr;",
@@ -1333,7 +1333,7 @@
     composerSuggestions.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-prompt]");
       if (!btn) return;
-      composerPrompt.textContent = `Ask BetterGov: "${btn.dataset.prompt}"`;
+      composerPrompt.textContent = `Ask BetterGov.PH: "${btn.dataset.prompt}"`;
     });
   }
 
@@ -1349,7 +1349,7 @@
 
   const demoAiFab = document.getElementById("demoAiFab");
   if (demoAiFab) {
-    demoAiFab.addEventListener("click", () => showToast("BetterGov AI Assistant ready"));
+    demoAiFab.addEventListener("click", () => showToast("BetterGov.PH AI Assistant ready"));
   }
 
   // Accessible Primitives (Dropdown Menu + Keyboard Arrows, Radio Group)

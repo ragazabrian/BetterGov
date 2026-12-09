@@ -1,8 +1,8 @@
-# BetterGov: Philippines Design System (v1.0)
+# BetterGov.PH: Philippines Design System (v1.0)
 
 **Live Documentation & Component Workbench:** [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/)
 
-BetterGov is a shared design system for Philippine digital public services. It is built so **designers, developers, product managers, and QA teams** speak the same language and ship consistent, accessible government websites and apps faster.
+BetterGov.PH is a shared design system for Philippine digital public services. It is built so **designers, developers, product managers, and QA teams** speak the same language and ship consistent, accessible government websites and apps faster.
 
 ## Built for Cross-Functional Product Teams
 - **Designers:** Clear color, typography, spacing, and surface rules ready for Figma and design reviews.
