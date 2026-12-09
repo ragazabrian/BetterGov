@@ -2482,3 +2482,126 @@ body.is-welcome-page .vibe-welcome-canvas {
   font-weight: 600;
   color: var(--bg-blue);
 }
+
+/* ==========================================================================
+   Get Started Full-Viewport Hero & Global Page / Scroll-Reveal Animations
+   ========================================================================== */
+#section-overview .pds-hero {
+  min-height: calc(100dvh - var(--topbar-height) - 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-top: 56px;
+  padding-bottom: 84px;
+}
+
+#section-overview .pds-hero__inner {
+  width: 100%;
+}
+
+.pds-hero__scroll-cue {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--portal-border);
+  background: var(--portal-surface);
+  color: var(--portal-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.pds-hero__scroll-cue:hover {
+  color: var(--portal-text);
+  border-color: var(--portal-muted);
+}
+
+.pds-hero__scroll-cue svg {
+  animation: bgScrollChevron 2.1s ease-in-out infinite;
+}
+
+@keyframes bgScrollChevron {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes bgPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-section.is-active {
+  animation: bgPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bg-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.bg-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  #section-overview .pds-hero {
+    min-height: calc(100dvh - var(--topbar-height) - 42px);
+    padding-top: 40px;
+    padding-bottom: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  #section-overview .pds-hero {
+    min-height: calc(100dvh - 56px - 36px - 68px);
+    justify-content: flex-start;
+    padding-top: 28px;
+    padding-bottom: 72px;
+  }
+
+  .pds-hero__scroll-cue {
+    bottom: 16px;
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-section.is-active {
+    animation: none !important;
+  }
+
+  .bg-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pds-hero__scroll-cue svg {
+    animation: none !important;
+  }
+}
