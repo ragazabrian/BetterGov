@@ -2828,6 +2828,7 @@
                 </div>
 
                 <div class="bg-live-fx">
+                  <span class="bg-fx-flag" id="stripFxFlag" aria-hidden="true"></span>
                   <select id="stripCurrencySelect" aria-label="Select global currency">
                     <option value="USD" selected>USD</option>
                     <option value="EUR">EUR</option>
@@ -2848,44 +2849,52 @@
                     <option value="NZD">NZD</option>
                     <option value="QAR">QAR</option>
                   </select>
+                  <span class="bg-fx-arrow" aria-hidden="true">&rarr;</span>
+                  <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
                   <span class="bg-live-fx__rate" id="stripFxRate">₱58.20</span>
                 </div>
               </div>
 
               <!-- Global Currency -> PHP Real-Time Converter -->
               <div class="bg-dir-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                  <span style="font-size:13px;color:var(--portal-muted);font-weight:500;">Global Currency to Philippine
-                    Peso (₱) Converter</span>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <div style="display:inline-flex;align-items:center;gap:12px;">
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="arrow-left-right" width="18" height="18"></i></div>
+                    <span style="font-size:14px;color:var(--portal-text);font-weight:600;">Global Currency to Philippine Peso (₱) Converter</span>
+                  </div>
                   <span class="bg-badge bg-badge--blue" id="fxLiveBadge">Real-Time Rates</span>
                 </div>
                 <div class="bg-forex-row">
                   <input class="bg-input" id="forexAmount" type="number" value="100" min="0"
                     aria-label="Foreign currency amount" />
-                  <select class="bg-select" id="forexCurrency" style="width:auto;min-width:130px;"
-                    aria-label="Currency">
-                    <option value="USD" selected>USD (US Dollar)</option>
-                    <option value="EUR">EUR (Euro)</option>
-                    <option value="GBP">GBP (British Pound)</option>
-                    <option value="JPY">JPY (Japanese Yen)</option>
-                    <option value="SGD">SGD (Singapore Dollar)</option>
-                    <option value="AUD">AUD (Australian Dollar)</option>
-                    <option value="CAD">CAD (Canadian Dollar)</option>
-                    <option value="CHF">CHF (Swiss Franc)</option>
-                    <option value="CNY">CNY (Chinese Yuan)</option>
-                    <option value="HKD">HKD (Hong Kong Dollar)</option>
-                    <option value="KRW">KRW (Korean Won)</option>
-                    <option value="AED">AED (UAE Dirham)</option>
-                    <option value="SAR">SAR (Saudi Riyal)</option>
-                    <option value="MYR">MYR (Malaysian Ringgit)</option>
-                    <option value="THB">THB (Thai Baht)</option>
-                    <option value="TWD">TWD (Taiwan Dollar)</option>
-                    <option value="NZD">NZD (New Zealand Dollar)</option>
-                    <option value="QAR">QAR (Qatari Riyal)</option>
-                  </select>
-                  <div
-                    style="padding:12px 16px;border-radius:12px;background:var(--sem-bg-surface);font-size:17px;font-weight:600;text-align:right;"
-                    id="forexResult">₱5,820.00</div>
+                  <div class="bg-fx-select-wrap">
+                    <span class="bg-fx-flag" id="forexFromFlag" aria-hidden="true"></span>
+                    <select class="bg-select" id="forexCurrency" style="width:auto;min-width:165px;"
+                      aria-label="Currency">
+                      <option value="USD" selected>USD (US Dollar)</option>
+                      <option value="EUR">EUR (Euro)</option>
+                      <option value="GBP">GBP (British Pound)</option>
+                      <option value="JPY">JPY (Japanese Yen)</option>
+                      <option value="SGD">SGD (Singapore Dollar)</option>
+                      <option value="AUD">AUD (Australian Dollar)</option>
+                      <option value="CAD">CAD (Canadian Dollar)</option>
+                      <option value="CHF">CHF (Swiss Franc)</option>
+                      <option value="CNY">CNY (Chinese Yuan)</option>
+                      <option value="HKD">HKD (Hong Kong Dollar)</option>
+                      <option value="KRW">KRW (Korean Won)</option>
+                      <option value="AED">AED (UAE Dirham)</option>
+                      <option value="SAR">SAR (Saudi Riyal)</option>
+                      <option value="MYR">MYR (Malaysian Ringgit)</option>
+                      <option value="THB">THB (Thai Baht)</option>
+                      <option value="TWD">TWD (Taiwan Dollar)</option>
+                      <option value="NZD">NZD (New Zealand Dollar)</option>
+                      <option value="QAR">QAR (Qatari Riyal)</option>
+                    </select>
+                  </div>
+                  <div class="bg-fx-result-pill">
+                    <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+                    <span id="forexResult">₱5,820.00</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2930,25 +2939,37 @@
             <div class="bg-studio-band">
               <div class="bg-hotline-grid" id="hotlineGrid">
                 <button class="bg-hotline-card" type="button" data-copy-hotline="911">
-                  <span class="bg-badge bg-badge--red" style="width:fit-content;">Emergency</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;color:var(--bg-red);"><i data-lucide="siren" width="18" height="18"></i></div>
+                    <span class="bg-badge bg-badge--red" style="width:fit-content;">Emergency</span>
+                  </div>
                   <span class="bg-hotline-card__num" style="color:var(--bg-red);">911</span>
                   <span style="font-size:15px;font-weight:500;">National Emergency Hotline</span>
                   <span style="font-size:13px;color:var(--portal-muted);">Police, fire, and medical rescue</span>
                 </button>
                 <button class="bg-hotline-card" type="button" data-copy-hotline="8888">
-                  <span class="bg-badge bg-badge--blue" style="width:fit-content;">Citizen Desk</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="phone-call" width="18" height="18"></i></div>
+                    <span class="bg-badge bg-badge--blue" style="width:fit-content;">Citizen Desk</span>
+                  </div>
                   <span class="bg-hotline-card__num" style="color:var(--bg-blue);">8888</span>
                   <span style="font-size:15px;font-weight:500;">Citizens' Complaint Center</span>
                   <span style="font-size:13px;color:var(--portal-muted);">Public service reports &amp; inquiries</span>
                 </button>
                 <button class="bg-hotline-card" type="button" data-copy-hotline="143">
-                  <span class="bg-badge bg-badge--red" style="width:fit-content;">Rescue</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;color:var(--bg-red);"><i data-lucide="heart-pulse" width="18" height="18"></i></div>
+                    <span class="bg-badge bg-badge--red" style="width:fit-content;">Rescue</span>
+                  </div>
                   <span class="bg-hotline-card__num">143</span>
                   <span style="font-size:15px;font-weight:500;">Philippine Red Cross</span>
                   <span style="font-size:13px;color:var(--portal-muted);">24/7 ambulance &amp; blood services</span>
                 </button>
                 <button class="bg-hotline-card" type="button" data-copy-hotline="(02) 8911-5061">
-                  <span class="bg-badge bg-badge--yellow" style="width:fit-content;">Disaster</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="cloud-lightning" width="18" height="18"></i></div>
+                    <span class="bg-badge bg-badge--yellow" style="width:fit-content;">Disaster</span>
+                  </div>
                   <span class="bg-hotline-card__num" style="font-size:21px;">(02) 8911-5061</span>
                   <span style="font-size:15px;font-weight:500;">NDRRMC Operations</span>
                   <span style="font-size:13px;color:var(--portal-muted);">Typhoon &amp; disaster coordination</span>
@@ -2972,6 +2993,10 @@
                 </div>
               </div>
               <div class="bg-dir-card">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+                  <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="landmark" width="18" height="18"></i></div>
+                  <span style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-blue);">National Budget Allocation</span>
+                </div>
                 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
                   <div>
                     <div style="font-size:13px;color:var(--portal-muted);" id="budgetAgency">DepEd, CHED, TESDA &amp;

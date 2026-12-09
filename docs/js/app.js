@@ -2083,16 +2083,41 @@
     CAD: 41.2, CHF: 65.4, CNY: 8.05, HKD: 7.48, KRW: 0.041, AED: 15.85,
     SAR: 15.52, MYR: 13.1, THB: 1.69, TWD: 1.79, NZD: 34.4, QAR: 15.98
   };
+  const CURRENCY_FLAGS = {
+    USD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#b22234"/><path d="M0 3h36M0 7h36M0 11h36M0 15h36M0 19h36M0 23h36" stroke="#fff" stroke-width="1.8"/><rect width="15" height="13" fill="#3c3b6e"/></svg>`,
+    EUR: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#003399"/><circle cx="18" cy="12" r="6" fill="none" stroke="#ffcc00" stroke-width="2" stroke-dasharray="1.5 1.8"/></svg>`,
+    GBP: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#012169"/><path d="M0 0L36 24M36 0L0 24" stroke="#fff" stroke-width="4"/><path d="M0 0L36 24M36 0L0 24" stroke="#c8102e" stroke-width="2"/><path d="M18 0v24M0 12h36" stroke="#fff" stroke-width="6"/><path d="M18 0v24M0 12h36" stroke="#c8102e" stroke-width="3.5"/></svg>`,
+    JPY: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#ffffff"/><circle cx="18" cy="12" r="6.5" fill="#bc002d"/></svg>`,
+    SGD: `<svg viewBox="0 0 36 24"><rect width="36" height="12" fill="#ef3340"/><rect y="12" width="36" height="12" fill="#ffffff"/><circle cx="9.5" cy="6" r="4" fill="#ffffff"/><circle cx="11.2" cy="6" r="3.4" fill="#ef3340"/></svg>`,
+    AUD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#00008b"/><path d="M0 0L16 11M16 0L0 11" stroke="#fff" stroke-width="2"/><path d="M8 0v11M0 5.5h16" stroke="#fff" stroke-width="3"/><path d="M8 0v11M0 5.5h16" stroke="#ff0000" stroke-width="1.6"/><circle cx="26" cy="7" r="1.4" fill="#fff"/><circle cx="29" cy="12" r="1.2" fill="#fff"/><circle cx="25" cy="17" r="1.4" fill="#fff"/><circle cx="9" cy="17.5" r="2" fill="#fff"/></svg>`,
+    CAD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#ffffff"/><rect width="9" height="24" fill="#d80621"/><rect x="27" width="9" height="24" fill="#d80621"/><polygon points="18,6 20,11 23,10 21,14 23,15 19,15 18.5,18 17.5,18 17,15 13,15 15,14 13,10 16,11" fill="#d80621"/></svg>`,
+    CHF: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#d52b1e"/><rect x="15.5" y="5" width="5" height="14" fill="#ffffff"/><rect x="11" y="9.5" width="14" height="5" fill="#ffffff"/></svg>`,
+    CNY: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#de2910"/><circle cx="7.5" cy="7" r="2.8" fill="#ffde00"/><circle cx="13" cy="4.5" r="1" fill="#ffde00"/><circle cx="14.5" cy="7" r="1" fill="#ffde00"/><circle cx="14" cy="9.8" r="1" fill="#ffde00"/><circle cx="12" cy="11.5" r="1" fill="#ffde00"/></svg>`,
+    HKD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#de2910"/><circle cx="18" cy="12" r="5" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2.5 2"/></svg>`,
+    KRW: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#ffffff"/><circle cx="18" cy="12" r="5.5" fill="#cd2e3a"/><path d="M12.5 12a5.5 5.5 0 0 0 11 0 2.75 2.75 0 0 1-5.5 0 2.75 2.75 0 0 0-5.5 0z" fill="#0047a0"/></svg>`,
+    AED: `<svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#00732f"/><rect y="8" width="36" height="8" fill="#ffffff"/><rect y="16" width="36" height="8" fill="#000000"/><rect width="9" height="24" fill="#ff0000"/></svg>`,
+    SAR: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#006c35"/><rect x="9" y="10" width="18" height="2.2" rx="1" fill="#ffffff"/><rect x="11" y="14.5" width="14" height="1.5" rx="0.8" fill="#ffffff"/></svg>`,
+    MYR: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#cc0001"/><path d="M0 3h36M0 7h36M0 11h36M0 15h36M0 19h36M0 23h36" stroke="#fff" stroke-width="1.8"/><rect width="16" height="13" fill="#010066"/><circle cx="7" cy="6.5" r="3.4" fill="#ffcc00"/><circle cx="8.4" cy="6.5" r="2.8" fill="#010066"/><circle cx="11.5" cy="6.5" r="1.4" fill="#ffcc00"/></svg>`,
+    THB: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#a51931"/><rect y="4" width="36" height="16" fill="#ffffff"/><rect y="8" width="36" height="8" fill="#2d2a4a"/></svg>`,
+    TWD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#fe0000"/><rect width="18" height="12" fill="#000095"/><circle cx="9" cy="6" r="3.2" fill="#ffffff"/></svg>`,
+    NZD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#00247d"/><path d="M0 0L16 11M16 0L0 11" stroke="#fff" stroke-width="2"/><path d="M8 0v11M0 5.5h16" stroke="#fff" stroke-width="3"/><path d="M8 0v11M0 5.5h16" stroke="#cc142b" stroke-width="1.6"/><circle cx="27" cy="6.5" r="1.3" fill="#cc142b"/><circle cx="30" cy="11.5" r="1.2" fill="#cc142b"/><circle cx="26.5" cy="17.5" r="1.4" fill="#cc142b"/><circle cx="23.5" cy="11.5" r="1.2" fill="#cc142b"/></svg>`,
+    QAR: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#8d1b3d"/><polygon points="0,0 11,0 14,3 11,6 14,9 11,12 14,15 11,18 14,21 11,24 0,24" fill="#ffffff"/></svg>`
+  };
   const stripCur = document.getElementById("stripCurrencySelect");
   const stripRate = document.getElementById("stripFxRate");
+  const stripFxFlag = document.getElementById("stripFxFlag");
   const forexAmt = document.getElementById("forexAmount");
   const forexCur = document.getElementById("forexCurrency");
+  const forexFromFlag = document.getElementById("forexFromFlag");
   const forexRes = document.getElementById("forexResult");
   const fxLiveBadge = document.getElementById("fxLiveBadge");
 
   function calcForex() {
     const cur = (forexCur && forexCur.value) || (stripCur && stripCur.value) || "USD";
     const rate = FOREX_RATES[cur] || 58.2;
+    const flagSvg = CURRENCY_FLAGS[cur] || CURRENCY_FLAGS.USD;
+    if (stripFxFlag) stripFxFlag.innerHTML = flagSvg;
+    if (forexFromFlag) forexFromFlag.innerHTML = flagSvg;
     if (stripRate) {
       stripRate.textContent = "₱" + rate.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: rate < 1 ? 4 : 2 });
     }
@@ -2178,14 +2203,14 @@
 
   // 4. Searchable Government Services Directory
   const CIVIC_SERVICES = [
-    { name: "PhilSys National ID", agency: "PSA", cat: "ids", fee: "Free", time: "Instant ePhilID", desc: "Official Philippine national digital identity verification." },
-    { name: "PSA Birth Certificate", agency: "PSA", cat: "ids", fee: "PHP 365", time: "3 to 5 days", desc: "Order official security-paper civil registry documents." },
-    { name: "Passport Renewal", agency: "DFA", cat: "travel", fee: "PHP 950", time: "10 working days", desc: "Book an online consular appointment nationwide." },
-    { name: "NBI Clearance", agency: "NBI", cat: "ids", fee: "PHP 130", time: "Same day", desc: "Apply or renew your national clearance online." },
-    { name: "BIR TIN & eFPS Filing", agency: "BIR", cat: "tax", fee: "Free", time: "Online 24/7", desc: "Taxpayer registration and electronic return filing." },
-    { name: "SSS & PhilHealth Contributions", agency: "SSS / PhilHealth", cat: "tax", fee: "Varies", time: "Instant PRN", desc: "Generate payment reference numbers and view benefits." },
-    { name: "Driver's License Renewal", agency: "LTO (LTMS)", cat: "transport", fee: "PHP 585", time: "1 to 2 hours", desc: "Renew non-professional or professional license via LTMS." },
-    { name: "eTravel Arrival Declaration", agency: "BI / DICT", cat: "travel", fee: "Free", time: "Instant QR", desc: "Official electronic travel registration for inbound and outbound travelers." }
+    { name: "PhilSys National ID", agency: "PSA", cat: "ids", icon: "fingerprint", fee: "Free", time: "Instant ePhilID", desc: "Official Philippine national digital identity verification." },
+    { name: "PSA Birth Certificate", agency: "PSA", cat: "ids", icon: "file-badge", fee: "PHP 365", time: "3 to 5 days", desc: "Order official security-paper civil registry documents." },
+    { name: "Passport Renewal", agency: "DFA", cat: "travel", icon: "globe", fee: "PHP 950", time: "10 working days", desc: "Book an online consular appointment nationwide." },
+    { name: "NBI Clearance", agency: "NBI", cat: "ids", icon: "shield-check", fee: "PHP 130", time: "Same day", desc: "Apply or renew your national clearance online." },
+    { name: "BIR TIN & eFPS Filing", agency: "BIR", cat: "tax", icon: "receipt-text", fee: "Free", time: "Online 24/7", desc: "Taxpayer registration and electronic return filing." },
+    { name: "SSS & PhilHealth Contributions", agency: "SSS / PhilHealth", cat: "tax", icon: "heart-handshake", fee: "Varies", time: "Instant PRN", desc: "Generate payment reference numbers and view benefits." },
+    { name: "Driver's License Renewal", agency: "LTO (LTMS)", cat: "transport", icon: "car", fee: "PHP 585", time: "1 to 2 hours", desc: "Renew non-professional or professional license via LTMS." },
+    { name: "eTravel Arrival Declaration", agency: "BI / DICT", cat: "travel", icon: "plane", fee: "Free", time: "Instant QR", desc: "Official electronic travel registration for inbound and outbound travelers." }
   ];
   const dirGrid = document.getElementById("civicDirGrid");
   const dirSearch = document.getElementById("civicDirSearch");
@@ -2205,14 +2230,17 @@
         .map(
           (s) => `<div class="bg-dir-card">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="bg-badge bg-badge--neutral">${s.agency}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div style="display:inline-flex;align-items:center;gap:10px;">
+                  <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="${s.icon}" width="18" height="18"></i></div>
+                  <span class="bg-badge bg-badge--neutral">${s.agency}</span>
+                </div>
                 <span style="font-size:12px;color:var(--bg-blue);font-weight:500;">${s.fee}</span>
               </div>
-              <h3 style="margin:0 0 6px 0;font-size:18px;font-weight:600;">${s.name}</h3>
-              <p style="margin:0;font-size:14px;color:var(--portal-muted);line-height:1.45;">${s.desc}</p>
+              <h3 style="margin:0 0 8px 0;font-size:18px;font-weight:600;">${s.name}</h3>
+              <p style="margin:0;font-size:14px;color:var(--portal-muted);line-height:1.5;">${s.desc}</p>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;">
               <span style="font-size:12px;color:var(--portal-muted);">${s.time}</span>
               <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-open-service="${s.name}">Open Guide</button>
             </div>
@@ -2220,6 +2248,7 @@
         )
         .join("")
       : `<div style="padding:20px;font-size:14px;color:var(--portal-muted);">No matching government services found.</div>`;
+    refreshLucide();
   }
   renderCivicDir();
   if (dirSearch) dirSearch.addEventListener("input", renderCivicDir);

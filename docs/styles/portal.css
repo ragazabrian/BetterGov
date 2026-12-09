@@ -3620,7 +3620,9 @@ body.is-welcome-page .vibe-welcome-canvas {
 .pds-entry-tile:focus-visible .vibe-pillar-icon,
 .axa-principle-card:hover .vibe-pillar-icon,
 .bg-link-tile:hover .vibe-pillar-icon,
-.bg-link-tile:focus-visible .vibe-pillar-icon {
+.bg-link-tile:focus-visible .vibe-pillar-icon,
+.bg-dir-card:hover .vibe-pillar-icon,
+.bg-hotline-card:hover .vibe-pillar-icon {
   background: var(--bg-blue);
   color: #ffffff;
   transform: translateY(-2px) scale(1.06);
@@ -3630,8 +3632,52 @@ body.is-welcome-page .vibe-welcome-canvas {
 .pds-entry-tile:focus-visible .vibe-pillar-icon svg,
 .axa-principle-card:hover .vibe-pillar-icon svg,
 .bg-link-tile:hover .vibe-pillar-icon svg,
-.bg-link-tile:focus-visible .vibe-pillar-icon svg {
+.bg-link-tile:focus-visible .vibe-pillar-icon svg,
+.bg-dir-card:hover .vibe-pillar-icon svg,
+.bg-hotline-card:hover .vibe-pillar-icon svg {
   animation: bgIconPop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Civic Currency Converter Flag SVGs */
+.bg-fx-flag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.bg-fx-flag svg {
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .bg-fx-flag svg {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.bg-fx-arrow {
+  font-size: 13px;
+  color: var(--portal-muted);
+}
+
+.bg-fx-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bg-fx-result-pill {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--sem-bg-surface);
+  font-size: 17px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .pds-entry-tile:active .vibe-pillar-icon,
