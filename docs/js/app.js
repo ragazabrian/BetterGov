@@ -727,21 +727,31 @@
     triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov profile"));
   }
 
-  // Libraries.dev Inspired AI & Motion UI Interactions
+  // Libraries.dev Inspired AI & Motion UI Interactions (3 Distinct Orb Identities)
   const demoAiOrb = document.getElementById("demoAiOrb");
   const aiOrbStateBadge = document.getElementById("aiOrbStateBadge");
+  const aiOrbCaption = document.getElementById("aiOrbCaption");
   const aiOrbControls = document.getElementById("aiOrbControls");
   if (aiOrbControls && demoAiOrb) {
+    const orbMeta = {
+      idle: { label: "Idle", badge: "bg-badge bg-badge--neutral", caption: "Ready and waiting for your request." },
+      thinking: { label: "Thinking", badge: "bg-badge bg-badge--blue", caption: "Checking Philippine agency records..." },
+      listening: { label: "Listening", badge: "bg-badge bg-badge--red", caption: "Listening to your voice..." }
+    };
     aiOrbControls.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-orb]");
       if (!btn) return;
       aiOrbControls.querySelectorAll("button").forEach((b) => b.classList.remove("is-selected"));
       btn.classList.add("is-selected");
       const mode = btn.dataset.orb;
-      demoAiOrb.classList.remove("is-thinking", "is-listening");
-      if (mode === "thinking") demoAiOrb.classList.add("is-thinking");
-      if (mode === "listening") demoAiOrb.classList.add("is-listening");
-      if (aiOrbStateBadge) aiOrbStateBadge.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+      demoAiOrb.classList.remove("is-idle", "is-thinking", "is-listening");
+      demoAiOrb.classList.add(`is-${mode}`);
+      const meta = orbMeta[mode] || orbMeta.idle;
+      if (aiOrbStateBadge) {
+        aiOrbStateBadge.textContent = meta.label;
+        aiOrbStateBadge.className = meta.badge;
+      }
+      if (aiOrbCaption) aiOrbCaption.textContent = meta.caption;
     });
   }
 
