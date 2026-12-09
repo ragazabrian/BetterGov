@@ -1,0 +1,43 @@
+{
+  "name": "@ragazabrian/bettergov-design-system",
+  "version": "1.0.0",
+  "description": "BetterGov.PH Design System: Unified Philippine civic design tokens, WCAG 2.1 AA CSS components, brand assets, and 8-language UI standards.",
+  "author": "Brian Jess Ragaza",
+  "license": "UNLICENSED",
+  "private": false,
+  "homepage": "https://ragazabrian.github.io/BetterGov/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ragazabrian/BetterGov.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "tokens/",
+    "docs/styles/components.css",
+    "docs/assets/bettergov-logo.svg",
+    "docs/assets/favicon.svg",
+    "README.md",
+    "IMPLEMENTATION.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens/tokens.css",
+    "./tailwind.css": "./tokens/tailwind.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./components.css": "./docs/styles/components.css",
+    "./logo.svg": "./docs/assets/bettergov-logo.svg",
+    "./favicon.svg": "./docs/assets/favicon.svg"
+  },
+  "keywords": [
+    "design-system",
+    "philippines",
+    "bettergov",
+    "civic-tech",
+    "design-tokens",
+    "wcag",
+    "accessibility",
+    "css"
+  ]
+}
