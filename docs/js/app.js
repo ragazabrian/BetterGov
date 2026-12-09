@@ -8,6 +8,7 @@
   const SEARCH_INDEX = [
     { title: "Welcome", category: "Start", route: "welcome", keywords: "welcome home bettergov.ph landing pillars updates" },
     { title: "Get Started", category: "Start", route: "overview", keywords: "get started overview designers developers pm civic cards" },
+    { title: "Changelog", category: "Start", route: "doc-changelog", keywords: "changelog release notes version history updates v1.0" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -15,6 +16,7 @@
     { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface glass blur" },
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
     { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
+    { title: "UX Writing & Content", category: "Foundations", route: "found-writing", keywords: "ux writing handbook content voice tone wise plain language microcopy" },
     { title: "Buttons & Actions", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
     { title: "Accessible Primitives", category: "Components", route: "comp-primitives", keywords: "radix primitives headless aria dropdown menu tooltip radio avatar" },
@@ -33,7 +35,9 @@
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
     { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
     { title: "Developer Guide", category: "Developing", route: "dev-guide", keywords: "developer implementation guide setup install react vue angular tailwind dark mode checklist" },
-    { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
+    { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" },
+    { title: "Layout, Text & A11y", category: "Developing", route: "dev-layout-text", keywords: "box flex heading textwithhighlight themeprovider clickable hiddentext sr-only" },
+    { title: "Hooks", category: "Developing", route: "dev-hooks", keywords: "hooks useclickoutside usedebounceevent usekeyevent usemediaquery useswitch usewizard usehover useprevious" }
   ];
 
   const PH_COLORS = [
@@ -3341,6 +3345,91 @@
     });
     topFwSelect.addEventListener("change", () => {
       mobileFrameworkSelect.value = topFwSelect.value;
+    });
+  }
+
+  // Vibe-Style Sidebar Live Component Filter
+  const sidebarSearchInput = document.getElementById("sidebarSearchInput");
+  if (sidebarSearchInput && sidebar) {
+    sidebarSearchInput.addEventListener("input", () => {
+      const q = sidebarSearchInput.value.trim().toLowerCase();
+      sidebar.querySelectorAll(".nav-accordion").forEach((acc) => {
+        let visibleCount = 0;
+        acc.querySelectorAll(".nav-item:not([hidden])").forEach((item) => {
+          const match = !q || item.textContent.toLowerCase().includes(q) || (item.dataset.route || "").toLowerCase().includes(q);
+          item.style.display = match ? "" : "none";
+          if (match) visibleCount++;
+        });
+        acc.style.display = visibleCount > 0 ? "" : "none";
+        if (q && visibleCount > 0) {
+          const list = acc.querySelector(".nav-accordion__list");
+          if (list) list.hidden = false;
+        }
+      });
+    });
+  }
+
+  // Layout, Text & A11y Primitives (TextWithHighlight + Flex)
+  const demoHighlightInput = document.getElementById("demoHighlightInput");
+  const demoHighlightOutput = document.getElementById("demoHighlightOutput");
+  if (demoHighlightInput && demoHighlightOutput) {
+    const baseText = "Verify your PhilSys Digital National ID online to access PSA, DFA, and LGU services nationwide.";
+    const updateHighlight = () => {
+      const term = demoHighlightInput.value.trim();
+      if (!term) {
+        demoHighlightOutput.textContent = baseText;
+        return;
+      }
+      const esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      demoHighlightOutput.innerHTML = baseText.replace(new RegExp(`(${esc})`, "gi"), '<mark class="bg-highlight-mark">$1</mark>');
+    };
+    demoHighlightInput.addEventListener("input", updateHighlight);
+  }
+
+  const flexDirBtns = document.getElementById("flexDirBtns");
+  const demoFlexStage = document.getElementById("demoFlexStage");
+  if (flexDirBtns && demoFlexStage) {
+    flexDirBtns.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dir]");
+      if (!btn) return;
+      flexDirBtns.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      demoFlexStage.style.flexDirection = btn.dataset.dir;
+    });
+  }
+
+  // Hooks Live Sandboxes (useMediaQuery, useDebounceEvent, useSwitch)
+  const hookMediaVal = document.getElementById("hookMediaVal");
+  const hookMediaWidth = document.getElementById("hookMediaWidth");
+  function updateHookMedia() {
+    if (!hookMediaVal) return;
+    const w = window.innerWidth;
+    const mode = w <= 640 ? "Mobile" : w <= 1024 ? "Tablet" : "Desktop";
+    hookMediaVal.textContent = mode;
+    if (hookMediaWidth) hookMediaWidth.textContent = `Viewport: ${w}px (${mode} breakpoint)`;
+  }
+  updateHookMedia();
+  window.addEventListener("resize", updateHookMedia);
+
+  const hookDebounceInput = document.getElementById("hookDebounceInput");
+  const hookDebounceOut = document.getElementById("hookDebounceOut");
+  if (hookDebounceInput && hookDebounceOut) {
+    let debTimer = null;
+    hookDebounceInput.addEventListener("input", () => {
+      clearTimeout(debTimer);
+      debTimer = setTimeout(() => {
+        hookDebounceOut.textContent = `Debounced value: ${hookDebounceInput.value.trim() || "(empty)"}`;
+      }, 350);
+    });
+  }
+
+  const hookSwitchBtn = document.getElementById("hookSwitchBtn");
+  const hookSwitchState = document.getElementById("hookSwitchState");
+  if (hookSwitchBtn && hookSwitchState) {
+    let sw = true;
+    hookSwitchBtn.addEventListener("click", () => {
+      sw = !sw;
+      hookSwitchState.textContent = `State: ${sw ? "ON" : "OFF"}`;
     });
   }
 

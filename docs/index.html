@@ -113,6 +113,12 @@
         </label>
       </div>
 
+      <!-- Vibe-Style Live Sidebar Search Filter -->
+      <div class="sidebar-search-wrap">
+        <i class="sidebar-search-icon" data-lucide="search" width="15" height="15"></i>
+        <input class="sidebar-search-input" id="sidebarSearchInput" type="search" placeholder="Search for components..." autocomplete="off" aria-label="Filter navigation" />
+      </div>
+
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_start">Start</span><span>−</span>
@@ -120,6 +126,7 @@
         <div class="nav-accordion__list">
           <button class="nav-item is-active" data-route="welcome" data-i18n="nav_welcome">Welcome</button>
           <button class="nav-item" data-route="overview" data-i18n="nav_overview">Get Started</button>
+          <button class="nav-item" data-route="doc-changelog">Changelog</button>
           <button class="nav-item" data-route="ecosystem-hub" hidden>Products &amp; AI Hub</button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
@@ -137,6 +144,7 @@
           <button class="nav-item" data-route="materials" data-i18n="nav_materials">Materials &amp; Surfaces</button>
           <button class="nav-item" data-route="accessibility" data-i18n="nav_a11y">Accessibility</button>
           <button class="nav-item" data-route="icons" data-i18n="nav_icons">Icons</button>
+          <button class="nav-item" data-route="found-writing">UX Writing &amp; Content</button>
         </div>
       </div>
 
@@ -195,6 +203,8 @@
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="dev-guide">Developer Guide</button>
           <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
+          <button class="nav-item" data-route="dev-layout-text">Layout, Text &amp; A11y</button>
+          <button class="nav-item" data-route="dev-hooks">Hooks</button>
           <button class="nav-item" data-route="dev-skill" hidden>Agent Skill <span
               class="nav-item__tag">AI</span></button>
         </div>
@@ -4271,6 +4281,242 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                 <h3 class="bg-feature-block__title">WCAG 2.1 AA &amp; RA 10173 Ready</h3>
                 <p class="bg-feature-block__body">Verify 4.5:1 contrast, 44px touch targets, Escape/keyboard support on
                   overlays, reduced-motion media queries, and Philippine Data Privacy consent notices.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           31. START: CHANGELOG (Release History)
+           ================================================================ -->
+      <section class="page-section" id="section-doc-changelog">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Start · Changelog</div>
+            <h1 class="doc-header__title">Changelog.</h1>
+            <p class="doc-header__lead">
+              Release notes and updates for BetterGov.PH foundations, interactive components, accessibility
+              safeguards, and responsive layouts.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-timeline">
+                <div class="bg-timeline__item is-done">
+                  <span class="bg-timeline__dot"></span>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                      <span class="bg-badge bg-badge--blue">v1.0.0</span>
+                      <span style="font-size:15px;font-weight:600;">December 2026 · Public Release</span>
+                    </div>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
+                      Launched Vibe-style Welcome canvas, Radix 12-Step Color Scales, Data Display &amp; Workspace Kit (AttentionBox, EditableHeading, Tipseen, Counter, ColorPicker, Modern CSAT Stars), Scoped Instant Search, Side Inspector Drawer, Destructive Alert Dialog, Developer Guide, UX Writing Handbook, Layout/Text Primitives, Hooks Reference, and Desktop/Tablet/Native Mobile views.
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-timeline__item is-done">
+                  <span class="bg-timeline__dot"></span>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                      <span class="bg-badge bg-badge--neutral">v0.9.0</span>
+                      <span style="font-size:15px;font-weight:600;">Civic Portal Kit &amp; AI Motion</span>
+                    </div>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
+                      Added live Asia/Manila PST clock, 4-city Open-Meteo weather strip, 18-currency PHP converter, AI Thinking Orb (Idle/Thinking/Listening), Citizen Assistant Chat UI, Motion Vault with live configurators, and 8-language Philippine translation engine.
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-timeline__item is-done">
+                  <span class="bg-timeline__dot"></span>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                      <span class="bg-badge bg-badge--neutral">v0.8.0</span>
+                      <span style="font-size:15px;font-weight:600;">Core Foundations &amp; Tokens</span>
+                    </div>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
+                      Established Philippine National Primary Palette (#296ef1, #f93b3e, #f9cb11), zero-shadow Light &amp; Dark Gallery surfaces, H1-H6 (500/600) &amp; P1-P6 (400) typography, and multi-framework token exports.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           32. FOUNDATIONS: UX WRITING & CONTENT (Vibe + Wise Voice & Tone)
+           ================================================================ -->
+      <section class="page-section" id="section-found-writing">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Foundations · UX Writing &amp; Content</div>
+            <h1 class="doc-header__title">UX Writing &amp; Content.</h1>
+            <p class="doc-header__lead">
+              Plain-language, transparent, and human-first writing principles inspired by Vibe UX Writing
+              and Wise Content guidelines for bilingual Philippine public services.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">4 Civic Voice &amp; Tone Principles</h2>
+            <div class="bg-feature-grid">
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Clear Over Official Jargon</h3>
+                <p class="bg-feature-block__body">Write for citizens first, not legal memos. Replace bureaucratic acronyms with everyday words in English and Filipino.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Transparent Fees &amp; Timelines</h3>
+                <p class="bg-feature-block__body">Always state exact PHP fees, processing working days, and required documents upfront before a citizen starts a form.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Action-Led Button Labels</h3>
+                <p class="bg-feature-block__body">Start CTAs with a clear verb + noun ("Book Passport Slot", "Download ePhilID") instead of vague "Submit" or "OK".</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Helpful Error Recovery</h3>
+                <p class="bg-feature-block__body">Never blame the user. Explain what happened and give one immediate next step to fix it without losing form data.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Before &amp; After Microcopy</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-badge bg-badge--red">Avoid</span></div>
+                  <p style="margin:10px 0 6px;font-size:15px;font-weight:500;">"Error 400: Invalid PCN format. Submission rejected."</p>
+                  <p style="margin:0;font-size:13px;color:var(--portal-muted);">Technical jargon that leaves the citizen unsure how to fix their input.</p>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-badge bg-badge--blue">Use BetterGov.PH</span></div>
+                  <p style="margin:10px 0 6px;font-size:15px;font-weight:500;">"Enter all 16 digits of your PhilSys Number (e.g. 1234-5678-9012-3456)."</p>
+                  <p style="margin:0;font-size:13px;color:var(--portal-muted);">Calm, specific, and shows an exact example so the citizen succeeds immediately.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           33. DEVELOPING: LAYOUT, TEXT & ACCESSIBILITY PRIMITIVES
+           ================================================================ -->
+      <section class="page-section" id="section-dev-layout-text">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · Layout, Text &amp; Accessibility</div>
+            <h1 class="doc-header__title">Layout, Text &amp; A11y.</h1>
+            <p class="doc-header__lead">
+              Composable primitives for layout (Box, Flex), typography (Heading, Text, TextWithHighlight),
+              theming (ThemeProvider), and accessibility (Clickable, HiddenText).
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive TextWithHighlight &amp; Flex Primitive</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <!-- TextWithHighlight Live Demo -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">TextWithHighlight</span></div>
+                  <input class="bg-input" id="demoHighlightInput" type="text" value="PhilSys" placeholder="Type word to highlight..." style="margin:10px 0 14px;" />
+                  <p id="demoHighlightOutput" style="margin:0;font-size:15px;line-height:1.6;">
+                    Verify your <mark class="bg-highlight-mark">PhilSys</mark> Digital National ID online to access PSA, DFA, and LGU services nationwide.
+                  </p>
+                </div>
+
+                <!-- Flex Primitive Live Demo -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Box &amp; Flex Primitive</span></div>
+                  <div style="display:flex;gap:8px;margin:10px 0 14px;" id="flexDirBtns">
+                    <button class="bg-chip is-selected" type="button" data-dir="row">Row</button>
+                    <button class="bg-chip" type="button" data-dir="column">Column</button>
+                  </div>
+                  <div id="demoFlexStage" style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;padding:14px;border-radius:16px;background:var(--portal-surface);">
+                    <span class="bg-badge bg-badge--blue">Box 1</span>
+                    <span class="bg-badge bg-badge--yellow">Box 2</span>
+                    <span class="bg-badge bg-badge--red">Box 3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Theming &amp; Accessibility Helpers</h2>
+            <div class="bg-studio-band">
+              <div class="bg-hook-list">
+                <div class="bg-hook-card"><code>ThemeProvider</code><span style="font-size:13px;color:var(--portal-muted);">Applies data-theme="light|dark" and persists preference in localStorage.</span></div>
+                <div class="bg-hook-card"><code>Clickable</code><span style="font-size:13px;color:var(--portal-muted);">Adds Enter/Space keyboard activation and focus-visible rings to custom containers.</span></div>
+                <div class="bg-hook-card"><code>HiddenText (.sr-only)</code><span style="font-size:13px;color:var(--portal-muted);">Visually hidden label exposed cleanly to NVDA, JAWS, and VoiceOver screen readers.</span></div>
+                <div class="bg-hook-card"><code>Heading / Text</code><span style="font-size:13px;color:var(--portal-muted);">Enforces BetterGov.PH H1-H6 (500/600) and P1-P6 (400) scale automatically.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           34. DEVELOPING: HOOKS REFERENCE
+           ================================================================ -->
+      <section class="page-section" id="section-dev-hooks">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · Hooks Reference</div>
+            <h1 class="doc-header__title">Hooks.</h1>
+            <p class="doc-header__lead">
+              Reusable interaction hooks for keyboard accessibility, debounced search, responsive breakpoints,
+              outside-click dismissal, and multi-step civic wizards.
+            </p>
+          </div>
+
+          <!-- Live Interactive Hook Sandboxes -->
+          <div class="section-block">
+            <h2 class="section-heading">Live Hook Sandboxes</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+                <div class="bg-dir-card">
+                  <div style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">useMediaQuery</div>
+                  <div style="font-size:20px;font-weight:600;" id="hookMediaVal">Desktop</div>
+                  <div style="font-size:12px;color:var(--portal-muted);" id="hookMediaWidth">Live viewport width tracking</div>
+                </div>
+                <div class="bg-dir-card">
+                  <div style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">useDebounceEvent (350ms)</div>
+                  <input class="bg-input" id="hookDebounceInput" type="text" placeholder="Type fast to test debounce..." style="margin-bottom:8px;" />
+                  <div style="font-size:12px;color:var(--portal-muted);" id="hookDebounceOut">Debounced value: (empty)</div>
+                </div>
+                <div class="bg-dir-card">
+                  <div style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">useSwitch</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;">
+                    <span style="font-size:14px;" id="hookSwitchState">State: ON</span>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="hookSwitchBtn" type="button">Toggle</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Hooks Catalog -->
+          <div class="section-block">
+            <h2 class="section-heading">Complete Hooks Catalog</h2>
+            <div class="bg-studio-band">
+              <div class="bg-hook-list">
+                <div class="bg-hook-card"><code>useClickOutside</code><span style="font-size:13px;color:var(--portal-muted);">Closes dropdowns, popovers, and drawers on outside click.</span></div>
+                <div class="bg-hook-card"><code>useKeyEvent</code><span style="font-size:13px;color:var(--portal-muted);">Handles Escape, Enter, and Cmd+K shortcuts safely.</span></div>
+                <div class="bg-hook-card"><code>useDebounceEvent</code><span style="font-size:13px;color:var(--portal-muted);">Throttles live agency search queries by 300-400ms.</span></div>
+                <div class="bg-hook-card"><code>useMediaQuery</code><span style="font-size:13px;color:var(--portal-muted);">Reacts to Desktop (&gt;1024px), Tablet, and Mobile (&lt;=640px).</span></div>
+                <div class="bg-hook-card"><code>useWizard</code><span style="font-size:13px;color:var(--portal-muted);">Manages step index, validation, and draft state in multi-step forms.</span></div>
+                <div class="bg-hook-card"><code>useSwitch</code><span style="font-size:13px;color:var(--portal-muted);">Boolean toggle state with explicit on/off/toggle handlers.</span></div>
+                <div class="bg-hook-card"><code>useGridKeyboardNavigation</code><span style="font-size:13px;color:var(--portal-muted);">Arrow-key navigation across 12-step color ramps and icon grids.</span></div>
+                <div class="bg-hook-card"><code>useActiveDescendantListFocus</code><span style="font-size:13px;color:var(--portal-muted);">ARIA roving focus for command palettes and comboboxes.</span></div>
+                <div class="bg-hook-card"><code>useSetFocus</code><span style="font-size:13px;color:var(--portal-muted);">Restores focus to trigger buttons after closing modals or sheets.</span></div>
+                <div class="bg-hook-card"><code>useIsOverflowing</code><span style="font-size:13px;color:var(--portal-muted);">Detects truncated text to show tooltips only when needed.</span></div>
+                <div class="bg-hook-card"><code>useHover</code><span style="font-size:13px;color:var(--portal-muted);">Tracks pointer hover state with touch-device safety.</span></div>
+                <div class="bg-hook-card"><code>usePrevious</code><span style="font-size:13px;color:var(--portal-muted);">Retains prior prop or theme value for transition comparisons.</span></div>
               </div>
             </div>
           </div>

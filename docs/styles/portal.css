@@ -2255,3 +2255,73 @@ canvas {
     gap: 10px;
   }
 }
+
+
+/* ==========================================================================
+   Vibe-Style Sidebar Live Component Filter & Engineering Docs
+   ========================================================================== */
+.sidebar-search-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: 12px;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+}
+
+.sidebar-search-input:focus {
+  border-color: var(--bg-blue);
+}
+
+.sidebar-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--portal-muted);
+  pointer-events: none;
+}
+
+.bg-highlight-mark {
+  background: rgba(249, 203, 17, 0.45);
+  color: inherit;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+[data-theme="dark"] .bg-highlight-mark {
+  background: rgba(249, 203, 17, 0.3);
+  color: #ffe175;
+}
+
+.bg-hook-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.bg-hook-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--sem-bg-elevated);
+  color: var(--sem-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bg-hook-card code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bg-blue);
+}
