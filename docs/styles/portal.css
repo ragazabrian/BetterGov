@@ -1440,11 +1440,15 @@ body.sidebar-collapsed .portal-main {
    Balanced, Fluid Responsive Card Padding & Grids (Mobile -> Desktop)
    ========================================================================== */
 .content-container {
-  padding: clamp(28px, 4vw, 48px) clamp(20px, 3.5vw, 40px) 64px;
+  --page-gutter: clamp(20px, 3.5vw, 40px);
+  max-width: calc(var(--page-max-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) var(--page-gutter) 64px;
 }
 
 .pds-hero {
-  padding: clamp(32px, 4.5vw, 52px) clamp(20px, 3.5vw, 40px);
+  --page-gutter: clamp(20px, 3.5vw, 40px);
+  padding: clamp(32px, 4.5vw, 52px) var(--page-gutter);
 }
 
 .bg-studio-band {
