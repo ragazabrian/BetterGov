@@ -1391,13 +1391,90 @@
     });
   }
 
+  // Interactive Citizen Assistant Chat UI
   const composerSuggestions = document.getElementById("composerSuggestions");
-  const composerPrompt = document.getElementById("composerPrompt");
-  if (composerSuggestions && composerPrompt) {
+  const composerForm = document.getElementById("composerForm");
+  const composerInput = document.getElementById("composerInput");
+  const composerThread = document.getElementById("composerThread");
+  const composerStatus = document.getElementById("composerStatus");
+  const composerMicBtn = document.getElementById("composerMicBtn");
+
+  const civicReplies = {
+    passport: "Book a DFA appointment at passport.gov.ph, bring your current ePassport and one valid government ID, and pay PHP 950 (regular, 10 working days) or PHP 1,200 (courtesy/expedited).",
+    psa: "Your PSA Birth Certificate (Ref: BG-2026-84192) is currently In Transit via nationwide courier. Estimated delivery is within 2 working days.",
+    pagasa: "PAGASA Metro Manila Advisory: Partly cloudy skies, 28C, no active Tropical Cyclone Wind Signals. Check Project NOAH for local flood hazard layers.",
+    default: "I found verified guidance on BetterGov.PH. You can complete this service online with your PhilSys National ID or visit your nearest LGU Citizens Charter desk."
+  };
+
+  function sendChatMessage(text) {
+    if (!text || !composerThread) return;
+    const userMsg = document.createElement("div");
+    userMsg.className = "bg-chat-msg bg-chat-msg--user";
+    userMsg.textContent = text;
+    composerThread.appendChild(userMsg);
+    composerThread.scrollTop = composerThread.scrollHeight;
+
+    if (composerStatus) composerStatus.textContent = "Responding...";
+    const lower = text.toLowerCase();
+    const replyText = lower.includes("passport") || lower.includes("dfa")
+      ? civicReplies.passport
+      : lower.includes("psa") || lower.includes("birth") || lower.includes("delivery")
+      ? civicReplies.psa
+      : lower.includes("pagasa") || lower.includes("storm") || lower.includes("weather")
+      ? civicReplies.pagasa
+      : civicReplies.default;
+
+    const botMsg = document.createElement("div");
+    botMsg.className = "bg-chat-msg bg-chat-msg--bot";
+    const span = document.createElement("span");
+    const cursor = document.createElement("span");
+    cursor.className = "bg-stream-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    botMsg.appendChild(span);
+    botMsg.appendChild(cursor);
+    composerThread.appendChild(botMsg);
+    composerThread.scrollTop = composerThread.scrollHeight;
+
+    let idx = 0;
+    const timer = setInterval(() => {
+      idx += 4;
+      span.textContent = replyText.slice(0, idx);
+      composerThread.scrollTop = composerThread.scrollHeight;
+      if (idx >= replyText.length) {
+        clearInterval(timer);
+        cursor.remove();
+        if (composerStatus) composerStatus.textContent = "Ready";
+      }
+    }, 24);
+  }
+
+  if (composerForm && composerInput) {
+    composerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = composerInput.value.trim();
+      if (!val) return;
+      composerInput.value = "";
+      sendChatMessage(val);
+    });
+  }
+
+  if (composerSuggestions) {
     composerSuggestions.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-prompt]");
       if (!btn) return;
-      composerPrompt.textContent = `Ask BetterGov.PH: "${btn.dataset.prompt}"`;
+      sendChatMessage(btn.dataset.prompt);
+    });
+  }
+
+  if (composerMicBtn) {
+    composerMicBtn.addEventListener("click", () => {
+      const active = composerMicBtn.classList.toggle("is-listening");
+      if (composerStatus) composerStatus.textContent = active ? "Listening..." : "Ready";
+      if (active && composerInput) {
+        composerInput.placeholder = "Listening... speak your question in English or Filipino";
+      } else if (composerInput) {
+        composerInput.placeholder = "Ask BetterGov.PH about any government service...";
+      }
     });
   }
 
@@ -1408,19 +1485,6 @@
       if (!btn) return;
       demoTabPill.querySelectorAll(".bg-tab-pill__btn").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-    });
-  }
-
-  // Cursor-Following Bottom Gradient Bloom on Chat UI Composer
-  const demoVoiceComposer = document.getElementById("demoVoiceComposer");
-  if (demoVoiceComposer) {
-    demoVoiceComposer.addEventListener("mousemove", (e) => {
-      const rect = demoVoiceComposer.getBoundingClientRect();
-      const pct = Math.max(12, Math.min(88, ((e.clientX - rect.left) / rect.width) * 100));
-      demoVoiceComposer.style.setProperty("--bloom-x", pct.toFixed(1) + "%");
-    });
-    demoVoiceComposer.addEventListener("mouseleave", () => {
-      demoVoiceComposer.style.setProperty("--bloom-x", "50%");
     });
   }
 

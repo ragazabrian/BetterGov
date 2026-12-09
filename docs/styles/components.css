@@ -1567,45 +1567,61 @@
   transition: background-color 150ms ease, color 150ms ease;
 }
 
+.bg-tab-pill__btn:hover {
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+}
+
 .bg-tab-pill__btn.is-active {
-  background: var(--color-ink);
-  color: #ffffff;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
 }
 
 [data-theme="dark"] .bg-tab-pill__btn {
   color: #a1a1a6;
 }
 
+[data-theme="dark"] .bg-tab-pill__btn:hover,
 [data-theme="dark"] .bg-tab-pill__btn.is-active {
-  background: #ffffff;
-  color: #1d1d1f;
+  background: #2c2c2e;
+  color: #ffffff;
 }
 
 .bg-ai-fab {
   width: 60px;
   height: 60px;
   border-radius: 100%;
-  border: none;
-  background: var(--color-ink);
+  border: 1px solid var(--color-hairline-silver);
+  background: var(--color-gallery-white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.bg-ai-fab:hover {
+  background: var(--color-studio-mist);
+  transform: scale(1.03);
 }
 
 [data-theme="dark"] .bg-ai-fab {
+  background: #1d1d1f;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .bg-ai-fab:hover {
   background: #2c2c2e;
 }
 
-/* VoiceBeam Composer Card */
+/* VoiceBeam Chat Composer Card (Anchored Ambient Bottom Bloom) */
 .bg-composer {
   position: relative;
   background: var(--color-gallery-white);
   color: var(--color-ink);
   border-radius: var(--radius-cards);
-  padding: 22px 24px 28px 24px;
+  padding: 22px 24px 26px 24px;
   overflow: hidden;
-  --bloom-x: 50%;
 }
 
 [data-theme="dark"] .bg-composer {
@@ -1613,21 +1629,127 @@
   color: #ffffff;
 }
 
+.bg-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.bg-chat-msg {
+  max-width: 85%;
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.bg-chat-msg--bot {
+  align-self: flex-start;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  border-bottom-left-radius: 6px;
+}
+
+.bg-chat-msg--user {
+  align-self: flex-end;
+  background: var(--bg-blue);
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+}
+
+[data-theme="dark"] .bg-chat-msg--bot {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+.bg-chat-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-studio-mist);
+  border-radius: 9999px;
+  padding: 6px 6px 6px 18px;
+  margin-bottom: 12px;
+}
+
+[data-theme="dark"] .bg-chat-bar {
+  background: #2c2c2e;
+}
+
+.bg-chat-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+}
+
+.bg-chat-bar input::placeholder {
+  color: var(--color-slate);
+}
+
+[data-theme="dark"] .bg-chat-bar input::placeholder {
+  color: #a1a1a6;
+}
+
+.bg-chat-action {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bg-chat-action:hover {
+  background: #e6e6e8;
+}
+
+.bg-chat-action.is-primary,
+.bg-chat-action.is-listening {
+  background: var(--bg-blue);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bg-chat-action {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bg-chat-action:hover {
+  background: #3a3a3c;
+}
+
+[data-theme="dark"] .bg-chat-action.is-primary,
+[data-theme="dark"] .bg-chat-action.is-listening {
+  background: var(--bg-blue);
+  color: #ffffff;
+}
+
 .bg-composer__bloom {
   position: absolute;
-  left: var(--bloom-x);
-  transform: translateX(-50%);
+  left: 12%;
+  right: 12%;
   bottom: -18px;
-  width: 58%;
-  height: 30px;
+  height: 28px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--bg-blue), var(--bg-yellow), var(--bg-red), var(--bg-blue));
-  background-size: 200% 100%;
+  background: linear-gradient(90deg, var(--bg-blue), var(--bg-yellow), var(--bg-red));
   filter: blur(18px);
-  opacity: 0.62;
+  opacity: 0.45;
   pointer-events: none;
-  transition: left 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: bgBloomFlow 4s linear infinite;
 }
 
 @keyframes bgBloomFlow {
@@ -2764,9 +2886,17 @@
   position: relative;
 }
 
-.bg-pulse-dot--blue { background: var(--bg-blue); }
-.bg-pulse-dot--yellow { background: var(--bg-yellow); }
-.bg-pulse-dot--red { background: var(--bg-red); }
+.bg-pulse-dot--blue {
+  background: var(--bg-blue);
+}
+
+.bg-pulse-dot--yellow {
+  background: var(--bg-yellow);
+}
+
+.bg-pulse-dot--red {
+  background: var(--bg-red);
+}
 
 .bg-kpi-grid {
   display: grid;
