@@ -45,20 +45,50 @@
     { name: "Charcoal Deck", hex: "#151623", token: "--color-charcoal-deck", role: "Elevated dark panels in dark mode", text: "#ffffff" }
   ];
 
-  const TYPE_SCALE = [
-    { role: "H1", token: "--text-h1", size: "clamp(44px, 5vw, 64px)", specSize: "64px", lh: "1.04", tracking: "-0.03em", weight: 600 },
-    { role: "H2", token: "--text-h2", size: "clamp(34px, 3.6vw, 48px)", specSize: "48px", lh: "1.06", tracking: "-0.025em", weight: 600 },
-    { role: "H3", token: "--text-h3", size: "36px", specSize: "36px", lh: "1.12", tracking: "-0.02em", weight: 600 },
-    { role: "H4", token: "--text-h4", size: "28px", specSize: "28px", lh: "1.15", tracking: "-0.015em", weight: 600 },
-    { role: "H5", token: "--text-h5", size: "22px", specSize: "22px", lh: "1.22", tracking: "-0.01em", weight: 500 },
-    { role: "H6", token: "--text-h6", size: "18px", specSize: "18px", lh: "1.28", tracking: "0px", weight: 500 },
-    { role: "P1", token: "--text-p1", size: "20px", specSize: "20px", lh: "1.55", tracking: "0px", weight: 400 },
-    { role: "P2", token: "--text-p2", size: "18px", specSize: "18px", lh: "1.60", tracking: "0px", weight: 400 },
-    { role: "P3", token: "--text-p3", size: "16px", specSize: "16px", lh: "1.55", tracking: "0px", weight: 400 },
-    { role: "P4", token: "--text-p4", size: "15px", specSize: "15px", lh: "1.50", tracking: "0px", weight: 400 },
-    { role: "P5", token: "--text-p5", size: "14px", specSize: "14px", lh: "1.45", tracking: "0px", weight: 400 },
-    { role: "P6", token: "--text-p6", size: "12px", specSize: "12px", lh: "1.35", tracking: "0px", weight: 400 }
-  ];
+  const TYPE_SCALES = {
+    desktop: [
+      { role: "H1", token: "--text-h1", specSize: "64px", lh: "1.04", tracking: "-0.03em", weight: 600 },
+      { role: "H2", token: "--text-h2", specSize: "48px", lh: "1.06", tracking: "-0.025em", weight: 600 },
+      { role: "H3", token: "--text-h3", specSize: "36px", lh: "1.12", tracking: "-0.02em", weight: 600 },
+      { role: "H4", token: "--text-h4", specSize: "28px", lh: "1.15", tracking: "-0.015em", weight: 600 },
+      { role: "H5", token: "--text-h5", specSize: "22px", lh: "1.22", tracking: "-0.01em", weight: 500 },
+      { role: "H6", token: "--text-h6", specSize: "18px", lh: "1.28", tracking: "0px", weight: 500 },
+      { role: "P1", token: "--text-p1", specSize: "20px", lh: "1.55", tracking: "0px", weight: 400 },
+      { role: "P2", token: "--text-p2", specSize: "18px", lh: "1.60", tracking: "0px", weight: 400 },
+      { role: "P3", token: "--text-p3", specSize: "16px", lh: "1.55", tracking: "0px", weight: 400 },
+      { role: "P4", token: "--text-p4", specSize: "15px", lh: "1.50", tracking: "0px", weight: 400 },
+      { role: "P5", token: "--text-p5", specSize: "14px", lh: "1.45", tracking: "0px", weight: 400 },
+      { role: "P6", token: "--text-p6", specSize: "12px", lh: "1.35", tracking: "0px", weight: 400 }
+    ],
+    tablet: [
+      { role: "H1", token: "--text-h1", specSize: "48px", lh: "1.06", tracking: "-0.025em", weight: 600 },
+      { role: "H2", token: "--text-h2", specSize: "38px", lh: "1.08", tracking: "-0.02em", weight: 600 },
+      { role: "H3", token: "--text-h3", specSize: "30px", lh: "1.14", tracking: "-0.015em", weight: 600 },
+      { role: "H4", token: "--text-h4", specSize: "24px", lh: "1.18", tracking: "-0.01em", weight: 600 },
+      { role: "H5", token: "--text-h5", specSize: "20px", lh: "1.24", tracking: "-0.005em", weight: 500 },
+      { role: "H6", token: "--text-h6", specSize: "17px", lh: "1.30", tracking: "0px", weight: 500 },
+      { role: "P1", token: "--text-p1", specSize: "18px", lh: "1.55", tracking: "0px", weight: 400 },
+      { role: "P2", token: "--text-p2", specSize: "17px", lh: "1.58", tracking: "0px", weight: 400 },
+      { role: "P3", token: "--text-p3", specSize: "16px", lh: "1.55", tracking: "0px", weight: 400 },
+      { role: "P4", token: "--text-p4", specSize: "15px", lh: "1.50", tracking: "0px", weight: 400 },
+      { role: "P5", token: "--text-p5", specSize: "14px", lh: "1.45", tracking: "0px", weight: 400 },
+      { role: "P6", token: "--text-p6", specSize: "12px", lh: "1.35", tracking: "0px", weight: 400 }
+    ],
+    mobile: [
+      { role: "H1", token: "--text-h1", specSize: "36px", lh: "1.08", tracking: "-0.02em", weight: 600 },
+      { role: "H2", token: "--text-h2", specSize: "30px", lh: "1.10", tracking: "-0.015em", weight: 600 },
+      { role: "H3", token: "--text-h3", specSize: "24px", lh: "1.16", tracking: "-0.01em", weight: 600 },
+      { role: "H4", token: "--text-h4", specSize: "20px", lh: "1.20", tracking: "-0.005em", weight: 600 },
+      { role: "H5", token: "--text-h5", specSize: "18px", lh: "1.25", tracking: "0px", weight: 500 },
+      { role: "H6", token: "--text-h6", specSize: "16px", lh: "1.30", tracking: "0px", weight: 500 },
+      { role: "P1", token: "--text-p1", specSize: "17px", lh: "1.52", tracking: "0px", weight: 400 },
+      { role: "P2", token: "--text-p2", specSize: "16px", lh: "1.55", tracking: "0px", weight: 400 },
+      { role: "P3", token: "--text-p3", specSize: "15px", lh: "1.52", tracking: "0px", weight: 400 },
+      { role: "P4", token: "--text-p4", specSize: "14px", lh: "1.48", tracking: "0px", weight: 400 },
+      { role: "P5", token: "--text-p5", specSize: "13px", lh: "1.45", tracking: "0px", weight: 400 },
+      { role: "P6", token: "--text-p6", specSize: "12px", lh: "1.35", tracking: "0px", weight: 400 }
+    ]
+  };
 
   const SPACING_SCALE = [11, 13, 15, 16, 17, 21, 22, 23, 31, 34, 38, 52, 53, 59, 68, 80, 119];
 
@@ -360,25 +390,41 @@
 
   const typeSpecimenList = document.getElementById("typeSpecimenList");
   const typeTesterInput = document.getElementById("typeTesterInput");
+  const typeViewportSwitch = document.getElementById("typeViewportSwitch");
+  let currentTypeVp = "desktop";
+
   function renderTypeSpecimens(sampleText) {
     if (!typeSpecimenList) return;
     const text = sampleText || "Republic of the Philippines.";
-    typeSpecimenList.innerHTML = TYPE_SCALE.map(
-      (t) => `
+    const scale = TYPE_SCALES[currentTypeVp] || TYPE_SCALES.desktop;
+    typeSpecimenList.innerHTML = scale
+      .map(
+        (t) => `
       <div class="type-row">
         <div>
-          <div class="type-meta__token">${t.token}</div>
+          <div class="type-meta__token">${t.role} · ${t.token}</div>
           <div class="type-meta__specs">${t.specSize} · wt ${t.weight} · lh ${t.lh} · ls ${t.tracking}</div>
         </div>
-        <div class="type-sample" style="font-size:${t.size};font-weight:${t.weight};line-height:${t.lh};letter-spacing:${t.tracking};">
+        <div class="type-sample" style="font-size:${t.specSize};font-weight:${t.weight};line-height:${t.lh};letter-spacing:${t.tracking};">
           ${text.replace(/</g, "&lt;")}
         </div>
       </div>`
-    ).join("");
+      )
+      .join("");
   }
   renderTypeSpecimens(typeTesterInput ? typeTesterInput.value : "");
   if (typeTesterInput) {
     typeTesterInput.addEventListener("input", () => renderTypeSpecimens(typeTesterInput.value));
+  }
+  if (typeViewportSwitch) {
+    typeViewportSwitch.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-vp]");
+      if (!btn) return;
+      typeViewportSwitch.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      currentTypeVp = btn.dataset.vp;
+      renderTypeSpecimens(typeTesterInput ? typeTesterInput.value : "");
+    });
   }
 
   const spacingList = document.getElementById("spacingScaleList");

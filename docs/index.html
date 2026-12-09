@@ -458,9 +458,19 @@
           </div>
 
           <div class="section-block">
-            <div class="bg-field" style="max-width:520px;margin-bottom:34px;">
-              <label class="bg-label" for="typeTesterInput">Preview Your Own Headline or Copy</label>
-              <input class="bg-input bg-input--pill" id="typeTesterInput" type="text" value="Republic of the Philippines." />
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
+              <div class="bg-field" style="flex:1 1 320px;max-width:480px;">
+                <label class="bg-label" for="typeTesterInput">Preview Your Own Headline or Copy</label>
+                <input class="bg-input bg-input--pill" id="typeTesterInput" type="text" value="Republic of the Philippines." />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <span class="bg-label">Breakpoint</span>
+                <div class="bg-segmented" id="typeViewportSwitch" role="group" aria-label="Typography breakpoint">
+                  <button class="bg-segmented__btn is-active" type="button" data-vp="desktop">Desktop</button>
+                  <button class="bg-segmented__btn" type="button" data-vp="tablet">Tablet</button>
+                  <button class="bg-segmented__btn" type="button" data-vp="mobile">Mobile</button>
+                </div>
+              </div>
             </div>
             <div id="typeSpecimenList"></div>
           </div>
