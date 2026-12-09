@@ -1,13 +1,13 @@
-# BetterGov.PH Design System & Civic Ecosystem (v1.0)
+# BetterGov.PH Design System & Civic Ecosystem
 
 ### Live GitHub Pages Previews
 
-| Surface | Live URL |
-|---|---|
-| **Design System Documentation** | [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/) |
-| **BetterGov.PH Citizen Portal** | [ragazabrian.github.io/BetterGov/portal](https://ragazabrian.github.io/BetterGov/portal/) |
-| **eGovPH Super App Portal** | [ragazabrian.github.io/BetterGov/egov](https://ragazabrian.github.io/BetterGov/egov/) |
-| **Release v1.0.0 & Packages** | [github.com/ragazabrian/BetterGov/releases/tag/v1.0.0](https://github.com/ragazabrian/BetterGov/releases/tag/v1.0.0) |
+| Surface | Description | Live URL |
+|---|---|---|
+| **Design System Documentation** | Interactive tokens, components, anatomy specs, and WCAG 2.1 AA standards | [ragazabrian.github.io/BetterGov](https://ragazabrian.github.io/BetterGov/) |
+| **BetterGov.PH Citizen Portal** | Public services, agency directory, flood control ledger, travel, and 8-language civic access | [ragazabrian.github.io/BetterGov/portal](https://ragazabrian.github.io/BetterGov/portal/) |
+| **eGovPH Super App Portal** | Digital PhilSys ID, citizen services companion, and mobile ecosystem overview | [ragazabrian.github.io/BetterGov/egov](https://ragazabrian.github.io/BetterGov/egov/) |
+| **Release v1.1.0 & Packages** | Versioned npm tarball and standalone design tokens archive | [github.com/ragazabrian/BetterGov/releases/tag/v1.1.0](https://github.com/ragazabrian/BetterGov/releases/tag/v1.1.0) |
 
 **Author & Owner:** Brian Jess Ragaza  
 **Copyright:** Copyright © 2026 Brian Jess Ragaza. All Rights Reserved.
@@ -16,13 +16,14 @@
 
 ## Overview
 
-**BetterGov.PH** is a unified, production-grade design system engineered for Philippine national government agencies, local government units (LGUs), and citizen-facing digital portals. It establishes a single source of truth across design tokens, accessible UI primitives, interactive components, editorial civic patterns, and 8-language Philippine localization.
+**BetterGov.PH** is a unified, production-grade design system and digital civic platform engineered for Philippine national government agencies, local government units (LGUs), and citizen-facing portals. It provides a single source of truth across design tokens, accessible UI primitives, interactive components, editorial civic patterns, and live 8-language Philippine localization.
 
-### Built for Cross-Functional Product Teams
+### What You Will Find
 
-- **Product Managers & QA:** Contextual Do's & Don'ts embedded on every documentation page, component readiness matrix, PR governance checklists, verifiable WCAG 2.1 AA accessibility compliance, and consistent multilingual support across 8 major Philippine languages.
-- **Designers:** 3-layer token architecture (Primitive, Semantic, Component), 12-step color ramps, Philippine primary civic palette, responsive H1-H6 (500/600) and P1-P6 (400) typography scales, 4px spacing system, flat zero-shadow elevation rules, interactive redline component anatomy, and live component previews.
-- **Developers:** Framework-agnostic CSS Custom Properties (`tokens/tokens.css`), Tailwind CSS v4 `@theme` configuration (`tokens/tailwind.css`), W3C DTCG JSON (`tokens/tokens.json`), zero-flash Light/Dark theme persistence, and multi-framework implementation guides (HTML, React, Vue, Angular, Tailwind v4).
+- **Unified Citizen Portal:** A multi-page public service experience featuring split-pane mega-navigation with contextual spotlights, plain-language service guides with official agency fees and processing times, verified national department seals, 2026 public holiday calendars, live PAGASA weather and BSP peso exchange rates, and a searchable DPWH flood control transparency registry.
+- **Design System & Token Architecture:** A 3-layer token model (Primitive, Semantic, Component) with 12-step color ramps, Philippine civic palette, responsive typography scales, 4px spacing grid, flat zero-shadow elevation, interactive component anatomy, and embedded Do's & Don'ts across every foundation and pattern.
+- **eGovPH Super App Companion:** A dedicated web showcase for digital citizen credentials, PhilSys Digital ID, eTravel QR workflows, and cross-agency mobile services.
+- **Developer-Ready Distribution:** Framework-agnostic CSS Custom Properties (`tokens/tokens.css`), Tailwind CSS v4 `@theme` configuration (`tokens/tailwind.css`), W3C DTCG JSON (`tokens/tokens.json`), and standalone release packages.
 
 ---
 
@@ -69,25 +70,21 @@ For full framework integration instructions (HTML, React, Next.js, Vue, Angular,
 
 ```text
 BetterGov/
-├── README.md                        # System overview and team guide
+├── README.md                        # Ecosystem overview and live preview links
 ├── IMPLEMENTATION.md                # Developer integration & deployment guide
+├── package.json                     # Package metadata (@ragazabrian/bettergov-design-system)
 ├── LICENSE                          # Proprietary copyright notice
 ├── tokens/
 │   ├── tokens.css                   # CSS Custom Properties & 12-step color scales
 │   ├── tailwind.css                 # Tailwind CSS v4 @theme mapping
 │   └── tokens.json                  # W3C Design Tokens JSON
-└── docs/                            # Interactive Documentation Portal (GitHub Pages)
-    ├── .nojekyll
-    ├── index.html
-    ├── assets/
-    │   └── bettergov-logo.svg       # Official BetterGov.PH vector brand mark
-    ├── js/
-    │   ├── app.js
-    │   └── catalog.js
-    └── styles/
-        ├── tokens.css
-        ├── components.css
-        └── portal.css
+└── docs/                            # GitHub Pages Distribution
+    ├── index.html                   # Design System Documentation Portal
+    ├── assets/                      # Official BetterGov.PH SVG logo & favicon
+    ├── js/                          # Interactive documentation runtime & catalog
+    ├── styles/                      # Core tokens, components, and portal styles
+    ├── portal/                      # BetterGov.PH Citizen Portal build
+    └── egov/                        # eGovPH Super App Portal build
 ```
 
 ---
