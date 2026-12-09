@@ -3212,7 +3212,21 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 .dodont-card {
-  padding: 24px 26px;
+  padding: 26px 28px;
+}
+
+.dodont-card__label {
+  margin-bottom: 14px;
+  letter-spacing: 0.08em;
+}
+
+.dodont-card__title {
+  margin: 0 0 12px 0;
+  line-height: 1.25;
+}
+
+.dodont-card__body {
+  line-height: 1.62;
 }
 
 .pds-entry-grid {
@@ -3221,9 +3235,84 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 .pds-entry-tile {
-  padding: 24px;
-  min-height: 212px;
-  gap: 18px;
+  padding: 26px;
+  min-height: 224px;
+  gap: 22px;
+}
+
+.pds-entry-tile .vibe-pillar-icon {
+  margin-bottom: 18px;
+}
+
+.pds-entry-tile__kicker {
+  margin-bottom: 12px;
+  letter-spacing: 0.08em;
+}
+
+.pds-entry-tile__title {
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.pds-entry-tile__desc {
+  margin: 0;
+  line-height: 1.58;
+}
+
+.pds-entry-tile__link {
+  padding-top: 4px;
+}
+
+.bg-link-tile {
+  padding: 26px;
+  gap: 22px;
+}
+
+.bg-link-tile__header {
+  gap: 14px;
+}
+
+.bg-link-tile__kicker {
+  letter-spacing: 0.08em;
+}
+
+.bg-link-tile__content {
+  gap: 14px;
+}
+
+.bg-link-tile__title {
+  line-height: 1.22;
+}
+
+.bg-link-tile__desc {
+  line-height: 1.58;
+}
+
+.bg-link-tile__footer {
+  padding-top: 16px;
+}
+
+.axa-principle-card {
+  padding: 26px;
+  gap: 12px;
+}
+
+.axa-card-top {
+  margin-bottom: 10px;
+}
+
+.axa-gateway-card__body {
+  padding: 28px;
+  gap: 14px;
+}
+
+.axa-gateway-card__body .bg-link-tile__desc {
+  margin-top: 2px;
+}
+
+.axa-gateway-card__body .bg-link-tile__footer {
+  margin-top: 8px;
+  padding-top: 16px;
 }
 
 .bg-studio-band {
@@ -3238,10 +3327,10 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 .bg-feature-block {
-  padding: 24px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .bg-feature-block__title {
