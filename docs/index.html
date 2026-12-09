@@ -120,6 +120,7 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="pat-nav" data-i18n="nav_pat_nav">Navigation &amp; Search</button>
+          <button class="nav-item" data-route="pat-flows">Forms, Auth &amp; Upload <span class="nav-item__tag">New</span></button>
           <button class="nav-item" data-route="pat-feedback" data-i18n="nav_pat_feedback">Loading &amp; Feedback</button>
           <button class="nav-item" data-route="patterns" data-i18n="nav_pat_templates">Civic Page Templates</button>
         </div>
@@ -1450,6 +1451,24 @@
               </nav>
             </div>
           </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Pagination</h2>
+            <div class="bg-studio-band">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+                <span style="font-size:14px;color:var(--portal-muted);" id="paginationStatus">Showing page 1 of 5 (120 agencies)</span>
+                <nav class="bg-pagination" id="demoPagination" aria-label="Pagination">
+                  <button class="bg-page-btn" type="button" data-page="prev">Prev</button>
+                  <button class="bg-page-btn is-active" type="button" data-page="1">1</button>
+                  <button class="bg-page-btn" type="button" data-page="2">2</button>
+                  <button class="bg-page-btn" type="button" data-page="3">3</button>
+                  <button class="bg-page-btn" type="button" data-page="4">4</button>
+                  <button class="bg-page-btn" type="button" data-page="5">5</button>
+                  <button class="bg-page-btn" type="button" data-page="next">Next</button>
+                </nav>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1486,6 +1505,27 @@
                     <div class="bg-skeleton" style="height:14px;width:95%;"></div>
                     <div class="bg-skeleton" style="height:14px;width:80%;"></div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State & Error Recovery -->
+          <div class="section-block">
+            <h2 class="section-heading">Empty State &amp; Error Recovery</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-dir-card" style="align-items:center;text-align:center;padding:28px;">
+                  <div class="bg-avatar"><i data-lucide="folder" width="20" height="20"></i></div>
+                  <h3 style="margin:0;font-size:19px;font-weight:600;">No Active Applications</h3>
+                  <p style="margin:0;font-size:14px;color:var(--portal-muted);max-width:34ch;">You have not submitted any agency requests yet. Start a new application to track it here.</p>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-route="comp-civic">Browse Services</button>
+                </div>
+                <div class="bg-dir-card" style="align-items:center;text-align:center;padding:28px;">
+                  <div class="bg-avatar" style="background:var(--sem-status-danger-bg);color:var(--bg-red);"><i data-lucide="triangle-alert" width="20" height="20"></i></div>
+                  <h3 style="margin:0;font-size:19px;font-weight:600;">Connection Interrupted</h3>
+                  <p style="margin:0;font-size:14px;color:var(--portal-muted);max-width:34ch;">We could not reach the agency server. Your draft is saved locally.</p>
+                  <button class="bg-btn bg-btn--ink bg-btn--sm" type="button" id="retryDemoBtn">Retry Connection</button>
                 </div>
               </div>
             </div>
@@ -1957,6 +1997,121 @@
                 </div>
                 <div class="bg-progress" style="margin:6px 0;"><div class="bg-progress__fill" id="budgetBar" style="width:78%;"></div></div>
                 <span style="font-size:13px;color:var(--portal-muted);" id="budgetNote">Covers public school classrooms, teacher salaries, and state university subsidies.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           22. PATTERNS: FORMS, AUTH & FILE UPLOAD FLOWS
+           ================================================================ -->
+      <section class="page-section" id="section-pat-flows">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Patterns · Citizen Flows</div>
+            <h1 class="doc-header__title">Forms, Auth &amp; Upload.</h1>
+            <p class="doc-header__lead">
+              End-to-end interactive UX patterns for Philippine government portals: multi-step wizards,
+              6-digit SMS OTP authentication, document upload dropzones, and notification feeds.
+            </p>
+          </div>
+
+          <!-- 1. Interactive 3-Step Application Wizard -->
+          <div class="section-block">
+            <h2 class="section-heading">Multi-Step Application Wizard</h2>
+            <div class="bg-studio-band">
+              <div class="bg-dir-card" id="demoWizard">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <span style="font-size:14px;font-weight:500;color:var(--bg-blue);" id="wizStepLabel">Step 1 of 3: Citizen Identity</span>
+                  <span class="bg-badge bg-badge--neutral">Draft Saved</span>
+                </div>
+                <div class="bg-step-indicator" id="wizProgress">
+                  <div class="bg-step-indicator__seg is-done"></div>
+                  <div class="bg-step-indicator__seg"></div>
+                  <div class="bg-step-indicator__seg"></div>
+                </div>
+                <div id="wizBody" style="padding:10px 0;">
+                  <div class="bg-field" style="max-width:420px;">
+                    <label class="bg-label" for="wizName">Full Name (as shown on PhilSys ID)</label>
+                    <input class="bg-input" id="wizName" type="text" value="Juan Dela Cruz" />
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;gap:12px;">
+                  <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="wizPrevBtn" type="button" disabled>Back</button>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" id="wizNextBtn" type="button">Continue</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. SMS OTP Verification & Document Dropzone -->
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <!-- 6-Digit OTP Pattern -->
+                <div class="bg-dir-card">
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">eGov PH SMS OTP Verification</h3>
+                    <p style="margin:0 0 16px 0;font-size:14px;color:var(--portal-muted);">Enter the 6-digit code sent to +63 917 ••• 4821</p>
+                    <div class="bg-otp-row" id="demoOtpRow">
+                      <input class="bg-otp-box" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1" />
+                      <input class="bg-otp-box" type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2" />
+                      <input class="bg-otp-box" type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 3" />
+                      <input class="bg-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+                      <input class="bg-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+                      <input class="bg-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;padding-top:8px;">
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="verifyOtpBtn" type="button">Verify Code</button>
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="resendOtpBtn" type="button">Resend SMS</button>
+                  </div>
+                </div>
+
+                <!-- File Upload Dropzone -->
+                <div class="bg-dir-card">
+                  <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Document Upload Dropzone</h3>
+                  <label class="bg-dropzone" for="demoFileInput">
+                    <i data-lucide="upload" width="22" height="22"></i>
+                    <span style="font-size:14px;font-weight:500;">Click to attach valid government ID</span>
+                    <span style="font-size:12px;color:var(--portal-muted);">PDF, JPG, or PNG · Max 5 MB</span>
+                    <input id="demoFileInput" type="file" hidden />
+                  </label>
+                  <div id="uploadedFileStatus" style="font-size:13px;color:var(--bg-blue);font-weight:500;">Attached: PhilSys_ePhilID.pdf (420 KB)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Citizen Notification Inbox -->
+          <div class="section-block">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <h2 class="section-heading" style="margin:0;">Notification Inbox</h2>
+              <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="markAllReadBtn" type="button">Mark all read</button>
+            </div>
+            <div class="bg-studio-band">
+              <div style="display:flex;flex-direction:column;gap:10px;" id="demoNotifFeed">
+                <div class="bg-notif-item">
+                  <div style="display:flex;gap:12px;">
+                    <span class="bg-notif-dot"></span>
+                    <div>
+                      <div style="font-size:15px;font-weight:500;">DFA Passport Ready for Pickup</div>
+                      <div style="font-size:13px;color:var(--portal-muted);">Consular Office NCR East · 10 mins ago</div>
+                    </div>
+                  </div>
+                  <span class="bg-badge bg-badge--blue">DFA</span>
+                </div>
+                <div class="bg-notif-item">
+                  <div style="display:flex;gap:12px;">
+                    <span class="bg-notif-dot"></span>
+                    <div>
+                      <div style="font-size:15px;font-weight:500;">PhilSys Digital ID Verified</div>
+                      <div style="font-size:13px;color:var(--portal-muted);">eGov PH Single Sign-On · 2 hours ago</div>
+                    </div>
+                  </div>
+                  <span class="bg-badge bg-badge--neutral">PSA</span>
+                </div>
               </div>
             </div>
           </div>

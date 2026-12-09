@@ -22,7 +22,8 @@
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
     { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
-    { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k" },
+    { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k pagination" },
+    { title: "Forms, Auth & Upload", category: "Patterns", route: "pat-flows", keywords: "wizard stepper otp login upload dropzone notification inbox" },
     { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
     { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
@@ -1618,6 +1619,103 @@
       document.getElementById("budgetPct").textContent = `${d.pct}% Disbursed`;
       document.getElementById("budgetBar").style.width = `${d.pct}%`;
       document.getElementById("budgetNote").textContent = d.note;
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Expanded Interactive UX Patterns (Wizard, OTP, Dropzone, Pagination, Inbox)
+  // --------------------------------------------------------------------------
+  // Pagination
+  const demoPagination = document.getElementById("demoPagination");
+  const paginationStatus = document.getElementById("paginationStatus");
+  let currentPage = 1;
+  if (demoPagination && paginationStatus) {
+    demoPagination.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn) return;
+      const p = btn.dataset.page;
+      if (p === "prev") currentPage = Math.max(1, currentPage - 1);
+      else if (p === "next") currentPage = Math.min(5, currentPage + 1);
+      else currentPage = parseInt(p, 10);
+      demoPagination.querySelectorAll("[data-page]").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.page === String(currentPage));
+      });
+      paginationStatus.textContent = `Showing page ${currentPage} of 5 (120 agencies)`;
+    });
+  }
+
+  // Retry Connection Demo
+  const retryDemoBtn = document.getElementById("retryDemoBtn");
+  if (retryDemoBtn) {
+    retryDemoBtn.addEventListener("click", () => showToast("Reconnected to agency server"));
+  }
+
+  // 3-Step Application Wizard
+  const wizPrev = document.getElementById("wizPrevBtn");
+  const wizNext = document.getElementById("wizNextBtn");
+  const wizLabel = document.getElementById("wizStepLabel");
+  const wizBody = document.getElementById("wizBody");
+  const wizProgress = document.getElementById("wizProgress");
+  let wizStep = 1;
+  const WIZ_STEPS = [
+    { label: "Step 1 of 3: Citizen Identity", html: `<div class="bg-field" style="max-width:420px;"><label class="bg-label">Full Name (as shown on PhilSys ID)</label><input class="bg-input" type="text" value="Juan Dela Cruz" /></div>` },
+    { label: "Step 2 of 3: Delivery Address", html: `<div class="bg-field" style="max-width:420px;"><label class="bg-label">City / Municipality</label><input class="bg-input" type="text" value="Quezon City, Metro Manila" /></div>` },
+    { label: "Step 3 of 3: Review & Submit", html: `<p style="margin:0;font-size:15px;color:var(--portal-muted);">Ready to submit request for <strong>Juan Dela Cruz</strong> (Quezon City, Metro Manila). Fee: PHP 365.</p>` }
+  ];
+  function renderWizard() {
+    if (!wizLabel || !wizBody || !wizProgress) return;
+    const s = WIZ_STEPS[wizStep - 1];
+    wizLabel.textContent = s.label;
+    wizBody.innerHTML = s.html;
+    wizPrev.disabled = wizStep === 1;
+    wizNext.textContent = wizStep === 3 ? "Submit Application" : "Continue";
+    wizProgress.querySelectorAll(".bg-step-indicator__seg").forEach((seg, i) => {
+      seg.classList.toggle("is-done", i < wizStep);
+    });
+  }
+  if (wizPrev && wizNext) {
+    wizPrev.addEventListener("click", () => { if (wizStep > 1) { wizStep--; renderWizard(); } });
+    wizNext.addEventListener("click", () => {
+      if (wizStep < 3) { wizStep++; renderWizard(); }
+      else { showToast("Application submitted successfully"); wizStep = 1; renderWizard(); }
+    });
+  }
+
+  // 6-Digit OTP Auto-Advance
+  const otpRow = document.getElementById("demoOtpRow");
+  if (otpRow) {
+    const boxes = Array.from(otpRow.querySelectorAll(".bg-otp-box"));
+    boxes.forEach((box, idx) => {
+      box.addEventListener("input", () => {
+        if (box.value.length === 1 && idx < boxes.length - 1) boxes[idx + 1].focus();
+      });
+    });
+  }
+  const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+  if (verifyOtpBtn) verifyOtpBtn.addEventListener("click", () => showToast("OTP code verified"));
+  const resendOtpBtn = document.getElementById("resendOtpBtn");
+  if (resendOtpBtn) resendOtpBtn.addEventListener("click", () => showToast("New 6-digit SMS code sent"));
+
+  // File Upload Dropzone
+  const demoFileInput = document.getElementById("demoFileInput");
+  const uploadedFileStatus = document.getElementById("uploadedFileStatus");
+  if (demoFileInput && uploadedFileStatus) {
+    demoFileInput.addEventListener("change", () => {
+      const f = demoFileInput.files && demoFileInput.files[0];
+      if (f) {
+        uploadedFileStatus.textContent = `Attached: ${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)`;
+        showToast(`Attached ${f.name}`);
+      }
+    });
+  }
+
+  // Mark All Read Notification Inbox
+  const markAllReadBtn = document.getElementById("markAllReadBtn");
+  const demoNotifFeed = document.getElementById("demoNotifFeed");
+  if (markAllReadBtn && demoNotifFeed) {
+    markAllReadBtn.addEventListener("click", () => {
+      demoNotifFeed.querySelectorAll(".bg-notif-item").forEach((item) => item.classList.add("is-read"));
+      showToast("All notifications marked as read");
     });
   }
 
