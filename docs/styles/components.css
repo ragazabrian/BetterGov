@@ -3540,14 +3540,14 @@
 /* Numeric Tunnel Loader */
 .bg-tunnel-stage {
   position: relative;
-  height: 155px;
+  height: 170px;
   border-radius: 20px;
   background: var(--color-studio-mist);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin: 12px 0 16px;
+  isolation: isolate;
 }
 
 [data-theme="dark"] .bg-tunnel-stage {
@@ -3556,22 +3556,56 @@
 
 .bg-tunnel-ring {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
   border: 1.5px solid var(--bg-blue);
-  opacity: 0.25;
-  animation: bgTunnelPulse 2.6s ease-out infinite;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.16);
+  animation: bgTunnelPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-fill-mode: backwards;
+}
+
+.bg-tunnel-readout {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bg-tunnel-pct {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--portal-text);
+}
+
+.bg-tunnel-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--portal-muted);
 }
 
 @keyframes bgTunnelPulse {
   0% {
-    width: 30px;
-    height: 30px;
-    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.16);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.65;
   }
 
   100% {
-    width: 240px;
-    height: 240px;
+    transform: translate(-50%, -50%) scale(1.18);
     opacity: 0;
   }
 }
@@ -3579,11 +3613,16 @@
 @media (prefers-reduced-motion: reduce) {
 
   .bg-split-char,
-  .bg-tunnel-ring,
   .bg-border-beam::before {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
+  }
+
+  .bg-tunnel-ring {
+    animation: none !important;
+    transform: translate(-50%, -50%) scale(0.55) !important;
+    opacity: 0.25 !important;
   }
 }
 

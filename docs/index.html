@@ -4208,14 +4208,14 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Numeric Tunnel Loader</span>
                   </div>
-                  <div class="bg-tunnel-stage">
+                  <div class="bg-tunnel-stage" id="tunnelStage">
                     <span class="bg-tunnel-ring" style="animation-delay:0s;"></span>
-                    <span class="bg-tunnel-ring" style="animation-delay:0.85s;"></span>
-                    <span class="bg-tunnel-ring" style="animation-delay:1.7s;"></span>
-                    <div style="position:relative;z-index:2;text-align:center;">
-                      <div style="font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;" id="tunnelPct">100%
-                      </div>
-                      <div style="font-size:12px;color:var(--portal-muted);">Verifying Registry</div>
+                    <span class="bg-tunnel-ring" style="animation-delay:0.65s;"></span>
+                    <span class="bg-tunnel-ring" style="animation-delay:1.3s;"></span>
+                    <span class="bg-tunnel-ring" style="animation-delay:1.95s;"></span>
+                    <div class="bg-tunnel-readout">
+                      <div class="bg-tunnel-pct" id="tunnelPct">100%</div>
+                      <div class="bg-tunnel-status" id="tunnelStatus">Registry Verified</div>
                     </div>
                   </div>
                   <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="replayTunnelBtn" type="button">Replay

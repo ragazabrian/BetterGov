@@ -3313,17 +3313,33 @@
     });
   }
 
-  // 8. Numeric Tunnel Loader
+  // 8. Numeric Tunnel Loader (Smooth eased RAF counter, race-safe replay)
   const tunnelPct = document.getElementById("tunnelPct");
+  const tunnelStatus = document.getElementById("tunnelStatus");
   const replayTunnelBtn = document.getElementById("replayTunnelBtn");
+  let tunnelRaf = null;
   function playTunnelLoader() {
     if (!tunnelPct) return;
-    let v = 0;
-    const iv = setInterval(() => {
-      v = Math.min(100, v + 4);
-      tunnelPct.textContent = `${v}%`;
-      if (v >= 100) clearInterval(iv);
-    }, 32);
+    if (tunnelRaf) cancelAnimationFrame(tunnelRaf);
+    const start = performance.now();
+    const duration = 1400;
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * 100);
+      tunnelPct.textContent = `${val}%`;
+      if (tunnelStatus) {
+        if (val < 35) tunnelStatus.textContent = "Connecting to Registry...";
+        else if (val < 95) tunnelStatus.textContent = "Verifying Credentials...";
+        else tunnelStatus.textContent = "Registry Verified";
+      }
+      if (t < 1) {
+        tunnelRaf = requestAnimationFrame(step);
+      } else {
+        tunnelRaf = null;
+      }
+    }
+    tunnelRaf = requestAnimationFrame(step);
   }
   if (replayTunnelBtn) replayTunnelBtn.addEventListener("click", playTunnelLoader);
 
