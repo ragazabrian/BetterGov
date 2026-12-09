@@ -4155,7 +4155,7 @@ html:not([lang="en"]) .pds-hero__title {
 
 /* Official BetterGov.PH Brand Logo (Figma Node 36:33473) */
 .portal-brand__logo {
-  height: 22px;
+  height: 30px;
   width: auto;
   display: block;
   flex-shrink: 0;
@@ -4168,7 +4168,7 @@ html:not([lang="en"]) .pds-hero__title {
 }
 
 .footer-brand__logo {
-  height: 44px;
+  height: 56px;
   width: auto;
   display: block;
   flex-shrink: 0;
