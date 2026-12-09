@@ -51,13 +51,13 @@ Load `tokens.css` first, followed by `components.css`:
 ```
 
 ### React / Next.js
-Import tokens once in your root layout (`app/layout.tsx` or `src/main.tsx`):
+Import tokens once in your root layout (`app/layout.jsx` or `src/main.jsx`):
 
-```tsx
+```jsx
 import "./styles/tokens.css";
 import "./styles/components.css";
 
-export function CivicAction({ label, onClick }: { label: string; onClick: () => void }) {
+export function CivicAction({ label, onClick }) {
   return (
     <button className="bg-btn bg-btn--blue" type="button" onClick={onClick}>
       {label}
@@ -77,7 +77,7 @@ Import `tokens/tailwind.css` inside your main stylesheet (`app.css`):
 Then use BetterGov.PH tokens directly with Tailwind utilities (`bg-bg-blue`, `text-color-ink`, `rounded-full`).
 
 ### Vue / Nuxt & Angular
-- **Vue / Nuxt**: Add `tokens/tokens.css` and `components.css` to `css: []` in `nuxt.config.ts` or import in `src/main.ts`.
+- **Vue / Nuxt**: Add `tokens/tokens.css` and `components.css` to `css: []` in `nuxt.config.js` or import in `src/main.js`.
 - **Angular**: Register both stylesheets under `projects.<app>.architect.build.options.styles` in `angular.json`.
 
 ---
