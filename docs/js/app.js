@@ -36,8 +36,7 @@
     { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
     { title: "Developer Guide", category: "Developing", route: "dev-guide", keywords: "developer implementation guide setup install react vue angular tailwind dark mode checklist" },
     { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" },
-    { title: "Layout, Text & A11y", category: "Developing", route: "dev-layout-text", keywords: "box flex heading textwithhighlight themeprovider clickable hiddentext sr-only" },
-    { title: "Hooks", category: "Developing", route: "dev-hooks", keywords: "hooks useclickoutside usedebounceevent usekeyevent usemediaquery useswitch usewizard usehover useprevious" }
+    { title: "Layout, Text & A11y", category: "Developing", route: "dev-layout-text", keywords: "box flex heading textwithhighlight themeprovider clickable hiddentext sr-only" }
   ];
 
   const PH_COLORS = [
