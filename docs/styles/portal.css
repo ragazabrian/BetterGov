@@ -107,7 +107,7 @@ html, body {
 
 .portal-brand__wordmark {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -173,7 +173,7 @@ html, body {
   color: var(--portal-text);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
 }
@@ -190,7 +190,7 @@ html, body {
   color: var(--portal-text);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .theme-pill-btn:hover {
@@ -261,7 +261,7 @@ body.sidebar-collapsed .portal-main {
   color: var(--portal-text);
   font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -304,12 +304,12 @@ body.sidebar-collapsed .portal-main {
 .nav-item.is-active {
   background: var(--bg-blue);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .nav-item__tag {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 7px;
   border-radius: var(--radius-pill);
   background: var(--bg-yellow);
@@ -365,7 +365,7 @@ body.sidebar-collapsed .portal-main {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--bg-blue);
@@ -381,7 +381,7 @@ body.sidebar-collapsed .portal-main {
 
 .pds-hero__title {
   font-size: clamp(48px, 6.5vw, 96px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.96;
   letter-spacing: -0.03em;
   margin: 0;
@@ -434,7 +434,7 @@ body.sidebar-collapsed .portal-main {
 
 .pds-entry-tile__kicker {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--bg-blue);
@@ -443,7 +443,7 @@ body.sidebar-collapsed .portal-main {
 
 .pds-entry-tile__title {
   font-size: 23px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.23px;
   line-height: 1.15;
   margin: 0 0 10px 0;
@@ -458,7 +458,7 @@ body.sidebar-collapsed .portal-main {
 
 .pds-entry-tile__link {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--portal-text);
 }
 
@@ -473,7 +473,7 @@ body.sidebar-collapsed .portal-main {
 
 .doc-header__eyebrow {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--bg-blue);
@@ -482,7 +482,7 @@ body.sidebar-collapsed .portal-main {
 
 .doc-header__title {
   font-size: clamp(37px, 4vw, 52px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.52px;
   color: var(--portal-text);
@@ -515,7 +515,7 @@ body.sidebar-collapsed .portal-main {
   color: var(--portal-muted);
   font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -539,7 +539,7 @@ body.sidebar-collapsed .portal-main {
 
 .section-heading {
   font-size: var(--text-heading);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: var(--tracking-heading);
   color: var(--portal-text);
@@ -579,7 +579,7 @@ body.sidebar-collapsed .portal-main {
   border-bottom: 1px solid var(--portal-border);
   background: var(--portal-surface);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pds-configurator__stage {
@@ -618,7 +618,7 @@ body.sidebar-collapsed .portal-main {
 
 .pds-ctrl-row label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--portal-muted);
@@ -662,7 +662,7 @@ body.sidebar-collapsed .portal-main {
   background: transparent;
   padding: 5px 12px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   color: var(--portal-muted);
 }
@@ -685,7 +685,7 @@ body.sidebar-collapsed .portal-main {
   padding: 10px 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: #8e8e95;
 }
 
@@ -705,7 +705,7 @@ body.sidebar-collapsed .portal-main {
   background: transparent;
   color: #ffffff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .copy-btn:hover {
@@ -774,7 +774,7 @@ body.sidebar-collapsed .portal-main {
 
 .swatch-card__badge {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
   background: rgba(0, 13, 16, 0.72);
@@ -787,7 +787,7 @@ body.sidebar-collapsed .portal-main {
 
 .swatch-card__name {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--portal-text);
   margin: 0 0 4px 0;
 }
@@ -818,7 +818,7 @@ body.sidebar-collapsed .portal-main {
 .type-meta__token {
   font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--bg-blue);
 }
 
@@ -892,7 +892,7 @@ body.sidebar-collapsed .portal-main {
 
 .dodont-card__label {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 10px;
@@ -902,7 +902,7 @@ body.sidebar-collapsed .portal-main {
 
 .dodont-card__title {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 10px 0;
 }
 
@@ -988,7 +988,7 @@ body.sidebar-collapsed .portal-main {
   padding: 12px 20px;
   border-radius: var(--radius-pill);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -1220,4 +1220,115 @@ body.sidebar-collapsed .portal-main {
 
 [data-theme="dark"] .bg-switch__track {
   background: #3a3a3c;
+}
+
+/* ==========================================================================
+   Divider-Free Surface System & Consistent Medium/Semibold Hierarchy
+   Removes all horizontal/vertical hairline dividers across the portal & UI
+   ========================================================================== */
+.portal-topbar,
+.portal-sidebar,
+.nav-accordion,
+.bg-gov-banner,
+.pds-hero,
+.doc-header,
+.pds-tabs,
+.bg-feature-block,
+.type-row,
+.spacing-row,
+.bg-list-row,
+.bg-checklist__row,
+.bg-accordion,
+.bg-accordion__item,
+.bg-table th,
+.bg-table td,
+.bg-dark-band,
+.bg-footer-terminal,
+.pds-configurator__canvas-wrap,
+.pds-configurator__canvas-bar,
+.workbench__code,
+.workbench__code-bar,
+.cmd-modal__input {
+  border-top: none !important;
+  border-bottom: none !important;
+  border-right: none !important;
+  border-left: none !important;
+}
+
+.bg-footer-terminal [style*="border-bottom"] {
+  border-bottom: none !important;
+}
+
+/* Soft rounded surface separation instead of harsh divider lines */
+.bg-feature-block {
+  background: var(--portal-surface);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.type-row {
+  background: var(--portal-surface);
+  border-radius: 20px;
+  padding: 22px 26px;
+  margin-bottom: 12px;
+}
+
+.spacing-row {
+  background: var(--portal-surface);
+  border-radius: 16px;
+  padding: 12px 18px;
+  margin-bottom: 8px;
+}
+
+.bg-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bg-accordion__item {
+  background: var(--portal-surface);
+  border-radius: 20px;
+  padding: 0 24px;
+}
+
+.bg-table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.bg-table tbody tr {
+  background: var(--portal-surface);
+}
+
+.bg-table tbody td:first-child {
+  border-radius: 14px 0 0 14px;
+}
+
+.bg-table tbody td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+.pds-configurator {
+  border: none;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--portal-surface);
+}
+
+.pds-configurator__stage {
+  border-radius: 20px;
+  margin: 0 16px 16px 16px;
+}
+
+/* Keep buttons, nav items, and tabs cleanly Medium (500) instead of Bold */
+.bg-btn,
+.pds-tab,
+.nav-item.is-active,
+.topbar-select,
+.theme-pill-btn,
+.bg-badge,
+.bg-chip,
+.bg-segmented__btn {
+  font-weight: 500;
 }

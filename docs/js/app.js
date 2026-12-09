@@ -45,16 +45,18 @@
   ];
 
   const TYPE_SCALE = [
-    { role: "hero", token: "--text-hero", size: "clamp(56px, 8vw, 187px)", specSize: "187px", lh: "0.80", tracking: "-3.74px", weight: 700 },
-    { role: "display-xl", token: "--text-display-xl", size: "clamp(48px, 6vw, 131px)", specSize: "131px", lh: "1.00", tracking: "-2.62px", weight: 700 },
-    { role: "display", token: "--text-display", size: "63px", specSize: "63px", lh: "1.00", tracking: "-1.26px", weight: 700 },
-    { role: "heading-lg", token: "--text-heading-lg", size: "52px", specSize: "52px", lh: "1.00", tracking: "-0.52px", weight: 700 },
-    { role: "heading", token: "--text-heading", size: "37px", specSize: "37px", lh: "1.00", tracking: "-0.37px", weight: 700 },
-    { role: "heading-sm", token: "--text-heading-sm", size: "30px", specSize: "30px", lh: "1.00", tracking: "0px", weight: 700 },
-    { role: "subheading", token: "--text-subheading", size: "23px", specSize: "23px", lh: "1.00", tracking: "-0.23px", weight: 700 },
-    { role: "nav", token: "--text-nav", size: "20px", specSize: "20px", lh: "1.00", tracking: "0px", weight: 400 },
-    { role: "body", token: "--text-body", size: "18px", specSize: "18px", lh: "1.61", tracking: "0px", weight: 400 },
-    { role: "caption", token: "--text-caption", size: "17px", specSize: "17px", lh: "1.00", tracking: "0px", weight: 400 }
+    { role: "H1", token: "--text-h1", size: "clamp(44px, 5vw, 64px)", specSize: "64px", lh: "1.04", tracking: "-0.03em", weight: 600 },
+    { role: "H2", token: "--text-h2", size: "clamp(34px, 3.6vw, 48px)", specSize: "48px", lh: "1.06", tracking: "-0.025em", weight: 600 },
+    { role: "H3", token: "--text-h3", size: "36px", specSize: "36px", lh: "1.12", tracking: "-0.02em", weight: 600 },
+    { role: "H4", token: "--text-h4", size: "28px", specSize: "28px", lh: "1.15", tracking: "-0.015em", weight: 600 },
+    { role: "H5", token: "--text-h5", size: "22px", specSize: "22px", lh: "1.22", tracking: "-0.01em", weight: 500 },
+    { role: "H6", token: "--text-h6", size: "18px", specSize: "18px", lh: "1.28", tracking: "0px", weight: 500 },
+    { role: "P1", token: "--text-p1", size: "20px", specSize: "20px", lh: "1.55", tracking: "0px", weight: 400 },
+    { role: "P2", token: "--text-p2", size: "18px", specSize: "18px", lh: "1.60", tracking: "0px", weight: 400 },
+    { role: "P3", token: "--text-p3", size: "16px", specSize: "16px", lh: "1.55", tracking: "0px", weight: 400 },
+    { role: "P4", token: "--text-p4", size: "15px", specSize: "15px", lh: "1.50", tracking: "0px", weight: 400 },
+    { role: "P5", token: "--text-p5", size: "14px", specSize: "14px", lh: "1.45", tracking: "0px", weight: 400 },
+    { role: "P6", token: "--text-p6", size: "12px", specSize: "12px", lh: "1.35", tracking: "0px", weight: 400 }
   ];
 
   const SPACING_SCALE = [11, 13, 15, 16, 17, 21, 22, 23, 31, 34, 38, 52, 53, 59, 68, 80, 119];
@@ -312,7 +314,7 @@
         (c) => `
       <div class="swatch-card" data-copy-hex="${c.hex}" title="Click to copy ${c.hex}">
         <div class="swatch-card__color" style="background:${c.hex};color:${c.text};${c.hex === "#ffffff" ? "border-bottom:1px solid var(--portal-border);" : ""}">
-          <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;">${c.hex}</span>
+          <span style="font-family:var(--font-mono);font-size:13px;font-weight:500;">${c.hex}</span>
           <span class="swatch-card__badge">Copy</span>
         </div>
         <div class="swatch-card__info">
@@ -362,7 +364,7 @@
       (px) => `
       <div class="spacing-row">
         <code style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);">--spacing-${px}</code>
-        <span style="font-size:14px;font-weight:700;">${px}px</span>
+        <span style="font-size:14px;font-weight:500;">${px}px</span>
         <div><div class="spacing-bar" style="width:${Math.min(px * 3, 360)}px;"></div></div>
       </div>`
     ).join("");
@@ -995,12 +997,133 @@
 
   const langSelect = document.getElementById("langSelect");
 
+  // Universal Full-Site Phrase Translator (covers ALL pages, headings, tabs, cards, alerts & copy)
+  const FULL_COPY_MAP = {
+    "Consistent Across Every National and Local Portal.": {
+      fil: "Pare-pareho sa Bawat Pambansa at Lokal na Portal.",
+      ceb: "Managsama sa Matag Nasudnon ug Lokal nga Portal.",
+      ilo: "Agpapada iti Tunggal Nasudnon ken Lokal a Portal.",
+      hil: "Palareho sa Kada Pungsodnon kag Lokal nga Portal.",
+      bik: "Parareho sa Lambang Nasyonal asin Lokal na Portal.",
+      war: "Magpapareho ha Kada Nasudnon ngan Lokal nga Portal.",
+      pam: "Pare-parehu king Balang Pambansa at Lokal a Portal."
+    },
+    "System Highlights.": {
+      fil: "Mga Tampok ng Sistema.",
+      ceb: "Mga Highlight sa Sistema.",
+      ilo: "Dagiti Tampok ti Sistema.",
+      hil: "Mga Tampok sang Sistema.",
+      bik: "Mga Tampok kan Sistema.",
+      war: "Mga Tampok han Sistema.",
+      pam: "Deng Tampok ning Sistema."
+    },
+    "Inspect Page Templates": {
+      fil: "Tingnan ang mga Template",
+      ceb: "Tan-awa ang mga Template",
+      ilo: "Kitaen dagiti Template",
+      hil: "Lantawa ang mga Template",
+      bik: "Hilingon an mga Template",
+      war: "Kitaa an mga Template",
+      pam: "Lawen deng Template"
+    },
+    "5 Philippine Primary Colors": {
+      fil: "5 Pangunahing Kulay ng Pilipinas",
+      ceb: "5 Nag-unang Kolor sa Pilipinas",
+      ilo: "5 Kangrunaan a Maris ti Pilipinas",
+      hil: "5 Panguna nga Duag sang Pilipinas",
+      bik: "5 Panginot na Kolor kan Pilipinas",
+      war: "5 Nangunguna nga Kolor han Pilipinas",
+      pam: "5 Pekamaragul a Kule ning Pilipinas"
+    },
+    "Multi-Framework Ready": {
+      fil: "Handa sa Iba't Ibang Framework",
+      ceb: "Andam sa Nagkalain-laing Framework",
+      ilo: "Nakagana iti Nadumaduma a Framework",
+      hil: "Handa sa Nanarisari nga Framework",
+      bik: "Andam sa Iba-ibang Framework",
+      war: "Andam ha Magkalainlain nga Framework",
+      pam: "Makasadya kareng Miayaliwang Framework"
+    },
+    "Zero Drop Shadows": {
+      fil: "Walang Drop Shadow",
+      ceb: "Walay Drop Shadow",
+      ilo: "Awan ti Drop Shadow",
+      hil: "Wala Drop Shadow",
+      bik: "Mayong Drop Shadow",
+      war: "Waray Drop Shadow",
+      pam: "Alang Drop Shadow"
+    },
+    "WCAG 2.1 AA by Default": {
+      fil: "WCAG 2.1 AA bilang Pamantayan",
+      ceb: "WCAG 2.1 AA nga Sumbanan",
+      ilo: "WCAG 2.1 AA a Pagannurotan",
+      hil: "WCAG 2.1 AA nga Talaksan",
+      bik: "WCAG 2.1 AA na Pamantayan",
+      war: "WCAG 2.1 AA nga Surundon",
+      pam: "WCAG 2.1 AA a Pamantayan"
+    },
+    "Color.": { fil: "Kulay.", ceb: "Kolor.", ilo: "Maris.", hil: "Duag.", bik: "Kolor.", war: "Kolor.", pam: "Kule." },
+    "Typography.": { fil: "Tipograpiya.", ceb: "Tipograpiya.", ilo: "Tipograpia.", hil: "Tipograpiya.", bik: "Tipograpiya.", war: "Tipograpiya.", pam: "Tipograpiya." },
+    "Spacing & Radius.": { fil: "Espasyo at Radius.", ceb: "Espasyo ug Radius.", ilo: "Espasio ken Radius.", hil: "Espasyo kag Radius.", bik: "Espasyo asin Radius.", war: "Espasyo ngan Radius.", pam: "Espasyu at Radius." },
+    "Materials & Surfaces.": { fil: "Materyales at Ibabaw.", ceb: "Materyales ug Ibabaw.", ilo: "Materyales ken Rabaw.", hil: "Materyales kag Ibabaw.", bik: "Materyales asin Ibabaw.", war: "Materyales ngan Ibabaw.", pam: "Materyales at Babo." },
+    "Accessibility.": { fil: "Aksesibilidad.", ceb: "Aksesibilidad.", ilo: "Aksesibilidad.", hil: "Aksesibilidad.", bik: "Aksesibilidad.", war: "Aksesibilidad.", pam: "Aksesibilidad." },
+    "Lucide Icons.": { fil: "Mga Icon ng Lucide.", ceb: "Mga Icon sa Lucide.", ilo: "Dagiti Icon ti Lucide.", hil: "Mga Icon sang Lucide.", bik: "Mga Icon kan Lucide.", war: "Mga Icon han Lucide.", pam: "Deng Icon ning Lucide." },
+    "Button.": { fil: "Pindutan.", ceb: "Butones.", ilo: "Buton.", hil: "Buton.", bik: "Buton.", war: "Buton.", pam: "Butones." },
+    "Cards & Tiles.": { fil: "Mga Card at Tile.", ceb: "Mga Card ug Tile.", ilo: "Dagiti Card ken Tile.", hil: "Mga Card kag Tile.", bik: "Mga Card asin Tile.", war: "Mga Card ngan Tile.", pam: "Deng Card at Tile." },
+    "Selection & Controls.": { fil: "Pagpili at Kontrol.", ceb: "Pagpili ug Kontrol.", ilo: "Panagpili ken Kontrol.", hil: "Pagpili kag Kontrol.", bik: "Pagpili asin Kontrol.", war: "Pagpili ngan Kontrol.", pam: "Pamili at Kontrol." },
+    "Sheets & Overlays.": { fil: "Mga Sheet at Overlay.", ceb: "Mga Sheet ug Overlay.", ilo: "Dagiti Sheet ken Overlay.", hil: "Mga Sheet kag Overlay.", bik: "Mga Sheet asin Overlay.", war: "Mga Sheet ngan Overlay.", pam: "Deng Sheet at Overlay." },
+    "AI & Motion UI.": { fil: "AI at Motion UI.", ceb: "AI ug Motion UI.", ilo: "AI ken Motion UI.", hil: "AI kag Motion UI.", bik: "AI asin Motion UI.", war: "AI ngan Motion UI.", pam: "AI at Motion UI." },
+    "Forms, Alerts & Table.": { fil: "Form, Alerto at Talahanayan.", ceb: "Form, Alerto ug Talaan.", ilo: "Form, Alerto ken Tabla.", hil: "Form, Alerto kag Talaan.", bik: "Form, Alerto asin Talaan.", war: "Form, Alerto ngan Talaan.", pam: "Form, Alerto at Talaan." },
+    "Navigation & Search.": { fil: "Nabigasyon at Paghahanap.", ceb: "Nabigasyon ug Pangita.", ilo: "Nabigasion ken Panagbirok.", hil: "Nabigasyon kag Pagpangita.", bik: "Nabigasyon asin Paghanap.", war: "Nabigasyon ngan Pamiling.", pam: "Nabigasyun at Pamanyaliksik." },
+    "Loading & Feedback.": { fil: "Pag-load at Tugon.", ceb: "Pag-load ug Tubag.", ilo: "Panag-load ken Sungbat.", hil: "Pag-load kag Sabat.", bik: "Pag-load asin Simbag.", war: "Pag-load ngan Baton.", pam: "Pag-load at Pakibat." },
+    "Civic Page Templates.": { fil: "Template ng Pahina ng Gobyerno.", ceb: "Template sa Panid sa Gobyerno.", ilo: "Template ti Panid ti Gobierno.", hil: "Template sang Pahina sang Gobyerno.", bik: "Template kan Pahina kan Gobyerno.", war: "Template han Pahina han Gobyerno.", pam: "Template ning Pahina ning Gubyernu." },
+    "Touch, Keyboard & Voice.": { fil: "Pindot, Keyboard at Boses.", ceb: "Hikap, Keyboard ug Tingog.", ilo: "Sagid, Keyboard ken Timek.", hil: "Tandog, Keyboard kag Tingog.", bik: "Duta, Keyboard asin Tingog.", war: "Kapot, Keyboard ngan Tingog.", pam: "Tapik, Keyboard at Siwala." },
+    "Do's & Don'ts.": { fil: "Mga Dapat at Hindi Dapat.", ceb: "Angay ug Dili Angay.", ilo: "Rumbeng ken Saan a Rumbeng.", hil: "Dapat kag Indi Dapat.", bik: "Dapat asin Dai Dapat.", war: "Angay ngan Diri Angay.", pam: "Dapat at E Dapat." },
+    "Design Tokens.": { fil: "Mga Design Token.", ceb: "Mga Design Token.", ilo: "Dagiti Design Token.", hil: "Mga Design Token.", bik: "Mga Design Token.", war: "Mga Design Token.", pam: "Deng Design Token." },
+    "Configurator": { fil: "Configurator", ceb: "Configurator", ilo: "Configurator", hil: "Configurator", bik: "Configurator", war: "Configurator", pam: "Configurator" },
+    "Usage": { fil: "Paggamit", ceb: "Paggamit", ilo: "Panagusar", hil: "Paggamit", bik: "Paggamit", war: "Paggamit", pam: "Pamangamit" },
+    "Props & Tokens": { fil: "Mga Prop at Token", ceb: "Mga Prop ug Token", ilo: "Dagiti Prop ken Token", hil: "Mga Prop kag Token", bik: "Mga Prop asin Token", war: "Mga Prop ngan Token", pam: "Deng Prop at Token" },
+    "Accessibility": { fil: "Aksesibilidad", ceb: "Aksesibilidad", ilo: "Aksesibilidad", hil: "Aksesibilidad", bik: "Aksesibilidad", war: "Aksesibilidad", pam: "Aksesibilidad" },
+    "Philippine Primary Colors": { fil: "Mga Pangunahing Kulay ng Pilipinas", ceb: "Nag-unang Kolor sa Pilipinas", ilo: "Kangrunaan a Maris ti Pilipinas", hil: "Panguna nga Duag sang Pilipinas", bik: "Panginot na Kolor kan Pilipinas", war: "Nangunguna nga Kolor han Pilipinas", pam: "Pekamaragul a Kule ning Pilipinas" },
+    "Neutral & Dark Surfaces": { fil: "Neutral at Madilim na Ibabaw", ceb: "Neutral ug Ngitngit nga Ibabaw", ilo: "Neutral ken Nasipnget a Rabaw", hil: "Neutral kag Madulom nga Ibabaw", bik: "Neutral asin Madiklom na Ibabaw", war: "Neutral ngan Madulom nga Ibabaw", pam: "Neutral at Madalumdum a Babo" },
+    "Public Service Alerts": { fil: "Mga Alerto sa Serbisyo Publiko", ceb: "Mga Alerto sa Serbisyo Publiko", ilo: "Dagiti Alerto iti Serbisio Publiko", hil: "Mga Alerto sa Serbisyo Publiko", bik: "Mga Alerto sa Serbisyong Publiko", war: "Mga Alerto ha Serbisyo Publiko", pam: "Deng Alerto king Serbisyung Publiko" },
+    "Form Controls": { fil: "Mga Kontrol sa Form", ceb: "Mga Kontrol sa Form", ilo: "Dagiti Kontrol iti Form", hil: "Mga Kontrol sa Form", bik: "Mga Kontrol sa Form", war: "Mga Kontrol ha Form", pam: "Deng Kontrol king Form" },
+    "Agency Service Status Table": { fil: "Talahanayan ng Katayuan ng Ahensya", ceb: "Talaan sa Kahimtang sa Ahensya", ilo: "Tabla ti Kasasaad ti Ahensia", hil: "Talaan sang Kahimtangan sang Ahensya", bik: "Talaan kan Kamugtakan kan Ahensya", war: "Talaan han Kahimtang han Ahensya", pam: "Talaan ning Kabilyan ning Ahensya" },
+    "Citizen Assistant & Mobile Patterns": { fil: "Katulong ng Mamamayan at Mobile Pattern", ceb: "Katabang sa Katawhan ug Mobile Pattern", ilo: "Katulongan ti Umili ken Mobile Pattern", hil: "Bulig sa Pumuluyo kag Mobile Pattern", bik: "Katabang kan Namamanwaan asin Mobile Pattern", war: "Bulig ha Katawhan ngan Mobile Pattern", pam: "Saup kareng Memalen at Mobile Pattern" },
+    "Citizen To-dos": { fil: "Mga Gawain ng Mamamayan", ceb: "Mga Buluhaton sa Katawhan", ilo: "Dagiti Aramid ti Umili", hil: "Mga Hilikuton sang Pumuluyo", bik: "Mga Gibuhon kan Namamanwaan", war: "Mga Buruhaton han Katawhan", pam: "Deng Obra ning Memalen" },
+    "Copy Code": { fil: "Kopyahin ang Code", ceb: "Kopyaha ang Code", ilo: "Kopiaen ti Code", hil: "Kopyaha ang Code", bik: "Kopyahon an Code", war: "Kopyaha an Code", pam: "Kopyan ing Code" },
+    "Copy Tokens": { fil: "Kopyahin ang Tokens", ceb: "Kopyaha ang Tokens", ilo: "Kopiaen ti Tokens", hil: "Kopyaha ang Tokens", bik: "Kopyahon an Tokens", war: "Kopyaha an Tokens", pam: "Kopyan deng Tokens" },
+    "Open Sheet Modal": { fil: "Buksan ang Sheet Modal", ceb: "Ablihi ang Sheet Modal", ilo: "Lukatan ti Sheet Modal", hil: "Buksi ang Sheet Modal", bik: "Buksan an Sheet Modal", war: "Abrihi an Sheet Modal", pam: "Buklat ing Sheet Modal" },
+    "Toggle Popover": { fil: "Buksan ang Popover", ceb: "Ablihi ang Popover", ilo: "Lukatan ti Popover", hil: "Buksi ang Popover", bik: "Buksan an Popover", war: "Abrihi an Popover", pam: "Buklat ing Popover" },
+    "Show Toast Notification": { fil: "Ipakita ang Abiso", ceb: "Ipakita ang Pahibalo", ilo: "Ipakita ti Pakaammo", hil: "Ipakita ang Pahibalo", bik: "Ipahiling an Paisi", war: "Ipakita an Pahibaro", pam: "Ipakit ing Pabalu" },
+    "Replay Stream": { fil: "Ulitin ang Stream", ceb: "Usba ang Stream", ilo: "Uliten ti Stream", hil: "Liwata ang Stream", bik: "Utrohon an Stream", war: "Utroha an Stream", pam: "Ulitan ing Stream" },
+    "Search docs...": { fil: "Maghanap sa docs...", ceb: "Pangita sa docs...", ilo: "Agbirok iti docs...", hil: "Mangita sa docs...", bik: "Maghanap sa docs...", war: "Pamiling ha docs...", pam: "Manintun king docs..." }
+  };
+
+  // Capture original English text once on all translatable leaf elements
+  const autoI18nNodes = [];
+  document.querySelectorAll("h1, h2, h3, h4, p, button, a, span, th, label, strong").forEach((el) => {
+    if (el.closest("pre, code, script, style, select") || el.hasAttribute("data-i18n")) return;
+    if (el.children.length === 0) {
+      const orig = el.textContent.trim();
+      if (FULL_COPY_MAP[orig]) {
+        autoI18nNodes.push({ el, orig });
+      }
+    }
+  });
+
   function applyLanguage(code, silent) {
     const dict = I18N[code] || I18N.en;
     document.documentElement.setAttribute("lang", code);
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) el.innerHTML = dict[key];
+    });
+    autoI18nNodes.forEach(({ el, orig }) => {
+      if (code === "en") el.textContent = orig;
+      else if (FULL_COPY_MAP[orig] && FULL_COPY_MAP[orig][code]) {
+        el.textContent = FULL_COPY_MAP[orig][code];
+      }
     });
     if (langSelect && langSelect.value !== code) langSelect.value = code;
     document.querySelectorAll("[data-set-lang]").forEach((btn) => {
