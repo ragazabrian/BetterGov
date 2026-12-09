@@ -1265,7 +1265,7 @@ body.sidebar-collapsed .portal-main {
    Dark Gallery: #000000 canvas, #141416 bands, #1d1d1f cards, #2c2c2e controls
    ========================================================================== */
 [data-theme="dark"] .bg-gov-banner {
-  background: #141416;
+  background: var(--portal-surface);
   border-bottom-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
