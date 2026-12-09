@@ -2023,19 +2023,53 @@
     });
   }
 
-  // CSAT Star Rating
+  // CSAT Star Rating (Modern SVG Stars with Live Hover Preview & Spring Pop)
   const demoStars = document.getElementById("demoStarRating");
   const csatLabel = document.getElementById("csatLabel");
-  const CSAT_TEXT = ["", "1 / 5 · Very Dissatisfied", "2 / 5 · Needs Work", "3 / 5 · Neutral", "4 / 5 · Satisfied with service speed", "5 / 5 · Excellent Public Service"];
+  const csatScorePill = document.getElementById("csatScorePill");
+  const CSAT_TEXT = [
+    "",
+    "Needs Improvement · Report an issue to 8888",
+    "Below Expectations · Slow processing experience",
+    "Satisfactory · Completed with minor delays",
+    "Very Good · Satisfied with service speed",
+    "Excellent · Fast, clear public service"
+  ];
   if (demoStars && csatLabel) {
+    let selectedStar = parseInt(demoStars.dataset.rating || "4", 10);
+    const starBtns = Array.from(demoStars.querySelectorAll("[data-star]"));
+
+    function paintStars(activeVal, isPreview) {
+      starBtns.forEach((s) => {
+        const n = parseInt(s.dataset.star, 10);
+        s.classList.toggle("is-lit", !isPreview && n <= activeVal);
+        s.classList.toggle("is-preview", isPreview && n <= activeVal);
+        s.setAttribute("aria-checked", String(!isPreview && n === selectedStar));
+      });
+      csatLabel.textContent = CSAT_TEXT[activeVal] || "";
+      if (csatScorePill) csatScorePill.textContent = `${activeVal}.0 / 5.0`;
+    }
+
+    demoStars.addEventListener("mouseover", (e) => {
+      const btn = e.target.closest("[data-star]");
+      if (!btn) return;
+      paintStars(parseInt(btn.dataset.star, 10), true);
+    });
+
+    demoStars.addEventListener("mouseleave", () => {
+      paintStars(selectedStar, false);
+    });
+
     demoStars.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-star]");
       if (!btn) return;
-      const val = parseInt(btn.dataset.star, 10);
-      demoStars.querySelectorAll("[data-star]").forEach((s) => {
-        s.classList.toggle("is-lit", parseInt(s.dataset.star, 10) <= val);
-      });
-      csatLabel.textContent = CSAT_TEXT[val] || "";
+      selectedStar = parseInt(btn.dataset.star, 10);
+      demoStars.dataset.rating = String(selectedStar);
+      paintStars(selectedStar, false);
+      btn.classList.remove("is-pop");
+      void btn.offsetWidth;
+      btn.classList.add("is-pop");
+      showToast(`Rated ${selectedStar}.0 / 5.0`);
     });
   }
 

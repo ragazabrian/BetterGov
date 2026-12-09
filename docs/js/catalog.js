@@ -326,7 +326,7 @@
       case "checklist":
         return `<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;"><label><input type="checkbox" checked /> Valid PhilSys ID</label><label><input type="checkbox" /> Proof of Residence</label></div>`;
       case "stars":
-        return `<div class="bg-star-row"><span style="color:var(--bg-yellow);font-size:20px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style="font-size:13px;color:var(--portal-muted);margin-left:8px;">4.9 / 5.0</span></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:10px;"><div class="bg-star-row" style="padding:4px 8px;">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" fill="${i < 4 ? "var(--bg-yellow)" : "none"}" stroke="${i < 4 ? "#e5b300" : "var(--color-steel)"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join("")}</div><span class="bg-badge bg-badge--yellow">4.0 / 5.0</span></div>`;
       case "kpi":
         return `<div class="bg-kpi-card" style="max-width:220px;background:var(--sem-bg-surface);"><span class="bg-kpi-card__label">Active Citizens</span><span class="bg-kpi-card__value">92.4M</span><span class="bg-kpi-card__trend">+14.2% YoY</span></div>`;
       case "table":

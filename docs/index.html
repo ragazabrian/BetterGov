@@ -2298,16 +2298,19 @@
 
                 <!-- CSAT Star Rating -->
                 <div class="bg-dir-card">
-                  <div>
-                    <h3 style="margin:0 0 6px 0;font-size:18px;font-weight:600;">Citizen CSAT Star Rating</h3>
-                    <p style="margin:0 0 14px 0;font-size:13px;color:var(--portal-muted);" id="csatLabel">4 / 5 · Satisfied with service speed</p>
-                    <div class="bg-star-row" id="demoStarRating" role="radiogroup" aria-label="Service rating">
-                      <button class="bg-star-btn is-lit" type="button" data-star="1" aria-label="1 star">★</button>
-                      <button class="bg-star-btn is-lit" type="button" data-star="2" aria-label="2 stars">★</button>
-                      <button class="bg-star-btn is-lit" type="button" data-star="3" aria-label="3 stars">★</button>
-                      <button class="bg-star-btn is-lit" type="button" data-star="4" aria-label="4 stars">★</button>
-                      <button class="bg-star-btn" type="button" data-star="5" aria-label="5 stars">★</button>
+                  <div style="width:100%;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+                      <h3 style="margin:0;font-size:18px;font-weight:600;">Citizen CSAT Star Rating</h3>
+                      <span class="bg-badge bg-badge--yellow" id="csatScorePill" style="font-variant-numeric:tabular-nums;">4.0 / 5.0</span>
                     </div>
+                    <div class="bg-star-row" id="demoStarRating" role="radiogroup" aria-label="Service rating" data-rating="4">
+                      <button class="bg-star-btn is-lit" type="button" data-star="1" role="radio" aria-checked="false" aria-label="1 star"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button class="bg-star-btn is-lit" type="button" data-star="2" role="radio" aria-checked="false" aria-label="2 stars"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button class="bg-star-btn is-lit" type="button" data-star="3" role="radio" aria-checked="false" aria-label="3 stars"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button class="bg-star-btn is-lit" type="button" data-star="4" role="radio" aria-checked="true" aria-label="4 stars"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                      <button class="bg-star-btn" type="button" data-star="5" role="radio" aria-checked="false" aria-label="5 stars"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </div>
+                    <p style="margin:12px 0 0 0;font-size:13px;color:var(--portal-muted);" id="csatLabel">Very Good · Satisfied with service speed</p>
                   </div>
                 </div>
               </div>
