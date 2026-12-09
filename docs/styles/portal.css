@@ -1,7 +1,7 @@
 /* ==========================================================================
    BetterGov Documentation Portal Shell
-   Exact presentation architecture of BetterGov.PH Documentation Architecture
-   Owned by Brian Jess Ragaza · Copyright (c) 2026 Brian Jess Ragaza. All Rights Reserved.
+   Exact presentation architecture of Porsche Design System v4
+   Styled with Hyer editorial typography & Philippine National Palette
    ========================================================================== */
 
 :root {
@@ -257,7 +257,7 @@ body.sidebar-collapsed .portal-main {
   margin-left: 0;
 }
 
-/* Collapsible Nav Groups (Collapsible sidebar navigation groups) */
+/* Collapsible Nav Groups (PDS v4 exact sidebar accordions) */
 .nav-accordion {
   margin-bottom: 8px;
   border-bottom: 1px solid var(--portal-border);
@@ -367,7 +367,7 @@ body.sidebar-collapsed .portal-main {
 }
 
 /* --------------------------------------------------------------------------
-   Get Started Overview Presentation (Hero + Quick Entry Cards + Live Preview)
+   PDS v4 Homepage Presentation (Hero + Quick Entry Cards + Live Preview)
    -------------------------------------------------------------------------- */
 .pds-hero {
   background: var(--portal-bg);
@@ -981,6 +981,7 @@ body.sidebar-collapsed .portal-main {
     opacity: 0;
     transform: translateY(-8px) scale(0.985);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1712,7 +1713,7 @@ body.sidebar-collapsed .portal-main {
 }
 
 /* ==========================================================================
-   12-Step Functional Color Scales & Split-Panel Token Inspector
+   Radix 12-Step Color Ramps & Refero Split-Panel Token Inspector
    ========================================================================== */
 .radix-ramp-group {
   overflow-x: auto;
@@ -2170,7 +2171,7 @@ canvas {
 
 
 /* ==========================================================================
-   Welcome Landing Canvas (#section-welcome)
+   Vibe v4 Exact Welcome Landing Page (#section-welcome)
    Open centered canvas + subtle top announcement bar + floating PH shapes
    ========================================================================== */
 .vibe-announce-bar {
@@ -2637,7 +2638,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 
 
 /* ==========================================================================
-   Sidebar Live Component Filter & Engineering Docs
+   Vibe-Style Sidebar Live Component Filter & Engineering Docs
    ========================================================================== */
 .sidebar-search-wrap {
   position: relative;
@@ -2844,7 +2845,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 /* ==========================================================================
-   Editorial Overview Presentation (Ethos Split, Visual Gateway Cards, Support Bar)
+   AXA-Inspired Editorial Presentation (Ethos Split, Visual Gateway Cards, Support Bar)
    ========================================================================== */
 .axa-kicker {
   font-size: 12px;
@@ -3235,6 +3236,7 @@ body.is-welcome-page .vibe-welcome-canvas {
   from {
     --aurora-beam-angle: 0deg;
   }
+
   to {
     --aurora-beam-angle: 360deg;
   }
@@ -3246,7 +3248,7 @@ body.is-welcome-page .vibe-welcome-canvas {
   isolation: isolate;
 }
 
-#section-overview .pds-entry-tile > * {
+#section-overview .pds-entry-tile>* {
   position: relative;
   z-index: 2;
 }
@@ -3257,15 +3259,13 @@ body.is-welcome-page .vibe-welcome-canvas {
   position: absolute;
   inset: -40%;
   border-radius: inherit;
-  background: conic-gradient(
-    from var(--aurora-beam-angle),
-    transparent 0deg,
-    transparent 230deg,
-    rgba(56, 189, 248, 0.55) 268deg,
-    rgba(139, 92, 246, 0.52) 298deg,
-    rgba(244, 43, 123, 0.62) 326deg,
-    transparent 356deg
-  );
+  background: conic-gradient(from var(--aurora-beam-angle),
+      transparent 0deg,
+      transparent 230deg,
+      rgba(56, 189, 248, 0.55) 268deg,
+      rgba(139, 92, 246, 0.52) 298deg,
+      rgba(244, 43, 123, 0.62) 326deg,
+      transparent 356deg);
   filter: blur(36px);
   opacity: 0;
   pointer-events: none;
@@ -3280,16 +3280,14 @@ body.is-welcome-page .vibe-welcome-canvas {
   inset: 0;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(
-    from var(--aurora-beam-angle),
-    transparent 0deg,
-    transparent 215deg,
-    #38bdf8 258deg,
-    #a855f7 292deg,
-    #f42b7b 324deg,
-    rgba(255, 255, 255, 0.92) 340deg,
-    transparent 358deg
-  );
+  background: conic-gradient(from var(--aurora-beam-angle),
+      transparent 0deg,
+      transparent 215deg,
+      #38bdf8 258deg,
+      #a855f7 292deg,
+      #f42b7b 324deg,
+      rgba(255, 255, 255, 0.92) 340deg,
+      transparent 358deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -3318,6 +3316,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   #section-overview .pds-entry-tile:hover::before,
   #section-overview .pds-entry-tile:focus-visible::before,
   #section-overview .pds-entry-tile:hover::after,
@@ -3578,12 +3577,15 @@ body.is-welcome-page .vibe-welcome-canvas {
   0% {
     transform: scale(1) rotate(0deg);
   }
+
   35% {
     transform: scale(1.18) rotate(-8deg);
   }
+
   70% {
     transform: scale(0.96) rotate(4deg);
   }
+
   100% {
     transform: scale(1.04) rotate(0deg);
   }
@@ -3593,12 +3595,15 @@ body.is-welcome-page .vibe-welcome-canvas {
   0% {
     transform: scale(1);
   }
+
   40% {
     transform: scale(0.84) rotate(-6deg);
   }
+
   75% {
     transform: scale(1.14) rotate(4deg);
   }
+
   100% {
     transform: scale(1) rotate(0deg);
   }
@@ -3662,10 +3667,112 @@ body.is-welcome-page .vibe-welcome-canvas {
   color: var(--portal-muted);
 }
 
-.bg-fx-select-wrap {
+.bg-fx-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.bg-fx-trigger {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  color: var(--portal-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.bg-fx-trigger:hover,
+.bg-fx-trigger[aria-expanded="true"] {
+  border-color: var(--bg-blue);
+}
+
+.bg-fx-trigger--compact {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  font-size: 13px;
+  gap: 7px;
+}
+
+[data-theme="dark"] .bg-fx-trigger {
+  background: #141416;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.bg-fx-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 248px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bg-fx-menu--right {
+  left: auto;
+  right: 0;
+}
+
+[data-theme="dark"] .bg-fx-menu {
+  background: #1c1c1e;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.bg-fx-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--portal-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.bg-fx-option:hover,
+.bg-fx-option.is-selected {
+  background: var(--portal-surface);
+}
+
+.bg-fx-option.is-selected {
+  color: var(--bg-blue);
+}
+
+[data-theme="dark"] .bg-fx-option:hover,
+[data-theme="dark"] .bg-fx-option.is-selected {
+  background: #2c2c2e;
+}
+
+.bg-fx-option__name {
+  color: var(--portal-muted);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: auto;
 }
 
 .bg-fx-result-pill {
@@ -3702,6 +3809,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .vibe-pillar-icon,
   .vibe-pillar-icon svg,
   .pds-entry-tile__link,

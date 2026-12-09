@@ -2828,27 +2828,14 @@
                 </div>
 
                 <div class="bg-live-fx">
-                  <span class="bg-fx-flag" id="stripFxFlag" aria-hidden="true"></span>
-                  <select id="stripCurrencySelect" aria-label="Select global currency">
-                    <option value="USD" selected>USD</option>
-                    <option value="EUR">EUR</option>
-                    <option value="GBP">GBP</option>
-                    <option value="JPY">JPY</option>
-                    <option value="SGD">SGD</option>
-                    <option value="AUD">AUD</option>
-                    <option value="CAD">CAD</option>
-                    <option value="CHF">CHF</option>
-                    <option value="CNY">CNY</option>
-                    <option value="HKD">HKD</option>
-                    <option value="KRW">KRW</option>
-                    <option value="AED">AED</option>
-                    <option value="SAR">SAR</option>
-                    <option value="MYR">MYR</option>
-                    <option value="THB">THB</option>
-                    <option value="TWD">TWD</option>
-                    <option value="NZD">NZD</option>
-                    <option value="QAR">QAR</option>
-                  </select>
+                  <div class="bg-fx-dropdown" id="stripFxDropdown">
+                    <button class="bg-fx-trigger bg-fx-trigger--compact" id="stripFxDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="bg-fx-flag" id="stripFxFlag" aria-hidden="true"></span>
+                      <span id="stripFxCode">USD</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="bg-fx-menu bg-fx-menu--right" id="stripFxDropdownMenu" role="listbox" aria-label="Select global currency" hidden></div>
+                  </div>
                   <span class="bg-fx-arrow" aria-hidden="true">&rarr;</span>
                   <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
                   <span class="bg-live-fx__rate" id="stripFxRate">₱58.20</span>
@@ -2856,7 +2843,7 @@
               </div>
 
               <!-- Global Currency -> PHP Real-Time Converter -->
-              <div class="bg-dir-card">
+              <div class="bg-dir-card" style="overflow:visible;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;">
                     <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="arrow-left-right" width="18" height="18"></i></div>
@@ -2867,29 +2854,13 @@
                 <div class="bg-forex-row">
                   <input class="bg-input" id="forexAmount" type="number" value="100" min="0"
                     aria-label="Foreign currency amount" />
-                  <div class="bg-fx-select-wrap">
-                    <span class="bg-fx-flag" id="forexFromFlag" aria-hidden="true"></span>
-                    <select class="bg-select" id="forexCurrency" style="width:auto;min-width:165px;"
-                      aria-label="Currency">
-                      <option value="USD" selected>USD (US Dollar)</option>
-                      <option value="EUR">EUR (Euro)</option>
-                      <option value="GBP">GBP (British Pound)</option>
-                      <option value="JPY">JPY (Japanese Yen)</option>
-                      <option value="SGD">SGD (Singapore Dollar)</option>
-                      <option value="AUD">AUD (Australian Dollar)</option>
-                      <option value="CAD">CAD (Canadian Dollar)</option>
-                      <option value="CHF">CHF (Swiss Franc)</option>
-                      <option value="CNY">CNY (Chinese Yuan)</option>
-                      <option value="HKD">HKD (Hong Kong Dollar)</option>
-                      <option value="KRW">KRW (Korean Won)</option>
-                      <option value="AED">AED (UAE Dirham)</option>
-                      <option value="SAR">SAR (Saudi Riyal)</option>
-                      <option value="MYR">MYR (Malaysian Ringgit)</option>
-                      <option value="THB">THB (Thai Baht)</option>
-                      <option value="TWD">TWD (Taiwan Dollar)</option>
-                      <option value="NZD">NZD (New Zealand Dollar)</option>
-                      <option value="QAR">QAR (Qatari Riyal)</option>
-                    </select>
+                  <div class="bg-fx-dropdown" id="forexDropdown">
+                    <button class="bg-fx-trigger" id="forexDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="bg-fx-flag" id="forexFromFlag" aria-hidden="true"></span>
+                      <span id="forexFromLabel">USD (US Dollar)</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="bg-fx-menu" id="forexDropdownMenu" role="listbox" aria-label="Select currency" hidden></div>
                   </div>
                   <div class="bg-fx-result-pill">
                     <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>

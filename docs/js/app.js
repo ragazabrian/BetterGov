@@ -2103,21 +2103,60 @@
     NZD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#00247d"/><path d="M0 0L16 11M16 0L0 11" stroke="#fff" stroke-width="2"/><path d="M8 0v11M0 5.5h16" stroke="#fff" stroke-width="3"/><path d="M8 0v11M0 5.5h16" stroke="#cc142b" stroke-width="1.6"/><circle cx="27" cy="6.5" r="1.3" fill="#cc142b"/><circle cx="30" cy="11.5" r="1.2" fill="#cc142b"/><circle cx="26.5" cy="17.5" r="1.4" fill="#cc142b"/><circle cx="23.5" cy="11.5" r="1.2" fill="#cc142b"/></svg>`,
     QAR: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#8d1b3d"/><polygon points="0,0 11,0 14,3 11,6 14,9 11,12 14,15 11,18 14,21 11,24 0,24" fill="#ffffff"/></svg>`
   };
-  const stripCur = document.getElementById("stripCurrencySelect");
+  const CURRENCY_LABELS = {
+    USD: "US Dollar", EUR: "Euro", GBP: "British Pound", JPY: "Japanese Yen",
+    SGD: "Singapore Dollar", AUD: "Australian Dollar", CAD: "Canadian Dollar", CHF: "Swiss Franc",
+    CNY: "Chinese Yuan", HKD: "Hong Kong Dollar", KRW: "Korean Won", AED: "UAE Dirham",
+    SAR: "Saudi Riyal", MYR: "Malaysian Ringgit", THB: "Thai Baht", TWD: "Taiwan Dollar",
+    NZD: "New Zealand Dollar", QAR: "Qatari Riyal"
+  };
+  let activeFxCur = "USD";
+  const stripFxBtn = document.getElementById("stripFxDropdownBtn");
+  const stripFxMenu = document.getElementById("stripFxDropdownMenu");
+  const stripFxCode = document.getElementById("stripFxCode");
   const stripRate = document.getElementById("stripFxRate");
   const stripFxFlag = document.getElementById("stripFxFlag");
   const forexAmt = document.getElementById("forexAmount");
-  const forexCur = document.getElementById("forexCurrency");
+  const forexBtn = document.getElementById("forexDropdownBtn");
+  const forexMenu = document.getElementById("forexDropdownMenu");
   const forexFromFlag = document.getElementById("forexFromFlag");
+  const forexFromLabel = document.getElementById("forexFromLabel");
   const forexRes = document.getElementById("forexResult");
   const fxLiveBadge = document.getElementById("fxLiveBadge");
 
+  function closeFxMenus() {
+    [
+      [stripFxBtn, stripFxMenu],
+      [forexBtn, forexMenu]
+    ].forEach(([b, m]) => {
+      if (m) m.hidden = true;
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function renderFxMenus() {
+    const html = Object.keys(CURRENCY_LABELS)
+      .map((code) => {
+        const selected = code === activeFxCur;
+        return `<button class="bg-fx-option${selected ? " is-selected" : ""}" type="button" role="option" aria-selected="${selected}" data-fx-code="${code}">
+          <span class="bg-fx-flag" aria-hidden="true">${CURRENCY_FLAGS[code]}</span>
+          <span>${code}</span>
+          <span class="bg-fx-option__name">${CURRENCY_LABELS[code]}</span>
+        </button>`;
+      })
+      .join("");
+    if (stripFxMenu) stripFxMenu.innerHTML = html;
+    if (forexMenu) forexMenu.innerHTML = html;
+  }
+
   function calcForex() {
-    const cur = (forexCur && forexCur.value) || (stripCur && stripCur.value) || "USD";
+    const cur = activeFxCur || "USD";
     const rate = FOREX_RATES[cur] || 58.2;
     const flagSvg = CURRENCY_FLAGS[cur] || CURRENCY_FLAGS.USD;
     if (stripFxFlag) stripFxFlag.innerHTML = flagSvg;
+    if (stripFxCode) stripFxCode.textContent = cur;
     if (forexFromFlag) forexFromFlag.innerHTML = flagSvg;
+    if (forexFromLabel) forexFromLabel.textContent = `${cur} (${CURRENCY_LABELS[cur] || cur})`;
     if (stripRate) {
       stripRate.textContent = "₱" + rate.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: rate < 1 ? 4 : 2 });
     }
@@ -2126,12 +2165,36 @@
       const php = val * rate;
       forexRes.textContent = "₱" + php.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
+    renderFxMenus();
   }
 
-  if (stripCur && forexCur) {
-    stripCur.addEventListener("change", () => { forexCur.value = stripCur.value; calcForex(); });
-    forexCur.addEventListener("change", () => { stripCur.value = forexCur.value; calcForex(); });
-  }
+  [
+    [stripFxBtn, stripFxMenu],
+    [forexBtn, forexMenu]
+  ].forEach(([btn, menu]) => {
+    if (!btn || !menu) return;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      closeFxMenus();
+      menu.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+    menu.addEventListener("click", (e) => {
+      const opt = e.target.closest("[data-fx-code]");
+      if (!opt) return;
+      activeFxCur = opt.getAttribute("data-fx-code");
+      closeFxMenus();
+      calcForex();
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".bg-fx-dropdown")) closeFxMenus();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeFxMenus();
+  });
   if (forexAmt) forexAmt.addEventListener("input", calcForex);
   calcForex();
 
