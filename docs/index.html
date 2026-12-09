@@ -2844,18 +2844,24 @@
                 </div>
               </div>
 
-              <!-- Global Currency -> PHP Real-Time Converter -->
+              <!-- Global Currency <-> PHP Real-Time Converter -->
               <div class="bg-dir-card" style="overflow:visible;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;">
                     <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="arrow-left-right" width="18" height="18"></i></div>
-                    <span style="font-size:14px;color:var(--portal-text);font-weight:600;">Global Currency to Philippine Peso (₱) Converter</span>
+                    <div>
+                      <span style="font-size:14px;color:var(--portal-text);font-weight:600;display:block;">Global Currency &amp; Philippine Peso (₱) Converter</span>
+                      <span id="forexDirectionLabel" style="font-size:12px;color:var(--portal-muted);">International &rarr; Philippine Peso (PHP)</span>
+                    </div>
                   </div>
                   <span class="bg-badge bg-badge--blue" id="fxLiveBadge">Real-Time Rates</span>
                 </div>
-                <div class="bg-forex-row">
-                  <input class="bg-input" id="forexAmount" type="number" value="100" min="0"
-                    aria-label="Foreign currency amount" />
+                <div class="bg-forex-row bg-forex-row--swap">
+                  <div class="bg-fx-amount-wrap">
+                    <span class="bg-fx-input-prefix" id="forexInputPrefix">USD</span>
+                    <input class="bg-input" id="forexAmount" type="number" value="100" min="0"
+                      aria-label="Currency amount to convert" />
+                  </div>
                   <div class="bg-fx-dropdown" id="forexDropdown">
                     <button class="bg-fx-trigger" id="forexDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
                       <span class="bg-fx-flag" id="forexFromFlag" aria-hidden="true"></span>
@@ -2864,8 +2870,11 @@
                     </button>
                     <div class="bg-fx-menu" id="forexDropdownMenu" role="listbox" aria-label="Select currency" hidden></div>
                   </div>
+                  <button class="bg-fx-swap-btn" id="forexSwapBtn" type="button" aria-label="Swap conversion direction between National PHP and International currency" title="Switch PHP / International direction">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                  </button>
                   <div class="bg-fx-result-pill">
-                    <svg class="bg-ph-flag" viewBox="0 0 36 20" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+                    <span class="bg-fx-flag" id="forexResultFlag" aria-hidden="true"></span>
                     <span id="forexResult">₱5,820.00</span>
                   </div>
                 </div>

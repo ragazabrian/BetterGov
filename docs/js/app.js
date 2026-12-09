@@ -2103,6 +2103,11 @@
     NZD: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#00247d"/><path d="M0 0L16 11M16 0L0 11" stroke="#fff" stroke-width="2"/><path d="M8 0v11M0 5.5h16" stroke="#fff" stroke-width="3"/><path d="M8 0v11M0 5.5h16" stroke="#cc142b" stroke-width="1.6"/><circle cx="27" cy="6.5" r="1.3" fill="#cc142b"/><circle cx="30" cy="11.5" r="1.2" fill="#cc142b"/><circle cx="26.5" cy="17.5" r="1.4" fill="#cc142b"/><circle cx="23.5" cy="11.5" r="1.2" fill="#cc142b"/></svg>`,
     QAR: `<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#8d1b3d"/><polygon points="0,0 11,0 14,3 11,6 14,9 11,12 14,15 11,18 14,21 11,24 0,24" fill="#ffffff"/></svg>`
   };
+  const PH_FLAG_SVG = `<svg viewBox="0 0 36 20" preserveAspectRatio="xMinYMid slice"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>`;
+  const CURRENCY_SYMBOLS = {
+    USD: "$", EUR: "€", GBP: "£", JPY: "¥", SGD: "S$", AUD: "A$", CAD: "C$", CHF: "CHF ",
+    CNY: "¥", HKD: "HK$", KRW: "₩", AED: "AED ", SAR: "SAR ", MYR: "RM", THB: "฿", TWD: "NT$", NZD: "NZ$", QAR: "QAR "
+  };
   const CURRENCY_LABELS = {
     USD: "US Dollar", EUR: "Euro", GBP: "British Pound", JPY: "Japanese Yen",
     SGD: "Singapore Dollar", AUD: "Australian Dollar", CAD: "Canadian Dollar", CHF: "Swiss Franc",
@@ -2111,16 +2116,21 @@
     NZD: "New Zealand Dollar", QAR: "Qatari Riyal"
   };
   let activeFxCur = "USD";
+  let forexDirection = "to-php"; // "to-php" (International -> PHP) | "from-php" (PHP -> International)
   const stripFxBtn = document.getElementById("stripFxDropdownBtn");
   const stripFxMenu = document.getElementById("stripFxDropdownMenu");
   const stripFxCode = document.getElementById("stripFxCode");
   const stripRate = document.getElementById("stripFxRate");
   const stripFxFlag = document.getElementById("stripFxFlag");
   const forexAmt = document.getElementById("forexAmount");
+  const forexInputPrefix = document.getElementById("forexInputPrefix");
+  const forexDirectionLabel = document.getElementById("forexDirectionLabel");
   const forexBtn = document.getElementById("forexDropdownBtn");
   const forexMenu = document.getElementById("forexDropdownMenu");
   const forexFromFlag = document.getElementById("forexFromFlag");
   const forexFromLabel = document.getElementById("forexFromLabel");
+  const forexSwapBtn = document.getElementById("forexSwapBtn");
+  const forexResultFlag = document.getElementById("forexResultFlag");
   const forexRes = document.getElementById("forexResult");
   const fxLiveBadge = document.getElementById("fxLiveBadge");
 
@@ -2162,10 +2172,31 @@
     }
     if (forexAmt && forexRes) {
       const val = parseFloat(forexAmt.value) || 0;
-      const php = val * rate;
-      forexRes.textContent = "₱" + php.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (forexDirection === "to-php") {
+        const php = val * rate;
+        if (forexInputPrefix) forexInputPrefix.textContent = cur;
+        if (forexDirectionLabel) forexDirectionLabel.textContent = `${cur} (International) \u2192 Philippine Peso (PHP)`;
+        if (forexResultFlag) forexResultFlag.innerHTML = PH_FLAG_SVG;
+        forexRes.textContent = "₱" + php.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else {
+        const foreign = rate > 0 ? val / rate : 0;
+        const sym = CURRENCY_SYMBOLS[cur] || `${cur} `;
+        const maxDec = cur === "JPY" || cur === "KRW" ? 0 : 2;
+        if (forexInputPrefix) forexInputPrefix.textContent = "PHP";
+        if (forexDirectionLabel) forexDirectionLabel.textContent = `Philippine Peso (PHP) \u2192 ${cur} (International)`;
+        if (forexResultFlag) forexResultFlag.innerHTML = flagSvg;
+        forexRes.textContent = sym + foreign.toLocaleString("en-US", { minimumFractionDigits: maxDec, maximumFractionDigits: maxDec });
+      }
     }
+    if (forexSwapBtn) forexSwapBtn.classList.toggle("is-swapped", forexDirection === "from-php");
     renderFxMenus();
+  }
+
+  if (forexSwapBtn) {
+    forexSwapBtn.addEventListener("click", () => {
+      forexDirection = forexDirection === "to-php" ? "from-php" : "to-php";
+      calcForex();
+    });
   }
 
   [
