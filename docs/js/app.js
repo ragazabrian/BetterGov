@@ -1453,20 +1453,179 @@
     "Toggle Popover": { fil: "Buksan ang Popover", ceb: "Ablihi ang Popover", ilo: "Lukatan ti Popover", hil: "Buksi ang Popover", bik: "Buksan an Popover", war: "Abrihi an Popover", pam: "Buklat ing Popover" },
     "Show Toast Notification": { fil: "Ipakita ang Abiso", ceb: "Ipakita ang Pahibalo", ilo: "Ipakita ti Pakaammo", hil: "Ipakita ang Pahibalo", bik: "Ipahiling an Paisi", war: "Ipakita an Pahibaro", pam: "Ipakit ing Pabalu" },
     "Replay Stream": { fil: "Ulitin ang Stream", ceb: "Usba ang Stream", ilo: "Uliten ti Stream", hil: "Liwata ang Stream", bik: "Utrohon an Stream", war: "Utroha an Stream", pam: "Ulitan ing Stream" },
-    "Search docs...": { fil: "Maghanap sa docs...", ceb: "Pangita sa docs...", ilo: "Agbirok iti docs...", hil: "Mangita sa docs...", bik: "Maghanap sa docs...", war: "Pamiling ha docs...", pam: "Manintun king docs..." }
+    "Search docs...": { fil: "Maghanap sa docs...", ceb: "Pangita sa docs...", ilo: "Agbirok iti docs...", hil: "Mangita sa docs...", bik: "Maghanap sa docs...", war: "Pamiling ha docs...", pam: "Manintun king docs..." },
+
+    // Welcome Page
+    "Republic of the Philippines · Design Standard": {
+      fil: "Republika ng Pilipinas · Pamantayan sa Disenyo",
+      ceb: "Republika sa Pilipinas · Sumbanan sa Disenyo",
+      ilo: "Republika ti Pilipinas · Pagannurotan ti Disenio",
+      hil: "Republika sang Pilipinas · Talaksan sang Disenyo",
+      bik: "Republika kan Pilipinas · Pamantayan sa Disenyo",
+      war: "Republika han Pilipinas · Surundon han Disenyo",
+      pam: "Republika ning Pilipinas · Pamantayan king Disenyu"
+    },
+    "Design public services citizens actually trust.": {
+      fil: "Magdisenyo ng serbisyong publiko na tunay na pinagkakatiwalaan ng mamamayan.",
+      ceb: "Pagdisenyo og serbisyo publiko nga tinuod nga gisaligan sa katawhan.",
+      ilo: "Agdisenio kadagiti serbisio publiko a pudno a pagtalkan dagiti umili.",
+      hil: "Magdisenyo sang serbisyo publiko nga matuod nga ginasaligan sang pumuluyo.",
+      bik: "Magdisenyo nin serbisyong publiko na tunay na pinagtitiwalaan kan namamanwaan.",
+      war: "Pagdisenyo hin serbisyo publiko nga tinuod nga ginsasarigan han katawhan.",
+      pam: "Magdisenyung serbisyung publiko a tutuung pagkatiwalan dareng memalen."
+    },
+    "One coherent design language for every Philippine national agency and local government portal. Built for speed, accessibility, and clarity across eight Philippine languages.": {
+      fil: "Isang malinaw na wika ng disenyo para sa bawat pambansang ahensya at lokal na portal ng pamahalaan. Binuo para sa bilis, aksesibilidad, at linaw sa walong wika ng Pilipinas.",
+      ceb: "Usa ka klaro nga pinulongan sa disenyo alang sa matag nasudnong ahensya ug lokal nga portal sa gobyerno. Gihimo alang sa katulin, aksesibilidad, ug katin-aw sa walo ka pinulongan sa Pilipinas.",
+      ilo: "Maysa a nalawag a pagsasao ti disenio para iti tunggal nasudnon nga ahensia ken lokal a portal ti gobierno. Naaramid para iti kapardas, aksesibilidad, ken kinalawag kadagiti walo a pagsasao ti Pilipinas.",
+      hil: "Isa ka maathag nga lenggwahe sang disenyo para sa kada pungsodnon nga ahensya kag lokal nga portal sang gobyerno. Ginhimo para sa kadasigon, aksesibilidad, kag katin-aw sa walo ka pulong sang Pilipinas.",
+      bik: "Sarong malinaw na tataramon nin disenyo para sa lambang nasyonal na ahensya asin lokal na portal kan gobyerno. Ginibo para sa rikas, aksesibilidad, asin linaw sa walong tataramon kan Pilipinas.",
+      war: "Usa nga klaro nga yinaknan han disenyo para ha kada nasudnon nga ahensya ngan lokal nga portal han gobyerno. Ginhimo para ha kalaksi, aksesibilidad, ngan katin-aw ha walo nga yinaknan han Pilipinas.",
+      pam: "Metung a malino a salita ning disenyu para king balang pambansang ahensya at lokal a portal ning gubyernu. Megawa para king bilis, aksesibilidad, at linaw kareng walung amanu ning Pilipinas."
+    },
+    "Get Started": { fil: "Magsimula", ceb: "Pagsugod", ilo: "Mangrugi", hil: "Magsugod", bik: "Magpuon", war: "Pagtikang", pam: "Magsimula" },
+    "Developer Guide": { fil: "Gabay ng Developer", ceb: "Giya sa Developer", ilo: "Pagsurotan ti Developer", hil: "Giya sang Developer", bik: "Giya kan Developer", war: "Giya han Developer", pam: "Giya ning Developer" },
+    "Read the Developer Guide →": { fil: "Basahin ang Gabay ng Developer →", ceb: "Basaha ang Giya sa Developer →", ilo: "Basaen ti Pagsurotan ti Developer →", hil: "Basaha ang Giya sang Developer →", bik: "Basahon an Giya kan Developer →", war: "Basaha an Giya han Developer →", pam: "Basan ing Giya ning Developer →" },
+    "8 Philippine Languages": { fil: "8 Wika ng Pilipinas", ceb: "8 Pinulongan sa Pilipinas", ilo: "8 Pagsasao ti Pilipinas", hil: "8 Pulong sang Pilipinas", bik: "8 Tataramon kan Pilipinas", war: "8 Yinaknan han Pilipinas", pam: "8 Amanu ning Pilipinas" },
+    "12-Step Color System": { fil: "12-Hakbang na Sistema ng Kulay", ceb: "12-Lakang nga Sistema sa Kolor", ilo: "12-Addang a Sistema ti Maris", hil: "12-Tikang nga Sistema sang Duag", bik: "12-Lakang na Sistema nin Kolor", war: "12-Pitad nga Sistema han Kolor", pam: "12-Takbang a Sistema ning Kule" },
+
+    // Get Started (AXA Presentation)
+    "01 · Design Ethos": { fil: "01 · Prinsipyo sa Disenyo", ceb: "01 · Prinsipyo sa Disenyo", ilo: "01 · Prinsipio ti Disenio", hil: "01 · Prinsipyo sang Disenyo", bik: "01 · Prinsipyo sa Disenyo", war: "01 · Prinsipyo han Disenyo", pam: "01 · Prinsipyu king Disenyu" },
+    "More than guidelines. A unified civic foundation.": {
+      fil: "Higit pa sa mga gabay. Isang pinag-isang pundasyong sibiko.",
+      ceb: "Labaw pa sa mga giya. Usa ka hiniusang pundasyong sibiko.",
+      ilo: "Ad-adda ngem dagiti pagannurotan. Maysa a nagkaykaysa a pundasion sibiko.",
+      hil: "Labaw pa sa mga giya. Isa ka nahiusa nga pundasyon sibiko.",
+      bik: "Labi pa sa mga giya. Sarong pinag-sarong pundasyong sibiko.",
+      war: "Labaw pa ha mga giya. Usa nga nagkaurusa nga pundasyon sibiko.",
+      pam: "Migit pa kareng giya. Metung a makayabe a pundasyung sibiko."
+    },
+    "BetterGov.PH brings together principles, tokens, and production components so every national agency and local government unit ships consistent, trustworthy digital services.": {
+      fil: "Pinagsasama ng BetterGov.PH ang mga prinsipyo, token, at handang component upang ang bawat pambansang ahensya at LGU ay makapaghatid ng pare-pareho at mapagkakatiwalaang serbisyong digital.",
+      ceb: "Gihiusa sa BetterGov.PH ang mga prinsipyo, token, ug andam nga component aron ang matag nasudnong ahensya ug LGU makahatag og managsama ug kasaligan nga serbisyong digital.",
+      ilo: "Pagkaykaysaen ti BetterGov.PH dagiti prinsipio, token, ken nakagana a component tapno tunggal nasudnon nga ahensia ken LGU ket makaited iti agpapada ken mapagtalkan a serbisio digital.",
+      hil: "Ginahiusa sang BetterGov.PH ang mga prinsipyo, token, kag handa nga component agud ang kada pungsodnon nga ahensya kag LGU makahatag sang palareho kag masaligan nga serbisyo digital.",
+      bik: "Pinagsasaro kan BetterGov.PH an mga prinsipyo, token, asin andam na component tanganing an lambang nasyonal na ahensya asin LGU makapagtao nin parareho asin mapagtitiwalaan na serbisyong digital.",
+      war: "Gintatarampo han BetterGov.PH an mga prinsipyo, token, ngan andam nga component basi an kada nasudnon nga ahensya ngan LGU makahatag hin magpapareho ngan masasarigan nga serbisyo digital.",
+      pam: "Piyayabe ning BetterGov.PH deng prinsipyu, token, at makasadyang component ban ing balang pambansang ahensya at LGU makapamye pare-parehu at pagkatiwalan a serbisyung digital."
+    },
+    "Read UX Writing Handbook →": { fil: "Basahin ang Gabay sa UX Writing →", ceb: "Basaha ang Giya sa UX Writing →", ilo: "Basaen ti Pagsurotan ti UX Writing →", hil: "Basaha ang Giya sa UX Writing →", bik: "Basahon an Giya sa UX Writing →", war: "Basaha an Giya ha UX Writing →", pam: "Basan ing Giya king UX Writing →" },
+    "Clarity Over Decoration": { fil: "Linaw Bago Dekorasyon", ceb: "Katin-aw Labaw sa Dekorasyon", ilo: "Kinalawag Ngem Dekorasion", hil: "Katin-aw Labaw sa Dekorasyon", bik: "Linaw Bago Dekorasyon", war: "Katin-aw Labaw ha Dekorasyon", pam: "Linaw Bago Dekorasyun" },
+    "Zero drop shadows, generous whitespace, and crisp hairline dividers keep citizen tasks focused and calm.": {
+      fil: "Walang drop shadow, maluwag na espasyo, at malinis na linya upang manatiling nakatuon at kalmado ang bawat gawain ng mamamayan.",
+      ceb: "Walay drop shadow, luag nga espasyo, ug limpyo nga linya aron magpabiling tutok ug kalmado ang buluhaton sa katawhan.",
+      ilo: "Awan ti drop shadow, nalawa nga espasio, ken nadalus a linia tapno agtalinaed a natalna ken natutok ti aramid ti umili.",
+      hil: "Wala drop shadow, malapad nga espasyo, kag matinlo nga linya agud magpabilin nga nakatutok kag kalmado ang hilikuton sang pumuluyo.",
+      bik: "Mayong drop shadow, mahiwas na espasyo, asin malinig na linya tanganing magdanay na nakatutok asin kalmado an gibuhon kan namamanwaan.",
+      war: "Waray drop shadow, haluag nga espasyo, ngan limpyo nga linya basi magpabilin nga tutok ngan kalmado an buruhaton han katawhan.",
+      pam: "Alang drop shadow, malualas a espasyu, at malinis a gulis ban manatiling makatutuk at kalmadu ing obra ning memalen."
+    },
+    "Accessible by Default": { fil: "Aksesible bilang Pamantayan", ceb: "Aksesible nga Sumbanan", ilo: "Aksesible a Pagannurotan", hil: "Aksesible nga Talaksan", bik: "Aksesible na Pamantayan", war: "Aksesible nga Surundon", pam: "Aksesible a Pamantayan" },
+    "Every token, focus state, and interactive primitive meets WCAG 2.1 AA contrast and keyboard standards.": {
+      fil: "Bawat token, focus state, at interactive na primitive ay nakakatugon sa pamantayang WCAG 2.1 AA para sa contrast at keyboard.",
+      ceb: "Matag token, focus state, ug interactive primitive mosunod sa sumbanan sa WCAG 2.1 AA alang sa contrast ug keyboard.",
+      ilo: "Tunggal token, focus state, ken interactive a primitive ket makatungpal iti pagannurotan ti WCAG 2.1 AA para iti contrast ken keyboard.",
+      hil: "Kada token, focus state, kag interactive primitive nagasunod sa talaksan sang WCAG 2.1 AA para sa contrast kag keyboard.",
+      bik: "Lambang token, focus state, asin interactive primitive nakakaabot sa pamantayan kan WCAG 2.1 AA para sa contrast asin keyboard.",
+      war: "Kada token, focus state, ngan interactive primitive nasunod ha surundon han WCAG 2.1 AA para ha contrast ngan keyboard.",
+      pam: "Balang token, focus state, at interactive primitive makatupad king pamantayan ning WCAG 2.1 AA para king contrast at keyboard."
+    },
+    "Single Token Source": { fil: "Iisang Pinagmulan ng Token", ceb: "Usa ka Tinubdan sa Token", ilo: "Maysa a Gubuayan ti Token", hil: "Isa ka Ginhikanan sang Token", bik: "Sarong Gikanan nin Token", war: "Usa nga Tinikangan han Token", pam: "Metung a Penibatan ning Token" },
+    "CSS custom properties, Tailwind v4 themes, and W3C JSON stay synchronized across every framework.": {
+      fil: "Ang mga CSS variable, Tailwind v4 theme, at W3C JSON ay laging magkakatugma sa bawat framework.",
+      ceb: "Ang mga CSS variable, Tailwind v4 theme, ug W3C JSON magpabiling nagkahiusa sa matag framework.",
+      ilo: "Dagiti CSS variable, Tailwind v4 theme, ken W3C JSON ket agtalinaed nga agtunos iti tunggal framework.",
+      hil: "Ang mga CSS variable, Tailwind v4 theme, kag W3C JSON nagapabilin nga nagahisanto sa kada framework.",
+      bik: "An mga CSS variable, Tailwind v4 theme, asin W3C JSON nagdadanay na magkatugma sa lambang framework.",
+      war: "An mga CSS variable, Tailwind v4 theme, ngan W3C JSON nagpapabilin nga magkapareho ha kada framework.",
+      pam: "Deng CSS variable, Tailwind v4 theme, at W3C JSON manatiling makatugma kareng balang framework."
+    },
+    "Eight Philippine Languages": { fil: "Walong Wika ng Pilipinas", ceb: "Walo ka Pinulongan sa Pilipinas", ilo: "Walo a Pagsasao ti Pilipinas", hil: "Walo ka Pulong sang Pilipinas", bik: "Walong Tataramon kan Pilipinas", war: "Walo nga Yinaknan han Pilipinas", pam: "Walung Amanu ning Pilipinas" },
+    "Flexible layouts and spacious typography adapt seamlessly from English to Filipino, Cebuano, and regional languages.": {
+      fil: "Ang mga flexible na layout at maluwag na tipograpiya ay madaling umaangkop mula Ingles hanggang Filipino, Cebuano, at iba pang wikang panrehiyon.",
+      ceb: "Ang flexible nga layout ug luag nga tipograpiya dali nga mohaom gikan sa Ingles ngadto sa Filipino, Cebuano, ug rehiyonal nga mga pinulongan.",
+      ilo: "Dagiti flexible a layout ken nalawa a tipograpia ket nalaka nga umannurot manipud Ingles agingga iti Filipino, Cebuano, ken rehional a pagsasao.",
+      hil: "Ang flexible nga layout kag malapad nga tipograpiya madasig nga nagabagay halin sa Ingles pakadto sa Filipino, Cebuano, kag rehiyonal nga mga pulong.",
+      bik: "An flexible na layout asin mahiwas na tipograpiya madaling nag-aangay poon Ingles sagkod Filipino, Cebuano, asin mga tataramon sa rehiyon.",
+      war: "An flexible nga layout ngan haluag nga tipograpiya madali nga nabagay tikang ha Ingles ngadto ha Filipino, Cebuano, ngan rehiyonal nga yinaknan.",
+      pam: "Deng flexible a layout at malualas a tipograpiya malagwang mibagay manibat Ingles angga king Filipino, Cebuano, at aliwang amanu king rehiyun."
+    },
+    "02 · System Architecture": { fil: "02 · Arkitektura ng Sistema", ceb: "02 · Arkitektura sa Sistema", ilo: "02 · Arkitektura ti Sistema", hil: "02 · Arkitektura sang Sistema", bik: "02 · Arkitektura kan Sistema", war: "02 · Arkitektura han Sistema", pam: "02 · Arkitektura ning Sistema" },
+    "Explore the System.": { fil: "Tuklasin ang Sistema.", ceb: "Susiha ang Sistema.", ilo: "Sukisoken ti Sistema.", hil: "Usisaa ang Sistema.", bik: "Tuklason an Sistema.", war: "Usisaa an Sistema.", pam: "Suryan ing Sistema." },
+    "4 Core Pillars · Multi-Framework": { fil: "4 Pangunahing Haligi · Multi-Framework", ceb: "4 Panguna nga Haligi · Multi-Framework", ilo: "4 Kangrunaan a Adigi · Multi-Framework", hil: "4 Panguna nga Haligi · Multi-Framework", bik: "4 Panginot na Haligi · Multi-Framework", war: "4 Nangunguna nga Harigi · Multi-Framework", pam: "4 Pekamaragul a Asias · Multi-Framework" },
+    "Foundations": { fil: "Pundasyon", ceb: "Pundasyon", ilo: "Pundasion", hil: "Pundasyon", bik: "Pundasyon", war: "Pundasyon", pam: "Pundasyun" },
+    "Components": { fil: "Mga Component", ceb: "Mga Component", ilo: "Dagiti Component", hil: "Mga Component", bik: "Mga Component", war: "Mga Component", pam: "Deng Component" },
+    "Patterns & Flows": { fil: "Mga Pattern at Daloy", ceb: "Mga Pattern ug Dagan", ilo: "Dagiti Pattern ken Taray", hil: "Mga Pattern kag Dalagan", bik: "Mga Pattern asin Daloy", war: "Mga Pattern ngan Dalagan", pam: "Deng Pattern at Agos" },
+    "Design Tokens & Code": { fil: "Mga Design Token at Code", ceb: "Mga Design Token ug Code", ilo: "Dagiti Design Token ken Code", hil: "Mga Design Token kag Code", bik: "Mga Design Token asin Code", war: "Mga Design Token ngan Code", pam: "Deng Design Token at Code" },
+    "Browse Foundations": { fil: "Tingnan ang Pundasyon", ceb: "Tan-awa ang Pundasyon", ilo: "Kitaen ti Pundasion", hil: "Lantawa ang Pundasyon", bik: "Hilingon an Pundasyon", war: "Kitaa an Pundasyon", pam: "Lawen ing Pundasyun" },
+    "Explore Components": { fil: "Tuklasin ang mga Component", ceb: "Susiha ang mga Component", ilo: "Sukisoken dagiti Component", hil: "Usisaa ang mga Component", bik: "Tuklason an mga Component", war: "Usisaa an mga Component", pam: "Suryan deng Component" },
+    "View Patterns": { fil: "Tingnan ang mga Pattern", ceb: "Tan-awa ang mga Pattern", ilo: "Kitaen dagiti Pattern", hil: "Lantawa ang mga Pattern", bik: "Hilingon an mga Pattern", war: "Kitaa an mga Pattern", pam: "Lawen deng Pattern" },
+    "Inspect Tokens": { fil: "Suriin ang mga Token", ceb: "Susiha ang mga Token", ilo: "Sukisoken dagiti Token", hil: "Usisaa ang mga Token", bik: "Suriin an mga Token", war: "Usisaa an mga Token", pam: "Suryan deng Token" },
+    "03 · Highlights & Releases": { fil: "03 · Mga Tampok at Bagong Labas", ceb: "03 · Mga Highlight ug Bag-ong Pagpagawas", ilo: "03 · Dagiti Tampok ken Baro a Ruwar", hil: "03 · Mga Tampok kag Bag-o nga Pagpagwa", bik: "03 · Mga Tampok asin Bagong Luwas", war: "03 · Mga Tampok ngan Bag-o nga Pagpagawas", pam: "03 · Deng Tampok at Bayung Lual" },
+    "What's New in BetterGov.PH.": { fil: "Ano ang Bago sa BetterGov.PH.", ceb: "Unsa ang Bag-o sa BetterGov.PH.", ilo: "Ania ti Baro iti BetterGov.PH.", hil: "Ano ang Bag-o sa BetterGov.PH.", bik: "Ano an Bago sa BetterGov.PH.", war: "Ano an Bag-o ha BetterGov.PH.", pam: "Nanu ing Bayu king BetterGov.PH." },
+    "Workspace & CSAT Kit": { fil: "Workspace at CSAT Kit", ceb: "Workspace ug CSAT Kit", ilo: "Workspace ken CSAT Kit", hil: "Workspace kag CSAT Kit", bik: "Workspace asin CSAT Kit", war: "Workspace ngan CSAT Kit", pam: "Workspace at CSAT Kit" },
+    "Developer Implementation Guide": { fil: "Gabay sa Implementasyon ng Developer", ceb: "Giya sa Implementasyon sa Developer", ilo: "Pagsurotan ti Implementasion ti Developer", hil: "Giya sa Implementasyon sang Developer", bik: "Giya sa Implementasyon kan Developer", war: "Giya ha Implementasyon han Developer", pam: "Giya king Implementasyun ning Developer" },
+    "Contextual Do's & Don'ts": { fil: "Kontekstuwal na Dapat at Hindi Dapat", ceb: "Kontekstuwal nga Angay ug Dili Angay", ilo: "Kontekstuwal a Rumbeng ken Saan a Rumbeng", hil: "Kontekstuwal nga Dapat kag Indi Dapat", bik: "Kontekstuwal na Dapat asin Dai Dapat", war: "Kontekstuwal nga Angay ngan Diri Angay", pam: "Kontekstuwal a Dapat at E Dapat" },
+    "Inspect Kit": { fil: "Suriin ang Kit", ceb: "Susiha ang Kit", ilo: "Sukisoken ti Kit", hil: "Usisaa ang Kit", bik: "Suriin an Kit", war: "Usisaa an Kit", pam: "Suryan ing Kit" },
+    "Read Guide": { fil: "Basahin ang Gabay", ceb: "Basaha ang Giya", ilo: "Basaen ti Pagsurotan", hil: "Basaha ang Giya", bik: "Basahon an Giya", war: "Basaha an Giya", pam: "Basan ing Giya" },
+    "View Standards": { fil: "Tingnan ang Pamantayan", ceb: "Tan-awa ang Sumbanan", ilo: "Kitaen dagiti Pagannurotan", hil: "Lantawa ang Talaksan", bik: "Hilingon an Pamantayan", war: "Kitaa an Surundon", pam: "Lawen ing Pamantayan" },
+    "Standards": { fil: "Pamantayan", ceb: "Sumbanan", ilo: "Pagannurotan", hil: "Talaksan", bik: "Pamantayan", war: "Surundon", pam: "Pamantayan" },
+    "Developing": { fil: "Pagbuo", ceb: "Paghimo", ilo: "Panagaramid", hil: "Paghimo", bik: "Pag gibo", war: "Paghimo", pam: "Pamaglalang" },
+    "04 · Core Architecture": { fil: "04 · Pangunahing Arkitektura", ceb: "04 · Panguna nga Arkitektura", ilo: "04 · Kangrunaan nga Arkitektura", hil: "04 · Panguna nga Arkitektura", bik: "04 · Panginot na Arkitektura", war: "04 · Nangunguna nga Arkitektura", pam: "04 · Pekamaragul a Arkitektura" },
+    "Community & Adoption": { fil: "Komunidad at Paggamit", ceb: "Komunidad ug Paggamit", ilo: "Komunidad ken Panagusar", hil: "Komunidad kag Paggamit", bik: "Komunidad asin Paggamit", war: "Komunidad ngan Paggamit", pam: "Komunidad at Pamangamit" },
+    "Building a national or LGU portal?": { fil: "Bumubuo ng pambansa o LGU portal?", ceb: "Naghimo og nasudnon o LGU portal?", ilo: "Agaramid iti nasudnon wenno LGU portal?", hil: "Nagahimo sang pungsodnon ukon LGU portal?", bik: "Naggigibo nin nasyonal o LGU portal?", war: "Naghihimo hin nasudnon o LGU portal?", pam: "Gagawa kang pambansa o LGU portal?" },
+    "Start with the implementation guide, inspect live design tokens, or explore the source repository.": {
+      fil: "Magsimula sa gabay sa implementasyon, suriin ang live design tokens, o tingnan ang source repository.",
+      ceb: "Pagsugod sa giya sa implementasyon, susiha ang live design tokens, o tan-awa ang source repository.",
+      ilo: "Mangrugi iti pagsurotan ti implementasion, sukisoken dagiti live design token, wenno kitaen ti source repository.",
+      hil: "Magsugod sa giya sa implementasyon, usisaa ang live design tokens, ukon lantawa ang source repository.",
+      bik: "Magpuon sa giya sa implementasyon, suriin an live design tokens, o hilingon an source repository.",
+      war: "Pagtikang ha giya ha implementasyon, usisaa an live design tokens, o kitaa an source repository.",
+      pam: "Magsimula king giya king implementasyun, suryan deng live design tokens, o lawen ing source repository."
+    },
+    "GitHub Repository": { fil: "GitHub Repository", ceb: "GitHub Repository", ilo: "GitHub Repository", hil: "GitHub Repository", bik: "GitHub Repository", war: "GitHub Repository", pam: "GitHub Repository" },
+
+    // Sidebar, Mobile Nav, Page Headers & Contextual Do's & Don'ts
+    "Welcome": { fil: "Maligayang Pagdating", ceb: "Maayong Pag-abot", ilo: "Naragsak a Panagsangbay", hil: "Maayong Pag-abot", bik: "Maogmang Pag-abot", war: "Maupay nga Pag-abot", pam: "Malaus Ko Pu" },
+    "Start": { fil: "Simula", ceb: "Sugod", ilo: "Rugi", hil: "Sugod", bik: "Puon", war: "Tikang", pam: "Simula" },
+    "Patterns": { fil: "Mga Pattern", ceb: "Mga Pattern", ilo: "Dagiti Pattern", hil: "Mga Pattern", bik: "Mga Pattern", war: "Mga Pattern", pam: "Deng Pattern" },
+    "Inputs": { fil: "Mga Input", ceb: "Mga Input", ilo: "Dagiti Input", hil: "Mga Input", bik: "Mga Input", war: "Mga Input", pam: "Deng Input" },
+    "Home": { fil: "Tahanan", ceb: "Balay", ilo: "Pagtaengan", hil: "Balay", bik: "Harong", war: "Balay", pam: "Bale" },
+    "Styles": { fil: "Estilo", ceb: "Estilo", ilo: "Estilo", hil: "Estilo", bik: "Estilo", war: "Estilo", pam: "Estilu" },
+    "Menu": { fil: "Menu", ceb: "Menu", ilo: "Menu", hil: "Menu", bik: "Menu", war: "Menu", pam: "Menu" },
+    "Icons.": { fil: "Mga Icon.", ceb: "Mga Icon.", ilo: "Dagiti Icon.", hil: "Mga Icon.", bik: "Mga Icon.", war: "Mga Icon.", pam: "Deng Icon." },
+    "UX Writing & Content": { fil: "UX Writing at Nilalaman", ceb: "UX Writing ug Sulod", ilo: "UX Writing ken Linaon", hil: "UX Writing kag Unod", bik: "UX Writing asin Laog", war: "UX Writing ngan Sulod", pam: "UX Writing at Laman" },
+    "UX Writing & Content.": { fil: "UX Writing at Nilalaman.", ceb: "UX Writing ug Sulod.", ilo: "UX Writing ken Linaon.", hil: "UX Writing kag Unod.", bik: "UX Writing asin Laog.", war: "UX Writing ngan Sulod.", pam: "UX Writing at Laman." },
+    "Accessible Primitives": { fil: "Aksesibleng Primitive", ceb: "Aksesibleng Primitive", ilo: "Aksesible a Primitive", hil: "Aksesible nga Primitive", bik: "Aksesibleng Primitive", war: "Aksesible nga Primitive", pam: "Aksesibleng Primitive" },
+    "Civic Portal Kit": { fil: "Civic Portal Kit", ceb: "Civic Portal Kit", ilo: "Civic Portal Kit", hil: "Civic Portal Kit", bik: "Civic Portal Kit", war: "Civic Portal Kit", pam: "Civic Portal Kit" },
+    "Data Display & Workspace": { fil: "Pagpapakita ng Datos at Workspace", ceb: "Pagpakita sa Datos ug Workspace", ilo: "Panagipakita ti Datos ken Workspace", hil: "Pagpakita sang Datos kag Workspace", bik: "Pagpahiling kan Datos asin Workspace", war: "Pagpakita han Datos ngan Workspace", pam: "Pamagpakit Datos at Workspace" },
+    "Adaptive Effects": { fil: "Mga Adaptive Effect", ceb: "Mga Adaptive Effect", ilo: "Dagiti Adaptive Effect", hil: "Mga Adaptive Effect", bik: "Mga Adaptive Effect", war: "Mga Adaptive Effect", pam: "Deng Adaptive Effect" },
+    "Motion Vault": { fil: "Motion Vault", ceb: "Motion Vault", ilo: "Motion Vault", hil: "Motion Vault", bik: "Motion Vault", war: "Motion Vault", pam: "Motion Vault" },
+    "Forms, Auth & Upload": { fil: "Form, Auth at Upload", ceb: "Form, Auth ug Upload", ilo: "Form, Auth ken Upload", hil: "Form, Auth kag Upload", bik: "Form, Auth asin Upload", war: "Form, Auth ngan Upload", pam: "Form, Auth at Upload" },
+    "Enterprise & Civic Flows": { fil: "Enterprise at Daloy ng Gobyerno", ceb: "Enterprise ug Dagan sa Gobyerno", ilo: "Enterprise ken Taray ti Gobierno", hil: "Enterprise kag Dalagan sang Gobyerno", bik: "Enterprise asin Daloy kan Gobyerno", war: "Enterprise ngan Dalagan han Gobyerno", pam: "Enterprise at Agos ning Gubyernu" },
+    "Layout, Text & A11y": { fil: "Layout, Teksto at A11y", ceb: "Layout, Teksto ug A11y", ilo: "Layout, Teksto ken A11y", hil: "Layout, Teksto kag A11y", bik: "Layout, Teksto asin A11y", war: "Layout, Teksto ngan A11y", pam: "Layout, Tekstu at A11y" },
+    "Do": { fil: "Dapat", ceb: "Angay", ilo: "Rumbeng", hil: "Dapat", bik: "Dapat", war: "Angay", pam: "Dapat" },
+    "Don't": { fil: "Hindi Dapat", ceb: "Dili Angay", ilo: "Saan a Rumbeng", hil: "Indi Dapat", bik: "Dai Dapat", war: "Diri Angay", pam: "E Dapat" }
   };
 
-  // Capture original English text once on all translatable leaf elements
+  // Capture original English text once on all translatable leaf elements (including <br> headings)
   const autoI18nNodes = [];
-  document.querySelectorAll("h1, h2, h3, h4, p, button, a, span, th, label, strong").forEach((el) => {
-    if (el.closest("pre, code, script, style, select") || el.hasAttribute("data-i18n")) return;
-    if (el.children.length === 0) {
-      const orig = el.textContent.trim();
-      if (FULL_COPY_MAP[orig]) {
-        autoI18nNodes.push({ el, orig });
+  const autoI18nSeen = new WeakSet();
+  function scanAutoI18n() {
+    document.querySelectorAll("h1, h2, h3, h4, p, button, a, span, th, label, strong, div.axa-kicker, div.dodont-card__label").forEach((el) => {
+      if (autoI18nSeen.has(el)) return;
+      if (el.closest("pre, code, script, style, select") || el.hasAttribute("data-i18n")) return;
+      const onlyBrChildren = el.children.length === 0 || Array.from(el.children).every((c) => c.tagName === "BR");
+      if (onlyBrChildren) {
+        const orig = el.textContent.replace(/\s+/g, " ").trim();
+        if (FULL_COPY_MAP[orig]) {
+          autoI18nSeen.add(el);
+          autoI18nNodes.push({ el, orig, origHtml: el.innerHTML });
+        }
       }
-    }
-  });
+    });
+  }
+  scanAutoI18n();
 
   function applyLanguage(code, silent) {
     const dict = I18N[code] || I18N.en;
@@ -1475,13 +1634,15 @@
       const key = el.getAttribute("data-i18n");
       if (dict[key]) el.innerHTML = dict[key];
     });
-    autoI18nNodes.forEach(({ el, orig }) => {
-      if (code === "en") el.textContent = orig;
+    autoI18nNodes.forEach(({ el, orig, origHtml }) => {
+      if (code === "en") el.innerHTML = origHtml;
       else if (FULL_COPY_MAP[orig] && FULL_COPY_MAP[orig][code]) {
         el.textContent = FULL_COPY_MAP[orig][code];
       }
     });
     if (langSelect && langSelect.value !== code) langSelect.value = code;
+    const mobLang = document.getElementById("mobileLangSelect");
+    if (mobLang && mobLang.value !== code) mobLang.value = code;
     document.querySelectorAll("[data-set-lang]").forEach((btn) => {
       const isActive = btn.getAttribute("data-set-lang") === code;
       btn.style.background = isActive ? "var(--bg-blue)" : "";
@@ -3739,6 +3900,12 @@
     `;
     container.appendChild(block);
   });
+
+  // Re-scan dynamically injected blocks (like contextual Do's & Don'ts) and re-apply active language
+  if (typeof scanAutoI18n === "function") {
+    scanAutoI18n();
+    applyLanguage(savedLang, true);
+  }
 
   // --------------------------------------------------------------------------
   // Get Started Hero Scroll Cue & Global Page Scroll-Reveal Animations
