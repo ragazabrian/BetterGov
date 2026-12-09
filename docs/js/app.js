@@ -3671,11 +3671,10 @@
           smooth.strength *= 0.92;
         }
 
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         const spacing = 52;
         const step = 18;
         wCtx.lineWidth = 1;
-        wCtx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.045)" : "rgba(29, 29, 31, 0.036)";
+        wCtx.strokeStyle = "rgba(255, 255, 255, 0.055)";
 
         // Vertical liquid lines
         for (let x = 0; x <= cw + spacing; x += spacing) {
