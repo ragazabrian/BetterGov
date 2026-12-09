@@ -1725,3 +1725,45 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Bot Avatar State Animations (Idle Float, Thinking Tilt, Done Happy Bounce)
+   -------------------------------------------------------------------------- */
+.bg-bot {
+  width: 60px;
+  height: 60px;
+  display: block;
+  will-change: transform;
+}
+
+.bg-bot--idle {
+  animation: bgBotIdle 3.2s ease-in-out infinite;
+}
+
+.bg-bot--thinking {
+  animation: bgBotThinking 1.9s ease-in-out infinite;
+}
+
+.bg-bot--done {
+  animation: bgBotDone 1.7s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes bgBotIdle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.03); }
+}
+
+@keyframes bgBotThinking {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-7deg) translateY(-3px); }
+  50% { transform: rotate(0deg) translateY(-1px); }
+  75% { transform: rotate(7deg) translateY(-3px); }
+}
+
+@keyframes bgBotDone {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(2px) scale(1.07, 0.93); }
+  45% { transform: translateY(-10px) scale(0.96, 1.06); }
+  70% { transform: translateY(1px) scale(1.04, 0.96); }
+  85% { transform: translateY(-3px) scale(0.99, 1.02); }
+}
