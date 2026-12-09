@@ -1767,3 +1767,148 @@
   70% { transform: translateY(1px) scale(1.04, 0.96); }
   85% { transform: translateY(-3px) scale(0.99, 1.02); }
 }
+
+/* --------------------------------------------------------------------------
+   Material 3 Expressive Button Matrix (1,600+ Combinatorial Variants)
+   5 Styles x 5 Sizes x 2 Shapes x 4 Colors x 4 Icon Modes x 4 States
+   -------------------------------------------------------------------------- */
+.bg-m3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, border-radius 180ms ease, transform 120ms ease;
+}
+
+.bg-m3-btn:active:not(:disabled) { transform: scale(0.98); }
+.bg-m3-btn:disabled { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
+
+/* 5 Sizes (M3 Expressive: XS, SM, MD, LG, XL) */
+.bg-m3-btn--xs { height: 32px; padding: 0 12px; font-size: 13px; gap: 6px; }
+.bg-m3-btn--sm { height: 40px; padding: 0 18px; font-size: 14px; gap: 8px; }
+.bg-m3-btn--md { height: 48px; padding: 0 24px; font-size: 15px; gap: 8px; }
+.bg-m3-btn--lg { height: 56px; padding: 0 30px; font-size: 17px; gap: 10px; }
+.bg-m3-btn--xl { height: 68px; padding: 0 36px; font-size: 19px; gap: 12px; }
+
+/* Icon-Only Square/Circle Sizing */
+.bg-m3-btn--icon.bg-m3-btn--xs { width: 32px; padding: 0; }
+.bg-m3-btn--icon.bg-m3-btn--sm { width: 40px; padding: 0; }
+.bg-m3-btn--icon.bg-m3-btn--md { width: 48px; padding: 0; }
+.bg-m3-btn--icon.bg-m3-btn--lg { width: 56px; padding: 0; }
+.bg-m3-btn--icon.bg-m3-btn--xl { width: 68px; padding: 0; }
+
+/* 2 Shapes (Round Pill vs Expressive Squircle) */
+.bg-m3-btn--round { border-radius: 9999px; }
+.bg-m3-btn--square.bg-m3-btn--xs { border-radius: 10px; }
+.bg-m3-btn--square.bg-m3-btn--sm { border-radius: 12px; }
+.bg-m3-btn--square.bg-m3-btn--md { border-radius: 16px; }
+.bg-m3-btn--square.bg-m3-btn--lg { border-radius: 20px; }
+.bg-m3-btn--square.bg-m3-btn--xl { border-radius: 24px; }
+
+/* Color Role Variables */
+.bg-m3-btn--blue { --btn-solid: #296ef1; --btn-solid-fg: #ffffff; --btn-tonal: #e8f0fe; --btn-tonal-fg: #1648b3; }
+.bg-m3-btn--ink { --btn-solid: #1d1d1f; --btn-solid-fg: #ffffff; --btn-tonal: #ebebef; --btn-tonal-fg: #1d1d1f; }
+.bg-m3-btn--red { --btn-solid: #f93b3e; --btn-solid-fg: #ffffff; --btn-tonal: #ffebeb; --btn-tonal-fg: #b81d20; }
+.bg-m3-btn--yellow { --btn-solid: #f9cb11; --btn-solid-fg: #1d1d1f; --btn-tonal: #fff5cc; --btn-tonal-fg: #423100; }
+
+/* 5 Styles (Filled, Tonal, Outlined, Elevated/Surface, Text) */
+.bg-m3-btn--filled { background: var(--btn-solid); color: var(--btn-solid-fg); }
+.bg-m3-btn--tonal { background: var(--btn-tonal); color: var(--btn-tonal-fg); }
+.bg-m3-btn--outlined { background: transparent; color: var(--btn-solid); border-color: var(--btn-solid); }
+.bg-m3-btn--elevated { background: var(--sem-bg-elevated); color: var(--btn-solid); border-color: var(--sem-border-subtle); }
+.bg-m3-btn--text { background: transparent; color: var(--btn-solid); }
+.bg-m3-btn--text:hover { background: var(--btn-tonal); }
+
+/* Toggle Selected State */
+.bg-m3-btn[aria-pressed="true"] {
+  background: var(--btn-solid);
+  color: var(--btn-solid-fg);
+  border-color: var(--btn-solid);
+}
+
+/* M3 Spinner inside Loading Button */
+.bg-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 100%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  display: inline-block;
+  animation: bgOrbSpin 0.75s linear infinite;
+}
+
+/* M3 Connected Button Group & Split Button */
+.bg-btn-group {
+  display: inline-flex;
+  gap: 3px;
+}
+.bg-btn-group > button:first-child { border-radius: 9999px 6px 6px 9999px; }
+.bg-btn-group > button:not(:first-child):not(:last-child) { border-radius: 6px; }
+.bg-btn-group > button:last-child { border-radius: 6px 9999px 9999px 6px; }
+
+/* iOS Stepper Control (- 1 +) */
+.bg-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--sem-bg-surface);
+  border-radius: 9999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.bg-stepper__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 100%;
+  border: none;
+  background: var(--sem-bg-elevated);
+  color: var(--sem-text-primary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-stepper__val {
+  min-width: 36px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* iOS / M3 Bottom Action Sheet */
+.bg-bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 29, 31, 0.52);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 270;
+}
+.bg-bottom-sheet-backdrop.is-open { display: flex; }
+
+.bg-bottom-sheet {
+  width: min(560px, 100%);
+  background: var(--sem-bg-elevated);
+  color: var(--sem-text-primary);
+  border-radius: 28px 28px 0 0;
+  padding: 16px 24px 32px 24px;
+}
+
+.bg-bottom-sheet__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--sem-border-strong);
+  margin: 0 auto 20px auto;
+}

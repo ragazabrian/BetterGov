@@ -447,11 +447,14 @@
   }
 
   // --------------------------------------------------------------------------
-  // Multi-Framework Code Generator (Synced with Topbar Framework Selector)
+  // 1,600-Variant M3 Expressive Button Configurator (Multi-Framework)
   // --------------------------------------------------------------------------
   const frameworkSelect = document.getElementById("frameworkSelect");
-  const wbBtnVariant = document.getElementById("wbBtnVariant");
+  const wbBtnStyle = document.getElementById("wbBtnStyle");
+  const wbBtnColor = document.getElementById("wbBtnColor");
   const wbBtnSize = document.getElementById("wbBtnSize");
+  const wbBtnShape = document.getElementById("wbBtnShape");
+  const wbBtnIcon = document.getElementById("wbBtnIcon");
   const wbBtnState = document.getElementById("wbBtnState");
   const wbBtnLabel = document.getElementById("wbBtnLabel");
   const wbBtnSurface = document.getElementById("wbBtnSurface");
@@ -459,41 +462,58 @@
   const wbBtnCode = document.getElementById("wbBtnCode");
   const wbBtnFwLabel = document.getElementById("wbBtnFrameworkLabel");
 
-  function formatButtonCode(cls, label, disabled) {
-    const fw = currentFramework;
-    const disHtml = disabled ? " disabled" : "";
-    const disReact = disabled ? " disabled={true}" : "";
-    if (fw === "react") return `<button className="${cls}"${disReact}>\n  ${label}\n</button>`;
-    if (fw === "vue") return `<template>\n  <button class="${cls}"${disHtml}>${label}</button>\n</template>`;
-    if (fw === "angular") return `<button class="${cls}" [disabled]="${disabled}">${label}</button>`;
-    if (fw === "tailwind") {
-      const bgMap = {
-        blue: "bg-bg-blue text-pure-white",
-        ink: "bg-deep-ink text-pure-white",
-        red: "bg-bg-red text-pure-white",
-        yellow: "bg-bg-yellow text-deep-ink",
-        "ghost-dark": "bg-transparent text-deep-ink border border-deep-ink",
-        "ghost-white": "bg-transparent text-pure-white border border-pure-white"
-      };
-      const v = wbBtnVariant.value;
-      const pad = wbBtnSize.value === "sm" ? "px-[17px] py-[11px] text-[15px]" : "px-[22px] py-[15px] text-[17px]";
-      return `<button class="rounded-pill font-bold leading-none ${pad} ${bgMap[v]}"${disHtml}>\n  ${label}\n</button>`;
-    }
-    return `<button class="${cls}"${disHtml}>${label}</button>`;
-  }
-
   function updateBtnWorkbench() {
-    if (!wbBtnStage) return;
-    const v = wbBtnVariant.value;
-    const s = wbBtnSize.value;
-    const disabled = wbBtnState.value === "disabled";
+    if (!wbBtnStage || !wbBtnStyle) return;
+    const style = wbBtnStyle.value;
+    const color = wbBtnColor.value;
+    const size = wbBtnSize.value;
+    const shape = wbBtnShape.value;
+    const icon = wbBtnIcon.value;
+    const state = wbBtnState.value;
     const label = (wbBtnLabel.value || "Action").replace(/</g, "&lt;");
-    const classes = ["bg-btn", `bg-btn--${v}`];
-    if (s === "sm") classes.push("bg-btn--sm");
+
+    const classes = [
+      "bg-m3-btn",
+      `bg-m3-btn--${style}`,
+      `bg-m3-btn--${color}`,
+      `bg-m3-btn--${size}`,
+      `bg-m3-btn--${shape}`
+    ];
+    if (icon === "only") classes.push("bg-m3-btn--icon");
     const cls = classes.join(" ");
-    wbBtnStage.innerHTML = `<button class="${cls}"${disabled ? " disabled" : ""}>${label}</button>`;
+
+    const iconSizeMap = { xs: 14, sm: 16, md: 18, lg: 20, xl: 22 };
+    const sz = iconSizeMap[size] || 18;
+    const iconMarkup = `<i data-lucide="arrow-right" width="${sz}" height="${sz}"></i>`;
+    const leadIconMarkup = `<i data-lucide="shield-check" width="${sz}" height="${sz}"></i>`;
+
+    let inner = label;
+    if (state === "loading") {
+      inner = icon === "only" ? `<span class="bg-spinner"></span>` : `<span class="bg-spinner"></span><span>Loading...</span>`;
+    } else if (icon === "leading") {
+      inner = `${leadIconMarkup}<span>${label}</span>`;
+    } else if (icon === "trailing") {
+      inner = `<span>${label}</span>${iconMarkup}`;
+    } else if (icon === "only") {
+      inner = leadIconMarkup;
+    }
+
+    const disabledAttr = state === "disabled" ? " disabled" : "";
+    const pressedAttr = state === "selected" ? ` aria-pressed="true"` : "";
+    const ariaLabel = icon === "only" ? ` aria-label="${label}"` : "";
+    const html = `<button class="${cls}"${disabledAttr}${pressedAttr}${ariaLabel}>${inner}</button>`;
+
+    wbBtnStage.innerHTML = html;
+    refreshLucide();
     wbBtnFwLabel.textContent = currentFramework.toUpperCase();
-    wbBtnCode.textContent = formatButtonCode(cls, label, disabled);
+
+    if (currentFramework === "react") {
+      wbBtnCode.textContent = html.replace(/class=/g, "className=");
+    } else if (currentFramework === "vue") {
+      wbBtnCode.textContent = `<template>\n  ${html}\n</template>`;
+    } else {
+      wbBtnCode.textContent = html;
+    }
   }
 
   const wbCardTone = document.getElementById("wbCardTone");
@@ -611,8 +631,10 @@
     showToast(!pressed ? `Saved ${name}` : `Removed ${name} from saved`);
   });
 
-  if (wbBtnVariant) {
-    [wbBtnVariant, wbBtnSize, wbBtnState].forEach((el) => el.addEventListener("change", updateBtnWorkbench));
+  if (wbBtnStyle) {
+    [wbBtnStyle, wbBtnColor, wbBtnSize, wbBtnShape, wbBtnIcon, wbBtnState].forEach((el) =>
+      el.addEventListener("change", updateBtnWorkbench)
+    );
     wbBtnLabel.addEventListener("input", updateBtnWorkbench);
     wbBtnSurface.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-surface]");
@@ -624,6 +646,33 @@
       if (btn.dataset.surface === "parchment") wbBtnStage.classList.add("is-parchment");
     });
     updateBtnWorkbench();
+  }
+
+  // iOS Stepper & Bottom Action Sheet
+  const demoStepper = document.getElementById("demoStepper");
+  const stepperVal = document.getElementById("stepperVal");
+  if (demoStepper && stepperVal) {
+    let count = 2;
+    demoStepper.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-step]");
+      if (!btn) return;
+      count = Math.max(1, Math.min(20, count + parseInt(btn.dataset.step, 10)));
+      stepperVal.textContent = String(count);
+    });
+  }
+
+  const demoBottomSheet = document.getElementById("demoBottomSheet");
+  const openBottomSheetBtn = document.getElementById("openBottomSheetBtn");
+  if (openBottomSheetBtn && demoBottomSheet) {
+    openBottomSheetBtn.addEventListener("click", () => demoBottomSheet.classList.add("is-open"));
+    demoBottomSheet.addEventListener("click", (e) => {
+      if (e.target === demoBottomSheet) demoBottomSheet.classList.remove("is-open");
+      const action = e.target.closest("[data-close-bs]");
+      if (action) {
+        demoBottomSheet.classList.remove("is-open");
+        if (action.dataset.closeBs) showToast(action.dataset.closeBs);
+      }
+    });
   }
 
   if (wbCardTone) {

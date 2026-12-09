@@ -550,17 +550,20 @@
             <button class="pds-tab" data-tab="btn-a11y">Accessibility</button>
           </div>
 
-          <!-- Tab 1: Configurator -->
+          <!-- Tab 1: 1,600-Variant M3 Expressive Button Configurator -->
           <div class="pds-tab-panel is-active" id="tab-btn-config">
             <div class="pds-configurator">
               <div class="pds-configurator__grid">
                 <div class="pds-configurator__canvas-wrap">
                   <div class="pds-configurator__canvas-bar">
-                    <span>Live Preview</span>
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <span>Live Preview</span>
+                      <span class="bg-badge bg-badge--blue">1,600 Variants</span>
+                    </span>
                     <div class="wb-toggle" id="wbBtnSurface">
                       <button type="button" class="is-active" data-surface="light">White</button>
-                      <button type="button" data-surface="parchment">Parchment</button>
-                      <button type="button" data-surface="dark">Midnight</button>
+                      <button type="button" data-surface="parchment">Mist</button>
+                      <button type="button" data-surface="dark">Dark</button>
                     </div>
                   </div>
                   <div class="pds-configurator__stage" id="wbBtnStage"></div>
@@ -568,32 +571,61 @@
 
                 <div class="pds-configurator__controls">
                   <div class="pds-ctrl-row">
-                    <label for="wbBtnVariant">Variant</label>
-                    <select id="wbBtnVariant">
-                      <option value="blue" selected>Sovereign Blue (Primary)</option>
-                      <option value="ink">Deep Ink (Default)</option>
-                      <option value="red">Valor Red (Destructive)</option>
-                      <option value="yellow">Sun Gold (Highlight)</option>
-                      <option value="ghost-dark">Ghost Dark (Secondary)</option>
-                      <option value="ghost-white">Ghost White (On Dark)</option>
+                    <label for="wbBtnStyle">Style (5 M3 Variants)</label>
+                    <select id="wbBtnStyle">
+                      <option value="filled" selected>Filled</option>
+                      <option value="tonal">Tonal</option>
+                      <option value="outlined">Outlined</option>
+                      <option value="elevated">Elevated (Surface)</option>
+                      <option value="text">Text</option>
                     </select>
                   </div>
                   <div class="pds-ctrl-row">
-                    <label for="wbBtnSize">Size</label>
+                    <label for="wbBtnColor">Color Role (4)</label>
+                    <select id="wbBtnColor">
+                      <option value="blue" selected>PH Blue (#296ef1)</option>
+                      <option value="ink">Ink Neutral (#1d1d1f)</option>
+                      <option value="red">PH Red (#f93b3e)</option>
+                      <option value="yellow">PH Yellow (#f9cb11)</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbBtnSize">Size (5 M3 Expressive)</label>
                     <select id="wbBtnSize">
-                      <option value="default">Default (15px 22px)</option>
-                      <option value="sm">Compact (11px 17px)</option>
+                      <option value="xs">XS (32px)</option>
+                      <option value="sm">SM (40px)</option>
+                      <option value="md" selected>MD (48px Default)</option>
+                      <option value="lg">LG (56px)</option>
+                      <option value="xl">XL (68px)</option>
                     </select>
                   </div>
                   <div class="pds-ctrl-row">
-                    <label for="wbBtnState">State</label>
+                    <label for="wbBtnShape">Shape (2)</label>
+                    <select id="wbBtnShape">
+                      <option value="round" selected>Round (9999px Pill)</option>
+                      <option value="square">Square (Expressive Squircle)</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbBtnIcon">Icon Position (4)</label>
+                    <select id="wbBtnIcon">
+                      <option value="none">None</option>
+                      <option value="leading" selected>Leading Icon</option>
+                      <option value="trailing">Trailing Icon</option>
+                      <option value="only">Icon Only</option>
+                    </select>
+                  </div>
+                  <div class="pds-ctrl-row">
+                    <label for="wbBtnState">State (4)</label>
                     <select id="wbBtnState">
-                      <option value="default">Enabled</option>
+                      <option value="default" selected>Enabled</option>
+                      <option value="loading">Loading</option>
+                      <option value="selected">Toggle Selected</option>
                       <option value="disabled">Disabled</option>
                     </select>
                   </div>
                   <div class="pds-ctrl-row">
-                    <label for="wbBtnLabel">Button Label</label>
+                    <label for="wbBtnLabel">Label</label>
                     <input id="wbBtnLabel" type="text" value="Apply for PhilSys ID" />
                   </div>
                 </div>
@@ -608,18 +640,32 @@
               </div>
             </div>
 
+            <!-- M3 Button Groups, Split Button & Extended FAB -->
             <div class="section-block">
-              <h2 class="section-heading">Circular Icon Buttons (100% Radius)</h2>
-              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:32px;border:1px solid var(--portal-border);">
-                <button class="bg-icon-btn" aria-label="Menu">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-                </button>
-                <button class="bg-icon-btn" style="background:var(--bg-blue);" aria-label="Search">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </button>
-                <button class="bg-icon-btn bg-icon-btn--outline" aria-label="Next">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
+              <h2 class="section-heading">Button Groups, Split Button &amp; Extended FAB</h2>
+              <div class="bg-studio-band">
+                <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
+                  <!-- Connected Button Group -->
+                  <div class="bg-btn-group" role="group" aria-label="View options">
+                    <button class="bg-m3-btn bg-m3-btn--tonal bg-m3-btn--blue bg-m3-btn--sm" type="button">Day</button>
+                    <button class="bg-m3-btn bg-m3-btn--filled bg-m3-btn--blue bg-m3-btn--sm" type="button">Week</button>
+                    <button class="bg-m3-btn bg-m3-btn--tonal bg-m3-btn--blue bg-m3-btn--sm" type="button">Month</button>
+                  </div>
+
+                  <!-- M3 Split Button -->
+                  <div class="bg-btn-group" role="group" aria-label="Split action">
+                    <button class="bg-m3-btn bg-m3-btn--filled bg-m3-btn--ink bg-m3-btn--md" type="button">Submit Application</button>
+                    <button class="bg-m3-btn bg-m3-btn--filled bg-m3-btn--ink bg-m3-btn--md bg-m3-btn--icon" type="button" aria-label="More submit options">
+                      <i data-lucide="chevron-down" width="18" height="18"></i>
+                    </button>
+                  </div>
+
+                  <!-- M3 Extended FAB -->
+                  <button class="bg-m3-btn bg-m3-btn--filled bg-m3-btn--blue bg-m3-btn--lg bg-m3-btn--square" type="button">
+                    <i data-lucide="sparkles" width="20" height="20"></i>
+                    <span>Ask BetterGov.PH</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1297,6 +1343,18 @@
                       </div>
                       <input class="bg-slider" id="higSlider" type="range" min="85" max="130" value="100" />
                     </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                      <span style="font-size:14px;font-weight:500;">Copies (Stepper)</span>
+                      <div class="bg-stepper" id="demoStepper">
+                        <button class="bg-stepper__btn" type="button" data-step="-1" aria-label="Decrease">−</button>
+                        <span class="bg-stepper__val" id="stepperVal">2</span>
+                        <button class="bg-stepper__btn" type="button" data-step="1" aria-label="Increase">+</button>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                      <input class="bg-input bg-input--pill" type="date" value="2026-12-15" style="width:auto;height:40px;font-size:14px;" aria-label="Appointment Date" />
+                      <input class="bg-input bg-input--pill" type="time" value="09:30" style="width:auto;height:40px;font-size:14px;" aria-label="Appointment Time" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1350,7 +1408,8 @@
           <div class="section-block">
             <div class="bg-studio-band">
               <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-                <button class="bg-btn bg-btn--blue" id="openSheetBtn" type="button">Open Sheet Modal</button>
+                <button class="bg-btn bg-btn--blue" id="openSheetBtn" type="button">Open Modal Dialog</button>
+                <button class="bg-btn bg-btn--ink" id="openBottomSheetBtn" type="button">Open Bottom Action Sheet</button>
                 <div class="bg-popover-wrap">
                   <button class="bg-btn bg-btn--ghost-dark" id="togglePopoverBtn" type="button">Toggle Popover</button>
                   <div class="bg-popover" id="demoPopover">
@@ -1905,6 +1964,20 @@
       </section>
 
     </main>
+  </div>
+
+  <!-- Bottom Action Sheet (iOS / M3 Presentation) -->
+  <div class="bg-bottom-sheet-backdrop" id="demoBottomSheet" role="dialog" aria-modal="true" aria-label="Service Actions">
+    <div class="bg-bottom-sheet">
+      <div class="bg-bottom-sheet__handle"></div>
+      <h3 style="margin:0 0 8px 0;font-size:20px;font-weight:600;">PhilSys Document Actions</h3>
+      <p style="margin:0 0 18px 0;font-size:14px;color:var(--portal-muted);">Choose how you want to save or share your verified digital ID.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="bg-m3-btn bg-m3-btn--filled bg-m3-btn--blue bg-m3-btn--md bg-m3-btn--round" type="button" data-close-bs="Downloaded ePhilID PDF">Download Official PDF</button>
+        <button class="bg-m3-btn bg-m3-btn--tonal bg-m3-btn--ink bg-m3-btn--md bg-m3-btn--round" type="button" data-close-bs="Copied Verification QR">Share Verification QR</button>
+        <button class="bg-m3-btn bg-m3-btn--text bg-m3-btn--ink bg-m3-btn--md bg-m3-btn--round" type="button" data-close-bs="">Cancel</button>
+      </div>
+    </div>
   </div>
 
   <!-- Sheet Modal -->
