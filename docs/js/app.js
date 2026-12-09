@@ -193,16 +193,22 @@
   }
 
   // --------------------------------------------------------------------------
-  // Global Theme Switcher (PDS v4 Light / Dark Mode)
+  // Global Theme Switcher (Persistent Light / Dark Mode via localStorage)
   // --------------------------------------------------------------------------
   const themeToggleBtn = document.getElementById("themeToggleBtn");
   const themeToggleLabel = document.getElementById("themeToggleLabel");
+  function syncThemeLabel() {
+    const curr = document.documentElement.getAttribute("data-theme") || "light";
+    if (themeToggleLabel) themeToggleLabel.textContent = curr === "dark" ? "Light" : "Dark";
+  }
+  syncThemeLabel();
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      themeToggleLabel.textContent = next === "dark" ? "Light" : "Dark";
+      try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
+      syncThemeLabel();
     });
   }
 
