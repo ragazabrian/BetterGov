@@ -11,12 +11,12 @@
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
     { title: "Spacing & Radius", category: "Foundations", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
-    { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface apple hig" },
+    { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface glass blur" },
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
     { title: "Lucide Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
-    { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list ios apple" },
+    { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list mobile controls" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
@@ -641,7 +641,7 @@
     });
   }
 
-  // Apple HIG Interactive Controls (Segmented, Chips, Slider, Sheet, Popover, Toast)
+  // Interactive Controls (Segmented, Chips, Slider, Sheet, Popover, Toast)
   const higSegmented = document.getElementById("higSegmented");
   if (higSegmented) {
     higSegmented.addEventListener("click", (e) => {

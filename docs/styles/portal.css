@@ -1093,7 +1093,7 @@ body.sidebar-collapsed .portal-main {
 
 /* ==========================================================================
    Comprehensive Dark Theme Consistency ([data-theme="dark"])
-   Apple Dark Gallery: #000000 canvas, #141416 bands, #1d1d1f cards, #2c2c2e controls
+   Dark Gallery: #000000 canvas, #141416 bands, #1d1d1f cards, #2c2c2e controls
    ========================================================================== */
 [data-theme="dark"] .bg-gov-banner {
   background: #141416;

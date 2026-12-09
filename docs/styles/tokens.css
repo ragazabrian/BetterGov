@@ -17,7 +17,7 @@
   --bg-obsidian: #100f13;      /* Obsidian Black: high-contrast dark neutral */
 
   /* ------------------------------------------------------------------------
-     Apple White & Black Gallery Surfaces (Zero Drop Shadows, No Gradients)
+     White & Black Gallery Surfaces (Zero Drop Shadows, No Gradients)
      ------------------------------------------------------------------------ */
   --color-gallery-white: #ffffff;   /* Primary canvas, hero, and card surface */
   --color-studio-mist: #f5f5f7;     /* Alternate section backdrop behind white cards */
@@ -129,7 +129,7 @@
   --element-gap: 16px;
 
   /* ------------------------------------------------------------------------
-     Border Radius (Apple 28px Gallery Cards + 9999px Pill Buttons)
+     Border Radius (28px Gallery Cards + 9999px Pill Buttons)
      ------------------------------------------------------------------------ */
   --radius-none: 0px;
   --radius-cards: 28px;

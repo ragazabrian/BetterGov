@@ -501,8 +501,8 @@
 }
 
 /* --------------------------------------------------------------------------
-   Porsche-Structured Cards with Apple White & Black Gallery Styling
-   Rules: Gallery White (#ffffff) on Studio Mist (#f5f5f7), or Apple Ink (#1d1d1f),
+   Porsche-Structured Cards with White & Black Gallery Styling
+   Rules: Gallery White (#ffffff) on Studio Mist (#f5f5f7), or Ink Black (#1d1d1f),
    28px border-radius, zero gradients, zero drop shadows.
    -------------------------------------------------------------------------- */
 .bg-studio-band {
@@ -531,7 +531,7 @@
   }
 }
 
-/* 1. Porsche Card Structure in Apple White / Black (No Colored Fills, No Gradients, No Hover Stroke) */
+/* 1. Porsche Card Structure in White / Black (No Colored Fills, No Gradients, No Hover Stroke) */
 .bg-link-tile {
   position: relative;
   display: flex;
@@ -685,7 +685,7 @@
   border-color: var(--color-gallery-white);
 }
 
-/* 2. Structured Service Card (Porsche Product Tile x Apple White & Black, Zero Hover Stroke) */
+/* 2. Structured Service Card (Porsche Product Tile x White & Black, Zero Hover Stroke) */
 .bg-service-tile {
   display: flex;
   flex-direction: column;
@@ -789,10 +789,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   Apple HIG Foundations & Components (Materials, Controls, Feedback, Overlays)
+   BetterGov Foundations & Components (Materials, Controls, Feedback, Overlays)
    -------------------------------------------------------------------------- */
 
-/* Translucent Material / Vibrancy Surface (Apple HIG Materials) */
+/* Translucent Material / Vibrancy Surface (Materials) */
 .bg-material-glass {
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(20px) saturate(180%);
@@ -813,7 +813,7 @@
   color: #ffffff;
 }
 
-/* Segmented Control (Apple Pill Track) */
+/* Segmented Control (Pill Track) */
 .bg-segmented {
   display: inline-flex;
   padding: 4px;
@@ -888,7 +888,7 @@
   transform: translateX(20px);
 }
 
-/* Range Slider (Apple Clean Track) */
+/* Range Slider (Clean Track) */
 .bg-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -933,7 +933,7 @@
   color: #ffffff;
 }
 
-/* Inset Grouped List (Apple Settings Pattern) */
+/* Inset Grouped List (Settings Pattern) */
 .bg-list-group {
   background: var(--color-gallery-white);
   border-radius: var(--radius-cards);
@@ -1039,7 +1039,7 @@
   100% { transform: translateX(100%); }
 }
 
-/* Sheet Modal Overlay (Apple HIG Presentation) */
+/* Sheet Modal Overlay (Presentation) */
 .bg-sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -1063,7 +1063,7 @@
   padding: 32px;
 }
 
-/* Popover Card (Apple HIG Presentation) */
+/* Popover Card (Presentation) */
 .bg-popover-wrap {
   position: relative;
   display: inline-block;
