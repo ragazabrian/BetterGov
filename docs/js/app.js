@@ -226,14 +226,29 @@
   // --------------------------------------------------------------------------
   const sidebar = document.getElementById("sidebar");
   const sidebarToggle = document.getElementById("sidebarToggle");
+  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const mobileMenuTabBtn = document.getElementById("mobileMenuTabBtn");
+
+  function setDrawerOpen(open) {
+    if (!sidebar) return;
+    sidebar.classList.toggle("is-open", open);
+    if (sidebarBackdrop) sidebarBackdrop.classList.toggle("is-open", open);
+  }
+
   if (sidebarToggle) {
     sidebarToggle.addEventListener("click", () => {
-      if (window.innerWidth <= 860) {
-        sidebar.classList.toggle("is-open");
+      if (window.innerWidth <= 1024) {
+        setDrawerOpen(!sidebar.classList.contains("is-open"));
       } else {
         document.body.classList.toggle("sidebar-collapsed");
       }
     });
+  }
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => setDrawerOpen(false));
+  }
+  if (mobileMenuTabBtn) {
+    mobileMenuTabBtn.addEventListener("click", () => setDrawerOpen(!sidebar.classList.contains("is-open")));
   }
 
   document.querySelectorAll(".nav-accordion__btn").forEach((btn) => {
@@ -262,7 +277,17 @@
     sections.forEach((s) => s.classList.remove("is-active"));
     target.classList.add("is-active");
     navItems.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.route === route));
-    sidebar.classList.remove("is-open");
+    const mobBtns = document.querySelectorAll(".mobile-bottom-nav__btn[data-route]");
+    mobBtns.forEach((b) => {
+      const r = b.dataset.route;
+      const match =
+        r === route ||
+        (r === "colors" && ["colors", "typography", "spacing", "materials", "accessibility", "icons"].includes(route)) ||
+        (r === "comp-buttons" && route.startsWith("comp-")) ||
+        (r === "pat-nav" && (route.startsWith("pat-") || route === "patterns"));
+      b.classList.toggle("is-active", match);
+    });
+    setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
     if (window.location.hash !== "#" + route) {
       history.replaceState(null, "", "#" + route);

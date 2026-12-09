@@ -1703,7 +1703,25 @@ canvas {
   max-width: 100%;
 }
 
-/* Tablet Breakpoint (<= 1024px) */
+/* Drawer Backdrop (Tablet & Mobile) + Native Mobile Bottom Tab Bar */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+  z-index: 95;
+  display: none;
+}
+
+.sidebar-backdrop.is-open {
+  display: block;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Tablet Breakpoint (641px - 1024px): Adaptive 2-Column Layout + Slide-Over Drawer */
 @media (max-width: 1024px) {
   .portal-brand__sub {
     display: none;
@@ -1715,6 +1733,7 @@ canvas {
 
   .portal-sidebar {
     transform: translateX(-100%);
+    width: min(300px, 84vw);
   }
 
   .portal-sidebar.is-open {
@@ -1723,6 +1742,14 @@ canvas {
 
   .portal-main {
     margin-left: 0;
+  }
+
+  .pds-hero__title {
+    font-size: clamp(38px, 5.5vw, 56px);
+  }
+
+  .doc-header__title {
+    font-size: clamp(32px, 4.5vw, 42px);
   }
 
   .pds-hero__grid,
@@ -1741,10 +1768,10 @@ canvas {
   }
 }
 
-/* Mobile Breakpoint (<= 640px) */
+/* Mobile Breakpoint (<= 640px): Native Mobile App Experience */
 @media (max-width: 640px) {
   :root {
-    --topbar-height: 60px;
+    --topbar-height: 56px;
     --page-gutter: 16px;
   }
 
@@ -1762,39 +1789,147 @@ canvas {
   }
 
   .portal-brand__wordmark {
-    font-size: 17px;
+    font-size: 18px;
   }
 
-  .cmd-search-btn {
-    min-width: 0;
-    padding: 0 10px;
-    height: 36px;
-    font-size: 12px;
-    gap: 6px;
-  }
-
+  /* Mobile topbar: keep only Search icon + Theme toggle clean and uncrowded */
+  .topbar-select,
+  .portal-topbar .bg-btn--sm,
   .cmd-search-btn kbd,
-  .portal-topbar .bg-btn--sm {
+  .cmd-search-btn span {
     display: none;
   }
 
-  .topbar-select {
-    height: 36px;
-    padding: 0 28px 0 10px;
-    background-position: right 9px center;
-    font-size: 12px;
-    max-width: 112px;
+  .cmd-search-btn {
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
   }
 
   .theme-pill-btn {
-    height: 36px;
-    padding: 0 10px;
-    font-size: 12px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   .sidebar-collapse-btn {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Single-line compact official RP banner on mobile */
+  .bg-gov-banner__inner > span:last-child {
+    display: none;
+  }
+
+  .bg-gov-banner__inner {
+    font-size: 12px;
+  }
+
+  /* Mobile typography scale */
+  .pds-hero {
+    padding: 24px var(--page-gutter) 28px;
+  }
+
+  .pds-hero__title {
+    font-size: 36px;
+    line-height: 1.02;
+  }
+
+  .pds-hero__desc {
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  .pds-hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .pds-hero__actions .bg-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .doc-header {
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+
+  .doc-header__title {
+    font-size: 30px;
+  }
+
+  .doc-header__lead {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .section-heading {
+    font-size: 22px;
+  }
+
+  .content-container {
+    padding: 22px var(--page-gutter) 36px;
+  }
+
+  /* Leave room for native bottom tab bar */
+  .portal-main {
+    padding-bottom: 76px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 115;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--portal-topbar-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--portal-border);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bottom-nav__btn {
+    border: none;
+    background: transparent;
+    color: var(--portal-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 14px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .mobile-bottom-nav__btn.is-active {
+    background: var(--portal-surface);
+    color: var(--bg-blue);
+    font-weight: 600;
+  }
+
+  .bg-studio-band {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .bg-link-tile,
+  .pds-entry-tile {
+    border-radius: 20px;
+    padding: 18px;
+    min-height: auto;
   }
 
   .pds-entry-grid,
@@ -1807,16 +1942,12 @@ canvas {
   .bg-kpi-grid,
   .bg-motion-ctrl-grid {
     grid-template-columns: 1fr !important;
+    gap: 12px;
   }
 
   .bg-dark-band > div {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
-  }
-
-  .bg-gov-banner__inner {
-    font-size: 12px;
-    gap: 6px;
   }
 
   .pds-tabs {
@@ -1858,6 +1989,6 @@ canvas {
   }
 
   .bg-footer-terminal [style*="font-size:52px"] {
-    font-size: 34px !important;
+    font-size: 32px !important;
   }
 }

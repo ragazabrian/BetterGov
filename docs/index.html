@@ -4245,6 +4245,32 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
     </div>
   </div>
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- Native Mobile Bottom Tab Navigation (Visible only on Mobile <= 640px) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button class="mobile-bottom-nav__btn is-active" type="button" data-route="overview">
+      <i data-lucide="home" width="20" height="20"></i>
+      <span>Welcome</span>
+    </button>
+    <button class="mobile-bottom-nav__btn" type="button" data-route="colors">
+      <i data-lucide="palette" width="20" height="20"></i>
+      <span>Foundations</span>
+    </button>
+    <button class="mobile-bottom-nav__btn" type="button" data-route="comp-buttons">
+      <i data-lucide="layers" width="20" height="20"></i>
+      <span>Components</span>
+    </button>
+    <button class="mobile-bottom-nav__btn" type="button" data-route="pat-nav">
+      <i data-lucide="layout-grid" width="20" height="20"></i>
+      <span>Patterns</span>
+    </button>
+    <button class="mobile-bottom-nav__btn" type="button" id="mobileMenuTabBtn">
+      <i data-lucide="menu" width="20" height="20"></i>
+      <span>Menu</span>
+    </button>
+  </nav>
+
   <div class="portal-toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/app.js"></script>
