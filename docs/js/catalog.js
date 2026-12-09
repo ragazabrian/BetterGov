@@ -227,7 +227,6 @@
     ["Agency Performance KPI Grid", "pattern", "enterprise", "kpi", "4-up dashboard tracking volume, approval rate, and CSAT.", "comp-catalog"],
     ["Internal Officer Comment Thread", "pattern", "enterprise", "chat", "Timestamped agency notes separated from public citizen view.", "comp-ai"],
     ["Design System Token Inspector", "pattern", "enterprise", "tokens", "Split live UI preview alongside CSS, Semantic, and Tailwind.", "tokens"],
-    ["AI Agent Skill Manifest", "pattern", "enterprise", "copy-id", "Machine-readable SKILL.md for automated PR design reviews.", "dev-skill"],
 
     // 14. Accessibility & Multi-Modal (14)
     ["Keyboard Shortcut Cheatsheet", "pattern", "a11y", "kbd", "Scannable grid of Cmd+K, Tab, Arrow, and Esc shortcuts.", "comp-catalog"],
