@@ -38,17 +38,8 @@
           <line x1="3" y1="18" x2="21" y2="18" />
         </svg>
       </button>
-      <a href="#overview" class="portal-brand" data-route="overview">
-        <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true">
-          <rect width="36" height="10" fill="#296ef1" />
-          <rect y="10" width="36" height="10" fill="#f93b3e" />
-          <polygon points="0,0 16,10 0,20" fill="#ffffff" />
-          <circle cx="5.6" cy="10" r="2.4" fill="#f9cb11" />
-          <circle cx="2.3" cy="3.6" r="1" fill="#f9cb11" />
-          <circle cx="2.3" cy="16.4" r="1" fill="#f9cb11" />
-          <circle cx="12.2" cy="10" r="1" fill="#f9cb11" />
-        </svg>
-        <span class="portal-brand__wordmark">BetterGov<span class="portal-brand__dot">.PH</span></span>
+      <a href="#overview" class="portal-brand" data-route="overview" aria-label="BetterGov.PH Design System">
+        <img src="assets/bettergov-logo.svg" alt="BetterGov.PH" class="portal-brand__logo" />
         <span class="portal-brand__sub">Design System v1.0</span>
       </a>
     </div>
@@ -5033,18 +5024,24 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                 </div>
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <span class="bg-badge bg-badge--blue" style="width:fit-content;">Hover / Active</span>
-                  <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" style="background:#1d5bd6;">Hover State</button>
-                  <p class="bg-feature-block__body">1 step darker tone shift (160ms ease); cards shift surface without adding border strokes.</p>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" style="background:#1d5bd6;">Hover
+                    State</button>
+                  <p class="bg-feature-block__body">1 step darker tone shift (160ms ease); cards shift surface without
+                    adding border strokes.</p>
                 </div>
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <span class="bg-badge bg-badge--blue" style="width:fit-content;">Focus Visible</span>
-                  <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button" style="outline:2px solid var(--bg-blue);outline-offset:2px;">Keyboard Focus</button>
-                  <p class="bg-feature-block__body">2px Sovereign Blue ring with 2px offset on all interactive controls.</p>
+                  <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button"
+                    style="outline:2px solid var(--bg-blue);outline-offset:2px;">Keyboard Focus</button>
+                  <p class="bg-feature-block__body">2px Sovereign Blue ring with 2px offset on all interactive controls.
+                  </p>
                 </div>
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <span class="bg-badge bg-badge--red" style="width:fit-content;">Disabled / Error</span>
-                  <button class="bg-btn bg-btn--ink bg-btn--sm" type="button" disabled style="opacity:0.42;cursor:not-allowed;">Disabled</button>
-                  <p class="bg-feature-block__body">Reduced opacity with `disabled` attribute; errors pair Valor Red with plain recovery copy.</p>
+                  <button class="bg-btn bg-btn--ink bg-btn--sm" type="button" disabled
+                    style="opacity:0.42;cursor:not-allowed;">Disabled</button>
+                  <p class="bg-feature-block__body">Reduced opacity with `disabled` attribute; errors pair Valor Red
+                    with plain recovery copy.</p>
                 </div>
               </div>
             </div>
@@ -5068,11 +5065,26 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
             <h2 class="section-heading">Civic Categorical Palette</h2>
             <div class="bg-studio-band">
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;">
-                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#296ef1;"></div><strong>Series 1 · Primary</strong><code style="font-size:12px;color:var(--portal-muted);">#296ef1</code></div>
-                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#10b981;"></div><strong>Series 2 · Verified</strong><code style="font-size:12px;color:var(--portal-muted);">#10b981</code></div>
-                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#f59e0b;"></div><strong>Series 3 · Advisory</strong><code style="font-size:12px;color:var(--portal-muted);">#f59e0b</code></div>
-                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#f93b3e;"></div><strong>Series 4 · Alert</strong><code style="font-size:12px;color:var(--portal-muted);">#f93b3e</code></div>
-                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#6366f1;"></div><strong>Series 5 · Secondary</strong><code style="font-size:12px;color:var(--portal-muted);">#6366f1</code></div>
+                <div class="ds-trace-card">
+                  <div style="height:40px;border-radius:12px;background:#296ef1;"></div><strong>Series 1 ·
+                    Primary</strong><code style="font-size:12px;color:var(--portal-muted);">#296ef1</code>
+                </div>
+                <div class="ds-trace-card">
+                  <div style="height:40px;border-radius:12px;background:#10b981;"></div><strong>Series 2 ·
+                    Verified</strong><code style="font-size:12px;color:var(--portal-muted);">#10b981</code>
+                </div>
+                <div class="ds-trace-card">
+                  <div style="height:40px;border-radius:12px;background:#f59e0b;"></div><strong>Series 3 ·
+                    Advisory</strong><code style="font-size:12px;color:var(--portal-muted);">#f59e0b</code>
+                </div>
+                <div class="ds-trace-card">
+                  <div style="height:40px;border-radius:12px;background:#f93b3e;"></div><strong>Series 4 ·
+                    Alert</strong><code style="font-size:12px;color:var(--portal-muted);">#f93b3e</code>
+                </div>
+                <div class="ds-trace-card">
+                  <div style="height:40px;border-radius:12px;background:#6366f1;"></div><strong>Series 5 ·
+                    Secondary</strong><code style="font-size:12px;color:var(--portal-muted);">#6366f1</code>
+                </div>
               </div>
             </div>
           </div>
@@ -5082,16 +5094,28 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
               <div class="ds-trace-card" style="gap:16px;">
                 <div style="display:flex;flex-direction:column;gap:14px;font-variant-numeric:tabular-nums;">
                   <div>
-                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Education (DepEd · CHED · SUCs)</span><strong>PHP 977.6B (78%)</strong></div>
-                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;"><div style="width:78%;height:100%;background:#296ef1;border-radius:999px;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+                      <span>Education (DepEd · CHED · SUCs)</span><strong>PHP 977.6B (78%)</strong>
+                    </div>
+                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;">
+                      <div style="width:78%;height:100%;background:#296ef1;border-radius:999px;"></div>
+                    </div>
                   </div>
                   <div>
-                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Infrastructure &amp; Flood Control (DPWH · DOTr)</span><strong>PHP 822.2B (64%)</strong></div>
-                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;"><div style="width:64%;height:100%;background:#10b981;border-radius:999px;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+                      <span>Infrastructure &amp; Flood Control (DPWH · DOTr)</span><strong>PHP 822.2B (64%)</strong>
+                    </div>
+                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;">
+                      <div style="width:64%;height:100%;background:#10b981;border-radius:999px;"></div>
+                    </div>
                   </div>
                   <div>
-                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Public Health (DOH · PhilHealth)</span><strong>PHP 318.4B (82%)</strong></div>
-                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;"><div style="width:82%;height:100%;background:#f59e0b;border-radius:999px;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;">
+                      <span>Public Health (DOH · PhilHealth)</span><strong>PHP 318.4B (82%)</strong>
+                    </div>
+                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;">
+                      <div style="width:82%;height:100%;background:#f59e0b;border-radius:999px;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -5118,19 +5142,23 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
               <div class="bg-feature-grid">
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <h3 class="bg-feature-block__title">+40% Expansion Budget</h3>
-                  <p class="bg-feature-block__body">Buttons, tabs, and headings use flexible heights (`min-height`) and `overflow-wrap: break-word` for longer Filipino and regional labels.</p>
+                  <p class="bg-feature-block__body">Buttons, tabs, and headings use flexible heights (`min-height`) and
+                    `overflow-wrap: break-word` for longer Filipino and regional labels.</p>
                 </div>
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <h3 class="bg-feature-block__title">Philippine Standard Time</h3>
-                  <p class="bg-feature-block__body">Always format live timestamps with `Asia/Manila` (`PHT`) and tabular numerals.</p>
+                  <p class="bg-feature-block__body">Always format live timestamps with `Asia/Manila` (`PHT`) and tabular
+                    numerals.</p>
                 </div>
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <h3 class="bg-feature-block__title">PHP Currency Clarity</h3>
-                  <p class="bg-feature-block__body">Display amounts with `₱` or `PHP`, two decimals, and `en-PH` thousand separators (`₱5,820.00`).</p>
+                  <p class="bg-feature-block__body">Display amounts with `₱` or `PHP`, two decimals, and `en-PH`
+                    thousand separators (`₱5,820.00`).</p>
                 </div>
                 <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
                   <h3 class="bg-feature-block__title">Semantic `lang` Attribute</h3>
-                  <p class="bg-feature-block__body">Sync `<html lang="...">` on language switch so screen readers pronounce Filipino and regional words accurately.</p>
+                  <p class="bg-feature-block__body">Sync `<html lang="...">` on language switch so screen readers
+                    pronounce Filipino and regional words accurately.</p>
                 </div>
               </div>
             </div>
@@ -5164,14 +5192,62 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>Buttons &amp; Pill Actions</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>Cards &amp; Civic Tiles</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>Forms, Alerts &amp; Tables</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>Sheets, Modals &amp; Context Menus</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>Accessible ARIA Primitives</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>Civic Portal Kit (PST, Weather, FX)</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>AI Thinking Orb &amp; VoiceBeam</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
-                  <tr><td><strong>Motion Vault &amp; Adaptive Effects</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--neutral">Beta</span></td><td>Verified</td><td>Reduced-Motion</td></tr>
+                  <tr>
+                    <td><strong>Buttons &amp; Pill Actions</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cards &amp; Civic Tiles</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Forms, Alerts &amp; Tables</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sheets, Modals &amp; Context Menus</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Accessible ARIA Primitives</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Civic Portal Kit (PST, Weather, FX)</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI Thinking Orb &amp; VoiceBeam</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td>Verified</td>
+                    <td>Verified</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Motion Vault &amp; Adaptive Effects</strong></td>
+                    <td><span class="bg-badge bg-badge--blue">Stable</span></td>
+                    <td><span class="bg-badge bg-badge--neutral">Beta</span></td>
+                    <td>Verified</td>
+                    <td>Reduced-Motion</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -5252,8 +5328,7 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
         <div style="max-width:var(--page-max-width);margin:0 auto;">
           <div
             style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);">
-            <div style="font-size:52px;font-weight:500;letter-spacing:-1.2px;line-height:1;">BetterGov<span
-                style="color:var(--bg-blue);">.PH</span></div>
+            <img src="assets/bettergov-logo.svg" alt="BetterGov.PH" class="footer-brand__logo" />
             <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:17px;">
               <a href="#colors" data-route="colors" style="color:var(--color-cool-ash);text-decoration:none;">Color</a>
               <a href="#typography" data-route="typography"
