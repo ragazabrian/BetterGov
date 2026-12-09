@@ -7,8 +7,7 @@
 
   const SEARCH_INDEX = [
     { title: "Home", category: "Start", route: "overview", keywords: "home overview start hero" },
-    { title: "Auto Layout in Code", category: "Foundations", route: "autolayout", keywords: "figma flex flexbox stack gap hug fill padding" },
-    { title: "Styles (Color, Type, Spacing)", category: "Foundations", route: "styles", keywords: "color blue red yellow white black typography font spacing radius" },
+    { title: "Styles (Color, Type, Spacing)", category: "Foundations", route: "styles", keywords: "color blue red yellow white black typography font spacing radius responsive" },
     { title: "Components (Cards, Buttons, iOS Kit)", category: "Components", route: "components", keywords: "card tile button switch segmented chip modal list table alert" },
     { title: "Icons (Lucide)", category: "Foundations", route: "icons", keywords: "svg icon stroke lucide rounded" },
     { title: "Patterns & Gov Banner", category: "Patterns", route: "patterns", keywords: "banner accordion template gov.ph" },

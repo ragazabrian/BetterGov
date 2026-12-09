@@ -31,11 +31,6 @@
         <span>Home</span>
       </button>
 
-      <button class="m3-rail__item" data-route="autolayout" type="button">
-        <span class="m3-rail__pill"><i data-lucide="columns-2" width="20" height="20"></i></span>
-        <span>Layout</span>
-      </button>
-
       <button class="m3-rail__item" data-route="styles" type="button">
         <span class="m3-rail__pill"><i data-lucide="palette" width="20" height="20"></i></span>
         <span>Styles</span>
@@ -110,12 +105,12 @@
           <div>
             <h1 class="m3-hero__title">BetterGov.</h1>
             <p class="m3-hero__desc">
-              The unified design system for Philippine digital public services. Built with Figma Auto Layout
-              primitives in code, Apple-aligned UI components, Lucide icons, and the Philippine national palette.
+              The unified design system for Philippine digital public services. Built with fully responsive
+              layouts, Apple-aligned UI components, Lucide icons, and the Philippine national palette.
             </p>
             <div class="bg-hstack bg-gap-12 bg-wrap">
               <button class="bg-btn bg-btn--blue" data-route="components">Get started</button>
-              <button class="bg-btn bg-btn--ghost-dark" data-route="autolayout">Auto Layout in Code</button>
+              <button class="bg-btn bg-btn--ghost-dark" data-route="tokens">Design Tokens</button>
             </div>
           </div>
 
@@ -153,10 +148,10 @@
         <div class="section-block">
           <h2 class="section-heading">Explore the System</h2>
           <div class="m3-grid-3">
-            <button class="m3-card" type="button" data-route="autolayout">
-              <div class="m3-card__icon"><i data-lucide="columns-2" width="20" height="20"></i></div>
-              <h3 class="m3-card__title">Figma Auto Layout in Code</h3>
-              <p class="m3-card__desc">Map Horizontal/Vertical stacks, Gap, Padding, Hug, and Fill directly to CSS Flexbox and Tailwind.</p>
+            <button class="m3-card" type="button" data-route="styles">
+              <div class="m3-card__icon"><i data-lucide="palette" width="20" height="20"></i></div>
+              <h3 class="m3-card__title">Color, Type &amp; Responsive Grid</h3>
+              <p class="m3-card__desc">Apple white and black gallery surfaces, Philippine primary accents, and fluid responsive spacing.</p>
             </button>
 
             <button class="m3-card m3-card--black" type="button" data-route="components">
@@ -239,7 +234,6 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.14);">
             <div style="font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1;">BetterGov<span style="color:var(--bg-blue);">.</span></div>
             <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;">
-              <a href="#autolayout" data-route="autolayout" style="color:#a1a1a6;text-decoration:none;">Auto Layout</a>
               <a href="#styles" data-route="styles" style="color:#a1a1a6;text-decoration:none;">Styles</a>
               <a href="#components" data-route="components" style="color:#a1a1a6;text-decoration:none;">Components</a>
               <a href="#icons" data-route="icons" style="color:#a1a1a6;text-decoration:none;">Icons</a>
@@ -255,118 +249,7 @@
     </section>
 
     <!-- ================================================================
-         2. FIGMA AUTO LAYOUT IN CODE (Interactive Inspector)
-         ================================================================ -->
-    <section class="page-section" id="section-autolayout">
-      <div class="m3-page-wrap">
-        <div class="doc-header">
-          <div class="doc-header__eyebrow">Foundations · Figma Auto Layout in Code</div>
-          <h1 class="doc-header__title">Auto Layout.</h1>
-          <p class="doc-header__lead">
-            Figma Auto Layout maps 1-to-1 to CSS Flexbox. Use this interactive inspector to configure
-            Direction, Alignment, Gap, Padding, and Resizing (Hug vs Fill) and copy the exact production CSS or Tailwind code.
-          </p>
-        </div>
-
-        <div class="pds-configurator">
-          <div class="pds-configurator__grid">
-            <div class="pds-configurator__canvas-wrap">
-              <div class="pds-configurator__canvas-bar">
-                <span>Live Auto Layout Frame</span>
-                <span style="font-size:12px;">Flexbox Container</span>
-              </div>
-              <div class="pds-configurator__stage" style="display:flex;align-items:stretch;justify-content:stretch;padding:24px;background:#f5f5f7;">
-                <div id="alPreviewFrame" style="width:100%;min-height:240px;background:#ffffff;border-radius:20px;display:flex;"></div>
-              </div>
-            </div>
-
-            <div class="pds-configurator__controls">
-              <div class="pds-ctrl-row">
-                <label for="alDirection">Direction (Figma Stack)</label>
-                <select id="alDirection">
-                  <option value="row" selected>Horizontal (.bg-hstack / flex-row)</option>
-                  <option value="column">Vertical (.bg-vstack / flex-col)</option>
-                </select>
-              </div>
-
-              <div class="pds-ctrl-row">
-                <label>Alignment (9-Point Matrix)</label>
-                <div class="figma-align-grid" id="alAlignGrid">
-                  <button type="button" class="figma-align-cell" data-justify="flex-start" data-align="flex-start" title="Top Left"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="center" data-align="flex-start" title="Top Center"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="flex-end" data-align="flex-start" title="Top Right"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="flex-start" data-align="center" title="Center Left"><span></span></button>
-                  <button type="button" class="figma-align-cell is-active" data-justify="center" data-align="center" title="Center"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="flex-end" data-align="center" title="Center Right"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="flex-start" data-align="flex-end" title="Bottom Left"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="center" data-align="flex-end" title="Bottom Center"><span></span></button>
-                  <button type="button" class="figma-align-cell" data-justify="flex-end" data-align="flex-end" title="Bottom Right"><span></span></button>
-                </div>
-              </div>
-
-              <div class="pds-ctrl-row">
-                <label for="alGap">Item Spacing (Gap)</label>
-                <select id="alGap">
-                  <option value="8">8px (.bg-gap-8)</option>
-                  <option value="12">12px (.bg-gap-12)</option>
-                  <option value="16" selected>16px (.bg-gap-16)</option>
-                  <option value="24">24px (.bg-gap-24)</option>
-                  <option value="32">32px (.bg-gap-32)</option>
-                </select>
-              </div>
-
-              <div class="pds-ctrl-row">
-                <label for="alPadding">Frame Padding</label>
-                <select id="alPadding">
-                  <option value="12">12px</option>
-                  <option value="20">20px</option>
-                  <option value="28" selected>28px (Standard Card)</option>
-                  <option value="40">40px</option>
-                </select>
-              </div>
-
-              <div class="pds-ctrl-row">
-                <label for="alResize">Child Resizing</label>
-                <select id="alResize">
-                  <option value="hug" selected>Hug contents (.bg-hug / fit-content)</option>
-                  <option value="fill">Fill container (.bg-fill / flex: 1)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="workbench__code">
-            <div class="workbench__code-bar">
-              <span id="alCodeLabel">CSS + HTML</span>
-              <button class="copy-btn" data-copy-target="alCodeOut">Copy Code</button>
-            </div>
-            <pre><code id="alCodeOut"></code></pre>
-          </div>
-        </div>
-
-        <div class="section-block">
-          <h2 class="section-heading">Figma to CSS Reference Table</h2>
-          <div class="bg-table-wrap">
-            <table class="bg-table">
-              <thead>
-                <tr><th>Figma Auto Layout Setting</th><th>CSS Property</th><th>BetterGov Utility</th><th>Tailwind v4</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Horizontal Layout</td><td><code>display: flex; flex-direction: row;</code></td><td><code>.bg-hstack</code></td><td><code>flex flex-row</code></td></tr>
-                <tr><td>Vertical Layout</td><td><code>display: flex; flex-direction: column;</code></td><td><code>.bg-vstack</code></td><td><code>flex flex-col</code></td></tr>
-                <tr><td>Gap between items</td><td><code>gap: 16px;</code></td><td><code>.bg-gap-16</code></td><td><code>gap-4</code></td></tr>
-                <tr><td>Hug contents</td><td><code>width: fit-content; flex: 0 0 auto;</code></td><td><code>.bg-hug</code></td><td><code>w-fit shrink-0</code></td></tr>
-                <tr><td>Fill container</td><td><code>flex: 1 1 0%; min-width: 0;</code></td><td><code>.bg-fill</code></td><td><code>flex-1 min-w-0</code></td></tr>
-                <tr><td>Space between</td><td><code>justify-content: space-between;</code></td><td><code>justify-content: space-between</code></td><td><code>justify-between</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         3. STYLES (Color | Typography | Spacing & Radius)
+         2. STYLES (Color | Typography | Spacing & Radius)
          ================================================================ -->
     <section class="page-section" id="section-styles">
       <div class="m3-page-wrap">
@@ -786,12 +669,12 @@
           <div class="bg-accordion">
             <div class="bg-accordion__item">
               <button class="bg-accordion__trigger" type="button" aria-expanded="true">
-                <span>How does Auto Layout translate from Figma to BetterGov code?</span>
+                <span>How does BetterGov stay fully responsive across devices?</span>
                 <span>−</span>
               </button>
               <div class="bg-accordion__panel">
-                Horizontal and Vertical frames map to .bg-hstack and .bg-vstack (CSS Flexbox), item spacing
-                maps to .bg-gap-*, and Hug/Fill resizing maps to .bg-hug and .bg-fill.
+                Every grid, navigation rail, card, and form control adapts fluidly across mobile, tablet,
+                and desktop screens using Flexbox and CSS Grid breakpoints.
               </div>
             </div>
             <div class="bg-accordion__item">
@@ -870,8 +753,8 @@
 
           <div class="dodont-card dodont-card--do">
             <div class="dodont-card__label">Do</div>
-            <h3 class="dodont-card__title">Build Layouts with Auto Layout Flexbox</h3>
-            <p class="dodont-card__body">Use .bg-hstack, .bg-vstack, .bg-gap-*, .bg-hug, and .bg-fill so code matches Figma Auto Layout frames 1-to-1.</p>
+            <h3 class="dodont-card__title">Keep Every Layout Fully Responsive</h3>
+            <p class="dodont-card__body">Design and build with fluid Flexbox and CSS Grid stacks so every component scales cleanly from phones to wide desktop displays.</p>
           </div>
           <div class="dodont-card dodont-card--dont">
             <div class="dodont-card__label">Don't</div>
