@@ -262,6 +262,7 @@
   }));
 
   function getPreviewMarkup(item) {
+    const cardWrap = "width:100%;max-width:340px;padding:16px;border-radius:18px;background:var(--sem-bg-elevated);color:var(--sem-text-primary);";
     switch (item.preview) {
       case "button":
         return `<button class="bg-btn bg-btn--blue bg-btn--sm" type="button">${item.name}</button>`;
@@ -272,115 +273,119 @@
       case "icon-btn":
         return `<button class="bg-icon-btn" type="button" aria-label="${item.name}" style="width:44px;height:44px;">&#8593;</button>`;
       case "btn-group":
-        return `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Continue</button><button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button">Save Draft</button></div>`;
+        return `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Continue</button><button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button">Save Draft</button></div>`;
       case "copy-id":
-        return `<div style="display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--sem-bg-surface);"><code style="font-family:var(--font-mono);font-size:13px;">BG-2026-84192</code><button class="bg-btn bg-btn--blue bg-btn--sm" type="button" onclick="this.textContent='Copied'">Copy</button></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--sem-bg-elevated);color:var(--sem-text-primary);"><code style="font-family:var(--font-mono);font-size:13px;">BG-2026-84192</code><button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-prev-copy>Copy</button></div>`;
       case "chips":
-        return `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="bg-chip is-selected" type="button" onclick="this.classList.toggle('is-selected')">PhilSys</button><button class="bg-chip" type="button" onclick="this.classList.toggle('is-selected')">PSA</button><button class="bg-chip" type="button" onclick="this.classList.toggle('is-selected')">DFA</button></div>`;
+        return `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" data-prev-chips><button class="bg-chip is-selected" type="button">PhilSys</button><button class="bg-chip" type="button">PSA</button><button class="bg-chip" type="button">DFA</button></div>`;
       case "toast":
-        return `<div style="display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:9999px;background:var(--color-ink);color:#fff;font-size:13px;"><span>Saved to BetterGov.PH</span><button type="button" style="background:none;border:none;color:var(--bg-yellow);font-weight:600;cursor:pointer;">Undo</button></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:9999px;background:var(--color-ink);color:#fff;font-size:13px;"><span>Saved to BetterGov.PH</span><button type="button" data-prev-undo style="background:none;border:none;color:var(--bg-yellow);font-weight:600;cursor:pointer;">Undo</button></div>`;
       case "nav-bar":
-        return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-radius:16px;background:var(--sem-bg-surface);font-size:14px;font-weight:600;"><span>BetterGov<span style="color:var(--bg-blue);">.PH</span></span><span style="font-size:12px;color:var(--portal-muted);">Services · Agencies · Help</span></div>`;
+        return `<div style="${cardWrap}display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:14px;font-weight:600;"><span>BetterGov<span style="color:var(--bg-blue);">.PH</span></span><span style="font-size:12px;font-weight:400;color:var(--portal-muted);">Services · Agencies · Help</span></div>`;
       case "tab-pill":
-        return `<div class="bg-tab-pill" style="height:48px;padding:4px;"><button class="bg-tab-pill__btn is-active" type="button" style="width:44px;height:38px;">1</button><button class="bg-tab-pill__btn" type="button" style="width:44px;height:38px;">2</button><button class="bg-tab-pill__btn" type="button" style="width:44px;height:38px;">3</button></div>`;
+        return `<div class="bg-tab-pill" style="height:50px;padding:5px;" data-prev-tabpill><button class="bg-tab-pill__btn is-active" type="button" style="width:46px;height:38px;">1</button><button class="bg-tab-pill__btn" type="button" style="width:46px;height:38px;">2</button><button class="bg-tab-pill__btn" type="button" style="width:46px;height:38px;">3</button></div>`;
       case "breadcrumb":
-        return `<div style="font-size:13px;color:var(--portal-muted);">Home / Agencies / <strong style="font-weight:600;color:var(--sem-text-primary);">${item.name}</strong></div>`;
+        return `<div style="${cardWrap}padding:12px 16px;font-size:13px;color:var(--portal-muted);">Home / Agencies / <strong style="font-weight:600;color:var(--sem-text-primary);">${item.name}</strong></div>`;
       case "pagination":
-        return `<div style="display:flex;gap:6px;"><button class="bg-page-btn" type="button">1</button><button class="bg-page-btn is-active" type="button">2</button><button class="bg-page-btn" type="button">3</button></div>`;
+        return `<div style="display:flex;gap:6px;" data-prev-pages><button class="bg-page-btn" type="button">1</button><button class="bg-page-btn is-active" type="button">2</button><button class="bg-page-btn" type="button">3</button></div>`;
       case "tabs":
-        return `<div class="bg-segmented" style="max-width:280px;"><button class="bg-segmented__btn is-active" type="button">Overview</button><button class="bg-segmented__btn" type="button">Details</button><button class="bg-segmented__btn" type="button">History</button></div>`;
+        return `<div class="bg-segmented" style="width:100%;max-width:300px;" data-prev-seg><button class="bg-segmented__btn is-active" type="button">Overview</button><button class="bg-segmented__btn" type="button">Details</button><button class="bg-segmented__btn" type="button">History</button></div>`;
       case "dropdown":
-        return `<select class="bg-select" style="max-width:260px;"><option>PhilSys National ID</option><option>PSA Civil Registry</option><option>DFA Passport</option></select>`;
+        return `<select class="bg-select" style="width:100%;max-width:280px;"><option>PhilSys National ID</option><option>PSA Civil Registry</option><option>DFA Passport</option></select>`;
       case "accordion":
-        return `<details style="padding:12px 16px;border-radius:16px;background:var(--sem-bg-surface);"><summary style="cursor:pointer;font-weight:600;font-size:14px;">${item.name}</summary><p style="margin:8px 0 0;font-size:13px;color:var(--portal-muted);">${item.summary}</p></details>`;
+        return `<details open style="${cardWrap}"><summary style="cursor:pointer;font-weight:600;font-size:14px;">${item.name}</summary><p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--portal-muted);">${item.summary}</p></details>`;
       case "stepper":
-        return `<div><div class="bg-step-indicator" style="margin-bottom:6px;"><div class="bg-step-indicator__seg is-done"></div><div class="bg-step-indicator__seg is-done"></div><div class="bg-step-indicator__seg"></div></div><div style="font-size:12px;color:var(--portal-muted);">Step 2 of 3 · In Progress</div></div>`;
+        return `<div style="${cardWrap}"><div class="bg-step-indicator" style="margin-bottom:8px;"><div class="bg-step-indicator__seg is-done"></div><div class="bg-step-indicator__seg is-done"></div><div class="bg-step-indicator__seg"></div></div><div style="font-size:12px;color:var(--portal-muted);">Step 2 of 3 · In Progress</div></div>`;
       case "input":
-        return `<input class="bg-input" type="text" placeholder="Enter value..." style="max-width:300px;" />`;
+        return `<input class="bg-input" type="text" placeholder="Enter value..." style="width:100%;max-width:320px;" />`;
       case "input-ph":
-        return `<input class="bg-input" type="tel" inputmode="tel" value="+63 917 555 0198" style="max-width:260px;" />`;
+        return `<input class="bg-input" type="tel" inputmode="tel" value="+63 917 555 0198" style="width:100%;max-width:280px;" />`;
       case "input-search":
-        return `<input class="bg-input bg-input--pill" type="search" placeholder="Search Philippine services..." style="max-width:300px;" />`;
+        return `<input class="bg-input bg-input--pill" type="search" placeholder="Search Philippine services..." style="width:100%;max-width:320px;" />`;
       case "textarea":
-        return `<textarea class="bg-textarea" rows="2" placeholder="Add application remarks..." style="max-width:320px;"></textarea>`;
+        return `<textarea class="bg-textarea" rows="2" placeholder="Add application remarks..." style="width:100%;max-width:340px;"></textarea>`;
       case "select":
-        return `<select class="bg-select" style="max-width:260px;"><option>NCR - Metro Manila</option><option>Region VII - Central Visayas</option><option>Region XI - Davao</option></select>`;
+        return `<select class="bg-select" style="width:100%;max-width:280px;"><option>NCR - Metro Manila</option><option>Region VII - Central Visayas</option><option>Region XI - Davao</option></select>`;
       case "otp":
         return `<div style="display:flex;gap:8px;"><input class="bg-otp-box" value="4" maxlength="1" /><input class="bg-otp-box" value="8" maxlength="1" /><input class="bg-otp-box" value="2" maxlength="1" /><input class="bg-otp-box" value="9" maxlength="1" /></div>`;
       case "tags":
-        return `<div class="bg-tag-box" style="max-width:320px;"><span class="bg-badge bg-badge--blue">PhilSys</span><span class="bg-badge bg-badge--neutral">NCR</span><input type="text" placeholder="Add tag..." /></div>`;
+        return `<div class="bg-tag-box" style="width:100%;max-width:340px;" data-prev-tags><span class="bg-badge bg-badge--blue">PhilSys</span><span class="bg-badge bg-badge--neutral">NCR</span><input type="text" placeholder="Type + Enter..." /></div>`;
       case "dropzone":
-        return `<div class="bg-dropzone" style="padding:16px;"><div style="font-size:14px;font-weight:500;">Drop PDF or JPG here</div><div style="font-size:12px;color:var(--portal-muted);">Max 5 MB · RA 10173 encrypted</div></div>`;
+        return `<div class="bg-dropzone" style="width:100%;max-width:340px;padding:18px;"><div style="font-size:14px;font-weight:500;">Drop PDF or JPG here</div><div style="font-size:12px;color:var(--portal-muted);margin-top:4px;">Max 5 MB · RA 10173 encrypted</div></div>`;
       case "progress":
-        return `<div style="max-width:320px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>Processing</span><span>72%</span></div><div class="bg-progress"><div class="bg-progress__fill" style="width:72%;"></div></div></div>`;
+        return `<div style="${cardWrap}"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;"><span>Processing</span><span>72%</span></div><div class="bg-progress"><div class="bg-progress__fill" style="width:72%;"></div></div></div>`;
       case "stepper-num":
-        return `<div class="bg-stepper"><button class="bg-stepper__btn" type="button">-</button><span class="bg-stepper__val">2</span><button class="bg-stepper__btn" type="button">+</button></div>`;
+        return `<div class="bg-stepper" data-prev-stepper><button class="bg-stepper__btn" type="button" data-step="-1">-</button><span class="bg-stepper__val">2</span><button class="bg-stepper__btn" type="button" data-step="1">+</button></div>`;
       case "slider":
-        return `<input class="bg-slider" type="range" min="0" max="100" value="65" style="max-width:260px;" />`;
+        return `<div style="${cardWrap}"><input class="bg-slider" type="range" min="0" max="100" value="65" style="width:100%;" /></div>`;
       case "segmented":
-        return `<div class="bg-segmented" style="max-width:260px;"><button class="bg-segmented__btn is-active" type="button">Regular</button><button class="bg-segmented__btn" type="button">Express</button></div>`;
+        return `<div class="bg-segmented" style="width:100%;max-width:280px;" data-prev-seg><button class="bg-segmented__btn is-active" type="button">Regular</button><button class="bg-segmented__btn" type="button">Express</button></div>`;
       case "switch":
-        return `<label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;"><input class="bg-switch" type="checkbox" checked /><span style="font-size:14px;">Enable SMS Updates</span></label>`;
+        return `<div style="${cardWrap}display:flex;justify-content:center;"><label class="bg-switch"><input type="checkbox" checked /><span class="bg-switch__track"><span class="bg-switch__thumb"></span></span><span>Enable SMS Updates</span></label></div>`;
       case "radio":
-        return `<div style="display:flex;gap:10px;flex-wrap:wrap;"><span class="bg-badge bg-badge--blue">Regular (PHP 950)</span><span class="bg-badge bg-badge--neutral">Express (PHP 1,200)</span></div>`;
+        return `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" data-prev-chips><button class="bg-chip is-selected" type="button">Regular (PHP 950)</button><button class="bg-chip" type="button">Express (PHP 1,200)</button></div>`;
       case "checklist":
-        return `<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;"><label><input type="checkbox" checked /> Valid PhilSys ID</label><label><input type="checkbox" /> Proof of Residence</label></div>`;
+        return `<div style="${cardWrap}display:flex;flex-direction:column;gap:8px;font-size:14px;"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" checked /> Valid PhilSys ID</label><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" /> Proof of Residence</label></div>`;
       case "stars":
-        return `<div style="display:inline-flex;align-items:center;gap:10px;"><div class="bg-star-row" style="padding:4px 8px;">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" fill="${i < 4 ? "var(--bg-yellow)" : "none"}" stroke="${i < 4 ? "#e5b300" : "var(--color-steel)"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join("")}</div><span class="bg-badge bg-badge--yellow">4.0 / 5.0</span></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:9999px;background:var(--sem-bg-elevated);" data-prev-stars>${Array.from({ length: 5 }, (_, i) => `<button type="button" data-pstar="${i + 1}" style="border:none;background:transparent;padding:4px;cursor:pointer;display:inline-flex;"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5l2.86 5.79 6.39.93-4.62 4.51 1.09 6.36L12 17.09l-5.72 3 1.09-6.36-4.62-4.51 6.39-.93L12 2.5z" fill="${i < 4 ? "var(--bg-yellow)" : "none"}" stroke="${i < 4 ? "#e5b300" : "var(--color-steel)"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join("")}<span class="bg-badge bg-badge--yellow" data-pstar-val>4.0 / 5.0</span></div>`;
       case "kpi":
-        return `<div class="bg-kpi-card" style="max-width:220px;background:var(--sem-bg-surface);"><span class="bg-kpi-card__label">Active Citizens</span><span class="bg-kpi-card__value">92.4M</span><span class="bg-kpi-card__trend">+14.2% YoY</span></div>`;
+        return `<div class="bg-kpi-card" style="width:100%;max-width:240px;"><span class="bg-kpi-card__label">Active Citizens</span><span class="bg-kpi-card__value">92.4M</span><span class="bg-kpi-card__trend">+14.2% YoY</span></div>`;
       case "table":
-        return `<div style="font-size:13px;border-radius:14px;overflow:hidden;background:var(--sem-bg-surface);padding:12px 14px;"><div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px;"><span>Agency</span><span>Status</span></div><div style="display:flex;justify-content:space-between;color:var(--portal-muted);"><span>PhilSys · PSA · DFA</span><span style="color:var(--bg-blue);">Online</span></div></div>`;
+        return `<div style="${cardWrap}font-size:13px;"><div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px;"><span>Agency</span><span>Status</span></div><div style="display:flex;justify-content:space-between;color:var(--portal-muted);margin-bottom:4px;"><span>PhilSys · PSA</span><span style="color:var(--bg-blue);">Online</span></div><div style="display:flex;justify-content:space-between;color:var(--portal-muted);"><span>DFA · NBI</span><span style="color:var(--bg-blue);">Online</span></div></div>`;
       case "cards":
-        return `<div style="padding:16px;border-radius:20px;background:var(--sem-bg-surface);max-width:300px;"><div style="font-size:11px;text-transform:uppercase;color:var(--portal-muted);margin-bottom:4px;">Civic Service</div><div style="font-size:16px;font-weight:600;">${item.name}</div></div>`;
+        return `<div style="${cardWrap}"><div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--portal-muted);margin-bottom:6px;">Civic Service</div><div style="font-size:16px;font-weight:600;margin-bottom:4px;">${item.name}</div><div style="font-size:13px;color:var(--portal-muted);">28px surface · Zero drop shadow</div></div>`;
       case "featured":
-        return `<div style="padding:16px;border-radius:0;background:var(--bg-blue);color:#fff;max-width:320px;"><div style="font-size:15px;font-weight:600;">${item.name}</div><div style="font-size:12px;opacity:0.9;margin-top:4px;">Sharp 0px highlight panel</div></div>`;
+        return `<div style="width:100%;max-width:340px;padding:18px;border-radius:0;background:var(--bg-blue);color:#fff;"><div style="font-size:15px;font-weight:600;">${item.name}</div><div style="font-size:12px;opacity:0.9;margin-top:4px;">Sharp 0px highlight panel</div></div>`;
       case "timeline":
-        return `<div class="bg-timeline"><div class="bg-timeline__item is-done"><span class="bg-timeline__dot"></span><div style="font-size:13px;font-weight:500;">Submitted</div></div><div class="bg-timeline__item"><span class="bg-timeline__dot"></span><div style="font-size:13px;color:var(--portal-muted);">Out for Delivery</div></div></div>`;
+        return `<div style="${cardWrap}"><div class="bg-timeline"><div class="bg-timeline__item is-done"><span class="bg-timeline__dot"></span><div style="font-size:13px;font-weight:500;">Submitted</div></div><div class="bg-timeline__item"><span class="bg-timeline__dot"></span><div style="font-size:13px;color:var(--portal-muted);">Out for Delivery</div></div></div></div>`;
       case "ring":
-        return `<div style="display:inline-flex;align-items:center;gap:12px;"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="var(--portal-border)" stroke-width="4"/><circle cx="23" cy="23" r="18" fill="none" stroke="var(--bg-blue)" stroke-width="4" stroke-dasharray="113" stroke-dashoffset="28" stroke-linecap="round" transform="rotate(-90 23 23)"/></svg><span style="font-size:14px;font-weight:600;">75% Complete</span></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;background:var(--sem-bg-elevated);"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="var(--portal-border)" stroke-width="4"/><circle cx="23" cy="23" r="18" fill="none" stroke="var(--bg-blue)" stroke-width="4" stroke-dasharray="113" stroke-dashoffset="28" stroke-linecap="round" transform="rotate(-90 23 23)"/></svg><span style="font-size:14px;font-weight:600;">75% Complete</span></div>`;
       case "avatars":
         return `<div class="bg-avatar-stack"><span class="bg-avatar-stack__item" style="background:var(--bg-blue);">MR</span><span class="bg-avatar-stack__item" style="background:var(--bg-red);">JD</span><span class="bg-avatar-stack__item" style="background:var(--bg-yellow);color:#1d1d1f;">AL</span></div>`;
       case "status-dot":
-        return `<div style="display:inline-flex;align-items:center;gap:8px;font-size:14px;"><span class="bg-pulse-dot bg-pulse-dot--blue"></span><span>All National Portals Operational</span></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:9999px;background:var(--sem-bg-elevated);font-size:14px;"><span class="bg-pulse-dot bg-pulse-dot--blue"></span><span>All National Portals Operational</span></div>`;
       case "kbd":
-        return `<div style="display:flex;gap:6px;"><span class="bg-kbd">&#8984;</span><span class="bg-kbd">K</span><span class="bg-kbd">Esc</span></div>`;
+        return `<div style="display:flex;gap:8px;padding:10px 14px;border-radius:14px;background:var(--sem-bg-elevated);"><span class="bg-kbd">&#8984;</span><span class="bg-kbd">K</span><span class="bg-kbd">Esc</span></div>`;
       case "badges":
-        return `<div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="bg-badge bg-badge--blue">Verified</span><span class="bg-badge bg-badge--yellow">Pending</span><span class="bg-badge bg-badge--red">Urgent</span></div>`;
+        return `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><span class="bg-badge bg-badge--blue">Verified</span><span class="bg-badge bg-badge--yellow">Pending</span><span class="bg-badge bg-badge--red">Urgent</span></div>`;
       case "telemetry":
-        return `<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;"><span class="bg-badge bg-badge--neutral">Manila 28C</span><span class="bg-badge bg-badge--neutral">Cebu 27C</span><span class="bg-badge bg-badge--blue">1 USD = PHP 58.20</span></div>`;
+        return `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px;"><span class="bg-badge bg-badge--neutral">Manila 28C</span><span class="bg-badge bg-badge--neutral">Cebu 27C</span><span class="bg-badge bg-badge--blue">1 USD = PHP 58.20</span></div>`;
+      case "modal-trigger":
+        return `<div style="${cardWrap}"><div style="font-size:15px;font-weight:600;margin-bottom:4px;">${item.name}</div><div style="font-size:12px;color:var(--portal-muted);margin-bottom:12px;">Accessible overlay with Escape dismiss and focus return.</div><div style="display:flex;justify-content:flex-end;gap:8px;"><button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button">Cancel</button><button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Confirm</button></div></div>`;
+      case "popover":
+        return `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="padding:10px 14px;border-radius:14px;background:var(--sem-bg-elevated);font-size:12px;color:var(--sem-text-primary);border:1px solid var(--portal-border);">Verified under RA 10173 · BetterGov.PH</div><span style="font-size:12px;color:var(--bg-blue);font-weight:500;">Anchored Popover / Tooltip</span></div>`;
       case "alert-blue":
-        return `<div class="bg-alert bg-alert--info" style="padding:12px 14px;"><div class="bg-alert__body"><p class="bg-alert__text" style="margin:0;font-size:13px;">${item.summary}</p></div></div>`;
+        return `<div class="bg-alert bg-alert--info" style="width:100%;max-width:340px;padding:12px 14px;"><div class="bg-alert__body"><p class="bg-alert__text" style="margin:0;font-size:13px;">${item.summary}</p></div></div>`;
       case "alert-yellow":
-        return `<div class="bg-alert bg-alert--warning" style="padding:12px 14px;"><div class="bg-alert__body"><p class="bg-alert__text" style="margin:0;font-size:13px;">${item.summary}</p></div></div>`;
+        return `<div class="bg-alert bg-alert--warning" style="width:100%;max-width:340px;padding:12px 14px;"><div class="bg-alert__body"><p class="bg-alert__text" style="margin:0;font-size:13px;">${item.summary}</p></div></div>`;
       case "alert-red":
-        return `<div class="bg-alert bg-alert--danger" style="padding:12px 14px;"><div class="bg-alert__body"><p class="bg-alert__text" style="margin:0;font-size:13px;">${item.summary}</p></div></div>`;
+        return `<div class="bg-alert bg-alert--danger" style="width:100%;max-width:340px;padding:12px 14px;"><div class="bg-alert__body"><p class="bg-alert__text" style="margin:0;font-size:13px;">${item.summary}</p></div></div>`;
       case "skeleton":
-        return `<div style="display:flex;flex-direction:column;gap:8px;max-width:260px;"><div class="bg-skeleton" style="height:14px;width:75%;"></div><div class="bg-skeleton" style="height:14px;width:100%;"></div></div>`;
+        return `<div style="${cardWrap}display:flex;flex-direction:column;gap:10px;"><div class="bg-skeleton" style="height:14px;width:65%;"></div><div class="bg-skeleton" style="height:14px;width:100%;"></div><div class="bg-skeleton" style="height:14px;width:82%;"></div></div>`;
       case "empty":
-        return `<div style="padding:14px;border-radius:16px;background:var(--sem-bg-surface);font-size:13px;color:var(--portal-muted);">No records found yet. Start a new request to track it here.</div>`;
+        return `<div style="${cardWrap}text-align:center;"><div style="font-size:14px;font-weight:600;margin-bottom:4px;">No Records Yet</div><div style="font-size:12px;color:var(--portal-muted);">Start a new request to track it here.</div></div>`;
       case "gov-banner":
-        return `<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--sem-bg-surface);font-size:12px;"><span class="bg-flag-bar"><span></span><span></span><span></span></span><span>Republic of the Philippines · BetterGov.PH</span></div>`;
+        return `<div style="${cardWrap}display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;"><span class="bg-flag-bar"><span></span><span></span><span></span></span><span>Republic of the Philippines · BetterGov.PH</span></div>`;
       case "privacy":
-        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--sem-bg-surface);font-size:13px;"><span>RA 10173 Data Privacy Consent</span><button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Accept</button></div>`;
+        return `<div style="${cardWrap}display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13px;"><span>RA 10173 Privacy Consent</span><button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-prev-copy>Accept</button></div>`;
       case "fees":
-        return `<div style="padding:12px 14px;border-radius:14px;background:var(--sem-bg-surface);max-width:260px;font-size:13px;"><div style="display:flex;justify-content:space-between;"><span>Regular Fee</span><span>PHP 950.00</span></div><div style="display:flex;justify-content:space-between;font-weight:600;margin-top:6px;"><span>Total Due</span><span style="color:var(--bg-blue);">PHP 950.00</span></div></div>`;
+        return `<div style="${cardWrap}font-size:13px;"><div style="display:flex;justify-content:space-between;"><span>Regular Fee</span><span>PHP 950.00</span></div><div style="display:flex;justify-content:space-between;font-weight:600;margin-top:6px;"><span>Total Due</span><span style="color:var(--bg-blue);">PHP 950.00</span></div></div>`;
       case "beam":
-        return `<div class="bg-border-beam" style="max-width:280px;"><div class="bg-border-beam__inner" style="padding:14px;"><div style="font-size:14px;font-weight:600;">${item.name}</div></div></div>`;
+        return `<div class="bg-border-beam" style="width:100%;max-width:300px;"><div class="bg-border-beam__inner" style="padding:14px;"><div style="font-size:14px;font-weight:600;">${item.name}</div></div></div>`;
       case "metal":
-        return `<button class="bg-metal-surface" type="button">${item.name}</button>`;
+        return `<button class="bg-metal-surface" type="button" data-prev-metal>${item.name}</button>`;
       case "stream":
-        return `<div style="font-size:14px;">Streaming civic guidance<span class="bg-stream-cursor"></span></div>`;
+        return `<div style="${cardWrap}font-size:14px;">Streaming civic guidance<span class="bg-stream-cursor"></span></div>`;
       case "chat":
-        return `<div style="display:flex;flex-direction:column;gap:6px;max-width:280px;"><div class="bg-chat-msg bg-chat-msg--bot" style="font-size:13px;">How can BetterGov.PH help you today?</div></div>`;
+        return `<div style="${cardWrap}display:flex;flex-direction:column;gap:8px;"><div class="bg-chat-msg bg-chat-msg--bot" style="font-size:13px;">How can BetterGov.PH help you today?</div></div>`;
       case "orb":
-        return `<div style="display:inline-flex;align-items:center;gap:10px;"><span style="width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--bg-blue),var(--bg-yellow),var(--bg-red),var(--bg-blue));display:inline-block;"></span><span style="font-size:13px;font-weight:500;">Thinking · Listening · Idle</span></div>`;
+        return `<div style="display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:9999px;background:var(--sem-bg-elevated);"><span style="width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--bg-blue),var(--bg-yellow),var(--bg-red),var(--bg-blue));display:inline-block;"></span><span style="font-size:13px;font-weight:500;">Thinking · Listening · Idle</span></div>`;
       case "gooey":
-        return `<div style="display:inline-flex;gap:6px;"><span style="width:20px;height:20px;border-radius:50%;background:var(--bg-blue);"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--bg-yellow);"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--bg-red);"></span></div>`;
+        return `<div style="display:inline-flex;gap:8px;padding:12px 18px;border-radius:9999px;background:var(--sem-bg-elevated);"><span style="width:20px;height:20px;border-radius:50%;background:var(--bg-blue);"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--bg-yellow);"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--bg-red);"></span></div>`;
       case "split":
-        return `<div style="font-size:20px;font-weight:600;letter-spacing:-0.02em;">BetterGov.PH Motion.</div>`;
+        return `<div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;">BetterGov.PH Motion.</div>`;
       case "tokens":
-        return `<code style="font-family:var(--font-mono);font-size:12px;">--bg-blue: #296ef1; --radius-pill: 1000px;</code>`;
+        return `<div style="${cardWrap}"><code style="font-family:var(--font-mono);font-size:12px;">--bg-blue: #296ef1; --radius-pill: 1000px;</code></div>`;
       default:
         return `<button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-route="${item.route}">Open ${item.name} &rarr;</button>`;
     }
@@ -473,6 +478,87 @@
 
     renderGrid();
     renderInspector(CATALOG[0]);
+
+    // Live interactivity inside the Preview Stage
+    inspStage.addEventListener("click", (e) => {
+      const segBtn = e.target.closest("[data-prev-seg] .bg-segmented__btn");
+      if (segBtn) {
+        segBtn.parentElement.querySelectorAll(".bg-segmented__btn").forEach((b) => b.classList.remove("is-active"));
+        segBtn.classList.add("is-active");
+        return;
+      }
+      const tpBtn = e.target.closest("[data-prev-tabpill] .bg-tab-pill__btn");
+      if (tpBtn) {
+        tpBtn.parentElement.querySelectorAll(".bg-tab-pill__btn").forEach((b) => b.classList.remove("is-active"));
+        tpBtn.classList.add("is-active");
+        return;
+      }
+      const pgBtn = e.target.closest("[data-prev-pages] .bg-page-btn");
+      if (pgBtn) {
+        pgBtn.parentElement.querySelectorAll(".bg-page-btn").forEach((b) => b.classList.remove("is-active"));
+        pgBtn.classList.add("is-active");
+        return;
+      }
+      const chipBtn = e.target.closest("[data-prev-chips] .bg-chip");
+      if (chipBtn) {
+        chipBtn.classList.toggle("is-selected");
+        return;
+      }
+      const stepBtn = e.target.closest("[data-prev-stepper] [data-step]");
+      if (stepBtn) {
+        const valEl = stepBtn.parentElement.querySelector(".bg-stepper__val");
+        if (valEl) {
+          const next = Math.max(1, Math.min(20, parseInt(valEl.textContent, 10) + parseInt(stepBtn.dataset.step, 10)));
+          valEl.textContent = String(next);
+        }
+        return;
+      }
+      const starBtn = e.target.closest("[data-prev-stars] [data-pstar]");
+      if (starBtn) {
+        const val = parseInt(starBtn.dataset.pstar, 10);
+        const wrap = starBtn.closest("[data-prev-stars]");
+        wrap.querySelectorAll("[data-pstar]").forEach((btn) => {
+          const n = parseInt(btn.dataset.pstar, 10);
+          const path = btn.querySelector("path");
+          if (path) {
+            path.setAttribute("fill", n <= val ? "var(--bg-yellow)" : "none");
+            path.setAttribute("stroke", n <= val ? "#e5b300" : "var(--color-steel)");
+          }
+        });
+        const badge = wrap.querySelector("[data-pstar-val]");
+        if (badge) badge.textContent = `${val}.0 / 5.0`;
+        return;
+      }
+      const copyBtn = e.target.closest("[data-prev-copy]");
+      if (copyBtn) {
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = orig === "Accept" ? "Accepted" : "Copied";
+        setTimeout(() => { copyBtn.textContent = orig; }, 1400);
+        return;
+      }
+    });
+
+    inspStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.closest("[data-prev-tags]")) {
+        e.preventDefault();
+        const input = e.target;
+        const val = input.value.trim();
+        if (!val) return;
+        const tag = document.createElement("span");
+        tag.className = "bg-badge bg-badge--blue";
+        tag.textContent = val;
+        input.parentElement.insertBefore(tag, input);
+        input.value = "";
+      }
+    });
+
+    inspStage.addEventListener("mousemove", (e) => {
+      const metal = e.target.closest("[data-prev-metal]");
+      if (!metal) return;
+      const rect = metal.getBoundingClientRect();
+      metal.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      metal.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    });
 
     grid.addEventListener("click", (e) => {
       const card = e.target.closest("[data-reg-id]");
