@@ -2012,36 +2012,51 @@ canvas {
    ========================================================================== */
 .vibe-welcome-banner {
   border-radius: var(--radius-cards);
-  background: var(--portal-surface);
-  padding: clamp(28px, 4.5vw, 52px);
+  background: var(--bg-blue);
+  color: #ffffff;
+  padding: clamp(32px, 5vw, 56px);
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: 32px;
   align-items: center;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vibe-welcome-banner__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 14px;
 }
 
 .vibe-welcome-banner__title {
-  font-size: clamp(34px, 4.8vw, 58px);
+  font-size: clamp(36px, 5vw, 60px);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.02;
   letter-spacing: -0.03em;
   margin: 0 0 16px 0;
-  color: var(--portal-text);
+  color: #ffffff;
 }
 
 .vibe-welcome-banner__desc {
   font-size: 18px;
   line-height: 1.6;
-  color: var(--portal-muted);
-  margin: 0 0 24px 0;
-  max-width: 54ch;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 26px 0;
+  max-width: 52ch;
 }
 
 .vibe-welcome-art {
   border-radius: 22px;
-  background: var(--sem-bg-elevated);
-  padding: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2058,24 +2073,70 @@ canvas {
   border-radius: 9999px;
 }
 
+.vibe-welcome-stat {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.vibe-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.vibe-cap-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--sem-bg-elevated);
+  color: var(--portal-text);
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.vibe-cap-card:hover {
+  transform: translateY(-2px);
+}
+
 .vibe-pillar-icon {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--portal-surface);
   color: var(--bg-blue);
-  margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 [data-theme="dark"] .vibe-pillar-icon {
   background: #2c2c2e;
 }
 
+.vibe-update-visual {
+  height: 120px;
+  border-radius: 18px;
+  background: var(--portal-surface);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 10px;
+}
+
+[data-theme="dark"] .vibe-update-visual {
+  background: #141416;
+}
+
 @media (max-width: 900px) {
-  .vibe-welcome-banner {
+  .vibe-welcome-banner,
+  .vibe-cap-grid {
     grid-template-columns: 1fr;
   }
 }

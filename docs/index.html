@@ -217,88 +217,128 @@
       </div>
 
       <!-- ================================================================
-           0. WELCOME (Vibe-Inspired Design System Landing Hub)
+           0. WELCOME (Vibe Design System Landing Structure)
            ================================================================ -->
       <section class="page-section is-active" id="section-welcome">
         <div class="content-container">
-          <!-- Vibe-Style Welcome Hero Banner -->
+          <!-- 1. Vibe-Style Colorful Hero Banner (Philippine Sovereign Blue) -->
           <div class="vibe-welcome-banner">
             <div>
-              <span class="bg-badge bg-badge--blue" style="margin-bottom:16px;">BetterGov.PH Design System · v1.0</span>
+              <div class="vibe-welcome-banner__eyebrow">
+                <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>BetterGov.PH · Design System v1.0</span>
+              </div>
               <h1 class="vibe-welcome-banner__title">Welcome to BetterGov.PH.</h1>
               <p class="vibe-welcome-banner__desc">
-                The unified design system for Philippine digital public services. Build consistent, accessible,
-                and multilingual citizen experiences faster with shared foundations, interactive components, and patterns.
+                Our unified design system for building clear, accessible, and multilingual Philippine
+                government portals. Everything designers, developers, and product teams need in one place.
               </p>
               <div class="pds-hero__actions">
-                <button class="bg-btn bg-btn--blue" type="button" data-route="overview">Get Started</button>
-                <button class="bg-btn bg-btn--ghost-dark" type="button" data-route="comp-buttons">Explore Components</button>
+                <button class="bg-btn" style="background:#ffffff;color:#1d1d1f;border-color:#ffffff;" type="button" data-route="overview">Get Started</button>
+                <button class="bg-btn bg-btn--ghost-white" type="button" data-route="comp-buttons">Explore Components</button>
               </div>
             </div>
             <div class="vibe-welcome-art" aria-hidden="true">
               <div class="vibe-welcome-art__row">
-                <span class="vibe-welcome-art__pill" style="width:42%;background:var(--bg-blue);"></span>
-                <span class="vibe-welcome-art__pill" style="width:24%;background:var(--bg-yellow);"></span>
+                <span class="vibe-welcome-art__pill" style="width:44%;background:#ffffff;"></span>
+                <span class="vibe-welcome-art__pill" style="width:26%;background:var(--bg-yellow);"></span>
                 <span class="vibe-welcome-art__pill" style="width:18%;background:var(--bg-red);"></span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
-                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Tokens</div>
+                <div class="vibe-welcome-stat">
+                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Color Scales</div>
                   <div style="font-size:20px;font-weight:600;">12-Step</div>
                 </div>
-                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
-                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Accessibility</div>
+                <div class="vibe-welcome-stat">
+                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Accessibility</div>
                   <div style="font-size:20px;font-weight:600;">WCAG AA</div>
                 </div>
-                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
-                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Languages</div>
+                <div class="vibe-welcome-stat">
+                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Languages</div>
                   <div style="font-size:20px;font-weight:600;">8 PH</div>
                 </div>
-                <div style="padding:14px;border-radius:14px;background:var(--portal-surface);">
-                  <div style="font-size:11px;color:var(--portal-muted);margin-bottom:4px;">Themes</div>
+                <div class="vibe-welcome-stat">
+                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Themes</div>
                   <div style="font-size:20px;font-weight:600;">Light &amp; Dark</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Core Pillars (Vibe-Style 3-Up Navigation Cards) -->
+          <!-- 2. Capabilities 2x2 Grid (Vibe-Style Icon + Text Cards) -->
           <div class="section-block">
-            <h2 class="section-heading">Explore the System</h2>
+            <h2 class="section-heading">Start Exploring</h2>
             <div class="bg-studio-band">
-              <div class="bg-tile-grid">
+              <div class="vibe-cap-grid">
+                <a href="#overview" class="vibe-cap-card" data-route="overview">
+                  <div class="vibe-pillar-icon"><i data-lucide="rocket" width="22" height="22"></i></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Get Started</h3>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">Role-based entry for designers, developers, and product managers with core rules and civic cards.</p>
+                  </div>
+                </a>
+
+                <a href="#colors" class="vibe-cap-card" data-route="colors">
+                  <div class="vibe-pillar-icon"><i data-lucide="palette" width="22" height="22"></i></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Foundations</h3>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">Philippine primary colors, Radix 12-step scales, typography, layout spacing, materials, and icons.</p>
+                  </div>
+                </a>
+
+                <a href="#comp-buttons" class="vibe-cap-card" data-route="comp-buttons">
+                  <div class="vibe-pillar-icon"><i data-lucide="layers" width="22" height="22"></i></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Components</h3>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">Categorized interactive components across buttons, cards, forms, primitives, overlays, civic kits, and AI.</p>
+                  </div>
+                </a>
+
+                <a href="#accessibility" class="vibe-cap-card" data-route="accessibility">
+                  <div class="vibe-pillar-icon"><i data-lucide="accessibility" width="22" height="22"></i></div>
+                  <div>
+                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Accessibility</h3>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">WCAG 2.1 AA contrast, 44px touch targets, keyboard navigation, and reduced-motion safeguards.</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. What's New (Vibe-Style Visual Preview Cards) -->
+          <div class="section-block">
+            <h2 class="section-heading">What's New</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <a href="#comp-catalog" class="bg-link-tile" data-route="comp-catalog">
+                  <div>
+                    <div class="vibe-update-visual" aria-hidden="true">
+                      <span class="bg-badge bg-badge--blue">AttentionBox</span>
+                      <span class="bg-badge bg-badge--yellow">4.0 / 5.0</span>
+                      <span class="bg-counter">5</span>
+                    </div>
+                    <h3 class="bg-link-tile__title">Data Display &amp; Workspace Kit</h3>
+                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading, Tipseen coachmarks, counters, and palette color pickers.</p>
+                  </div>
+                  <div class="bg-link-tile__footer">
+                    <span class="bg-link-tile__action-text">Explore Workspace Kit</span>
+                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </a>
+
                 <a href="#colors" class="bg-link-tile" data-route="colors">
                   <div>
-                    <div class="vibe-pillar-icon"><i data-lucide="palette" width="22" height="22"></i></div>
-                    <h3 class="bg-link-tile__title">Foundations</h3>
-                    <p class="bg-link-tile__desc">Philippine primary palette, 12-step color ramps, H1-H6 typography, spacing grid, glass materials, icons, and accessibility.</p>
+                    <div class="vibe-update-visual" aria-hidden="true">
+                      <span style="width:28px;height:28px;border-radius:8px;background:#296ef1;"></span>
+                      <span style="width:28px;height:28px;border-radius:8px;background:#f93b3e;"></span>
+                      <span style="width:28px;height:28px;border-radius:8px;background:#f9cb11;"></span>
+                      <span style="width:28px;height:28px;border-radius:8px;background:#1d1d1f;"></span>
+                    </div>
+                    <h3 class="bg-link-tile__title">Radix 12-Step Color Scales &amp; Dark Theme</h3>
+                    <p class="bg-link-tile__desc">Clean 1-12 functional color scales, persistent Light and Dark themes, and dark-reactive glass materials.</p>
                   </div>
                   <div class="bg-link-tile__footer">
-                    <span class="bg-link-tile__action-text">Browse Foundations</span>
-                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#comp-buttons" class="bg-link-tile" data-route="comp-buttons">
-                  <div>
-                    <div class="vibe-pillar-icon"><i data-lucide="layers" width="22" height="22"></i></div>
-                    <h3 class="bg-link-tile__title">Components</h3>
-                    <p class="bg-link-tile__desc">Interactive buttons, cards, forms, primitives, overlays, workspace controls, civic kits, AI assistant, and motion vault.</p>
-                  </div>
-                  <div class="bg-link-tile__footer">
-                    <span class="bg-link-tile__action-text">Explore Components</span>
-                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#pat-nav" class="bg-link-tile" data-route="pat-nav">
-                  <div>
-                    <div class="vibe-pillar-icon"><i data-lucide="layout-grid" width="22" height="22"></i></div>
-                    <h3 class="bg-link-tile__title">Patterns &amp; Guides</h3>
-                    <p class="bg-link-tile__desc">Scoped search, multi-step wizards, enterprise civic flows, developer implementation guide, and multi-framework tokens.</p>
-                  </div>
-                  <div class="bg-link-tile__footer">
-                    <span class="bg-link-tile__action-text">View Patterns</span>
+                    <span class="bg-link-tile__action-text">View Color System</span>
                     <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
                   </div>
                 </a>
@@ -306,45 +346,36 @@
             </div>
           </div>
 
-          <!-- What's New & Resources (Vibe-Style Highlights) -->
+          <!-- 4. Developer & Team Resources (3-Column Compact Cards) -->
           <div class="section-block">
-            <h2 class="section-heading">What's New in BetterGov.PH</h2>
+            <h2 class="section-heading">Resources</h2>
             <div class="bg-studio-band">
               <div class="bg-tile-grid">
-                <a href="#comp-catalog" class="bg-link-tile" data-route="comp-catalog">
-                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Components</span></div>
-                  <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">Workspace &amp; CSAT Kit</h3>
-                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading, Tipseen coachmarks, counters, and palette pickers.</p>
-                    <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Inspect Kit</span>
-                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                    </div>
+                <a href="#dev-guide" class="bg-link-tile" style="min-height:160px;" data-route="dev-guide">
+                  <div>
+                    <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Developing</span></div>
+                    <h3 class="bg-link-tile__title" style="font-size:20px;">Developer Guide</h3>
+                    <p class="bg-link-tile__desc">Setup snippets for HTML, React, Vue, Angular, and Tailwind v4.</p>
                   </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Read Guide</span><span class="bg-link-tile__arrow">&rarr;</span></div>
                 </a>
 
-                <a href="#dev-guide" class="bg-link-tile" data-route="dev-guide">
-                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Developing</span></div>
-                  <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">Developer Implementation Guide</h3>
-                    <p class="bg-link-tile__desc">Step-by-step setup for HTML, React, Vue, Angular, and Tailwind v4 with zero-flash theme persistence and WCAG checklists.</p>
-                    <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Read Guide</span>
-                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                    </div>
+                <a href="#tokens" class="bg-link-tile" style="min-height:160px;" data-route="tokens">
+                  <div>
+                    <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Tokens</span></div>
+                    <h3 class="bg-link-tile__title" style="font-size:20px;">Design Tokens</h3>
+                    <p class="bg-link-tile__desc">Inspect CSS variables, semantic tokens, JSON, and Tailwind config.</p>
                   </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Open Tokens</span><span class="bg-link-tile__arrow">&rarr;</span></div>
                 </a>
 
-                <a href="#overview" class="bg-link-tile" data-route="overview">
-                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Start Here</span></div>
-                  <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">Get Started &amp; Role Entry</h3>
-                    <p class="bg-link-tile__desc">Dedicated entry points for Designers, Developers, and Product Managers alongside Civic Service Cards and 8 PH languages.</p>
-                    <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Go to Get Started</span>
-                      <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                    </div>
+                <a href="#guidelines" class="bg-link-tile" style="min-height:160px;" data-route="guidelines">
+                  <div>
+                    <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Standards</span></div>
+                    <h3 class="bg-link-tile__title" style="font-size:20px;">Do's &amp; Don'ts</h3>
+                    <p class="bg-link-tile__desc">Shared design, engineering, and PM review checklist for agencies.</p>
                   </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Review Standards</span><span class="bg-link-tile__arrow">&rarr;</span></div>
                 </a>
               </div>
             </div>
