@@ -2968,3 +2968,315 @@
   background: #141416;
   border-color: rgba(255, 255, 255, 0.16);
 }
+
+
+/* ==========================================================================
+   BetterGov.PH Effect Libraries & Adaptive On-Device Models
+   (Border Beam, Liquid Gooey, Voice Glow, Liquid Metal, Image Mosaic,
+    Distortion Waves, Magnetic UI, Voice Position, Mood Recognition)
+   ========================================================================== */
+
+/* 1. Border Beam (Traveling Perimeter Light) */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.bg-border-beam {
+  position: relative;
+  border-radius: 24px;
+  padding: 2px;
+  background: var(--color-hairline-silver);
+  --beam-color-1: var(--bg-blue);
+  --beam-color-2: var(--bg-yellow);
+  --beam-color-3: var(--bg-red);
+  --beam-duration: 4s;
+  overflow: hidden;
+}
+
+.bg-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 260deg,
+    var(--beam-color-1) 300deg,
+    var(--beam-color-2) 330deg,
+    var(--beam-color-3) 355deg,
+    transparent 360deg
+  );
+  animation: bgBeamSpin var(--beam-duration) linear infinite;
+}
+
+@keyframes bgBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.bg-border-beam__inner {
+  position: relative;
+  z-index: 1;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+[data-theme="dark"] .bg-border-beam {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .bg-border-beam__inner {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+/* 2. Liquid Gooey (SVG Metaball Morphing) */
+.bg-gooey-wrap {
+  position: relative;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--color-studio-mist);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .bg-gooey-wrap {
+  background: #141416;
+}
+
+.bg-gooey-layer {
+  position: relative;
+  width: 260px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: url(#bgGooeyFilter);
+}
+
+.bg-gooey-blob {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--bg-blue);
+  transition: transform 650ms cubic-bezier(0.34, 1.4, 0.64, 1), width 500ms ease;
+}
+
+.bg-gooey-blob--main {
+  width: 116px;
+  height: 52px;
+}
+
+.bg-gooey-blob--left {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-red);
+  transform: translateX(-76px);
+}
+
+.bg-gooey-blob--right {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-yellow);
+  transform: translateX(76px);
+}
+
+.bg-gooey-wrap.is-merged .bg-gooey-blob--left {
+  transform: translateX(-22px);
+}
+
+.bg-gooey-wrap.is-merged .bg-gooey-blob--right {
+  transform: translateX(22px);
+}
+
+.bg-gooey-label {
+  position: absolute;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+/* 3. Voice Glow (Reactive Bottom Visualizer) */
+.bg-voice-glow-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 24px 24px 36px 24px;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  overflow: hidden;
+  --vg-level: 0.55;
+}
+
+[data-theme="dark"] .bg-voice-glow-card {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.bg-voice-glow-bar {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -24px;
+  height: calc(24px + var(--vg-level) * 56px);
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--bg-blue), var(--bg-yellow), var(--bg-red));
+  filter: blur(22px);
+  opacity: calc(0.25 + var(--vg-level) * 0.6);
+  transition: height 140ms ease, opacity 140ms ease;
+  pointer-events: none;
+}
+
+/* 4. Liquid Metal (Cursor-Tracking Metallic Sheen) */
+.bg-metal-surface {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, #e2e4e9 0%, #ffffff 36%, #b8bcc4 64%, #eef0f4 100%);
+  color: #1d1d1f;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.bg-metal-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 80px at var(--mx) var(--my), rgba(255, 255, 255, 0.85), rgba(41, 110, 241, 0.16) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .bg-metal-surface {
+  background: linear-gradient(135deg, #2b2d33 0%, #5a5e6b 38%, #1e2026 68%, #414552 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* 5. Distortion Waves (Fluid Screen Transition) */
+.bg-wave-stage {
+  position: relative;
+  border-radius: 22px;
+  padding: 24px;
+  min-height: 150px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-theme="dark"] .bg-wave-stage {
+  background: #141416;
+  color: #ffffff;
+}
+
+.bg-wave-curtain {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, var(--bg-blue) 0%, var(--bg-yellow) 50%, var(--bg-red) 100%);
+  transform: translateX(-115%) skewX(-14deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bg-wave-curtain.is-sweeping {
+  animation: bgWaveSweep 680ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes bgWaveSweep {
+  0% {
+    transform: translateX(-115%) skewX(-14deg);
+  }
+  50% {
+    transform: translateX(0%) skewX(-6deg);
+  }
+  100% {
+    transform: translateX(115%) skewX(-14deg);
+  }
+}
+
+/* 6. Magnetic UI Model */
+.bg-magnet-arena {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  border-radius: 20px;
+  background: var(--color-studio-mist);
+}
+
+[data-theme="dark"] .bg-magnet-arena {
+  background: #141416;
+}
+
+[data-magnetic] {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* 7. Voice Position Spatial Model */
+.bg-vpos-stage {
+  perspective: 700px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--color-studio-mist);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+[data-theme="dark"] .bg-vpos-stage {
+  background: #141416;
+}
+
+.bg-vpos-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .bg-vpos-card {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+/* 8. Mood Recognition Adaptive Card */
+.bg-mood-panel {
+  border-radius: 22px;
+  padding: 22px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  transition: background-color 200ms ease;
+}
+
+[data-theme="dark"] .bg-mood-panel,
+[data-theme="dark"] .bg-metal-stage {
+  background: #141416 !important;
+  color: #ffffff;
+}

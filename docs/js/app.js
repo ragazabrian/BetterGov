@@ -20,6 +20,7 @@
     { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list mobile controls" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
+    { title: "Effects & Models", category: "Components", route: "comp-effects", keywords: "border beam liquid gooey voice glow metal fx image mosaic distortion waves magnetic ui voice position mood recognition libraries.dev" },
     { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
     { title: "Extended Catalog", category: "Components", route: "comp-catalog", keywords: "kpi metric tag input star rating csat radial progress timeline avatar stack privacy ra 10173" },
     { title: "Enterprise & Civic Flows", category: "Patterns", route: "pat-enterprise", keywords: "sortable table fee calculator checkout onboarding checklist helpful feedback" },
@@ -29,7 +30,8 @@
     { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
     { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
-    { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
+    { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" },
+    { title: "Agent Skill (SKILL.md)", category: "Developing", route: "dev-skill", keywords: "skill.md ai coding agent review reveal apply libraries.dev" }
   ];
 
   const PH_COLORS = [
@@ -2131,6 +2133,232 @@
       if (!btn) return;
       helpfulPrompt.textContent = btn.dataset.helpful === "yes" ? "Salamat! Your feedback helps improve BetterGov.PH." : "Thank you. We will review and improve this guide.";
       showToast("Feedback recorded");
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Effect Libraries & On-Device Adaptive Models (Libraries.dev Suite)
+  // --------------------------------------------------------------------------
+  // 1. Border Beam presets
+  const demoBorderBeam = document.getElementById("demoBorderBeam");
+  const beamPresetControls = document.getElementById("beamPresetControls");
+  if (demoBorderBeam && beamPresetControls) {
+    beamPresetControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-beam]");
+      if (!btn) return;
+      beamPresetControls.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      const mode = btn.dataset.beam;
+      if (mode === "tricolor") {
+        demoBorderBeam.style.setProperty("--beam-color-1", "var(--bg-blue)");
+        demoBorderBeam.style.setProperty("--beam-color-2", "var(--bg-yellow)");
+        demoBorderBeam.style.setProperty("--beam-color-3", "var(--bg-red)");
+        demoBorderBeam.style.setProperty("--beam-duration", "4s");
+      } else if (mode === "blue") {
+        demoBorderBeam.style.setProperty("--beam-color-1", "#296ef1");
+        demoBorderBeam.style.setProperty("--beam-color-2", "#7fa9f7");
+        demoBorderBeam.style.setProperty("--beam-color-3", "#296ef1");
+      } else if (mode === "fast") {
+        demoBorderBeam.style.setProperty("--beam-duration", "2s");
+      } else if (mode === "calm") {
+        demoBorderBeam.style.setProperty("--beam-duration", "6.5s");
+      }
+    });
+  }
+
+  // 2. Liquid Gooey Toggle
+  const demoGooeyWrap = document.getElementById("demoGooeyWrap");
+  const demoGooeyLabel = document.getElementById("demoGooeyLabel");
+  const toggleGooeyBtn = document.getElementById("toggleGooeyBtn");
+  if (demoGooeyWrap && toggleGooeyBtn) {
+    toggleGooeyBtn.addEventListener("click", () => {
+      const merged = demoGooeyWrap.classList.toggle("is-merged");
+      if (demoGooeyLabel) demoGooeyLabel.textContent = merged ? "Merged" : "Separated";
+    });
+  }
+
+  // 3. Voice Glow Amplitude & Simulation
+  const demoVoiceGlowCard = document.getElementById("demoVoiceGlowCard");
+  const voiceGlowSlider = document.getElementById("voiceGlowSlider");
+  const voiceGlowReadout = document.getElementById("voiceGlowReadout");
+  const voiceGlowSimBtn = document.getElementById("voiceGlowSimBtn");
+  let voiceSimTimer = null;
+  function setVoiceGlow(pct) {
+    if (!demoVoiceGlowCard) return;
+    demoVoiceGlowCard.style.setProperty("--vg-level", (pct / 100).toFixed(2));
+    if (voiceGlowReadout) {
+      const label = pct > 75 ? "Speaking clearly" : pct > 40 ? "Listening softly" : "Ambient quiet";
+      voiceGlowReadout.textContent = `Amplitude: ${pct}% · ${label}`;
+    }
+  }
+  if (voiceGlowSlider) {
+    voiceGlowSlider.addEventListener("input", () => setVoiceGlow(Number(voiceGlowSlider.value)));
+  }
+  if (voiceGlowSimBtn && voiceGlowSlider) {
+    voiceGlowSimBtn.addEventListener("click", () => {
+      if (voiceSimTimer) {
+        clearInterval(voiceSimTimer);
+        voiceSimTimer = null;
+        voiceGlowSimBtn.textContent = "Simulate Voice";
+        return;
+      }
+      voiceGlowSimBtn.textContent = "Stop Simulation";
+      voiceSimTimer = setInterval(() => {
+        const val = Math.round(25 + Math.random() * 75);
+        voiceGlowSlider.value = String(val);
+        setVoiceGlow(val);
+      }, 180);
+    });
+  }
+
+  // 4. Liquid Metal Specular Pointer Tracking
+  document.querySelectorAll("[data-metal]").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    });
+  });
+
+  // 5. Image Mosaic Canvas Dissolve Loader
+  const mosaicCanvas = document.getElementById("demoMosaicCanvas");
+  const replayMosaicBtn = document.getElementById("replayMosaicBtn");
+  function runMosaicReveal() {
+    if (!mosaicCanvas || !mosaicCanvas.getContext) return;
+    const ctx = mosaicCanvas.getContext("2d");
+    const w = mosaicCanvas.width;
+    const h = mosaicCanvas.height;
+    let step = 0;
+    const sizes = [28, 22, 16, 12, 8, 5, 2, 1];
+    function drawScene(targetCtx) {
+      const g = targetCtx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#100f13");
+      g.addColorStop(0.5, "#296ef1");
+      g.addColorStop(1, "#0f172a");
+      targetCtx.fillStyle = g;
+      targetCtx.fillRect(0, 0, w, h);
+      // Philippine sun & horizon stripes
+      targetCtx.fillStyle = "#f9cb11";
+      targetCtx.beginPath();
+      targetCtx.arc(w * 0.78, h * 0.42, 26, 0, Math.PI * 2);
+      targetCtx.fill();
+      targetCtx.fillStyle = "#f93b3e";
+      targetCtx.fillRect(0, h - 18, w, 18);
+      targetCtx.fillStyle = "#ffffff";
+      targetCtx.font = "600 20px system-ui, -apple-system, sans-serif";
+      targetCtx.fillText("BetterGov.PH Digital Portal", 24, 62);
+      targetCtx.font = "400 13px system-ui, -apple-system, sans-serif";
+      targetCtx.fillStyle = "rgba(255,255,255,0.85)";
+      targetCtx.fillText("Republic of the Philippines · Open Civic Platform", 24, 88);
+    }
+    const off = document.createElement("canvas");
+    off.width = w;
+    off.height = h;
+    drawScene(off.getContext("2d"));
+
+    function frame() {
+      const block = sizes[step];
+      if (block === 1) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(off, 0, 0);
+        return;
+      }
+      const sw = Math.max(1, Math.floor(w / block));
+      const sh = Math.max(1, Math.floor(h / block));
+      const tmp = document.createElement("canvas");
+      tmp.width = sw;
+      tmp.height = sh;
+      tmp.getContext("2d").drawImage(off, 0, 0, sw, sh);
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(tmp, 0, 0, sw, sh, 0, 0, w, h);
+      step++;
+      setTimeout(frame, 130);
+    }
+    frame();
+  }
+  runMosaicReveal();
+  if (replayMosaicBtn) replayMosaicBtn.addEventListener("click", runMosaicReveal);
+
+  // 6. Distortion Waves Screen Transition
+  const triggerWaveBtn = document.getElementById("triggerWaveBtn");
+  const demoWaveCurtain = document.getElementById("demoWaveCurtain");
+  const waveViewBadge = document.getElementById("waveViewBadge");
+  const waveViewTitle = document.getElementById("waveViewTitle");
+  const waveViewDesc = document.getElementById("waveViewDesc");
+  const waveViews = [
+    { badge: "Agency View 1", title: "PhilSys Digital ID Portal", desc: "Fluid tri-color wave sweeps across views for seamless agency transitions." },
+    { badge: "Agency View 2", title: "PSA Civil Registry Online", desc: "Order birth, marriage, and CENOMAR certificates with nationwide delivery." },
+    { badge: "Agency View 3", title: "PAGASA Live Weather Radar", desc: "Real-time typhoon bulletins and Project NOAH flood hazard overlays." }
+  ];
+  let waveIdx = 0;
+  if (triggerWaveBtn && demoWaveCurtain) {
+    triggerWaveBtn.addEventListener("click", () => {
+      demoWaveCurtain.classList.remove("is-sweeping");
+      void demoWaveCurtain.offsetWidth;
+      demoWaveCurtain.classList.add("is-sweeping");
+      setTimeout(() => {
+        waveIdx = (waveIdx + 1) % waveViews.length;
+        const v = waveViews[waveIdx];
+        if (waveViewBadge) waveViewBadge.textContent = v.badge;
+        if (waveViewTitle) waveViewTitle.textContent = v.title;
+        if (waveViewDesc) waveViewDesc.textContent = v.desc;
+      }, 320);
+    });
+  }
+
+  // 7. Magnetic UI Model
+  const magnetStrengthSlider = document.getElementById("magnetStrengthSlider");
+  document.querySelectorAll("[data-magnetic]").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const strength = magnetStrengthSlider ? Number(magnetStrengthSlider.value) : 14;
+      if (strength <= 0) return;
+      const rect = el.getBoundingClientRect();
+      const dx = ((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * strength;
+      const dy = ((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)) * strength;
+      el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "translate(0px, 0px)";
+    });
+  });
+
+  // 8. Voice Position Spatial Model
+  const vposSlider = document.getElementById("vposSlider");
+  const demoVposCard = document.getElementById("demoVposCard");
+  const vposDirLabel = document.getElementById("vposDirLabel");
+  if (vposSlider && demoVposCard) {
+    vposSlider.addEventListener("input", () => {
+      const deg = Number(vposSlider.value);
+      demoVposCard.style.transform = `rotateY(${deg}deg) translateX(${(deg * 0.4).toFixed(1)}px)`;
+      if (vposDirLabel) {
+        const dir = deg < -4 ? "Left" : deg > 4 ? "Right" : "Center";
+        vposDirLabel.textContent = `Speaker: ${dir} (${deg} deg)`;
+      }
+    });
+  }
+
+  // 9. Mood Recognition Adaptive UI
+  const moodControls = document.getElementById("moodControls");
+  const moodTitle = document.getElementById("moodTitle");
+  const moodDesc = document.getElementById("moodDesc");
+  const moodActionWrap = document.getElementById("moodActionWrap");
+  if (moodControls) {
+    const moodCopy = {
+      calm: { title: "Standard Self-Service Flow", desc: "Citizen is progressing smoothly through the passport renewal form.", help: false },
+      confused: { title: "Simplified Step-by-Step Mode", desc: "Showing shorter instructions and highlighting required fields automatically.", help: true },
+      frustrated: { title: "Priority Human Assistance Ready", desc: "Reducing form clutter and surfacing direct Hotline 8888 support immediately.", help: true }
+    };
+    moodControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mood]");
+      if (!btn) return;
+      moodControls.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      const m = moodCopy[btn.dataset.mood];
+      if (!m) return;
+      if (moodTitle) moodTitle.textContent = m.title;
+      if (moodDesc) moodDesc.textContent = m.desc;
+      if (moodActionWrap) moodActionWrap.style.display = m.help ? "block" : "none";
     });
   }
 

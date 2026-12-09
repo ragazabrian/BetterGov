@@ -109,6 +109,7 @@
           <button class="nav-item" data-route="comp-controls" data-i18n="nav_controls">Selection &amp; Controls</button>
           <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-ai"><span data-i18n="nav_ai">AI &amp; Motion UI</span> <span class="nav-item__tag">New</span></button>
+          <button class="nav-item" data-route="comp-effects">Effects &amp; Models <span class="nav-item__tag">Kit</span></button>
           <button class="nav-item" data-route="comp-civic">Civic Portal Kit <span class="nav-item__tag">PH</span></button>
           <button class="nav-item" data-route="comp-catalog">Extended Catalog <span class="nav-item__tag">10+</span></button>
           <button class="nav-item" data-route="comp-forms" data-i18n="nav_forms">Forms, Alerts &amp; Table</button>
@@ -143,6 +144,7 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
+          <button class="nav-item" data-route="dev-skill">Agent Skill <span class="nav-item__tag">AI</span></button>
         </div>
       </div>
     </aside>
@@ -2486,6 +2488,283 @@
                   <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-helpful="yes">Yes, helpful</button>
                   <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button" data-helpful="no">Needs improvement</button>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           25. COMPONENTS: EFFECT LIBRARIES & ON-DEVICE MODELS (Libraries.dev)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-effects">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Effect Libraries &amp; On-Device Models</div>
+            <h1 class="doc-header__title">Effects &amp; Models.</h1>
+            <p class="doc-header__lead">
+              All 8 interactive UI effect libraries (Border Beam, Thinking Orbs, Bot Avatars, Liquid Gooey,
+              Voice Glow, Liquid Metal, Image Mosaic, Distortion Waves) and 3 on-device adaptive models
+              (Magnetic UI, Voice Position, Mood Recognition) styled with BetterGov.PH tokens.
+            </p>
+          </div>
+
+          <!-- Hidden SVG Filter for Liquid Gooey Metaballs -->
+          <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+            <defs>
+              <filter id="bgGooeyFilter">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+                <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+              </filter>
+            </defs>
+          </svg>
+
+          <!-- PART 1: UI EFFECT LIBRARIES -->
+          <div class="section-block">
+            <h2 class="section-heading">UI Effect Libraries</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+
+                <!-- 1. Border Beam -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Border Beam · border-beam</span>
+                  </div>
+                  <div class="bg-border-beam" id="demoBorderBeam" style="margin:12px 0 16px;">
+                    <div class="bg-border-beam__inner">
+                      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-blue);margin-bottom:6px;">Active Verification</div>
+                      <div style="font-size:18px;font-weight:600;margin-bottom:6px;">PhilSys eVerify Gateway</div>
+                      <div style="font-size:14px;color:var(--portal-muted);">Soft Philippine tri-color light traveling around active cards and inputs.</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;" id="beamPresetControls">
+                    <button class="bg-chip is-selected" type="button" data-beam="tricolor">PH Tri-Color</button>
+                    <button class="bg-chip" type="button" data-beam="blue">Sovereign Blue</button>
+                    <button class="bg-chip" type="button" data-beam="fast">Fast (2s)</button>
+                    <button class="bg-chip" type="button" data-beam="calm">Calm (6s)</button>
+                  </div>
+                </div>
+
+                <!-- 2. Liquid Gooey -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Liquid Gooey · liquid-gooey</span>
+                  </div>
+                  <div class="bg-gooey-wrap" id="demoGooeyWrap" style="margin:12px 0 16px;">
+                    <div class="bg-gooey-layer" aria-hidden="true">
+                      <span class="bg-gooey-blob bg-gooey-blob--left"></span>
+                      <span class="bg-gooey-blob bg-gooey-blob--main"></span>
+                      <span class="bg-gooey-blob bg-gooey-blob--right"></span>
+                    </div>
+                    <span class="bg-gooey-label" id="demoGooeyLabel">Separated</span>
+                  </div>
+                  <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+                    <span style="font-size:13px;color:var(--portal-muted);">Organic metaball merge with crisp text layer.</span>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="toggleGooeyBtn" type="button">Toggle Merge</button>
+                  </div>
+                </div>
+
+                <!-- 3. Voice Glow -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Voice Glow · voice-glow</span>
+                  </div>
+                  <div class="bg-voice-glow-card" id="demoVoiceGlowCard" style="margin:12px 0 16px;border:1px solid var(--portal-border);">
+                    <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Citizen Voice Assistant</div>
+                    <div style="font-size:13px;color:var(--portal-muted);" id="voiceGlowReadout">Amplitude: 55% · Listening softly</div>
+                    <div class="bg-voice-glow-bar" aria-hidden="true"></div>
+                  </div>
+                  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                    <input class="bg-slider" id="voiceGlowSlider" type="range" min="10" max="100" value="55" style="flex:1;" aria-label="Voice amplitude" />
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="voiceGlowSimBtn" type="button">Simulate Voice</button>
+                  </div>
+                </div>
+
+                <!-- 4. Liquid Metal -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Liquid Metal · metal-fx</span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:28px 12px;border-radius:20px;background:var(--color-studio-mist);margin:12px 0 16px;" class="bg-metal-stage">
+                    <button class="bg-metal-surface" type="button" data-metal>
+                      <i data-lucide="shield-check" width="18" height="18"></i>
+                      <span>Verified Civic Seal</span>
+                    </button>
+                    <button class="bg-metal-surface" type="button" data-metal>
+                      <i data-lucide="sparkles" width="18" height="18"></i>
+                      <span>ePhilID Premium</span>
+                    </button>
+                  </div>
+                  <span style="font-size:13px;color:var(--portal-muted);">Move your pointer across either badge to track live metallic specular reflection.</span>
+                </div>
+
+                <!-- 5. Image Mosaic Reveal -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Image Mosaic Loader · img-fx</span>
+                  </div>
+                  <canvas id="demoMosaicCanvas" width="440" height="150" style="width:100%;height:150px;border-radius:18px;display:block;margin:12px 0 16px;"></canvas>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <span style="font-size:13px;color:var(--portal-muted);">Pixel mosaic dissolves smoothly into a crisp civic banner.</span>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="replayMosaicBtn" type="button">Replay Reveal</button>
+                  </div>
+                </div>
+
+                <!-- 6. Distortion Waves -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Distortion Waves · distortion-waves</span>
+                  </div>
+                  <div class="bg-wave-stage" id="demoWaveStage" style="margin:12px 0 16px;">
+                    <div class="bg-wave-curtain" id="demoWaveCurtain" aria-hidden="true"></div>
+                    <span class="bg-badge bg-badge--blue" id="waveViewBadge">Agency View 1</span>
+                    <div style="font-size:20px;font-weight:600;" id="waveViewTitle">PhilSys Digital ID Portal</div>
+                    <div style="font-size:13px;color:var(--portal-muted);" id="waveViewDesc">Fluid tri-color wave sweeps across views for seamless agency transitions.</div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="triggerWaveBtn" type="button">Transition View &rarr;</button>
+                  </div>
+                </div>
+
+              </div>
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;border-radius:18px;background:var(--sem-bg-elevated);">
+                <span style="font-size:14px;color:var(--portal-muted);">Looking for <strong>Thinking Orbs (thinking-orbs)</strong> and <strong>Bot Avatars (bot-avatars)</strong>?</span>
+                <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button" data-route="comp-ai">Open AI &amp; Motion UI &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PART 2: ON-DEVICE ADAPTIVE MODELS -->
+          <div class="section-block">
+            <h2 class="section-heading">On-Device Adaptive Models</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+
+                <!-- 1. Magnetic UI (magnetkit) -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Magnetic UI · magnetkit</span>
+                  </div>
+                  <div class="bg-magnet-arena" id="demoMagnetArena" style="margin:12px 0 16px;">
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-magnetic>Apply Now</button>
+                    <button class="bg-btn bg-btn--ink bg-btn--sm" type="button" data-magnetic>Verify ID</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-size:13px;color:var(--portal-muted);">Pull:</span>
+                    <input class="bg-slider" id="magnetStrengthSlider" type="range" min="0" max="24" value="14" style="flex:1;" aria-label="Magnetic pull strength" />
+                  </div>
+                </div>
+
+                <!-- 2. Voice Position (VoicePositionKit) -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Voice Position · VoicePositionKit</span>
+                  </div>
+                  <div class="bg-vpos-stage" style="margin:12px 0 16px;">
+                    <div class="bg-vpos-card" id="demoVposCard">
+                      <div style="font-size:12px;font-weight:600;color:var(--bg-blue);margin-bottom:4px;" id="vposDirLabel">Speaker: Center (0 deg)</div>
+                      <div style="font-size:15px;font-weight:500;">UI subtly orients toward the citizen's voice direction.</div>
+                    </div>
+                  </div>
+                  <input class="bg-slider" id="vposSlider" type="range" min="-25" max="25" value="0" aria-label="Voice angle" />
+                </div>
+
+                <!-- 3. Mood Recognition -->
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Mood Recognition · Adaptive UI</span>
+                  </div>
+                  <div class="bg-mood-panel" id="demoMoodPanel" style="margin:12px 0 16px;">
+                    <div style="font-size:15px;font-weight:600;margin-bottom:6px;" id="moodTitle">Standard Self-Service Flow</div>
+                    <div style="font-size:13px;color:var(--portal-muted);margin-bottom:12px;" id="moodDesc">Citizen is progressing smoothly through the passport renewal form.</div>
+                    <div id="moodActionWrap" style="display:none;">
+                      <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" onclick="alert('Connecting to BetterGov.PH Live Citizen Support (8888)')">Talk to Live Officer (8888)</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;" id="moodControls">
+                    <button class="bg-chip is-selected" type="button" data-mood="calm">Calm</button>
+                    <button class="bg-chip" type="button" data-mood="confused">Confused</button>
+                    <button class="bg-chip" type="button" data-mood="frustrated">Frustrated</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           26. DEVELOPING: AI AGENT SKILL (SKILL.md)
+           ================================================================ -->
+      <section class="page-section" id="section-dev-skill">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · AI Agent Skill</div>
+            <h1 class="doc-header__title">Agent Skill.</h1>
+            <p class="doc-header__lead">
+              Equip AI coding agents (Antigravity, Cursor, Claude Code) with the official BetterGov.PH
+              SKILL.md so they apply tokens, effect libraries, and adaptive models accurately without guessing props.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid" style="margin-bottom:24px;">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Command 1</span></div>
+                  <div style="font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--bg-blue);margin:8px 0;">bettergov review</div>
+                  <p style="margin:0;font-size:14px;color:var(--portal-muted);">Audit any page against BetterGov.PH tokens, WCAG 2.1 AA contrast, zero drop shadows, and pill buttons.</p>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Command 2</span></div>
+                  <div style="font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--bg-blue);margin:8px 0;">bettergov reveal</div>
+                  <p style="margin:0;font-size:14px;color:var(--portal-muted);">Inspect all 8 UI effect libraries, 3 on-device adaptive models, and civic components with exact class names.</p>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Command 3</span></div>
+                  <div style="font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--bg-blue);margin:8px 0;">bettergov apply</div>
+                  <p style="margin:0;font-size:14px;color:var(--portal-muted);">Drop production-ready BetterGov.PH markup, tokens, and responsive layouts directly into your codebase.</p>
+                </div>
+              </div>
+
+              <div class="workbench__code">
+                <div class="workbench__code-bar">
+                  <span>SKILL.md · BetterGov.PH Agent Skill</span>
+                  <button class="copy-btn" data-copy-target="skillMdCode">Copy SKILL.md</button>
+                </div>
+                <pre><code id="skillMdCode">---
+name: bettergov-ph
+description: Design system skill for BetterGov.PH (Philippines Digital Public Services). Includes Philippine tokens, accessible components, 8 UI effect libraries (Border Beam, Thinking Orbs, Bot Avatars, Liquid Gooey, Voice Glow, Liquid Metal, Image Mosaic, Distortion Waves), and 3 on-device models (Magnetic UI, Voice Position, Mood Recognition).
+---
+
+# BetterGov.PH Design System Skill
+
+## Commands
+- `bettergov review`: Audit markup against tokens, WCAG 2.1 AA, zero drop shadows, and H1-H6 (500/600) typography.
+- `bettergov reveal`: List all BetterGov.PH components, effect libraries, and adaptive models.
+- `bettergov apply`: Apply verified CSS tokens, 1000px pill buttons, and 28px gallery cards.
+
+## Palette Tokens
+--bg-blue: #296ef1;
+--bg-red: #f93b3e;
+--bg-yellow: #f9cb11;
+--bg-parchment: #f0ede7;
+--bg-obsidian: #100f13;
+
+## Libraries &amp; Models
+- Border Beam: `.bg-border-beam`
+- Thinking Orbs: `#demoAiOrbCanvas` (`idle` | `thinking` | `listening`)
+- Bot Avatars: `assets/ai/bot-{idle,thinking,done}.svg`
+- Liquid Gooey: `.bg-gooey-wrap` + `#bgGooeyFilter`
+- Voice Glow: `.bg-voice-glow-card` (`--vg-level`)
+- Liquid Metal: `.bg-metal-surface` (`data-metal`)
+- Image Mosaic: `#demoMosaicCanvas`
+- Distortion Waves: `.bg-wave-stage` + `.bg-wave-curtain`
+- Magnetic UI: `[data-magnetic]`
+- Voice Position: `.bg-vpos-card` (`rotateY`)
+- Mood Recognition: `#demoMoodPanel` (`calm` | `confused` | `frustrated`)</code></pre>
               </div>
             </div>
           </div>
