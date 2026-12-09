@@ -1563,9 +1563,16 @@ body.sidebar-collapsed .portal-main {
    Radix 12-Step Color Ramps & Refero Split-Panel Token Inspector
    ========================================================================== */
 .radix-ramp-group {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.radix-ramp-table {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
+  min-width: 720px;
 }
 
 .radix-ramp {
@@ -1573,6 +1580,24 @@ body.sidebar-collapsed .portal-main {
   grid-template-columns: 110px repeat(12, minmax(0, 1fr));
   gap: 6px;
   align-items: center;
+}
+
+.radix-group-cell {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--portal-muted);
+  text-align: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--portal-border);
+}
+
+.radix-num-cell {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--portal-muted);
+  text-align: center;
+  padding: 2px 0 6px;
 }
 
 .radix-ramp__label {
@@ -1583,21 +1608,15 @@ body.sidebar-collapsed .portal-main {
 
 .radix-step {
   height: 44px;
-  border-radius: 10px;
-  border: none;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 134, 0.14);
   cursor: pointer;
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 4px;
-  font-family: var(--font-mono);
-  font-size: 10px;
   transition: transform 140ms ease;
 }
 
 .radix-step:hover {
-  transform: scale(1.08);
+  transform: scale(1.06);
   z-index: 2;
 }
 
@@ -1618,12 +1637,6 @@ body.sidebar-collapsed .portal-main {
 }
 
 @media (max-width: 960px) {
-  .radix-ramp {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .radix-ramp__label {
-    grid-column: 1 / -1;
-  }
   .refero-split {
     grid-template-columns: 1fr;
   }

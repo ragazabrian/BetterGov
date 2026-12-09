@@ -422,12 +422,25 @@
 
   const radixEl = document.getElementById("radixRamps");
   if (radixEl) {
-    radixEl.innerHTML = RADIX_RAMPS.map(
+    const groupHeader = `<div class="radix-ramp radix-group-header" aria-hidden="true">
+      <div></div>
+      <div class="radix-group-cell" style="grid-column:span 2;">Backgrounds</div>
+      <div class="radix-group-cell" style="grid-column:span 3;">Interactive</div>
+      <div class="radix-group-cell" style="grid-column:span 3;">Borders</div>
+      <div class="radix-group-cell" style="grid-column:span 2;">Solid</div>
+      <div class="radix-group-cell" style="grid-column:span 2;">Text</div>
+    </div>`;
+    const numHeader = `<div class="radix-ramp radix-num-header" aria-hidden="true">
+      <div></div>
+      ${Array.from({ length: 12 }, (_, i) => `<div class="radix-num-cell">${i + 1}</div>`).join("")}
+    </div>`;
+    const rows = RADIX_RAMPS.map(
       (r) => `<div class="radix-ramp">
         <div class="radix-ramp__label">${r.name}</div>
-        ${r.steps.map((hex, i) => `<button type="button" class="radix-step" data-copy-hex="${hex}" title="${r.name} ${i + 1}: ${hex}" style="background:${hex};color:${i >= r.darkFrom ? "#ffffff" : "#1d1d1f"};">${i + 1}</button>`).join("")}
+        ${r.steps.map((hex, i) => `<button type="button" class="radix-step" data-copy-hex="${hex}" aria-label="${r.name} ${i + 1}: ${hex}" title="${r.name} ${i + 1}: ${hex}" style="background:${hex};"></button>`).join("")}
       </div>`
     ).join("");
+    radixEl.innerHTML = `<div class="radix-ramp-table">${groupHeader}${numHeader}${rows}</div>`;
     radixEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-copy-hex]");
       if (btn) copyText(btn.dataset.copyHex, `Copied ${btn.dataset.copyHex}`);
