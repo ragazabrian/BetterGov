@@ -763,8 +763,8 @@ body.sidebar-collapsed .portal-main {
 
 .icon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
 }
 
 .icon-tile {
@@ -772,15 +772,15 @@ body.sidebar-collapsed .portal-main {
   color: var(--portal-text);
   border: none;
   border-radius: 20px;
-  padding: 22px 12px;
+  padding: 24px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   transition: background-color 150ms ease, transform 160ms ease;
 }
 
@@ -3346,8 +3346,13 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 .section-block--dodont {
+  margin-top: 56px;
   padding-top: 48px;
   border-top: 1px solid var(--portal-border);
+}
+
+.section-block + .section-block--dodont {
+  margin-top: 0;
 }
 
 .dodont-lead {
