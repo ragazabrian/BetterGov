@@ -36,6 +36,7 @@
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
     { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k pagination" },
     { title: "Forms, Auth & Upload", category: "Patterns", route: "pat-flows", keywords: "wizard stepper otp login upload dropzone notification inbox" },
+    { title: "Editorial & Community", category: "Patterns", route: "pat-editorial", keywords: "editorial community dark carbon warm clay zig-zag floating pill flood navigation" },
     { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
     { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
@@ -4219,6 +4220,13 @@
       items: [
         { type: "do", title: "Ship Stable components for mission-critical citizen flows", body: "Verify Dark Mode, WCAG 2.1 AA, and 8-language status before deploying forms, payments, or ID workflows." },
         { type: "dont", title: "Avoid deploying Beta motion effects without reduced-motion guards", body: "Always test prefers-reduced-motion before enabling experimental effects in production." }
+      ]
+    },
+    "section-pat-editorial": {
+      lead: "Pair high-contrast carbon surfaces and warm clay accents with disciplined whitespace for flagship launches.",
+      items: [
+        { type: "do", title: "Anchor dark editorial heroes with crisp 1px hairlines", body: "Use #030302 and #1a1e22 layered surfaces with subtle 1px borders and generous padding around embedded product previews." },
+        { type: "dont", title: "Avoid mixing heavy glow gradients with muted clay accents", body: "Let photography, typography, and structured cards carry visual hierarchy without decorative neon clutter." }
       ]
     }
   };
