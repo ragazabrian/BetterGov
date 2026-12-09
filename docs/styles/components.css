@@ -2598,11 +2598,27 @@
 /* Overflow-visible card modifier for Dropdown Menus, Tooltips, and Popovers */
 .bg-card--overflow {
   overflow: visible !important;
+  position: relative;
+  z-index: 20;
+}
+
+.bg-card--overflow:hover {
+  transform: none !important;
 }
 
 .bg-menu {
   z-index: 140;
   border: 1px solid var(--sem-border-default);
+}
+
+[data-theme="dark"] .bg-menu {
+  background: #2c2c2e;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .bg-menu__item:hover,
+[data-theme="dark"] .bg-menu__item:focus-visible {
+  background: #3a3a3c;
 }
 
 .bg-tooltip {
