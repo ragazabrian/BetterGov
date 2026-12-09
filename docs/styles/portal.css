@@ -2540,9 +2540,12 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 @keyframes bgScrollChevron {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(3px);
   }
@@ -2553,6 +2556,7 @@ body.is-welcome-page .vibe-welcome-canvas {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2613,5 +2617,355 @@ body.is-welcome-page .vibe-welcome-canvas {
 
   .pds-hero__scroll-cue svg {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   AXA-Inspired Editorial Presentation (Ethos Split, Visual Gateway Cards, Support Bar)
+   ========================================================================== */
+.axa-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bg-blue);
+}
+
+.axa-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.axa-meta-pill {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--portal-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--portal-surface);
+}
+
+.axa-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.axa-section-title {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--portal-text);
+  margin: 10px 0 16px 0;
+}
+
+.axa-section-lead {
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--portal-muted);
+  margin: 0;
+  max-width: 440px;
+}
+
+.axa-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.axa-principle-card {
+  background: var(--portal-surface);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 180ms ease;
+}
+
+.axa-principle-card:hover {
+  background: var(--portal-surface-hover, #ebebef);
+}
+
+[data-theme="dark"] .axa-principle-card {
+  background: #1c1c1e;
+}
+
+[data-theme="dark"] .axa-principle-card:hover {
+  background: #242426;
+}
+
+.axa-index {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bg-blue);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.axa-principle-card__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--portal-text);
+  margin: 0;
+}
+
+.axa-principle-card__body {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--portal-muted);
+  margin: 0;
+}
+
+.axa-gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.axa-gateway-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--portal-bg);
+  border-radius: 28px;
+  overflow: hidden;
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.axa-gateway-card:hover {
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .axa-gateway-card {
+  background: #161618;
+}
+
+[data-theme="dark"] .axa-gateway-card:hover {
+  background: #1d1d20;
+}
+
+.axa-preview-stage {
+  height: 128px;
+  background: var(--portal-surface);
+  border-bottom: 1px solid var(--portal-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+[data-theme="dark"] .axa-preview-stage {
+  background: #101012;
+}
+
+.axa-gateway-card__body {
+  padding: 24px 26px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.axa-mini-swatches {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.axa-mini-swatches span {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+}
+
+.axa-mini-type {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--portal-text);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.axa-mini-type span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--portal-muted);
+}
+
+.axa-mini-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.axa-mini-pill {
+  padding: 7px 14px;
+  border-radius: 1000px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  color: var(--portal-text);
+}
+
+.axa-mini-pill--blue {
+  background: var(--bg-blue);
+  border-color: var(--bg-blue);
+  color: #ffffff;
+}
+
+.axa-mini-toggle {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--bg-blue);
+  padding: 3px;
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.axa-mini-toggle span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.axa-mini-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.axa-mini-stepper span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  color: var(--portal-muted);
+}
+
+.axa-mini-stepper span.is-done,
+.axa-mini-stepper span.is-active {
+  background: var(--bg-blue);
+  border-color: var(--bg-blue);
+  color: #ffffff;
+}
+
+.axa-mini-line {
+  width: 36px;
+  height: 2px;
+  background: var(--portal-border);
+  display: inline-block;
+}
+
+.axa-mini-line.is-done {
+  background: var(--bg-blue);
+}
+
+.axa-mini-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--portal-text);
+  background: var(--portal-bg);
+  border: 1px solid var(--portal-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.axa-mini-code span {
+  color: var(--bg-blue);
+}
+
+.axa-support-bar {
+  margin-top: 28px;
+  padding: 28px 32px;
+  border-radius: 28px;
+  background: var(--portal-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+[data-theme="dark"] .axa-support-bar {
+  background: #1c1c1e;
+}
+
+.axa-support-bar__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--portal-text);
+  margin: 6px 0 6px 0;
+}
+
+.axa-support-bar__desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--portal-muted);
+  margin: 0;
+}
+
+.axa-support-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .axa-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .axa-principles-grid,
+  .axa-gateway-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .axa-preview-stage {
+    height: 108px;
+  }
+
+  .axa-gateway-card__body {
+    padding: 20px;
+  }
+
+  .axa-support-bar {
+    padding: 22px 20px;
+  }
+
+  .axa-support-bar__actions {
+    width: 100%;
+  }
+
+  .axa-support-bar__actions .bg-btn {
+    flex: 1;
+    justify-content: center;
   }
 }
