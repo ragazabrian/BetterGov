@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BetterGov Design System v1.0 | Philippines</title>
-  <meta name="description" content="BetterGov is the unified design system for Philippine digital public services, with Figma Auto Layout primitives, Apple UI Kit alignment, Hugeicons-style iconography, and multi-framework code." />
+  <meta name="description" content="BetterGov is the unified design system for Philippine digital public services, with Figma Auto Layout primitives, Apple UI Kit alignment, Lucide icons, and multi-framework code." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/components.css" />
   <link rel="stylesheet" href="styles/portal.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <!-- Philippine National Tri-Color Hairline -->
@@ -18,73 +19,57 @@
     <span></span><span></span><span></span>
   </div>
 
-  <!-- Material 3 Left Navigation Rail (Hugeicons 1.5px Rounded Stroke Icons) -->
+  <!-- Material 3 Left Navigation Rail (Lucide Icons) -->
   <nav class="m3-rail" id="m3Rail" aria-label="Primary Navigation">
     <div class="m3-rail__top">
       <button class="m3-rail__fab" id="openSearchBtn" type="button" title="Search (Cmd+K)" aria-label="Search documentation">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>
+        <i data-lucide="search" width="20" height="20"></i>
       </button>
 
       <button class="m3-rail__item is-active" data-route="overview" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="home" width="20" height="20"></i></span>
         <span>Home</span>
       </button>
 
       <button class="m3-rail__item" data-route="autolayout" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2.5"/><rect x="14" y="4" width="7" height="16" rx="2.5"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="columns-2" width="20" height="20"></i></span>
         <span>Layout</span>
       </button>
 
       <button class="m3-rail__item" data-route="styles" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="palette" width="20" height="20"></i></span>
         <span>Styles</span>
       </button>
 
       <button class="m3-rail__item" data-route="components" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="layout-grid" width="20" height="20"></i></span>
         <span>Components</span>
       </button>
 
       <button class="m3-rail__item" data-route="icons" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="sparkles" width="20" height="20"></i></span>
         <span>Icons</span>
       </button>
 
       <button class="m3-rail__item" data-route="patterns" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18"/><path d="M9 9.5V20"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="panels-top-left" width="20" height="20"></i></span>
         <span>Patterns</span>
       </button>
 
       <button class="m3-rail__item" data-route="tokens" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M13.5 6l-3 12"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="code-2" width="20" height="20"></i></span>
         <span>Tokens</span>
       </button>
 
       <button class="m3-rail__item" data-route="guidelines" type="button">
-        <span class="m3-rail__pill">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-        </span>
+        <span class="m3-rail__pill"><i data-lucide="circle-check" width="20" height="20"></i></span>
         <span>Rules</span>
       </button>
     </div>
 
     <div class="m3-rail__bottom">
       <button class="m3-rail__theme-btn" id="themeToggleBtn" type="button" title="Toggle light and dark theme" aria-label="Toggle light and dark theme">
-        <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <i data-lucide="moon" width="18" height="18"></i>
       </button>
     </div>
   </nav>
@@ -126,7 +111,7 @@
             <h1 class="m3-hero__title">BetterGov.</h1>
             <p class="m3-hero__desc">
               The unified design system for Philippine digital public services. Built with Figma Auto Layout
-              primitives in code, Apple-aligned UI components, Hugeicons-style stroke icons, and the Philippine national palette.
+              primitives in code, Apple-aligned UI components, Lucide icons, and the Philippine national palette.
             </p>
             <div class="bg-hstack bg-gap-12 bg-wrap">
               <button class="bg-btn bg-btn--blue" data-route="components">Get started</button>
@@ -169,27 +154,21 @@
           <h2 class="section-heading">Explore the System</h2>
           <div class="m3-grid-3">
             <button class="m3-card" type="button" data-route="autolayout">
-              <div class="m3-card__icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2.5"/><rect x="14" y="4" width="7" height="16" rx="2.5"/></svg>
-              </div>
+              <div class="m3-card__icon"><i data-lucide="columns-2" width="20" height="20"></i></div>
               <h3 class="m3-card__title">Figma Auto Layout in Code</h3>
               <p class="m3-card__desc">Map Horizontal/Vertical stacks, Gap, Padding, Hug, and Fill directly to CSS Flexbox and Tailwind.</p>
             </button>
 
             <button class="m3-card m3-card--black" type="button" data-route="components">
-              <div class="m3-card__icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
-              </div>
+              <div class="m3-card__icon"><i data-lucide="layout-grid" width="20" height="20"></i></div>
               <h3 class="m3-card__title">Apple-Aligned Components</h3>
               <p class="m3-card__desc">Buttons, Cards, Segmented Controls, Switches, Inset Lists, Alerts, Tables, and Sheet Modals.</p>
             </button>
 
             <button class="m3-card" type="button" data-route="icons">
-              <div class="m3-card__icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z"/></svg>
-              </div>
-              <h3 class="m3-card__title">Hugeicons-Style Icon Set</h3>
-              <p class="m3-card__desc">Consistent 24x24 icons with 1.5px rounded strokes ready to click and copy as inline SVG.</p>
+              <div class="m3-card__icon"><i data-lucide="sparkles" width="20" height="20"></i></div>
+              <h3 class="m3-card__title">Lucide Icon Library</h3>
+              <p class="m3-card__desc">Official open-source Lucide icons on a 24x24 grid ready to copy for HTML, React, Vue, or SVG.</p>
             </button>
           </div>
         </div>
@@ -747,21 +726,21 @@
     </section>
 
     <!-- ================================================================
-         5. HUGEICONS-STYLE ICON LIBRARY
+         5. LUCIDE ICON LIBRARY
          ================================================================ -->
     <section class="page-section" id="section-icons">
       <div class="m3-page-wrap">
         <div class="doc-header">
           <div class="doc-header__eyebrow">Foundations · Iconography</div>
-          <h1 class="doc-header__title">Icons.</h1>
+          <h1 class="doc-header__title">Lucide Icons.</h1>
           <p class="doc-header__lead">
-            Hugeicons-style rounded stroke icons built on a 24x24 grid with 1.5px stroke weight, round
-            caps, and round joins. Click any icon to copy its inline SVG.
+            BetterGov standardizes on open-source Lucide icons (24x24 grid, 1.75px stroke, rounded caps).
+            Click any icon to copy its code for your selected framework (HTML, React, Vue, Angular, or Tailwind).
           </p>
         </div>
 
         <div class="bg-field" style="max-width:420px;margin-bottom:24px;">
-          <input class="bg-input bg-input--pill" id="iconSearchInput" type="search" placeholder="Filter icons (e.g. shield, user, map)..." />
+          <input class="bg-input bg-input--pill" id="iconSearchInput" type="search" placeholder="Filter Lucide icons (e.g. shield, landmark, user)..." />
         </div>
 
         <div class="icon-grid" id="iconLibraryGrid"></div>
@@ -897,7 +876,7 @@
           <div class="dodont-card dodont-card--dont">
             <div class="dodont-card__label">Don't</div>
             <h3 class="dodont-card__title">Avoid Mixing Icon Stroke Weights</h3>
-            <p class="dodont-card__body">Keep all icons on a 24x24 viewBox with 1.5px rounded strokes matching the Hugeicons style.</p>
+            <p class="dodont-card__body">Keep all icons on a 24x24 viewBox using official Lucide icons with consistent 1.75px stroke weight.</p>
           </div>
         </div>
       </div>

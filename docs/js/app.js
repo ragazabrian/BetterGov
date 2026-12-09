@@ -10,7 +10,7 @@
     { title: "Auto Layout in Code", category: "Foundations", route: "autolayout", keywords: "figma flex flexbox stack gap hug fill padding" },
     { title: "Styles (Color, Type, Spacing)", category: "Foundations", route: "styles", keywords: "color blue red yellow white black typography font spacing radius" },
     { title: "Components (Cards, Buttons, iOS Kit)", category: "Components", route: "components", keywords: "card tile button switch segmented chip modal list table alert" },
-    { title: "Icons (Hugeicons Style)", category: "Foundations", route: "icons", keywords: "svg icon stroke hugeicons rounded" },
+    { title: "Icons (Lucide)", category: "Foundations", route: "icons", keywords: "svg icon stroke lucide rounded" },
     { title: "Patterns & Gov Banner", category: "Patterns", route: "patterns", keywords: "banner accordion template gov.ph" },
     { title: "Design Tokens", category: "Engineering", route: "tokens", keywords: "css variables tailwind json export" },
     { title: "Do's & Don'ts", category: "Rules", route: "guidelines", keywords: "rules governance review checklist" }
@@ -45,29 +45,28 @@
 
   const SPACING_SCALE = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64, 80];
 
-  /* Hugeicons-style 24x24 rounded 1.5px stroke icons */
-  const HUGE_ICONS = [
-    { name: "Home", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5"/></svg>` },
-    { name: "Search", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>` },
-    { name: "User", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>` },
-    { name: "Shield", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>` },
-    { name: "Document", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>` },
-    { name: "Calendar", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>` },
-    { name: "Bell", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>` },
-    { name: "MapPin", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>` },
-    { name: "Globe", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>` },
-    { name: "Building", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h6"/></svg>` },
-    { name: "IDCard", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg>` },
-    { name: "CheckCircle", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>` },
-    { name: "Alert", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2.5 19.5a1.5 1.5 0 0 0 1.3 2.2h16.4a1.5 1.5 0 0 0 1.3-2.2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>` },
-    { name: "Download", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>` },
-    { name: "Lock", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>` },
-    { name: "Mail", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>` },
-    { name: "Phone", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6a2 2 0 0 1 2-2z"/></svg>` },
-    { name: "Settings", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>` },
-    { name: "AutoLayout", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2.5"/><rect x="14" y="4" width="7" height="16" rx="2.5"/></svg>` },
-    { name: "ArrowRight", svg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>` }
+  /* Official Lucide Icons (24x24, 1.75px stroke) */
+  const LUCIDE_ICONS = [
+    "home", "search", "user", "shield-check", "file-text", "calendar",
+    "bell", "map-pin", "globe", "landmark", "id-card", "circle-check",
+    "triangle-alert", "download", "upload", "lock", "mail", "phone",
+    "settings", "columns-2", "layout-grid", "arrow-right", "chevron-down",
+    "bookmark", "share-2", "printer", "circle-help", "info", "clock",
+    "heart-handshake", "building-2", "folder"
   ];
+
+  function refreshLucide() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+    }
+  }
+
+  function toPascalCase(str) {
+    return str
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join("");
+  }
 
   const TOKEN_SNIPPETS = {
     css: {
@@ -350,17 +349,21 @@
   }
 
   // --------------------------------------------------------------------------
-  // Hugeicons-Style Library Grid
+  // Lucide Icon Library Grid
   // --------------------------------------------------------------------------
   const iconGrid = document.getElementById("iconLibraryGrid");
   const iconSearch = document.getElementById("iconSearchInput");
   function renderIcons(filter) {
     if (!iconGrid) return;
     const q = (filter || "").trim().toLowerCase();
-    const list = HUGE_ICONS.filter((ic) => ic.name.toLowerCase().includes(q));
+    const list = LUCIDE_ICONS.filter((name) => name.includes(q));
     iconGrid.innerHTML = list
-      .map((ic) => `<button class="icon-tile" type="button" data-icon-name="${ic.name}">${ic.svg}<span>${ic.name}</span></button>`)
+      .map(
+        (name) =>
+          `<button class="icon-tile" type="button" data-icon-name="${name}"><i data-lucide="${name}" width="22" height="22"></i><span>${name}</span></button>`
+      )
       .join("");
+    refreshLucide();
   }
   renderIcons("");
   if (iconSearch) iconSearch.addEventListener("input", () => renderIcons(iconSearch.value));
@@ -368,8 +371,12 @@
     iconGrid.addEventListener("click", (e) => {
       const tile = e.target.closest("[data-icon-name]");
       if (!tile) return;
-      const found = HUGE_ICONS.find((i) => i.name === tile.dataset.iconName);
-      if (found) copyText(found.svg, `Copied ${found.name} SVG`);
+      const name = tile.dataset.iconName;
+      const comp = toPascalCase(name);
+      let snippet = `<i data-lucide="${name}"></i>`;
+      if (currentFramework === "react") snippet = `<${comp} size={20} strokeWidth={1.75} />`;
+      else if (currentFramework === "vue") snippet = `<${comp} :size="20" :stroke-width="1.75" />`;
+      copyText(snippet, `Copied ${name} (${currentFramework.toUpperCase()})`);
     });
   }
 
@@ -573,4 +580,5 @@
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
+  refreshLucide();
 })();
