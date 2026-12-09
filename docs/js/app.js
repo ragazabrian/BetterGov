@@ -63,76 +63,76 @@
 
   const TOKEN_SNIPPETS = {
     css: {
-      label: "tokens/tokens.css",
+      label: "tokens/tokens.css (Primitives + 12-Step Scales)",
       code: `:root {
-  /* Philippine Primary Palette */
-  --bg-blue: #296ef1;
-  --bg-red: #f93b3e;
-  --bg-yellow: #f9cb11;
-  --bg-parchment: #f0ede7;
-  --bg-obsidian: #100f13;
+  /* Neutral 12-Step Scale */
+  --gray-1: #ffffff; --gray-3: #f5f5f7; --gray-6: #d6d6d6; --gray-10: #707070; --gray-12: #1d1d1f;
 
-  /* Neutral & Dark Surface Stack */
-  --color-deep-ink: #000d10;
-  --color-pure-white: #ffffff;
-  --color-cool-ash: #8e8e95;
-  --color-pebble: #d5d3d4;
-  --color-midnight-hull: #0f0f1c;
-  --color-charcoal-deck: #151623;
+  /* Philippine Blue 12-Step Scale */
+  --blue-2: #f4f8ff; --blue-3: #e8f0fe; --blue-9: #296ef1; --blue-10: #1d5bd6; --blue-11: #1648b3;
 
-  /* Typography */
-  --font-display: 'HelveticaNowDisplay', 'Helvetica Neue', 'Inter', sans-serif;
-  --text-body: 18px;
-  --leading-body: 1.61;
-  --text-hero: 187px;
-  --tracking-hero: -3.74px;
+  /* Philippine Red & Yellow Anchors */
+  --red-2: #fff6f6; --red-9: #f93b3e; --red-11: #b81d20;
+  --yellow-2: #fffbeb; --yellow-9: #f9cb11; --yellow-12: #423100;
 
-  /* Radii & Zero-Shadow Policy */
-  --radius-pill: 1000px;
-  --radius-none: 0px;
-  --radius-circle: 100%;
-  --shadow-none: none;
+  /* Typography H1-H6 & P1-P6 (No Bold 700) */
+  --text-h1: 64px; --text-h2: 48px; --text-h3: 36px;
+  --text-p1: 20px; --text-p2: 18px; --text-p3: 16px;
+  --radius-cards: 28px;
+  --radius-pill: 9999px;
+}`
+    },
+    semantic: {
+      label: "tokens/semantic.css (Auto Light & Dark)",
+      code: `:root {
+  --sem-bg-canvas: var(--gray-1);
+  --sem-bg-surface: var(--gray-3);
+  --sem-bg-surface-hover: var(--gray-4);
+  --sem-text-primary: var(--gray-12);
+  --sem-text-secondary: var(--gray-10);
+  --sem-action-primary: var(--blue-9);
+  --sem-action-primary-hover: var(--blue-10);
+  --sem-status-info-fg: var(--blue-11);
+  --sem-status-warning-fg: var(--yellow-12);
+  --sem-status-danger-fg: var(--red-11);
+}
+
+[data-theme="dark"] {
+  --sem-bg-canvas: #000000;
+  --sem-bg-surface: #1d1d1f;
+  --sem-bg-surface-hover: #2c2c2e;
+  --sem-text-primary: #ffffff;
+  --sem-text-secondary: #a1a1a6;
 }`
     },
     tailwind: {
-      label: "tokens/tailwind.css",
+      label: "tokens/tailwind.css (@theme)",
       code: `@theme {
-  --color-bg-blue: #296ef1;
-  --color-bg-red: #f93b3e;
-  --color-bg-yellow: #f9cb11;
-  --color-bg-parchment: #f0ede7;
-  --color-bg-obsidian: #100f13;
-
-  --color-deep-ink: #000d10;
-  --color-pure-white: #ffffff;
-  --color-cool-ash: #8e8e95;
-  --color-pebble: #d5d3d4;
-  --color-midnight-hull: #0f0f1c;
-  --color-charcoal-deck: #151623;
-
-  --font-display: 'HelveticaNowDisplay', 'Helvetica Neue', 'Inter', sans-serif;
-  --radius-pill: 1000px;
-  --radius-none: 0px;
+  --color-canvas: var(--sem-bg-canvas);
+  --color-surface: var(--sem-bg-surface);
+  --color-ink: var(--sem-text-primary);
+  --color-muted: var(--sem-text-secondary);
+  --color-ph-blue: #296ef1;
+  --color-ph-red: #f93b3e;
+  --color-ph-yellow: #f9cb11;
+  --radius-card: 28px;
+  --radius-pill: 9999px;
 }`
     },
     json: {
-      label: "tokens/tokens.json",
+      label: "tokens/tokens.json (W3C Design Tokens)",
       code: `{
   "color": {
-    "philippine": {
-      "sovereignBlue": { "$value": "#296ef1", "$type": "color" },
-      "valorRed": { "$value": "#f93b3e", "$type": "color" },
-      "sunGold": { "$value": "#f9cb11", "$type": "color" },
-      "parchment": { "$value": "#f0ede7", "$type": "color" },
-      "obsidian": { "$value": "#100f13", "$type": "color" }
+    "semantic": {
+      "bgCanvas": { "$value": "{color.gray.1}", "$type": "color" },
+      "bgSurface": { "$value": "{color.gray.3}", "$type": "color" },
+      "textPrimary": { "$value": "{color.gray.12}", "$type": "color" },
+      "actionPrimary": { "$value": "{color.blue.9}", "$type": "color" }
     },
-    "neutral": {
-      "deepInk": { "$value": "#000d10", "$type": "color" },
-      "pureWhite": { "$value": "#ffffff", "$type": "color" },
-      "coolAsh": { "$value": "#8e8e95", "$type": "color" },
-      "pebble": { "$value": "#d5d3d4", "$type": "color" },
-      "midnightHull": { "$value": "#0f0f1c", "$type": "color" },
-      "charcoalDeck": { "$value": "#151623", "$type": "color" }
+    "scale": {
+      "blue9": { "$value": "#296ef1", "$type": "color" },
+      "red9": { "$value": "#f93b3e", "$type": "color" },
+      "yellow9": { "$value": "#f9cb11", "$type": "color" }
     }
   }
 }`
@@ -334,6 +334,28 @@
 
   renderSwatches("phSwatchGrid", PH_COLORS);
   renderSwatches("neutralSwatchGrid", NEUTRAL_COLORS);
+
+  // Render Radix-style 12-Step Color Ramps (Click any step to copy hex)
+  const RADIX_RAMPS = [
+    { name: "Gray", steps: ["#ffffff","#fafafc","#f5f5f7","#ebebef","#e1e1e6","#d6d6d6","#c7c7cc","#aeaeb2","#86868b","#707070","#48484a","#1d1d1f"], darkFrom: 8 },
+    { name: "PH Blue", steps: ["#fbfdff","#f4f8ff","#e8f0fe","#d7e5fd","#c1d6fc","#a4c3fa","#7fa9f7","#538af4","#296ef1","#1d5bd6","#1648b3","#0d2a6b"], darkFrom: 7 },
+    { name: "PH Red", steps: ["#fffcfc","#fff6f6","#ffebeb","#ffd9da","#ffc4c5","#ffaaac","#fe8a8c","#fc6467","#f93b3e","#e0282b","#b81d20","#5c0d0f"], darkFrom: 7 },
+    { name: "PH Yellow", steps: ["#fffef7","#fffbeb","#fff5cc","#ffeca3","#ffe175","#fdd447","#f9cb11","#e3b706","#f9cb11","#d4a300","#8c6900","#423100"], darkFrom: 10 }
+  ];
+
+  const radixEl = document.getElementById("radixRamps");
+  if (radixEl) {
+    radixEl.innerHTML = RADIX_RAMPS.map(
+      (r) => `<div class="radix-ramp">
+        <div class="radix-ramp__label">${r.name}</div>
+        ${r.steps.map((hex, i) => `<button type="button" class="radix-step" data-copy-hex="${hex}" title="${r.name} ${i + 1}: ${hex}" style="background:${hex};color:${i >= r.darkFrom ? "#ffffff" : "#1d1d1f"};">${i + 1}</button>`).join("")}
+      </div>`
+    ).join("");
+    radixEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy-hex]");
+      if (btn) copyText(btn.dataset.copyHex, `Copied ${btn.dataset.copyHex}`);
+    });
+  }
 
   const typeSpecimenList = document.getElementById("typeSpecimenList");
   const typeTesterInput = document.getElementById("typeTesterInput");

@@ -54,3 +54,9 @@ BetterGov/
         ├── components.css
         └── portal.css
 ```
+
+## Copyright & Ownership
+
+Copyright © 2026 Brian Jess Ragaza (`ragazabrian`). **All Rights Reserved.**
+
+This design system, including its tokens, components, and documentation, is proprietary. Unauthorized copying, cloning, modification, or redistribution without prior written permission is prohibited. See [LICENSE](LICENSE).

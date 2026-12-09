@@ -187,3 +187,122 @@ h6, .h6 { font-size: var(--text-h6); font-weight: 500; line-height: 1.28; letter
 strong, b {
   font-weight: 500;
 }
+
+/* --------------------------------------------------------------------------
+   Radix-Style 12-Step Color Scales (Light Mode)
+   Steps 1-2: Backgrounds | 3-5: UI Surfaces | 6-8: Borders | 9-10: Solid | 11-12: Text
+   -------------------------------------------------------------------------- */
+:root {
+  /* Neutral Gray Scale (Gallery White -> Studio Mist -> Ink Black) */
+  --gray-1: #ffffff;
+  --gray-2: #fafafc;
+  --gray-3: #f5f5f7;
+  --gray-4: #ebebef;
+  --gray-5: #e1e1e6;
+  --gray-6: #d6d6d6;
+  --gray-7: #c7c7cc;
+  --gray-8: #aeaeb2;
+  --gray-9: #86868b;
+  --gray-10: #707070;
+  --gray-11: #48484a;
+  --gray-12: #1d1d1f;
+
+  /* Philippine Blue 12-Step Scale (Step 9 = #296ef1) */
+  --blue-1: #fbfdff;
+  --blue-2: #f4f8ff;
+  --blue-3: #e8f0fe;
+  --blue-4: #d7e5fd;
+  --blue-5: #c1d6fc;
+  --blue-6: #a4c3fa;
+  --blue-7: #7fa9f7;
+  --blue-8: #538af4;
+  --blue-9: #296ef1;
+  --blue-10: #1d5bd6;
+  --blue-11: #1648b3;
+  --blue-12: #0d2a6b;
+
+  /* Philippine Red 12-Step Scale (Step 9 = #f93b3e) */
+  --red-1: #fffcfc;
+  --red-2: #fff6f6;
+  --red-3: #ffebeb;
+  --red-4: #ffd9da;
+  --red-5: #ffc4c5;
+  --red-6: #ffaaac;
+  --red-7: #fe8a8c;
+  --red-8: #fc6467;
+  --red-9: #f93b3e;
+  --red-10: #e0282b;
+  --red-11: #b81d20;
+  --red-12: #5c0d0f;
+
+  /* Philippine Yellow 12-Step Scale (Step 9 = #f9cb11) */
+  --yellow-1: #fffef7;
+  --yellow-2: #fffbeb;
+  --yellow-3: #fff5cc;
+  --yellow-4: #ffeca3;
+  --yellow-5: #ffe175;
+  --yellow-6: #fdd447;
+  --yellow-7: #f9cb11;
+  --yellow-8: #e3b706;
+  --yellow-9: #f9cb11;
+  --yellow-10: #d4a300;
+  --yellow-11: #8c6900;
+  --yellow-12: #423100;
+
+  /* ------------------------------------------------------------------------
+     Semantic Design Tokens (Auto-Adapting Light & Dark)
+     ------------------------------------------------------------------------ */
+  --sem-bg-canvas: var(--gray-1);
+  --sem-bg-subtle: var(--gray-2);
+  --sem-bg-surface: var(--gray-3);
+  --sem-bg-surface-hover: var(--gray-4);
+  --sem-bg-elevated: var(--gray-1);
+
+  --sem-text-primary: var(--gray-12);
+  --sem-text-secondary: var(--gray-10);
+  --sem-text-muted: var(--gray-9);
+  --sem-text-on-accent: #ffffff;
+
+  --sem-border-subtle: var(--gray-5);
+  --sem-border-default: var(--gray-6);
+  --sem-border-strong: var(--gray-8);
+
+  --sem-action-primary: var(--blue-9);
+  --sem-action-primary-hover: var(--blue-10);
+  --sem-action-primary-subtle: var(--blue-3);
+
+  --sem-status-info-bg: var(--blue-2);
+  --sem-status-info-fg: var(--blue-11);
+  --sem-status-warning-bg: var(--yellow-2);
+  --sem-status-warning-fg: var(--yellow-12);
+  --sem-status-danger-bg: var(--red-2);
+  --sem-status-danger-fg: var(--red-11);
+}
+
+[data-theme="dark"] {
+  --sem-bg-canvas: #000000;
+  --sem-bg-subtle: #141416;
+  --sem-bg-surface: #1d1d1f;
+  --sem-bg-surface-hover: #2c2c2e;
+  --sem-bg-elevated: #2c2c2e;
+
+  --sem-text-primary: #ffffff;
+  --sem-text-secondary: #a1a1a6;
+  --sem-text-muted: #86868b;
+  --sem-text-on-accent: #ffffff;
+
+  --sem-border-subtle: rgba(255, 255, 255, 0.08);
+  --sem-border-default: rgba(255, 255, 255, 0.14);
+  --sem-border-strong: rgba(255, 255, 255, 0.28);
+
+  --sem-action-primary: var(--blue-9);
+  --sem-action-primary-hover: var(--blue-8);
+  --sem-action-primary-subtle: rgba(41, 110, 241, 0.22);
+
+  --sem-status-info-bg: rgba(41, 110, 241, 0.16);
+  --sem-status-info-fg: #8bb4ff;
+  --sem-status-warning-bg: rgba(249, 203, 17, 0.14);
+  --sem-status-warning-fg: #ffe175;
+  --sem-status-danger-bg: rgba(249, 59, 62, 0.16);
+  --sem-status-danger-fg: #ff8a8c;
+}

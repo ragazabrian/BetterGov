@@ -359,8 +359,8 @@
               </div>
             </div>
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;font-size:14px;color:var(--color-cool-ash);">
-              <span>BetterGov Philippines Design System · Open Source</span>
-              <span>Maintained by ragazabrian</span>
+              <span>&copy; 2026 Brian Jess Ragaza · BetterGov Philippines Design System · All Rights Reserved</span>
+              <span>Proprietary · No unauthorized copying or redistribution</span>
             </div>
           </div>
         </footer>
@@ -388,6 +388,37 @@
           <div class="section-block">
             <h2 class="section-heading">Neutral &amp; Dark Surfaces</h2>
             <div class="swatch-grid" id="neutralSwatchGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">12-Step Custom Color Scales</h2>
+            <p style="margin:0 0 18px 0;font-size:15px;color:var(--portal-muted);">
+              Click any step to copy its hex value. Steps 1 to 2 are backgrounds, 3 to 5 are UI surfaces,
+              6 to 8 are borders, 9 to 10 are solid accents, and 11 to 12 are accessible text.
+            </p>
+            <div class="radix-ramp-group" id="radixRamps"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Semantic Color Tokens (Light &amp; Dark)</h2>
+            <div class="bg-table-wrap">
+              <table class="bg-table">
+                <thead>
+                  <tr><th>Role</th><th>Semantic Token</th><th>Light Mapping</th><th>Dark Mapping</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Canvas</td><td><code>--sem-bg-canvas</code></td><td><code>--gray-1 (#ffffff)</code></td><td><code>#000000</code></td></tr>
+                  <tr><td>Surface</td><td><code>--sem-bg-surface</code></td><td><code>--gray-3 (#f5f5f7)</code></td><td><code>#1d1d1f</code></td></tr>
+                  <tr><td>Surface Hover</td><td><code>--sem-bg-surface-hover</code></td><td><code>--gray-4 (#ebebef)</code></td><td><code>#2c2c2e</code></td></tr>
+                  <tr><td>Primary Text</td><td><code>--sem-text-primary</code></td><td><code>--gray-12 (#1d1d1f)</code></td><td><code>#ffffff</code></td></tr>
+                  <tr><td>Secondary Text</td><td><code>--sem-text-secondary</code></td><td><code>--gray-10 (#707070)</code></td><td><code>#a1a1a6</code></td></tr>
+                  <tr><td>Primary Action</td><td><code>--sem-action-primary</code></td><td><code>--blue-9 (#296ef1)</code></td><td><code>--blue-9 (#296ef1)</code></td></tr>
+                  <tr><td>Info Status</td><td><code>--sem-status-info-fg</code></td><td><code>--blue-11 (#1648b3)</code></td><td><code>#8bb4ff</code></td></tr>
+                  <tr><td>Warning Status</td><td><code>--sem-status-warning-fg</code></td><td><code>--yellow-12 (#423100)</code></td><td><code>#ffe175</code></td></tr>
+                  <tr><td>Danger Status</td><td><code>--sem-status-danger-fg</code></td><td><code>--red-11 (#b81d20)</code></td><td><code>#ff8a8c</code></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="section-block">
@@ -1031,7 +1062,7 @@
       </section>
 
       <!-- ================================================================
-           10. DEVELOPING: DESIGN TOKENS
+           10. DEVELOPING: DESIGN TOKENS (Refero Split-Panel Preview + Code)
            ================================================================ -->
       <section class="page-section" id="section-tokens">
         <div class="content-container">
@@ -1039,26 +1070,71 @@
             <div class="doc-header__eyebrow">Developing · Design Tokens</div>
             <h1 class="doc-header__title">Design Tokens.</h1>
             <p class="doc-header__lead">
-              Copy production-ready CSS Custom Properties, Tailwind CSS v4 <code>@theme</code>, or W3C JSON
-              tokens directly into React, Vue, Angular, Svelte, or plain HTML projects.
+              Inspect live UI components on the left alongside production CSS Variables, Semantic Tokens,
+              W3C Design Tokens JSON, and Tailwind CSS v4 themes on the right.
             </p>
           </div>
 
-          <div class="pds-configurator">
-            <div class="pds-configurator__canvas-bar">
-              <span>Token Format</span>
-              <div class="wb-toggle" id="tokenFormatToggle">
-                <button type="button" class="is-active" data-format="css">CSS Variables</button>
-                <button type="button" data-format="tailwind">Tailwind v4</button>
-                <button type="button" data-format="json">W3C JSON</button>
+          <div class="refero-split">
+            <!-- Left Side: Live UI Component Preview -->
+            <div class="refero-preview-pane">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:13px;font-weight:500;color:var(--portal-muted);">Live UI Component Preview</span>
+                <span class="bg-badge bg-badge--blue">Synced Tokens</span>
+              </div>
+
+              <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                <div class="bg-link-tile__header">
+                  <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>PhilSys Gateway</span>
+                  <span class="bg-badge bg-badge--neutral">v1.0</span>
+                </div>
+                <div class="bg-link-tile__content" style="margin-top:12px;">
+                  <h3 class="bg-link-tile__title" style="font-size:21px;">Verify Citizen Identity</h3>
+                  <p class="bg-link-tile__desc">Live preview powered directly by BetterGov semantic and 12-step color tokens.</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;">
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Continue</button>
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button">Learn More</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-field">
+                <label class="bg-label" for="tokenDemoInput">Reference Number</label>
+                <input class="bg-input" id="tokenDemoInput" type="text" placeholder="PH-2026-00491" />
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <label class="bg-switch">
+                  <input type="checkbox" checked />
+                  <span class="bg-switch__track"><span class="bg-switch__thumb"></span></span>
+                  <span>SMS Updates</span>
+                </label>
+                <div style="display:flex;gap:6px;">
+                  <span class="bg-badge bg-badge--blue">Info</span>
+                  <span class="bg-badge bg-badge--yellow">Warn</span>
+                  <span class="bg-badge bg-badge--red">Alert</span>
+                </div>
               </div>
             </div>
-            <div class="workbench__code" style="border-top:none;">
-              <div class="workbench__code-bar">
-                <span id="tokenFormatLabel">tokens/tokens.css</span>
-                <button class="copy-btn" data-copy-target="tokenExportCode">Copy Tokens</button>
+
+            <!-- Right Side: CSS Variables | Semantic | Design Tokens JSON | Tailwind v4 -->
+            <div class="pds-configurator" style="margin-bottom:0;">
+              <div class="pds-configurator__canvas-bar" style="flex-wrap:wrap;gap:10px;">
+                <span>Token Format</span>
+                <div class="wb-toggle" id="tokenFormatToggle">
+                  <button type="button" class="is-active" data-format="css">CSS Variables</button>
+                  <button type="button" data-format="semantic">Semantic</button>
+                  <button type="button" data-format="json">Design Tokens</button>
+                  <button type="button" data-format="tailwind">Tailwind v4</button>
+                </div>
               </div>
-              <pre><code id="tokenExportCode"></code></pre>
+              <div class="workbench__code" style="border-top:none;">
+                <div class="workbench__code-bar">
+                  <span id="tokenFormatLabel">tokens/tokens.css</span>
+                  <button class="copy-btn" data-copy-target="tokenExportCode">Copy Tokens</button>
+                </div>
+                <pre style="max-height:460px;"><code id="tokenExportCode"></code></pre>
+              </div>
             </div>
           </div>
         </div>
