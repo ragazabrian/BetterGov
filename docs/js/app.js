@@ -4067,6 +4067,18 @@
     });
   }
 
+  // Card icon tap rebound animation on click
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".pds-entry-tile, .axa-principle-card, .bg-link-tile");
+    if (!card) return;
+    const icon = card.querySelector(".vibe-pillar-icon");
+    if (!icon) return;
+    icon.classList.remove("is-tapped");
+    void icon.offsetWidth;
+    icon.classList.add("is-tapped");
+    setTimeout(() => icon.classList.remove("is-tapped"), 460);
+  });
+
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
