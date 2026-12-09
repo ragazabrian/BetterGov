@@ -292,6 +292,10 @@ body.sidebar-collapsed .portal-main {
   padding-top: 4px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .nav-accordion__list[hidden] {
   display: none;
 }

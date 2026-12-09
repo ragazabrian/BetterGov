@@ -8,7 +8,6 @@
   const SEARCH_INDEX = [
     { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
     { title: "Full Library (200+)", category: "Start", route: "master-registry", keywords: "all components patterns catalog 200 index registry explorer search" },
-    { title: "Products & AI Hub", category: "Start", route: "ecosystem-hub", keywords: "products platforms ai innovation search workspace maps cloud android chrome labs flood hub edge ai" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -255,7 +254,11 @@
   const navItems = document.querySelectorAll(".nav-item[data-route]");
 
   function navigate(route) {
-    const target = document.getElementById("section-" + route);
+    let target = document.getElementById("section-" + route);
+    if (!target || target.hidden) {
+      route = "overview";
+      target = document.getElementById("section-overview");
+    }
     if (!target) return;
     sections.forEach((s) => s.classList.remove("is-active"));
     target.classList.add("is-active");
@@ -2362,6 +2365,12 @@
       if (moodTitle) moodTitle.textContent = m.title;
       if (moodDesc) moodDesc.textContent = m.desc;
       if (moodActionWrap) moodActionWrap.style.display = m.help ? "block" : "none";
+    });
+  }
+  const moodSupportBtn = document.getElementById("moodSupportBtn");
+  if (moodSupportBtn) {
+    moodSupportBtn.addEventListener("click", () => {
+      showToast("Connecting to BetterGov.PH Live Citizen Support (8888)");
     });
   }
 

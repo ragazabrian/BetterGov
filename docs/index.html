@@ -81,7 +81,7 @@
         <div class="nav-accordion__list">
           <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Overview</button>
           <button class="nav-item" data-route="master-registry">Full Library <span class="nav-item__tag">200+</span></button>
-          <button class="nav-item" data-route="ecosystem-hub">Products &amp; AI Hub <span class="nav-item__tag">New</span></button>
+          <button class="nav-item" data-route="ecosystem-hub" hidden>Products &amp; AI Hub</button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
       </div>
@@ -2030,8 +2030,8 @@
             </div>
           </div>
 
-          <!-- 1B. BetterGov.PH Open Datasets Explorer (Hugging Face) -->
-          <div class="section-block">
+          <!-- 1B. BetterGov.PH Open Datasets Explorer (Hidden: Data portal feature, outside core design system) -->
+          <div class="section-block" hidden>
             <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
               <h2 class="section-heading" style="margin:0;">Open Philippine Datasets (Hugging Face)</h2>
               <a class="bg-btn bg-btn--ghost-dark bg-btn--sm" href="https://huggingface.co/bettergovph/datasets" target="_blank" rel="noopener">View on Hugging Face</a>
@@ -2682,7 +2682,7 @@
                     <div style="font-size:15px;font-weight:600;margin-bottom:6px;" id="moodTitle">Standard Self-Service Flow</div>
                     <div style="font-size:13px;color:var(--portal-muted);margin-bottom:12px;" id="moodDesc">Citizen is progressing smoothly through the passport renewal form.</div>
                     <div id="moodActionWrap" style="display:none;">
-                      <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" onclick="alert('Connecting to BetterGov.PH Live Citizen Support (8888)')">Talk to Live Officer (8888)</button>
+                      <button class="bg-btn bg-btn--blue bg-btn--sm" id="moodSupportBtn" type="button">Talk to Live Officer (8888)</button>
                     </div>
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;" id="moodControls">
@@ -2775,9 +2775,9 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
       </section>
 
       <!-- ================================================================
-           27. START: PRODUCTS, PLATFORMS, AI & INNOVATION HUB
+           27. START: PRODUCTS, PLATFORMS, AI & INNOVATION HUB (Hidden: outside core design system)
            ================================================================ -->
-      <section class="page-section" id="section-ecosystem-hub">
+      <section class="page-section" id="section-ecosystem-hub" hidden>
         <div class="content-container">
           <div class="doc-header">
             <div class="doc-header__eyebrow">Ecosystem · Products, Platforms, AI &amp; Innovation</div>
@@ -3060,6 +3060,7 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
           </div>
         </div>
       </section>
+
 
       <!-- Terminal Footer (Global across all pages) -->
       <footer class="bg-footer-terminal">

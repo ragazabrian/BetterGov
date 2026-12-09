@@ -168,7 +168,7 @@
     ["PSA Civil Registry Flow", "pattern", "civic", "stepper", "Birth, marriage, and CENOMAR ordering with courier tracking.", "comp-ai"],
     ["DFA Passport Booking Pattern", "pattern", "civic", "stepper", "Consular site picker, slot calendar, and PHP 950 fee summary.", "pat-enterprise"],
     ["Emergency Hotline Strip (911/8888)", "component", "civic", "copy-id", "One-click copy cards for 911, 8888, Red Cross 143, NDRRMC.", "comp-civic"],
-    ["Hugging Face Open Datasets Explorer", "component", "civic", "table", "Live search across BetterGov.PH open datasets on Hugging Face.", "comp-civic"],
+    ["Civic Telemetry & Status Strip", "component", "civic", "telemetry", "Live PST clock, 4-city weather, and global PHP currency bar.", "comp-civic"],
     ["National Agency Services Directory", "pattern", "civic", "input-search", "Filterable catalog of PhilSys, PSA, DFA, NBI, SSS, BIR, LTO.", "comp-civic"],
     ["PAGASA & Project NOAH Advisory", "pattern", "civic", "alert-red", "Typhoon signal banner paired with barangay flood risk status.", "comp-civic"],
     ["LGU Business Permit Renewal", "pattern", "civic", "stepper", "Unified barangay clearance, BFP, and Mayor's Permit wizard.", "pat-flows"],
@@ -196,7 +196,7 @@
 
     // 11. Search & Discovery (10)
     ["Global Cmd+K Search Dialog", "pattern", "search", "input-search", "Keyboard-driven search indexing pages, components, and services.", "pat-nav"],
-    ["Faceted Filter Sidebar", "pattern", "search", "chips", "Multi-category agency, region, and fee filter controls.", "ecosystem-hub"],
+    ["Faceted Filter Sidebar", "pattern", "search", "chips", "Multi-category agency, region, and fee filter controls.", "master-registry"],
     ["Instant Type-Ahead Suggestions", "pattern", "search", "dropdown", "Shows top matching government forms as the citizen types.", "comp-civic"],
     ["Recent & Popular Searches Strip", "pattern", "search", "chips", "One-click chips for Passport, Birth Certificate, and NBI.", "comp-ai"],
     ["Zero-Results Recovery Panel", "pattern", "search", "empty", "Offers spelling suggestions, popular services, and 8888 help.", "pat-feedback"],
