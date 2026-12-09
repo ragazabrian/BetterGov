@@ -350,12 +350,25 @@
   });
 
   // --------------------------------------------------------------------------
-  // PDS v4 Command Search Modal (Cmd+K)
+  // Global Command Search Modal (Cmd+K)
   // --------------------------------------------------------------------------
   const cmdModal = document.getElementById("cmdModal");
   const cmdInput = document.getElementById("cmdModalInput");
   const cmdList = document.getElementById("cmdModalList");
   const openSearchBtn = document.getElementById("openSearchBtn");
+  const closeSearchBtn = document.getElementById("closeSearchBtn");
+  let cmdSelectedIdx = 0;
+
+  function syncSelectedSearchItem() {
+    if (!cmdList) return;
+    const items = cmdList.querySelectorAll(".cmd-modal__item");
+    items.forEach((el, i) => {
+      const active = i === cmdSelectedIdx;
+      el.classList.toggle("is-selected", active);
+      el.setAttribute("aria-selected", String(active));
+      if (active) el.scrollIntoView({ block: "nearest" });
+    });
+  }
 
   function renderSearchResults(q) {
     const query = (q || "").trim().toLowerCase();
@@ -365,14 +378,15 @@
         item.category.toLowerCase().includes(query) ||
         item.keywords.includes(query)
     );
+    cmdSelectedIdx = 0;
     cmdList.innerHTML = matches.length
       ? matches
         .map(
-          (m) =>
-            `<button class="cmd-modal__item" type="button" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`
+          (m, idx) =>
+            `<button class="cmd-modal__item${idx === 0 ? " is-selected" : ""}" type="button" role="option" aria-selected="${idx === 0}" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`
         )
         .join("")
-      : `<div style="padding:16px;font-size:14px;color:var(--portal-muted);">No matching documentation pages.</div>`;
+      : `<div style="padding:20px 16px;font-size:14px;color:var(--portal-muted);text-align:center;">No matching documentation pages.</div>`;
   }
 
   function openSearch() {
@@ -387,6 +401,7 @@
   }
 
   if (openSearchBtn) openSearchBtn.addEventListener("click", openSearch);
+  if (closeSearchBtn) closeSearchBtn.addEventListener("click", closeSearch);
   if (cmdModal) {
     cmdModal.addEventListener("click", (e) => {
       if (e.target === cmdModal) closeSearch();
@@ -399,6 +414,26 @@
   }
   if (cmdInput) {
     cmdInput.addEventListener("input", () => renderSearchResults(cmdInput.value));
+    cmdInput.addEventListener("keydown", (e) => {
+      const items = cmdList ? cmdList.querySelectorAll(".cmd-modal__item") : [];
+      if (!items.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % items.length;
+        syncSelectedSearchItem();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + items.length) % items.length;
+        syncSelectedSearchItem();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = items[cmdSelectedIdx];
+        if (chosen) {
+          navigate(chosen.dataset.searchRoute);
+          closeSearch();
+        }
+      }
+    });
   }
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

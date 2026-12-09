@@ -4760,12 +4760,23 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
     </div>
   </div>
 
-  <!-- PDS v4 Command Search Modal (Cmd+K) -->
+  <!-- Global Command Search Modal (Cmd+K) -->
   <div class="cmd-modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Search documentation">
     <div class="cmd-modal">
-      <input class="cmd-modal__input" id="cmdModalInput" type="search"
-        placeholder="Search styles, components, tokens, guidelines..." autocomplete="off" />
-      <div class="cmd-modal__list" id="cmdModalList"></div>
+      <div class="cmd-modal__header">
+        <svg class="cmd-modal__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="cmd-modal__input" id="cmdModalInput" type="search"
+          placeholder="Search foundations, components, patterns, tokens..." autocomplete="off" />
+        <button class="cmd-modal__close" id="closeSearchBtn" type="button" aria-label="Close search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="cmd-modal__list" id="cmdModalList" role="listbox" aria-label="Search results"></div>
+      <div class="cmd-modal__footer" aria-hidden="true">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
     </div>
   </div>
 
