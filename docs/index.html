@@ -227,71 +227,46 @@
       </div>
 
       <!-- ================================================================
-           0. WELCOME (Exact Vibe v4 Minimalist Centered Canvas)
+           0. WELCOME (Architectural Minimalist Landing Canvas)
            ================================================================ -->
       <section class="page-section is-active" id="section-welcome">
         <div class="vibe-announce-bar">
-          <strong>BetterGov.PH v1.0 is here!</strong> Check out the <a href="#dev-guide" data-route="dev-guide">developer implementation guide</a>
+          <strong>BetterGov.PH v1.0</strong> · Unified Philippine Civic Design System · <a href="#dev-guide" data-route="dev-guide">Read the Developer Guide &rarr;</a>
         </div>
 
         <div class="vibe-welcome-canvas">
-          <!-- Floating Bold-Outlined Philippine Palette Geometric Shapes -->
-          <svg class="vibe-float-shape vibe-shape--1" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M32 6L36 24L52 14L40 28L58 32L40 36L52 50L36 40L32 58L28 40L12 50L24 36L6 32L24 28L12 14L28 24L32 6Z" fill="#f9cb11"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--2" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="22" fill="#7fa9f7"/>
-            <circle cx="32" cy="32" r="11" fill="#1d1d1f"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M32 54C32 54 10 40 10 23C10 15 16 10 23 10C27.5 10 30.8 12.6 32 16C33.2 12.6 36.5 10 41 10C48 10 54 15 54 23C54 40 32 54 32 54Z" fill="#f93b3e"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--4" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="22" cy="22" r="11" fill="#296ef1"/>
-            <circle cx="42" cy="22" r="11" fill="#296ef1"/>
-            <circle cx="22" cy="42" r="11" fill="#296ef1"/>
-            <circle cx="42" cy="42" r="11" fill="#296ef1"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="22" cy="22" r="11" fill="#538af4"/>
-            <circle cx="42" cy="22" r="11" fill="#538af4"/>
-            <circle cx="22" cy="42" r="11" fill="#538af4"/>
-            <circle cx="42" cy="42" r="11" fill="#538af4"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M12 42C12 28 24 18 38 18C48 18 54 23 54 30C54 37 46 40 36 38C28 36 22 40 18 48" fill="#7fa9f7"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="22" fill="#296ef1"/>
-            <circle cx="32" cy="32" r="11" fill="#1d1d1f"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--8" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="22" cy="22" r="10" fill="#7fa9f7"/>
-            <circle cx="42" cy="22" r="10" fill="#7fa9f7"/>
-            <circle cx="22" cy="42" r="10" fill="#7fa9f7"/>
-            <circle cx="42" cy="42" r="10" fill="#7fa9f7"/>
-          </svg>
-          <svg class="vibe-float-shape vibe-shape--9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M32 6L36 24L52 14L40 28L58 32L40 36L52 50L36 40L32 58L28 40L12 50L24 36L6 32L24 28L12 14L28 24L32 6Z" fill="#f9cb11"/>
-          </svg>
+          <div class="vibe-welcome-grid-bg" aria-hidden="true"></div>
 
-          <!-- Centered Editorial Title & Action Pills -->
+          <!-- Centered Editorial Copy & Action Pills -->
           <div class="vibe-welcome-center">
-            <h1 class="vibe-welcome-title">BetterGov.PH design system<br>for the Philippines</h1>
-            <p class="vibe-welcome-sub">Resources for building great Philippine digital public service experiences.</p>
+            <div class="vibe-welcome-kicker">
+              <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>Republic of the Philippines · Design Standard</span>
+            </div>
+            <h1 class="vibe-welcome-title">Design public services<br>citizens actually trust.</h1>
+            <p class="vibe-welcome-sub">
+              One coherent design language for every Philippine national agency and local government portal.
+              Built for speed, accessibility, and clarity across eight Philippine languages.
+            </p>
             <div class="vibe-welcome-pills">
-              <button class="vibe-pill-link" type="button" data-route="overview">
-                <i data-lucide="rocket" width="16" height="16"></i>
-                <span>Get Started</span>
+              <button class="bg-btn bg-btn--blue bg-btn--sm" style="height:40px;padding:0 20px;" type="button" data-route="overview">
+                Get Started &rarr;
               </button>
-              <a class="vibe-pill-link" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">
-                <i data-lucide="github" width="16" height="16"></i>
-                <span>GitHub</span>
-              </a>
-              <button class="vibe-pill-link" type="button" data-route="dev-guide">
+              <button class="vibe-pill-link" style="height:40px;" type="button" data-route="dev-guide">
                 <i data-lucide="book-open" width="16" height="16"></i>
                 <span>Developer Guide</span>
               </button>
+              <a class="vibe-pill-link" style="height:40px;" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">
+                <i data-lucide="github" width="16" height="16"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <div class="vibe-welcome-specs">
+              <span>WCAG 2.1 AA</span>
+              <span>8 Philippine Languages</span>
+              <span>12-Step Color System</span>
+              <span>Zero Drop Shadows</span>
             </div>
           </div>
         </div>
