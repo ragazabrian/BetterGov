@@ -3643,23 +3643,42 @@ body.is-welcome-page .vibe-welcome-canvas {
   animation: bgIconPop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Civic Currency Converter Flag SVGs */
+/* Civic Currency Converter Circular Flag SVGs */
 .bg-fx-flag {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
   flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .bg-fx-flag svg {
-  width: 24px;
-  height: 16px;
-  border-radius: 3px;
+  width: 30px;
+  height: 20px;
+  max-width: none;
   display: block;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: none;
+  border-radius: 0;
 }
 
-[data-theme="dark"] .bg-fx-flag svg {
-  border-color: rgba(255, 255, 255, 0.14);
+.bg-live-fx .bg-ph-flag,
+.bg-fx-result-pill .bg-ph-flag {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .bg-fx-flag,
+[data-theme="dark"] .bg-live-fx .bg-ph-flag,
+[data-theme="dark"] .bg-fx-result-pill .bg-ph-flag {
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .bg-fx-arrow {
