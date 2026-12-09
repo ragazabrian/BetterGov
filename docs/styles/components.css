@@ -4026,3 +4026,183 @@
 [data-theme="dark"] .bg-search-row:hover {
   background: #3a3a3c;
 }
+
+
+/* ==========================================================================
+   Vibe-Inspired Welcome Quick Start & Interactive Components
+   (AttentionBox, EditableHeading, Tipseen Coachmark, Counter, ColorPicker)
+   ========================================================================== */
+.bg-welcome-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--color-studio-mist);
+  margin-top: 28px;
+}
+
+[data-theme="dark"] .bg-welcome-install {
+  background: #141416;
+}
+
+.bg-welcome-install code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--portal-text);
+  word-break: break-all;
+}
+
+/* AttentionBox (Persistent Non-Auto-Dismiss Banner) */
+.bg-attention {
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(41, 110, 241, 0.1);
+  color: var(--sem-text-primary);
+}
+
+.bg-attention--neutral {
+  background: var(--color-studio-mist);
+}
+
+.bg-attention--warning {
+  background: rgba(249, 203, 17, 0.18);
+}
+
+.bg-attention--danger {
+  background: rgba(249, 59, 62, 0.12);
+}
+
+[data-theme="dark"] .bg-attention--neutral {
+  background: #2c2c2e;
+}
+
+/* EditableHeading (Inline Click-to-Edit Title) */
+.bg-editable-heading {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding: 8px 12px;
+  margin: -8px -12px;
+  border-radius: 12px;
+  cursor: text;
+  transition: background-color 140ms ease;
+}
+
+.bg-editable-heading:hover {
+  background: var(--color-studio-mist);
+}
+
+[data-theme="dark"] .bg-editable-heading:hover {
+  background: #2c2c2e;
+}
+
+.bg-editable-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--bg-blue);
+  background: var(--sem-bg-elevated);
+  color: var(--sem-text-primary);
+  outline: none;
+}
+
+/* Tipseen (Onboarding Coachmark Popover) */
+.bg-tipseen {
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: var(--bg-blue);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bg-tipseen__dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.bg-tipseen__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.bg-tipseen__dot.is-active {
+  width: 18px;
+  background: #ffffff;
+}
+
+/* Counter Pill */
+.bg-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-blue);
+  color: #ffffff;
+}
+
+.bg-counter--red {
+  background: var(--bg-red);
+}
+
+.bg-counter--yellow {
+  background: var(--bg-yellow);
+  color: #1d1d1f;
+}
+
+.bg-counter--neutral {
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .bg-counter--neutral {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+/* ColorPicker Swatches */
+.bg-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bg-swatch-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.bg-swatch-btn:hover {
+  transform: scale(1.1);
+}
+
+.bg-swatch-btn.is-active {
+  outline: 2px solid var(--bg-blue);
+  outline-offset: 3px;
+}

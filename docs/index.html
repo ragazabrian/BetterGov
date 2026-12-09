@@ -79,7 +79,7 @@
           <span data-i18n="nav_start">Start</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Overview</button>
+          <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Welcome</button>
           <button class="nav-item" data-route="ecosystem-hub" hidden>Products &amp; AI Hub</button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
@@ -219,14 +219,26 @@
                 <span class="pds-entry-tile__link" data-i18n="tile_3_link">Read Guidelines &rarr;</span>
               </button>
 
-              <button class="pds-entry-tile" type="button" data-route="comp-buttons">
+              <button class="pds-entry-tile" type="button" data-route="master-registry">
                 <div>
-                  <div class="pds-entry-tile__kicker" data-i18n="tile_4_kicker">Interactive</div>
-                  <h2 class="pds-entry-tile__title" data-i18n="tile_4_title">Configurator</h2>
-                  <p class="pds-entry-tile__desc" data-i18n="tile_4_desc">Test components live across Light, Parchment, and Dark surfaces and export clean code.</p>
+                  <div class="pds-entry-tile__kicker" data-i18n="tile_4_kicker">Component Directory</div>
+                  <h2 class="pds-entry-tile__title" data-i18n="tile_4_title">All Components (200+)</h2>
+                  <p class="pds-entry-tile__desc" data-i18n="tile_4_desc">Browse every interactive component and UX pattern across 14 categories with live previews.</p>
                 </div>
-                <span class="pds-entry-tile__link" data-i18n="tile_4_link">Open Workbench &rarr;</span>
+                <span class="pds-entry-tile__link" data-i18n="tile_4_link">Browse Library &rarr;</span>
               </button>
+            </div>
+
+            <!-- Vibe-Style Quick Start Install Bar -->
+            <div class="bg-welcome-install">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span class="bg-badge bg-badge--blue">Quick Start</span>
+                <code id="welcomeInstallCode">@import url("https://ragazabrian.github.io/BetterGov/styles/tokens.css");</code>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-copy-target="welcomeInstallCode" type="button">Copy Import</button>
+                <button class="bg-btn bg-btn--blue bg-btn--sm" data-route="tokens" type="button">All Tokens &rarr;</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2537,6 +2549,110 @@
                   <button class="bg-btn bg-btn--blue bg-btn--sm" id="acceptPrivacyBtn" type="button">Accept Essential</button>
                   <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="managePrivacyBtn" type="button">Preferences</button>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workspace & Productivity Components (Vibe-Inspired) -->
+          <div class="section-block">
+            <h2 class="section-heading">Workspace &amp; Productivity Components</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2" style="margin-bottom:16px;">
+
+                <!-- 1. AttentionBox -->
+                <div class="bg-dir-card">
+                  <div style="width:100%;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                      <h3 style="margin:0;font-size:18px;font-weight:600;">AttentionBox</h3>
+                      <div style="display:flex;gap:6px;" id="attentionTypeBtns">
+                        <button class="bg-chip is-selected" type="button" data-att="primary">Primary</button>
+                        <button class="bg-chip" type="button" data-att="warning">Warning</button>
+                        <button class="bg-chip" type="button" data-att="danger">Danger</button>
+                        <button class="bg-chip" type="button" data-att="neutral">Neutral</button>
+                      </div>
+                    </div>
+                    <div class="bg-attention" id="demoAttentionBox">
+                      <div>
+                        <div style="font-size:14px;font-weight:600;margin-bottom:4px;" id="attTitle">PhilSys Verification Active</div>
+                        <div style="font-size:13px;color:var(--portal-muted);" id="attDesc">Persistent guidance remains visible until the citizen completes or dismisses this notice.</div>
+                      </div>
+                      <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="attDismissBtn" type="button" style="height:30px;padding:0 10px;font-size:12px;">Dismiss</button>
+                    </div>
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="attRestoreBtn" type="button" hidden style="margin-top:8px;">Restore AttentionBox</button>
+                  </div>
+                </div>
+
+                <!-- 2. EditableHeading -->
+                <div class="bg-dir-card">
+                  <div style="width:100%;">
+                    <h3 style="margin:0 0 8px 0;font-size:18px;font-weight:600;">EditableHeading</h3>
+                    <p style="margin:0 0 12px 0;font-size:13px;color:var(--portal-muted);">Click the title below to edit inline. Press Enter to save or Esc to cancel.</p>
+                    <div class="bg-editable-heading" id="demoEditableHeading" tabindex="0" role="button" aria-label="Click to edit heading">Department of Digital Public Services</div>
+                    <input class="bg-editable-input" id="demoEditableInput" type="text" value="Department of Digital Public Services" hidden />
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="bg-tile-grid">
+
+                <!-- 3. Tipseen Onboarding Coachmark -->
+                <div class="bg-dir-card">
+                  <div style="width:100%;">
+                    <h3 style="margin:0 0 12px 0;font-size:18px;font-weight:600;">Tipseen Coachmark</h3>
+                    <div class="bg-tipseen">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:12px;font-weight:600;opacity:0.85;" id="tipseenStepLabel">Tip 1 of 3</span>
+                        <div class="bg-tipseen__dots" id="tipseenDots">
+                          <span class="bg-tipseen__dot is-active"></span>
+                          <span class="bg-tipseen__dot"></span>
+                          <span class="bg-tipseen__dot"></span>
+                        </div>
+                      </div>
+                      <div style="font-size:15px;font-weight:600;" id="tipseenTitle">Switch Languages Anytime</div>
+                      <div style="font-size:13px;opacity:0.9;line-height:1.45;" id="tipseenBody">Use the top bar switcher to translate interfaces across 8 major Philippine languages.</div>
+                      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+                        <button class="bg-btn bg-btn--ghost-white bg-btn--sm" id="tipseenNextBtn" type="button" style="height:32px;padding:0 14px;font-size:12px;">Next Tip &rarr;</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Counter Badges -->
+                <div class="bg-dir-card">
+                  <div style="width:100%;">
+                    <h3 style="margin:0 0 12px 0;font-size:18px;font-weight:600;">Counter Badges</h3>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;">Inbox <span class="bg-counter" id="demoCounterVal">5</span></span>
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;">Alerts <span class="bg-counter bg-counter--red">3</span></span>
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;">Pending <span class="bg-counter bg-counter--yellow">12</span></span>
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;">Archive <span class="bg-counter bg-counter--neutral">99+</span></span>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="counterDecBtn" type="button">- 1</button>
+                      <button class="bg-btn bg-btn--blue bg-btn--sm" id="counterIncBtn" type="button">+ 1</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Palette ColorPicker -->
+                <div class="bg-dir-card">
+                  <div style="width:100%;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <h3 style="margin:0;font-size:18px;font-weight:600;">Palette ColorPicker</h3>
+                      <span class="bg-badge bg-badge--blue" id="pickerPreviewBadge">Sovereign Blue</span>
+                    </div>
+                    <div class="bg-swatch-row" id="demoColorPicker">
+                      <button class="bg-swatch-btn is-active" type="button" data-hex="#296ef1" data-name="Sovereign Blue" style="background:#296ef1;" aria-label="Sovereign Blue"></button>
+                      <button class="bg-swatch-btn" type="button" data-hex="#f93b3e" data-name="Valor Red" style="background:#f93b3e;" aria-label="Valor Red"></button>
+                      <button class="bg-swatch-btn" type="button" data-hex="#f9cb11" data-name="Sun Gold" style="background:#f9cb11;" aria-label="Sun Gold"></button>
+                      <button class="bg-swatch-btn" type="button" data-hex="#1d1d1f" data-name="Ink Black" style="background:#1d1d1f;" aria-label="Ink Black"></button>
+                      <button class="bg-swatch-btn" type="button" data-hex="#707070" data-name="Slate Gray" style="background:#707070;" aria-label="Slate Gray"></button>
+                    </div>
+                    <div style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--portal-muted);" id="pickerHexReadout">Selected: #296ef1</div>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>

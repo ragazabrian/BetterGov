@@ -3103,6 +3103,128 @@
     });
   }
 
+  // Workspace & Productivity Components (AttentionBox, EditableHeading, Tipseen, Counter, ColorPicker)
+  const demoAttentionBox = document.getElementById("demoAttentionBox");
+  const attentionTypeBtns = document.getElementById("attentionTypeBtns");
+  const attDismissBtn = document.getElementById("attDismissBtn");
+  const attRestoreBtn = document.getElementById("attRestoreBtn");
+  const attTitle = document.getElementById("attTitle");
+  if (demoAttentionBox && attentionTypeBtns) {
+    const attCopy = {
+      primary: "PhilSys Verification Active",
+      warning: "Scheduled Portal Maintenance (11 PM PST)",
+      danger: "Action Required: Expired Agency Certificate",
+      neutral: "General Citizens Charter Notice"
+    };
+    attentionTypeBtns.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-att]");
+      if (!btn) return;
+      attentionTypeBtns.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      const type = btn.dataset.att;
+      demoAttentionBox.className = "bg-attention" + (type === "primary" ? "" : ` bg-attention--${type}`);
+      if (attTitle) attTitle.textContent = attCopy[type] || attCopy.primary;
+      demoAttentionBox.hidden = false;
+      if (attRestoreBtn) attRestoreBtn.hidden = true;
+    });
+    if (attDismissBtn && attRestoreBtn) {
+      attDismissBtn.addEventListener("click", () => {
+        demoAttentionBox.hidden = true;
+        attRestoreBtn.hidden = false;
+      });
+      attRestoreBtn.addEventListener("click", () => {
+        demoAttentionBox.hidden = false;
+        attRestoreBtn.hidden = true;
+      });
+    }
+  }
+
+  // EditableHeading
+  const editableHeading = document.getElementById("demoEditableHeading");
+  const editableInput = document.getElementById("demoEditableInput");
+  if (editableHeading && editableInput) {
+    const startEdit = () => {
+      editableInput.value = editableHeading.textContent.trim();
+      editableHeading.hidden = true;
+      editableInput.hidden = false;
+      editableInput.focus();
+      editableInput.select();
+    };
+    const commitEdit = () => {
+      const val = editableInput.value.trim();
+      if (val) editableHeading.textContent = val;
+      editableInput.hidden = true;
+      editableHeading.hidden = false;
+    };
+    editableHeading.addEventListener("click", startEdit);
+    editableHeading.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startEdit(); }
+    });
+    editableInput.addEventListener("blur", commitEdit);
+    editableInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") commitEdit();
+      if (e.key === "Escape") { editableInput.hidden = true; editableHeading.hidden = false; }
+    });
+  }
+
+  // Tipseen Coachmark
+  const tipseenNextBtn = document.getElementById("tipseenNextBtn");
+  const tipseenStepLabel = document.getElementById("tipseenStepLabel");
+  const tipseenTitle = document.getElementById("tipseenTitle");
+  const tipseenBody = document.getElementById("tipseenBody");
+  const tipseenDots = document.getElementById("tipseenDots");
+  if (tipseenNextBtn) {
+    const tips = [
+      { title: "Switch Languages Anytime", body: "Use the top bar switcher to translate interfaces across 8 major Philippine languages." },
+      { title: "Export Any Framework", body: "Toggle HTML, React, Vue, Angular, or Tailwind v4 in the top bar to update every code snippet." },
+      { title: "Press Cmd+K to Jump Fast", body: "Search across 200+ components, patterns, tokens, and foundations from anywhere." }
+    ];
+    let tipIdx = 0;
+    tipseenNextBtn.addEventListener("click", () => {
+      tipIdx = (tipIdx + 1) % tips.length;
+      if (tipseenStepLabel) tipseenStepLabel.textContent = `Tip ${tipIdx + 1} of ${tips.length}`;
+      if (tipseenTitle) tipseenTitle.textContent = tips[tipIdx].title;
+      if (tipseenBody) tipseenBody.textContent = tips[tipIdx].body;
+      if (tipseenDots) {
+        tipseenDots.querySelectorAll(".bg-tipseen__dot").forEach((d, i) => d.classList.toggle("is-active", i === tipIdx));
+      }
+      tipseenNextBtn.innerHTML = tipIdx === tips.length - 1 ? "Restart &rarr;" : "Next Tip &rarr;";
+    });
+  }
+
+  // Counter Badges
+  const demoCounterVal = document.getElementById("demoCounterVal");
+  const counterIncBtn = document.getElementById("counterIncBtn");
+  const counterDecBtn = document.getElementById("counterDecBtn");
+  if (demoCounterVal && counterIncBtn && counterDecBtn) {
+    let cnt = 5;
+    const renderCnt = () => { demoCounterVal.textContent = cnt > 99 ? "99+" : String(cnt); };
+    counterIncBtn.addEventListener("click", () => { cnt++; renderCnt(); });
+    counterDecBtn.addEventListener("click", () => { cnt = Math.max(0, cnt - 1); renderCnt(); });
+  }
+
+  // Palette ColorPicker
+  const demoColorPicker = document.getElementById("demoColorPicker");
+  const pickerPreviewBadge = document.getElementById("pickerPreviewBadge");
+  const pickerHexReadout = document.getElementById("pickerHexReadout");
+  if (demoColorPicker) {
+    demoColorPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-hex]");
+      if (!btn) return;
+      demoColorPicker.querySelectorAll(".bg-swatch-btn").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const hex = btn.dataset.hex;
+      const name = btn.dataset.name;
+      if (pickerPreviewBadge) {
+        pickerPreviewBadge.textContent = name;
+        pickerPreviewBadge.style.background = hex;
+        pickerPreviewBadge.style.color = hex === "#f9cb11" ? "#1d1d1f" : "#ffffff";
+      }
+      if (pickerHexReadout) pickerHexReadout.textContent = `Selected: ${hex}`;
+      showToast(`Picked ${name} (${hex})`);
+    });
+  }
+
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
