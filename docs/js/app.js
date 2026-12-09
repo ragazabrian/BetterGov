@@ -20,6 +20,7 @@
     { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list mobile controls" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
+    { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
     { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k" },
     { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
@@ -1393,6 +1394,164 @@
       if (!item) return;
       primRadioGroup.querySelectorAll("[role='radio']").forEach((r) => r.setAttribute("aria-checked", "false"));
       item.setAttribute("aria-checked", "true");
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // BetterGov.PH Civic Portal Kit Interactive Widgets
+  // --------------------------------------------------------------------------
+  // 1. Live Philippine Standard Time Clock (Asia/Manila)
+  const pstClockEl = document.getElementById("livePstClock");
+  function tickPst() {
+    if (!pstClockEl) return;
+    try {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat("en-PH", {
+        timeZone: "Asia/Manila",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(now);
+      pstClockEl.textContent = formatted + " PHT";
+    } catch (e) {
+      pstClockEl.textContent = new Date().toLocaleTimeString() + " PHT";
+    }
+  }
+  tickPst();
+  setInterval(tickPst, 1000);
+
+  // 2. PAGASA Regional Weather Switcher
+  const WEATHER_DATA = {
+    manila: { city: "Metro Manila", temp: "31°C", cond: "Partly Cloudy", meta: "Humidity 68% · Heat Index 35°C · No active storm signal" },
+    cebu: { city: "Cebu City", temp: "29°C", cond: "Light Breeze", meta: "Humidity 74% · Heat Index 33°C · Clear coastal waters" },
+    davao: { city: "Davao City", temp: "30°C", cond: "Isolated Showers", meta: "Humidity 78% · Heat Index 34°C · Afternoon rain possible" },
+    baguio: { city: "Baguio City", temp: "20°C", cond: "Cool & Misty", meta: "Humidity 82% · Light fog along mountain roads" }
+  };
+  const weatherSwitch = document.getElementById("weatherCitySwitch");
+  if (weatherSwitch) {
+    weatherSwitch.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-city]");
+      if (!btn) return;
+      weatherSwitch.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const d = WEATHER_DATA[btn.dataset.city] || WEATHER_DATA.manila;
+      document.getElementById("weatherCityName").textContent = d.city;
+      document.getElementById("weatherTemp").textContent = d.temp;
+      document.getElementById("weatherCond").textContent = d.cond;
+      document.getElementById("weatherMeta").textContent = d.meta;
+    });
+  }
+
+  // 3. BSP Reference Forex Calculator
+  const FOREX_RATES = { USD: 58.2, JPY: 0.38, EUR: 62.9, SGD: 43.4 };
+  const forexAmt = document.getElementById("forexAmount");
+  const forexCur = document.getElementById("forexCurrency");
+  const forexRes = document.getElementById("forexResult");
+  function calcForex() {
+    if (!forexAmt || !forexCur || !forexRes) return;
+    const val = parseFloat(forexAmt.value) || 0;
+    const php = val * (FOREX_RATES[forexCur.value] || 58.2);
+    forexRes.textContent = "PHP " + php.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  if (forexAmt && forexCur) {
+    forexAmt.addEventListener("input", calcForex);
+    forexCur.addEventListener("change", calcForex);
+    calcForex();
+  }
+
+  // 4. Searchable Government Services Directory
+  const CIVIC_SERVICES = [
+    { name: "PhilSys National ID", agency: "PSA", cat: "ids", fee: "Free", time: "Instant ePhilID", desc: "Official Philippine national digital identity verification." },
+    { name: "PSA Birth Certificate", agency: "PSA", cat: "ids", fee: "PHP 365", time: "3 to 5 days", desc: "Order official security-paper civil registry documents." },
+    { name: "Passport Renewal", agency: "DFA", cat: "travel", fee: "PHP 950", time: "10 working days", desc: "Book an online consular appointment nationwide." },
+    { name: "NBI Clearance", agency: "NBI", cat: "ids", fee: "PHP 130", time: "Same day", desc: "Apply or renew your national clearance online." },
+    { name: "BIR TIN & eFPS Filing", agency: "BIR", cat: "tax", fee: "Free", time: "Online 24/7", desc: "Taxpayer registration and electronic return filing." },
+    { name: "SSS & PhilHealth Contributions", agency: "SSS / PhilHealth", cat: "tax", fee: "Varies", time: "Instant PRN", desc: "Generate payment reference numbers and view benefits." },
+    { name: "Driver's License Renewal", agency: "LTO (LTMS)", cat: "transport", fee: "PHP 585", time: "1 to 2 hours", desc: "Renew non-professional or professional license via LTMS." },
+    { name: "eTravel Arrival Declaration", agency: "BI / DICT", cat: "travel", fee: "Free", time: "Instant QR", desc: "Official electronic travel registration for inbound and outbound travelers." }
+  ];
+  const dirGrid = document.getElementById("civicDirGrid");
+  const dirSearch = document.getElementById("civicDirSearch");
+  const dirFilters = document.getElementById("civicDirFilters");
+  let activeDirCat = "all";
+
+  function renderCivicDir() {
+    if (!dirGrid) return;
+    const q = (dirSearch ? dirSearch.value : "").trim().toLowerCase();
+    const list = CIVIC_SERVICES.filter(
+      (s) =>
+        (activeDirCat === "all" || s.cat === activeDirCat) &&
+        (s.name.toLowerCase().includes(q) || s.agency.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q))
+    );
+    dirGrid.innerHTML = list.length
+      ? list
+          .map(
+            (s) => `<div class="bg-dir-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="bg-badge bg-badge--neutral">${s.agency}</span>
+                <span style="font-size:12px;color:var(--bg-blue);font-weight:500;">${s.fee}</span>
+              </div>
+              <h3 style="margin:0 0 6px 0;font-size:18px;font-weight:600;">${s.name}</h3>
+              <p style="margin:0;font-size:14px;color:var(--portal-muted);line-height:1.45;">${s.desc}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+              <span style="font-size:12px;color:var(--portal-muted);">${s.time}</span>
+              <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-open-service="${s.name}">Open Guide</button>
+            </div>
+          </div>`
+          )
+          .join("")
+      : `<div style="padding:20px;font-size:14px;color:var(--portal-muted);">No matching government services found.</div>`;
+  }
+  renderCivicDir();
+  if (dirSearch) dirSearch.addEventListener("input", renderCivicDir);
+  if (dirFilters) {
+    dirFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      dirFilters.querySelectorAll("button").forEach((b) => b.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      activeDirCat = btn.dataset.cat;
+      renderCivicDir();
+    });
+  }
+  if (dirGrid) {
+    dirGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-service]");
+      if (btn) showToast(`Opened ${btn.dataset.openService} guide`);
+    });
+  }
+
+  // 5. Hotlines Click-to-Copy
+  const hotlineGrid = document.getElementById("hotlineGrid");
+  if (hotlineGrid) {
+    hotlineGrid.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-copy-hotline]");
+      if (card) copyText(card.dataset.copyHotline, `Copied hotline ${card.dataset.copyHotline}`);
+    });
+  }
+
+  // 6. Transparency & Budget Sector Switcher
+  const BUDGET_DATA = {
+    education: { agency: "DepEd, CHED, TESDA & SUCs", amount: "PHP 977.6 Billion", pct: 78, note: "Covers public school classrooms, teacher salaries, and state university subsidies." },
+    infra: { agency: "DPWH & DOTr Public Infrastructure", amount: "PHP 822.2 Billion", pct: 64, note: "Tracks national roads, flood control projects, rail lines, and regional airports." },
+    health: { agency: "DOH & PhilHealth Universal Care", amount: "PHP 318.4 Billion", pct: 82, note: "Funds regional hospitals, rural health units, and PhilHealth benefit packages." }
+  };
+  const budgetSwitch = document.getElementById("budgetSectorSwitch");
+  if (budgetSwitch) {
+    budgetSwitch.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-sector]");
+      if (!btn) return;
+      budgetSwitch.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const d = BUDGET_DATA[btn.dataset.sector] || BUDGET_DATA.education;
+      document.getElementById("budgetAgency").textContent = d.agency;
+      document.getElementById("budgetAmount").textContent = d.amount;
+      document.getElementById("budgetPct").textContent = `${d.pct}% Disbursed`;
+      document.getElementById("budgetBar").style.width = `${d.pct}%`;
+      document.getElementById("budgetNote").textContent = d.note;
     });
   }
 

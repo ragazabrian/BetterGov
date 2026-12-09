@@ -109,6 +109,7 @@
           <button class="nav-item" data-route="comp-controls" data-i18n="nav_controls">Selection &amp; Controls</button>
           <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-ai"><span data-i18n="nav_ai">AI &amp; Motion UI</span> <span class="nav-item__tag">New</span></button>
+          <button class="nav-item" data-route="comp-civic">Civic Portal Kit <span class="nav-item__tag">PH</span></button>
           <button class="nav-item" data-route="comp-forms" data-i18n="nav_forms">Forms, Alerts &amp; Table</button>
         </div>
       </div>
@@ -1752,6 +1753,152 @@
                   <tr><td><code>Tab</code></td><td>Moves focus to the next interactive primitive and reveals Tooltips on focus</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           21. COMPONENTS: BETTERGOV.PH CIVIC PORTAL KIT (Interactive & Responsive)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-civic">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Civic Portal Kit</div>
+            <h1 class="doc-header__title">Civic Portal Kit.</h1>
+            <p class="doc-header__lead">
+              Interactive, responsive Philippine public-service components modeled on BetterGov.PH:
+              live Philippine Standard Time, regional weather, PHP forex converter, searchable service directory,
+              emergency hotlines, and budget transparency tracker.
+            </p>
+          </div>
+
+          <!-- 1. Live Philippine Standard Time + Regional Weather -->
+          <div class="section-block">
+            <h2 class="section-heading">Philippine Standard Time &amp; Weather Bar</h2>
+            <div class="bg-studio-band">
+              <div class="bg-pst-bar" style="margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <i data-lucide="clock" width="18" height="18"></i>
+                  <span style="font-size:14px;font-weight:500;">Philippine Standard Time (UTC+8)</span>
+                  <span class="bg-pst-clock" id="livePstClock">--:--:-- PHT</span>
+                </div>
+                <div class="bg-segmented" id="weatherCitySwitch">
+                  <button class="bg-segmented__btn is-active" type="button" data-city="manila">Manila</button>
+                  <button class="bg-segmented__btn" type="button" data-city="cebu">Cebu</button>
+                  <button class="bg-segmented__btn" type="button" data-city="davao">Davao</button>
+                  <button class="bg-segmented__btn" type="button" data-city="baguio">Baguio</button>
+                </div>
+              </div>
+
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-dir-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:13px;color:var(--portal-muted);font-weight:500;">PAGASA Regional Weather</span>
+                    <span class="bg-badge bg-badge--blue" id="weatherCond">Partly Cloudy</span>
+                  </div>
+                  <div style="display:flex;align-items:baseline;gap:12px;">
+                    <span style="font-size:40px;font-weight:600;line-height:1;" id="weatherTemp">31°C</span>
+                    <span style="font-size:15px;color:var(--portal-muted);" id="weatherCityName">Metro Manila</span>
+                  </div>
+                  <span style="font-size:13px;color:var(--portal-muted);" id="weatherMeta">Humidity 68% · Heat Index 35°C · No active storm signal</span>
+                </div>
+
+                <!-- Interactive PHP Forex Converter -->
+                <div class="bg-dir-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:13px;color:var(--portal-muted);font-weight:500;">BSP Reference Forex Converter</span>
+                    <span class="bg-badge bg-badge--neutral">Live Calc</span>
+                  </div>
+                  <div class="bg-forex-row">
+                    <input class="bg-input" id="forexAmount" type="number" value="100" min="0" aria-label="Foreign currency amount" />
+                    <select class="bg-select" id="forexCurrency" style="width:auto;min-width:110px;" aria-label="Currency">
+                      <option value="USD" selected>USD</option>
+                      <option value="JPY">JPY</option>
+                      <option value="EUR">EUR</option>
+                      <option value="SGD">SGD</option>
+                    </select>
+                    <div style="padding:10px 14px;border-radius:12px;background:var(--sem-bg-surface);font-size:16px;font-weight:600;text-align:right;" id="forexResult">PHP 5,820.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Interactive Government Services Directory -->
+          <div class="section-block">
+            <h2 class="section-heading">Searchable Government Services Directory</h2>
+            <div class="bg-studio-band">
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <input class="bg-input bg-input--pill" id="civicDirSearch" type="search" placeholder="Search services (e.g. passport, NBI, SSS, BIR, LTO)..." style="max-width:380px;" />
+                <div style="display:flex;flex-wrap:wrap;gap:8px;" id="civicDirFilters">
+                  <button class="bg-chip is-selected" type="button" data-cat="all">All</button>
+                  <button class="bg-chip" type="button" data-cat="ids">IDs &amp; Civil</button>
+                  <button class="bg-chip" type="button" data-cat="travel">Travel</button>
+                  <button class="bg-chip" type="button" data-cat="tax">Taxes &amp; Work</button>
+                  <button class="bg-chip" type="button" data-cat="transport">Transport</button>
+                </div>
+              </div>
+              <div class="bg-dir-grid" id="civicDirGrid"></div>
+            </div>
+          </div>
+
+          <!-- 3. Emergency & Government Hotlines (Click to Copy) -->
+          <div class="section-block">
+            <h2 class="section-heading">Emergency &amp; Citizen Hotlines (Click to Copy)</h2>
+            <div class="bg-studio-band">
+              <div class="bg-hotline-grid" id="hotlineGrid">
+                <button class="bg-hotline-card" type="button" data-copy-hotline="911">
+                  <span class="bg-badge bg-badge--red" style="width:fit-content;">Emergency</span>
+                  <span class="bg-hotline-card__num" style="color:var(--bg-red);">911</span>
+                  <span style="font-size:15px;font-weight:500;">National Emergency Hotline</span>
+                  <span style="font-size:13px;color:var(--portal-muted);">Police, fire, and medical rescue</span>
+                </button>
+                <button class="bg-hotline-card" type="button" data-copy-hotline="8888">
+                  <span class="bg-badge bg-badge--blue" style="width:fit-content;">Citizen Desk</span>
+                  <span class="bg-hotline-card__num" style="color:var(--bg-blue);">8888</span>
+                  <span style="font-size:15px;font-weight:500;">Citizens' Complaint Center</span>
+                  <span style="font-size:13px;color:var(--portal-muted);">Public service reports &amp; inquiries</span>
+                </button>
+                <button class="bg-hotline-card" type="button" data-copy-hotline="143">
+                  <span class="bg-badge bg-badge--red" style="width:fit-content;">Rescue</span>
+                  <span class="bg-hotline-card__num">143</span>
+                  <span style="font-size:15px;font-weight:500;">Philippine Red Cross</span>
+                  <span style="font-size:13px;color:var(--portal-muted);">24/7 ambulance &amp; blood services</span>
+                </button>
+                <button class="bg-hotline-card" type="button" data-copy-hotline="(02) 8911-5061">
+                  <span class="bg-badge bg-badge--yellow" style="width:fit-content;">Disaster</span>
+                  <span class="bg-hotline-card__num" style="font-size:21px;">(02) 8911-5061</span>
+                  <span style="font-size:15px;font-weight:500;">NDRRMC Operations</span>
+                  <span style="font-size:13px;color:var(--portal-muted);">Typhoon &amp; disaster coordination</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Interactive National Budget & Transparency Widget -->
+          <div class="section-block">
+            <h2 class="section-heading">Transparency &amp; Budget Tracker</h2>
+            <div class="bg-studio-band">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+                <span style="font-size:14px;font-weight:500;color:var(--portal-muted);">Select Sector to Inspect Allocation</span>
+                <div class="bg-segmented" id="budgetSectorSwitch">
+                  <button class="bg-segmented__btn is-active" type="button" data-sector="education">Education</button>
+                  <button class="bg-segmented__btn" type="button" data-sector="infra">Infrastructure</button>
+                  <button class="bg-segmented__btn" type="button" data-sector="health">Health</button>
+                </div>
+              </div>
+              <div class="bg-dir-card">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
+                  <div>
+                    <div style="font-size:13px;color:var(--portal-muted);" id="budgetAgency">DepEd, CHED, TESDA &amp; SUCs</div>
+                    <h3 style="margin:4px 0 0 0;font-size:28px;font-weight:600;" id="budgetAmount">PHP 977.6 Billion</h3>
+                  </div>
+                  <span class="bg-badge bg-badge--blue" id="budgetPct">78% Disbursed</span>
+                </div>
+                <div class="bg-progress" style="margin:6px 0;"><div class="bg-progress__fill" id="budgetBar" style="width:78%;"></div></div>
+                <span style="font-size:13px;color:var(--portal-muted);" id="budgetNote">Covers public school classrooms, teacher salaries, and state university subsidies.</span>
+              </div>
             </div>
           </div>
         </div>
