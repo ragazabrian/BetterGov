@@ -1334,11 +1334,23 @@ body.sidebar-collapsed .portal-main {
 }
 
 /* ==========================================================================
-   Minimal System-Blue Scrollbar UI (Standard + WebKit, Light & Dark)
+   Minimal Neutral-Gray Scrollbar UI (Matches Card Grays, Light & Dark)
    ========================================================================== */
+:root {
+  --scroll-thumb: #d6d6d6;
+  --scroll-thumb-hover: #86868b;
+  --scroll-thumb-active: #707070;
+}
+
+[data-theme="dark"] {
+  --scroll-thumb: #2c2c2e;
+  --scroll-thumb-hover: #48484a;
+  --scroll-thumb-active: #636366;
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(41, 110, 241, 0.55) transparent;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -1351,16 +1363,16 @@ body.sidebar-collapsed .portal-main {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(41, 110, 241, 0.45);
+  background-color: var(--scroll-thumb);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: var(--bg-blue);
+  background-color: var(--scroll-thumb-hover);
 }
 
 *::-webkit-scrollbar-thumb:active {
-  background-color: var(--bg-blue-hover);
+  background-color: var(--scroll-thumb-active);
 }
 
 *::-webkit-scrollbar-corner {
