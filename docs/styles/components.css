@@ -1403,3 +1403,162 @@
   opacity: 0.45;
   pointer-events: none;
 }
+
+/* --------------------------------------------------------------------------
+   Headless / WAI-ARIA UI Primitives (Dropdown Menu, Tooltip, Radio Group,
+   Tabs, Collapsible, Avatar) - Zero Hover Stroke, Light & Dark Consistent
+   -------------------------------------------------------------------------- */
+.bg-menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.bg-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  background: var(--sem-bg-elevated);
+  color: var(--sem-text-primary);
+  border-radius: 18px;
+  padding: 6px;
+  display: none;
+  z-index: 80;
+  border: 1px solid var(--sem-border-subtle);
+}
+
+.bg-menu.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bg-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.bg-menu__item:hover,
+.bg-menu__item:focus-visible {
+  background: var(--sem-bg-surface);
+  outline: none;
+}
+
+.bg-menu__item--danger {
+  color: var(--bg-red);
+}
+
+/* Tooltip Primitive */
+.bg-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.bg-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 8px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 70;
+}
+
+[data-theme="dark"] .bg-tooltip {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.bg-tooltip-wrap:hover .bg-tooltip,
+.bg-tooltip-wrap:focus-within .bg-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Radio Group Primitive */
+.bg-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bg-radio-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--sem-bg-surface);
+  color: var(--sem-text-primary);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  transition: background-color 140ms ease;
+}
+
+.bg-radio-item:hover {
+  background: var(--sem-bg-surface-hover);
+}
+
+.bg-radio-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  border: 2px solid var(--sem-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bg-radio-item[aria-checked="true"] .bg-radio-dot {
+  border-color: var(--bg-blue);
+}
+
+.bg-radio-item[aria-checked="true"] .bg-radio-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: var(--bg-blue);
+}
+
+/* Avatar Primitive */
+.bg-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 100%;
+  background: var(--sem-action-primary-subtle);
+  color: var(--bg-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}

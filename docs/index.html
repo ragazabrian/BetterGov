@@ -102,6 +102,7 @@
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="comp-buttons" data-i18n="nav_button">Button</button>
           <button class="nav-item" data-route="comp-cards" data-i18n="nav_cards">Cards &amp; Tiles</button>
+          <button class="nav-item" data-route="comp-primitives">Primitives <span class="nav-item__tag">A11y</span></button>
           <button class="nav-item" data-route="comp-controls" data-i18n="nav_controls">Selection &amp; Controls</button>
           <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-ai"><span data-i18n="nav_ai">AI &amp; Motion UI</span> <span class="nav-item__tag">New</span></button>
@@ -1615,6 +1616,114 @@
                 <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-slate);margin-bottom:8px;">BetterGov Assistant</div>
                 <span id="demoStreamText">To renew your Philippine passport, book an appointment online at passport.gov.ph, bring your current ePassport and valid government ID, and pay PHP 950 for regular processing (10 working days).</span><span class="bg-stream-cursor" aria-hidden="true"></span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           20. COMPONENTS: ACCESSIBLE PRIMITIVES (Radix-Style Headless Architecture)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-primitives">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Accessible Primitives</div>
+            <h1 class="doc-header__title">Primitives.</h1>
+            <p class="doc-header__lead">
+              Low-level, WAI-ARIA compliant UI primitives with full keyboard navigation, screen reader
+              support, and composable parts (Root, Trigger, Content, Item), styled with BetterGov tokens.
+            </p>
+          </div>
+
+          <!-- Core Principles -->
+          <div class="section-block">
+            <div class="bg-feature-grid">
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">WAI-ARIA Accessible</h3>
+                <p class="bg-feature-block__body">Built with proper ARIA roles, roving tabindex, Escape-to-close, and keyboard arrow support out of the box.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Unstyled &amp; Composable</h3>
+                <p class="bg-feature-block__body">Behavior is decoupled from visual tokens so agencies can compose Root, Trigger, and Content parts in any framework.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive Primitives Grid -->
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <!-- Dropdown Menu + Tooltip + Avatar -->
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Dropdown Menu &amp; Tooltip</span>
+                    <div class="bg-avatar" aria-label="Citizen initials">BR</div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px;">
+                    <div class="bg-menu-wrap">
+                      <button class="bg-btn bg-btn--blue bg-btn--sm" id="primMenuTrigger" type="button" aria-haspopup="menu" aria-expanded="false">Account Menu</button>
+                      <div class="bg-menu" id="primMenu" role="menu">
+                        <button class="bg-menu__item" role="menuitem" type="button">View PhilSys Profile</button>
+                        <button class="bg-menu__item" role="menuitem" type="button">Download ePhilID</button>
+                        <button class="bg-menu__item" role="menuitem" type="button">Switch Agency Portal</button>
+                        <button class="bg-menu__item bg-menu__item--danger" role="menuitem" type="button">Sign Out</button>
+                      </div>
+                    </div>
+
+                    <div class="bg-tooltip-wrap">
+                      <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button" aria-describedby="primTooltip">Hover or Focus Me</button>
+                      <div class="bg-tooltip" id="primTooltip" role="tooltip">Verified Republic of the Philippines portal</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- WAI-ARIA Radio Group -->
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Radio Group Primitive</span>
+                  </div>
+                  <div class="bg-radio-group" role="radiogroup" aria-label="Passport Processing" id="primRadioGroup" style="margin-top:16px;">
+                    <button class="bg-radio-item" type="button" role="radio" aria-checked="true">
+                      <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="bg-radio-dot"></span>
+                        <div>
+                          <div style="font-size:15px;font-weight:500;">Regular Processing</div>
+                          <div style="font-size:13px;color:var(--portal-muted);">10 working days</div>
+                        </div>
+                      </div>
+                      <span style="font-size:14px;font-weight:500;">PHP 950</span>
+                    </button>
+                    <button class="bg-radio-item" type="button" role="radio" aria-checked="false">
+                      <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="bg-radio-dot"></span>
+                        <div>
+                          <div style="font-size:15px;font-weight:500;">Expedited Processing</div>
+                          <div style="font-size:13px;color:var(--portal-muted);">5 working days</div>
+                        </div>
+                      </div>
+                      <span style="font-size:14px;font-weight:500;">PHP 1,200</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyboard Interactions Reference -->
+          <div class="section-block">
+            <h2 class="section-heading">Keyboard Interactions</h2>
+            <div class="bg-table-wrap">
+              <table class="bg-table">
+                <thead>
+                  <tr><th>Key</th><th>Primitive Behavior</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Space / Enter</code></td><td>Opens Dropdown Menu, activates focused item, or selects a Radio option</td></tr>
+                  <tr><td><code>ArrowDown / ArrowUp</code></td><td>Moves focus cleanly across Menu items and Radio Group choices</td></tr>
+                  <tr><td><code>Esc</code></td><td>Dismisses open Dropdown Menu, Sheet Modal, Popover, or Search Dialog</td></tr>
+                  <tr><td><code>Tab</code></td><td>Moves focus to the next interactive primitive and reveals Tooltips on focus</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

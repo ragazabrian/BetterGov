@@ -16,6 +16,7 @@
     { title: "Lucide Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
+    { title: "Primitives", category: "Components", route: "comp-primitives", keywords: "radix primitives headless aria dropdown menu tooltip radio avatar" },
     { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list mobile controls" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
@@ -1206,6 +1207,50 @@
   const demoAiFab = document.getElementById("demoAiFab");
   if (demoAiFab) {
     demoAiFab.addEventListener("click", () => showToast("BetterGov AI Assistant ready"));
+  }
+
+  // Accessible Primitives (Dropdown Menu + Keyboard Arrows, Radio Group)
+  const primMenuTrigger = document.getElementById("primMenuTrigger");
+  const primMenu = document.getElementById("primMenu");
+  if (primMenuTrigger && primMenu) {
+    const closeMenu = () => {
+      primMenu.classList.remove("is-open");
+      primMenuTrigger.setAttribute("aria-expanded", "false");
+    };
+    primMenuTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = primMenu.classList.toggle("is-open");
+      primMenuTrigger.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const first = primMenu.querySelector("[role='menuitem']");
+        if (first) first.focus();
+      }
+    });
+    primMenu.addEventListener("click", (e) => {
+      const item = e.target.closest("[role='menuitem']");
+      if (item) {
+        showToast(item.textContent.trim());
+        closeMenu();
+      }
+    });
+    primMenu.addEventListener("keydown", (e) => {
+      const items = Array.from(primMenu.querySelectorAll("[role='menuitem']"));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      else if (e.key === "Escape") { closeMenu(); primMenuTrigger.focus(); }
+    });
+    document.addEventListener("click", closeMenu);
+  }
+
+  const primRadioGroup = document.getElementById("primRadioGroup");
+  if (primRadioGroup) {
+    primRadioGroup.addEventListener("click", (e) => {
+      const item = e.target.closest("[role='radio']");
+      if (!item) return;
+      primRadioGroup.querySelectorAll("[role='radio']").forEach((r) => r.setAttribute("aria-checked", "false"));
+      item.setAttribute("aria-checked", "true");
+    });
   }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
