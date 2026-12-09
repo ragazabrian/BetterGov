@@ -834,26 +834,43 @@
 
       projected.forEach((p) => {
         const depth = (p.z + 1.2) / 2.2;
-        let rad = 1.1 + depth * 2.2;
-        let color = isDark ? `rgba(255,255,255,${0.18 + depth * 0.82})` : `rgba(29,29,31,${0.14 + depth * 0.86})`;
+        const alpha = 0.28 + depth * 0.72;
+        let rad = 1.2 + depth * 2.2;
+        let color = `rgba(41,110,241,${alpha})`;
 
         if (orbMode === "idle") {
-          if (p.idx % 7 === 0) color = `rgba(41,110,241,${0.35 + depth * 0.65})`;
+          // Calm Sovereign Blue sphere with soft Sky Blue & Sun Gold polar accents
+          const absY = Math.abs(p.y);
+          if (absY > 0.72) {
+            color = `rgba(249,203,17,${alpha})`;
+            rad *= 1.12;
+          } else if (p.idx % 3 === 0) {
+            color = isDark ? `rgba(127,169,247,${alpha})` : `rgba(83,138,244,${alpha})`;
+          } else {
+            color = `rgba(41,110,241,${alpha})`;
+          }
         } else if (orbMode === "thinking") {
-          const wave = Math.sin(t * 4 - p.y * 3.5);
-          if (wave > 0.55) {
-            color = `rgba(41,110,241,${0.4 + depth * 0.6})`;
-            rad *= 1.25;
+          // Kinetic spiral wave sweeping Blue -> Sun Gold -> Valor Red across the 3D sphere
+          const wave = Math.sin(t * 4.2 - p.y * 4.0 + p.idx * 0.12);
+          if (wave > 0.65) {
+            color = `rgba(249,59,62,${alpha})`;
+            rad *= 1.32;
+          } else if (wave > 0.1) {
+            color = `rgba(249,203,17,${alpha})`;
+            rad *= 1.18;
+          } else {
+            color = `rgba(41,110,241,${alpha})`;
           }
         } else if (orbMode === "listening") {
+          // Audio-reactive equatorial bands: Valor Red equator, Sun Gold mid, Sovereign Blue poles
           const band = Math.abs(p.y);
           if (band < 0.28) {
-            color = `rgba(249,59,62,${0.4 + depth * 0.6})`;
+            color = `rgba(249,59,62,${alpha})`;
             rad *= 1.3;
           } else if (band < 0.55) {
-            color = `rgba(249,203,17,${0.4 + depth * 0.6})`;
+            color = `rgba(249,203,17,${alpha})`;
           } else {
-            color = `rgba(41,110,241,${0.35 + depth * 0.65})`;
+            color = `rgba(41,110,241,${alpha})`;
           }
         }
 
