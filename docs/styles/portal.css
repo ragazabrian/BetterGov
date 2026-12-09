@@ -1781,6 +1781,18 @@ canvas {
   }
 }
 
+.theme-icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon--sun {
+  display: inline-block;
+}
+
 /* Mobile Breakpoint (<= 640px): Native Mobile App Experience */
 @media (max-width: 640px) {
   :root {
@@ -1805,26 +1817,23 @@ canvas {
     font-size: 18px;
   }
 
-  /* Mobile topbar: keep only Search icon + Theme toggle clean and uncrowded */
+  /* Mobile topbar: clean circular Search & Theme icon buttons */
   .topbar-select,
   .portal-topbar .bg-btn--sm,
   .cmd-search-btn kbd,
-  .cmd-search-btn span {
+  .cmd-search-text,
+  #themeToggleLabel {
     display: none;
   }
 
-  .cmd-search-btn {
+  .cmd-search-btn,
+  .theme-pill-btn {
     min-width: 38px;
     width: 38px;
     height: 38px;
     padding: 0;
     justify-content: center;
-  }
-
-  .theme-pill-btn {
-    height: 38px;
-    padding: 0 12px;
-    font-size: 13px;
+    color: var(--portal-text);
   }
 
   .sidebar-collapse-btn {
