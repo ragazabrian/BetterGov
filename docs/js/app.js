@@ -7,6 +7,7 @@
 
   const SEARCH_INDEX = [
     { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
+    { title: "Full Library (200+)", category: "Start", route: "master-registry", keywords: "all components patterns catalog 200 index registry explorer search" },
     { title: "Products & AI Hub", category: "Start", route: "ecosystem-hub", keywords: "products platforms ai innovation search workspace maps cloud android chrome labs flood hub edge ai" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },

@@ -80,6 +80,7 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Overview</button>
+          <button class="nav-item" data-route="master-registry">Full Library <span class="nav-item__tag">200+</span></button>
           <button class="nav-item" data-route="ecosystem-hub">Products &amp; AI Hub <span class="nav-item__tag">New</span></button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
@@ -3003,6 +3004,63 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
         </div>
       </section>
 
+      <!-- ================================================================
+           29. START: FULL LIBRARY EXPLORER (200+ Components & Patterns)
+           ================================================================ -->
+      <section class="page-section" id="section-master-registry">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Registry · Complete Component &amp; Pattern Index</div>
+            <h1 class="doc-header__title">Full Library.</h1>
+            <p class="doc-header__lead">
+              Browse over 200 production-ready BetterGov.PH components and UX patterns across 14 categories.
+              Filter by type or category, click any card to inspect a live interactive preview, and copy
+              framework-synced code.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <!-- Top Toolbar: Kind Switcher + Search + Live Count -->
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+                <div class="bg-segmented" id="regKindFilters" style="max-width:340px;">
+                  <button class="bg-segmented__btn is-active" type="button" data-reg-kind="all">All</button>
+                  <button class="bg-segmented__btn" type="button" data-reg-kind="component">Components</button>
+                  <button class="bg-segmented__btn" type="button" data-reg-kind="pattern">Patterns</button>
+                </div>
+                <input class="bg-input bg-input--pill" id="regSearchInput" type="search" placeholder="Search 200+ components & patterns..." style="max-width:320px;" />
+              </div>
+
+              <!-- 14 Category Filter Chips -->
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="regCatFilters"></div>
+              <div style="font-size:13px;color:var(--portal-muted);margin-bottom:16px;" id="regCountLabel">Showing 200 components &amp; patterns</div>
+
+              <!-- Split Explorer: Scrollable Grid + Sticky Live Preview Inspector -->
+              <div class="bg-reg-layout">
+                <div class="bg-reg-grid" id="regGrid"></div>
+
+                <aside class="bg-reg-inspector" aria-label="Component and Pattern Live Inspector">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;" id="regInspMeta"></div>
+                  <div>
+                    <h2 style="margin:0 0 6px 0;font-size:22px;font-weight:600;" id="regInspTitle">Primary Pill Button</h2>
+                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);" id="regInspDesc"></p>
+                  </div>
+                  <div class="bg-reg-stage" id="regInspStage"></div>
+                  <div class="workbench__code" style="margin:0;">
+                    <div class="workbench__code-bar">
+                      <span>Code Preview</span>
+                      <button class="copy-btn" data-copy-target="regInspCode">Copy Code</button>
+                    </div>
+                    <pre style="max-height:160px;overflow:auto;"><code id="regInspCode"></code></pre>
+                  </div>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" id="regInspWorkbench" type="button" data-route="comp-buttons">Open Full Workbench &rarr;</button>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Terminal Footer (Global across all pages) -->
       <footer class="bg-footer-terminal">
         <div style="max-width:var(--page-max-width);margin:0 auto;">
@@ -3069,5 +3127,6 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
   <div class="portal-toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/app.js"></script>
+  <script src="js/catalog.js"></script>
 </body>
 </html>
