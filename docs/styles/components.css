@@ -2083,3 +2083,67 @@
   font-weight: 600;
   color: var(--bg-blue);
 }
+
+/* Overflow-visible card modifier for Dropdown Menus, Tooltips, and Popovers */
+.bg-card--overflow {
+  overflow: visible !important;
+}
+
+.bg-menu {
+  z-index: 140;
+  border: 1px solid var(--sem-border-default);
+}
+
+.bg-tooltip {
+  z-index: 140;
+}
+
+/* Input with trailing icon/action button (Password toggle, Clear search) */
+.bg-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bg-input-group .bg-input {
+  padding-right: 46px;
+}
+
+.bg-input-group__btn {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 100%;
+  border: none;
+  background: transparent;
+  color: var(--sem-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bg-input-group__btn:hover {
+  background: var(--sem-bg-surface);
+  color: var(--sem-text-primary);
+}
+
+.bg-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sem-text-primary);
+  background: var(--sem-bg-canvas);
+  border: 1px solid var(--sem-border-default);
+  border-radius: 14px;
+  resize: vertical;
+}
+
+.bg-textarea:focus {
+  outline: none;
+  border-color: var(--bg-blue);
+}

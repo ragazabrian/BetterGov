@@ -94,7 +94,7 @@
           <button class="nav-item" data-route="spacing" data-i18n="nav_spacing">Layout &amp; Spacing</button>
           <button class="nav-item" data-route="materials" data-i18n="nav_materials">Materials &amp; Surfaces</button>
           <button class="nav-item" data-route="accessibility" data-i18n="nav_a11y">Accessibility</button>
-          <button class="nav-item" data-route="icons" data-i18n="nav_icons">Lucide Icons</button>
+          <button class="nav-item" data-route="icons" data-i18n="nav_icons">Icons</button>
         </div>
       </div>
 
@@ -525,6 +525,23 @@
           <div class="section-block">
             <h2 class="section-heading">Spacing Scale (Base 4px)</h2>
             <div id="spacingScaleList"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Responsive Breakpoints &amp; Grid</h2>
+            <div class="bg-table-wrap">
+              <table class="bg-table">
+                <thead>
+                  <tr><th>Breakpoint</th><th>Viewport Width</th><th>Columns</th><th>Gutter</th><th>Side Margin</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Mobile</strong></td><td><code>&lt; 768px</code></td><td>4 columns</td><td>12px</td><td>16px to 20px</td></tr>
+                  <tr><td><strong>Tablet</strong></td><td><code>768px to 1023px</code></td><td>8 columns</td><td>16px</td><td>24px</td></tr>
+                  <tr><td><strong>Desktop</strong></td><td><code>1024px to 1439px</code></td><td>12 columns</td><td>16px to 20px</td><td>32px to 40px</td></tr>
+                  <tr><td><strong>Wide</strong></td><td><code>&gt;= 1440px</code></td><td>12 columns (max 1200px)</td><td>20px</td><td>Centered</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -1200,20 +1217,20 @@
       </section>
 
       <!-- ================================================================
-           11. STYLES: LUCIDE ICONS
+           11. STYLES: ICONS (Powered by Lucide)
            ================================================================ -->
       <section class="page-section" id="section-icons">
         <div class="content-container">
           <div class="doc-header">
-            <div class="doc-header__eyebrow">Styles · Iconography</div>
-            <h1 class="doc-header__title">Lucide Icons.</h1>
+            <div class="doc-header__eyebrow">Foundations · Iconography</div>
+            <h1 class="doc-header__title">Icons.</h1>
             <p class="doc-header__lead">
-              Official open-source Lucide icons on a 24x24 grid with 1.75px rounded strokes. Click any
-              icon to copy its snippet for your selected framework (HTML, React, Vue, Angular, or Tailwind).
+              Powered by open-source <strong>Lucide</strong> icons on a 24x24 grid with 1.75px rounded strokes.
+              Click any icon to copy its snippet for your selected framework (HTML, React, Vue, Angular, or Tailwind).
             </p>
           </div>
           <div class="bg-field" style="max-width:420px;margin-bottom:24px;">
-            <input class="bg-input bg-input--pill" id="iconSearchInput" type="search" placeholder="Filter Lucide icons (e.g. shield, landmark, user)..." />
+            <input class="bg-input bg-input--pill" id="iconSearchInput" type="search" placeholder="Filter icons (e.g. shield, landmark, user)..." />
           </div>
           <div class="icon-grid" id="iconLibraryGrid"></div>
         </div>
@@ -1544,7 +1561,52 @@
             </p>
           </div>
 
+          <!-- Interactive Input Controls Showcase -->
           <div class="section-block">
+            <h2 class="section-heading">Interactive Citizen Input Patterns</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-dir-card">
+                  <div class="bg-field">
+                    <label class="bg-label" for="inpPhone">Philippine Mobile Number (type="tel")</label>
+                    <input class="bg-input" id="inpPhone" type="tel" placeholder="+63 917 123 4567" />
+                    <span class="bg-helper">Triggers numeric phone keypad on mobile</span>
+                  </div>
+                  <div class="bg-field" style="margin-top:12px;">
+                    <label class="bg-label" for="inpPass">eGov PH Passcode (Show / Hide)</label>
+                    <div class="bg-input-group">
+                      <input class="bg-input" id="inpPass" type="password" value="BetterGov2026" />
+                      <button class="bg-input-group__btn" id="togglePassBtn" type="button" aria-label="Show password">
+                        <i data-lucide="eye" width="17" height="17"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-dir-card">
+                  <div class="bg-field">
+                    <label class="bg-label" for="inpSearchClear">Clearable Search Input</label>
+                    <div class="bg-input-group">
+                      <input class="bg-input bg-input--pill" id="inpSearchClear" type="text" value="PhilSys Registration" />
+                      <button class="bg-input-group__btn" id="clearSearchInpBtn" type="button" aria-label="Clear search">
+                        <i data-lucide="x" width="16" height="16"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="bg-field" style="margin-top:12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <label class="bg-label" for="inpTextarea">Citizen Feedback</label>
+                      <span style="font-size:12px;color:var(--portal-muted);" id="charCountLabel">0 / 280</span>
+                    </div>
+                    <textarea class="bg-textarea" id="inpTextarea" maxlength="280" placeholder="Share feedback on an agency service..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Modality Standards</h2>
             <div class="bg-table-wrap">
               <table class="bg-table">
                 <thead>
@@ -1774,12 +1836,12 @@
             </div>
           </div>
 
-          <!-- Live Interactive Primitives Grid -->
+          <!-- Live Interactive Primitives Grid (overflow: visible so dropdowns & tooltips never clip) -->
           <div class="section-block">
             <div class="bg-studio-band">
-              <div class="bg-tile-grid bg-tile-grid--2">
+              <div class="bg-tile-grid bg-tile-grid--2" style="margin-bottom:16px;">
                 <!-- Dropdown Menu + Tooltip + Avatar -->
-                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                <div class="bg-link-tile bg-card--overflow" style="cursor:default;min-height:auto;">
                   <div class="bg-link-tile__header">
                     <span class="bg-link-tile__kicker">Dropdown Menu &amp; Tooltip</span>
                     <div class="bg-avatar" aria-label="Citizen initials">BR</div>
@@ -1828,6 +1890,31 @@
                       </div>
                       <span style="font-size:14px;font-weight:500;">PHP 1,200</span>
                     </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tabs Primitive & Collapsible Disclosure -->
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">WAI-ARIA Tabs Primitive</span></div>
+                  <div style="margin-top:16px;">
+                    <div class="bg-segmented" role="tablist" id="primTabs" style="margin-bottom:14px;">
+                      <button class="bg-segmented__btn is-active" role="tab" aria-selected="true" data-prim-tab="req" type="button">Requirements</button>
+                      <button class="bg-segmented__btn" role="tab" aria-selected="false" data-prim-tab="fees" type="button">Fees</button>
+                      <button class="bg-segmented__btn" role="tab" aria-selected="false" data-prim-tab="time" type="button">Timeline</button>
+                    </div>
+                    <p id="primTabPanel" role="tabpanel" style="margin:0;font-size:14px;color:var(--portal-muted);line-height:1.5;">Bring one valid government ID and your confirmed online appointment slip.</p>
+                  </div>
+                </div>
+
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Collapsible Disclosure Primitive</span></div>
+                  <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;">
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="primCollapseBtn" type="button" aria-expanded="false" style="width:fit-content;">Show Supporting Documents</button>
+                    <div id="primCollapsePanel" hidden style="padding:14px;border-radius:14px;background:var(--sem-bg-surface);font-size:14px;color:var(--portal-muted);">
+                      1. PSA Birth Certificate (original)<br />2. PhilSys ePhilID or Driver's License<br />3. Barangay Clearance (if applicable)
+                    </div>
                   </div>
                 </div>
               </div>

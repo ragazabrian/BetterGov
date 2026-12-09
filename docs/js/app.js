@@ -13,7 +13,7 @@
     { title: "Spacing & Radius", category: "Foundations", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
     { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface glass blur" },
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
-    { title: "Lucide Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
+    { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
     { title: "Primitives", category: "Components", route: "comp-primitives", keywords: "radix primitives headless aria dropdown menu tooltip radio avatar" },
@@ -209,7 +209,7 @@
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
+      try { localStorage.setItem("bettergov_theme", next); } catch (e) { }
       syncThemeLabel();
       if (typeof updateTileWorkbench === "function") updateTileWorkbench();
       if (typeof updateBtnWorkbench === "function") updateBtnWorkbench();
@@ -302,11 +302,11 @@
     );
     cmdList.innerHTML = matches.length
       ? matches
-          .map(
-            (m) =>
-              `<button class="cmd-modal__item" type="button" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`
-          )
-          .join("")
+        .map(
+          (m) =>
+            `<button class="cmd-modal__item" type="button" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`
+        )
+        .join("")
       : `<div style="padding:16px;font-size:14px;color:var(--portal-muted);">No matching documentation pages.</div>`;
   }
 
@@ -378,10 +378,10 @@
 
   // Render Radix-style 12-Step Color Ramps (Click any step to copy hex)
   const RADIX_RAMPS = [
-    { name: "Gray", steps: ["#ffffff","#fafafc","#f5f5f7","#ebebef","#e1e1e6","#d6d6d6","#c7c7cc","#aeaeb2","#86868b","#707070","#48484a","#1d1d1f"], darkFrom: 8 },
-    { name: "PH Blue", steps: ["#fbfdff","#f4f8ff","#e8f0fe","#d7e5fd","#c1d6fc","#a4c3fa","#7fa9f7","#538af4","#296ef1","#1d5bd6","#1648b3","#0d2a6b"], darkFrom: 7 },
-    { name: "PH Red", steps: ["#fffcfc","#fff6f6","#ffebeb","#ffd9da","#ffc4c5","#ffaaac","#fe8a8c","#fc6467","#f93b3e","#e0282b","#b81d20","#5c0d0f"], darkFrom: 7 },
-    { name: "PH Yellow", steps: ["#fffef7","#fffbeb","#fff5cc","#ffeca3","#ffe175","#fdd447","#f9cb11","#e3b706","#f9cb11","#d4a300","#8c6900","#423100"], darkFrom: 10 }
+    { name: "Gray", steps: ["#ffffff", "#fafafc", "#f5f5f7", "#ebebef", "#e1e1e6", "#d6d6d6", "#c7c7cc", "#aeaeb2", "#86868b", "#707070", "#48484a", "#1d1d1f"], darkFrom: 8 },
+    { name: "PH Blue", steps: ["#fbfdff", "#f4f8ff", "#e8f0fe", "#d7e5fd", "#c1d6fc", "#a4c3fa", "#7fa9f7", "#538af4", "#296ef1", "#1d5bd6", "#1648b3", "#0d2a6b"], darkFrom: 7 },
+    { name: "PH Red", steps: ["#fffcfc", "#fff6f6", "#ffebeb", "#ffd9da", "#ffc4c5", "#ffaaac", "#fe8a8c", "#fc6467", "#f93b3e", "#e0282b", "#b81d20", "#5c0d0f"], darkFrom: 7 },
+    { name: "PH Yellow", steps: ["#fffef7", "#fffbeb", "#fff5cc", "#ffeca3", "#ffe175", "#fdd447", "#f9cb11", "#e3b706", "#f9cb11", "#d4a300", "#8c6900", "#423100"], darkFrom: 10 }
   ];
 
   const radixEl = document.getElementById("radixRamps");
@@ -995,7 +995,7 @@
       nav_start: "Start", nav_overview: "Overview", nav_rules: "Do's & Don'ts",
       nav_foundations: "Foundations", nav_color: "Color", nav_typography: "Typography",
       nav_spacing: "Layout & Spacing", nav_materials: "Materials & Surfaces",
-      nav_a11y: "Accessibility", nav_icons: "Lucide Icons",
+      nav_a11y: "Accessibility", nav_icons: "Icons",
       nav_components: "Components", nav_button: "Button", nav_cards: "Cards & Tiles",
       nav_controls: "Selection & Controls", nav_overlays: "Sheets & Overlays",
       nav_ai: "AI & Motion UI", nav_forms: "Forms, Alerts & Table",
@@ -1025,7 +1025,7 @@
       nav_start: "Simula", nav_overview: "Pangkalahatan", nav_rules: "Mga Alituntunin",
       nav_foundations: "Pundasyon", nav_color: "Kulay", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo at Layout", nav_materials: "Materyales at Ibabaw",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon ng Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
       nav_components: "Mga Bahagi", nav_button: "Pindutan", nav_cards: "Mga Card at Tile",
       nav_controls: "Pagpili at Kontrol", nav_overlays: "Mga Sheet at Overlay",
       nav_ai: "AI at Motion UI", nav_forms: "Form, Alerto at Talahanayan",
@@ -1055,7 +1055,7 @@
       nav_start: "Sugod", nav_overview: "Kinatibuk-an", nav_rules: "Mga Lagda",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo ug Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sa Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
       nav_components: "Mga Bahin", nav_button: "Butones", nav_cards: "Mga Card ug Tile",
       nav_controls: "Pagpili ug Kontrol", nav_overlays: "Mga Sheet ug Overlay",
       nav_ai: "AI ug Motion UI", nav_forms: "Form, Alerto ug Talaan",
@@ -1085,7 +1085,7 @@
       nav_start: "Rugi", nav_overview: "Pakabuklan", nav_rules: "Pagannurotan",
       nav_foundations: "Pundasion", nav_color: "Maris", nav_typography: "Tipograpia",
       nav_spacing: "Espasio ken Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Dagiti Icon ti Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Dagiti Icon",
       nav_components: "Dagiti Paset", nav_button: "Buton", nav_cards: "Dagiti Card ken Tile",
       nav_controls: "Panagpili ken Kontrol", nav_overlays: "Dagiti Sheet ken Overlay",
       nav_ai: "AI ken Motion UI", nav_forms: "Form, Alerto ken Tabla",
@@ -1115,7 +1115,7 @@
       nav_start: "Sugod", nav_overview: "Kabilugan", nav_rules: "Mga Sulundan",
       nav_foundations: "Pundasyon", nav_color: "Duag", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo kag Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sang Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
       nav_components: "Mga Bahin", nav_button: "Buton", nav_cards: "Mga Card kag Tile",
       nav_controls: "Pagpili kag Kontrol", nav_overlays: "Mga Sheet kag Overlay",
       nav_ai: "AI kag Motion UI", nav_forms: "Form, Alerto kag Talaan",
@@ -1145,7 +1145,7 @@
       nav_start: "Poon", nav_overview: "Kabilugan", nav_rules: "Mga Patakaran",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo asin Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon kan Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
       nav_components: "Mga Parte", nav_button: "Buton", nav_cards: "Mga Card asin Tile",
       nav_controls: "Pagpili asin Kontrol", nav_overlays: "Mga Sheet asin Overlay",
       nav_ai: "AI asin Motion UI", nav_forms: "Form, Alerto asin Talaan",
@@ -1175,7 +1175,7 @@
       nav_start: "Tikang", nav_overview: "Kabug-osan", nav_rules: "Mga Surundon",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo ngan Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon han Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
       nav_components: "Mga Bahin", nav_button: "Buton", nav_cards: "Mga Card ngan Tile",
       nav_controls: "Pagpili ngan Kontrol", nav_overlays: "Mga Sheet ngan Overlay",
       nav_ai: "AI ngan Motion UI", nav_forms: "Form, Alerto ngan Talaan",
@@ -1205,7 +1205,7 @@
       nav_start: "Umpisa", nav_overview: "Kabilugan", nav_rules: "Tuntunan",
       nav_foundations: "Pundasyun", nav_color: "Kule", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyu at Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Deng Icon ning Lucide",
+      nav_a11y: "Aksesibilidad", nav_icons: "Deng Icon",
       nav_components: "Deng Dake", nav_button: "Butones", nav_cards: "Deng Card at Tile",
       nav_controls: "Pamili at Kontrol", nav_overlays: "Deng Sheet at Overlay",
       nav_ai: "AI at Motion UI", nav_forms: "Form, Alerto at Talaan",
@@ -1304,7 +1304,7 @@
     "Spacing & Radius.": { fil: "Espasyo at Radius.", ceb: "Espasyo ug Radius.", ilo: "Espasio ken Radius.", hil: "Espasyo kag Radius.", bik: "Espasyo asin Radius.", war: "Espasyo ngan Radius.", pam: "Espasyu at Radius." },
     "Materials & Surfaces.": { fil: "Materyales at Ibabaw.", ceb: "Materyales ug Ibabaw.", ilo: "Materyales ken Rabaw.", hil: "Materyales kag Ibabaw.", bik: "Materyales asin Ibabaw.", war: "Materyales ngan Ibabaw.", pam: "Materyales at Babo." },
     "Accessibility.": { fil: "Aksesibilidad.", ceb: "Aksesibilidad.", ilo: "Aksesibilidad.", hil: "Aksesibilidad.", bik: "Aksesibilidad.", war: "Aksesibilidad.", pam: "Aksesibilidad." },
-    "Lucide Icons.": { fil: "Mga Icon ng Lucide.", ceb: "Mga Icon sa Lucide.", ilo: "Dagiti Icon ti Lucide.", hil: "Mga Icon sang Lucide.", bik: "Mga Icon kan Lucide.", war: "Mga Icon han Lucide.", pam: "Deng Icon ning Lucide." },
+    "Icons.": { fil: "Mga Icon.", ceb: "Mga Icon.", ilo: "Dagiti Icon.", hil: "Mga Icon.", bik: "Mga Icon.", war: "Mga Icon.", pam: "Deng Icon." },
     "Button.": { fil: "Pindutan.", ceb: "Butones.", ilo: "Buton.", hil: "Buton.", bik: "Buton.", war: "Buton.", pam: "Butones." },
     "Cards & Tiles.": { fil: "Mga Card at Tile.", ceb: "Mga Card ug Tile.", ilo: "Dagiti Card ken Tile.", hil: "Mga Card kag Tile.", bik: "Mga Card asin Tile.", war: "Mga Card ngan Tile.", pam: "Deng Card at Tile." },
     "Selection & Controls.": { fil: "Pagpili at Kontrol.", ceb: "Pagpili ug Kontrol.", ilo: "Panagpili ken Kontrol.", hil: "Pagpili kag Kontrol.", bik: "Pagpili asin Kontrol.", war: "Pagpili ngan Kontrol.", pam: "Pamili at Kontrol." },
@@ -1368,7 +1368,7 @@
       btn.style.background = isActive ? "var(--bg-blue)" : "";
       btn.style.borderColor = isActive ? "var(--bg-blue)" : "rgba(255,255,255,0.22)";
     });
-    try { localStorage.setItem("bettergov_lang", code); } catch (e) {}
+    try { localStorage.setItem("bettergov_lang", code); } catch (e) { }
     if (!silent) showToast(`Language: ${dict.name}`);
   }
 
@@ -1381,7 +1381,7 @@
   });
 
   let savedLang = "en";
-  try { savedLang = localStorage.getItem("bettergov_lang") || "en"; } catch (e) {}
+  try { savedLang = localStorage.getItem("bettergov_lang") || "en"; } catch (e) { }
   applyLanguage(savedLang, true);
 
   // Figma Playground Interactive Patterns (Checklist, VoiceBeam Composer, Floating Tab Pill)
@@ -1441,6 +1441,7 @@
       }
     });
     primMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
       const item = e.target.closest("[role='menuitem']");
       if (item) {
         showToast(item.textContent.trim());
@@ -1648,8 +1649,8 @@
     );
     dirGrid.innerHTML = list.length
       ? list
-          .map(
-            (s) => `<div class="bg-dir-card">
+        .map(
+          (s) => `<div class="bg-dir-card">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <span class="bg-badge bg-badge--neutral">${s.agency}</span>
@@ -1663,8 +1664,8 @@
               <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-open-service="${s.name}">Open Guide</button>
             </div>
           </div>`
-          )
-          .join("")
+        )
+        .join("")
       : `<div style="padding:20px;font-size:14px;color:var(--portal-muted);">No matching government services found.</div>`;
   }
   renderCivicDir();
@@ -1811,6 +1812,66 @@
     markAllReadBtn.addEventListener("click", () => {
       demoNotifFeed.querySelectorAll(".bg-notif-item").forEach((item) => item.classList.add("is-read"));
       showToast("All notifications marked as read");
+    });
+  }
+
+  // Primitives: WAI-ARIA Tabs & Collapsible Disclosure + Interactive Inputs
+  const primTabs = document.getElementById("primTabs");
+  const primTabPanel = document.getElementById("primTabPanel");
+  const PRIM_TAB_COPY = {
+    req: "Bring one valid government ID and your confirmed online appointment slip.",
+    fees: "Regular processing: PHP 950 (10 days). Expedited: PHP 1,200 (5 days).",
+    time: "Most consular offices release renewed passports within 5 to 10 working days."
+  };
+  if (primTabs && primTabPanel) {
+    primTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-prim-tab]");
+      if (!btn) return;
+      primTabs.querySelectorAll("[role='tab']").forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      primTabPanel.textContent = PRIM_TAB_COPY[btn.dataset.primTab] || "";
+    });
+  }
+
+  const primCollapseBtn = document.getElementById("primCollapseBtn");
+  const primCollapsePanel = document.getElementById("primCollapsePanel");
+  if (primCollapseBtn && primCollapsePanel) {
+    primCollapseBtn.addEventListener("click", () => {
+      const expanded = primCollapseBtn.getAttribute("aria-expanded") === "true";
+      primCollapseBtn.setAttribute("aria-expanded", String(!expanded));
+      primCollapsePanel.hidden = expanded;
+      primCollapseBtn.textContent = expanded ? "Show Supporting Documents" : "Hide Supporting Documents";
+    });
+  }
+
+  const togglePassBtn = document.getElementById("togglePassBtn");
+  const inpPass = document.getElementById("inpPass");
+  if (togglePassBtn && inpPass) {
+    togglePassBtn.addEventListener("click", () => {
+      const isPass = inpPass.type === "password";
+      inpPass.type = isPass ? "text" : "password";
+      togglePassBtn.setAttribute("aria-label", isPass ? "Hide password" : "Show password");
+    });
+  }
+
+  const clearSearchInpBtn = document.getElementById("clearSearchInpBtn");
+  const inpSearchClear = document.getElementById("inpSearchClear");
+  if (clearSearchInpBtn && inpSearchClear) {
+    clearSearchInpBtn.addEventListener("click", () => {
+      inpSearchClear.value = "";
+      inpSearchClear.focus();
+    });
+  }
+
+  const inpTextarea = document.getElementById("inpTextarea");
+  const charCountLabel = document.getElementById("charCountLabel");
+  if (inpTextarea && charCountLabel) {
+    inpTextarea.addEventListener("input", () => {
+      charCountLabel.textContent = `${inpTextarea.value.length} / 280`;
     });
   }
 
