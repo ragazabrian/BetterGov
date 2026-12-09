@@ -853,6 +853,20 @@
    -------------------------------------------------------------------------- */
 
 /* Translucent Material / Vibrancy Surface (Materials) */
+.bg-material-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: var(--radius-cards);
+  background: linear-gradient(135deg, #dce8fc 0%, #f5f5f7 50%, #fce8e8 100%);
+  transition: background 220ms ease;
+}
+
+[data-theme="dark"] .bg-material-stage {
+  background: linear-gradient(135deg, #0b1830 0%, #141416 50%, #2a1013 100%);
+}
+
 .bg-material-glass {
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(20px) saturate(180%);
@@ -3855,6 +3869,7 @@
   .bg-reg-layout {
     grid-template-columns: 1fr;
   }
+
   .bg-reg-inspector {
     position: static;
   }
