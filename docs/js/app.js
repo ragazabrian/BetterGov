@@ -6,7 +6,6 @@
   "use strict";
 
   const SEARCH_INDEX = [
-    { title: "Welcome", category: "Start", route: "welcome", keywords: "welcome home bettergov.ph landing pillars updates" },
     { title: "Get Started", category: "Start", route: "overview", keywords: "get started overview designers developers pm civic cards" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -272,8 +271,8 @@
   function navigate(route) {
     let target = document.getElementById("section-" + route);
     if (!target || target.hidden) {
-      route = "welcome";
-      target = document.getElementById("section-welcome");
+      route = "overview";
+      target = document.getElementById("section-overview");
     }
     if (!target) return;
     sections.forEach((s) => s.classList.remove("is-active"));
@@ -285,7 +284,7 @@
       const r = b.dataset.route;
       const match =
         r === route ||
-        (r === "welcome" && ["welcome", "overview", "guidelines"].includes(route)) ||
+        (r === "overview" && ["welcome", "overview", "guidelines"].includes(route)) ||
         (r === "colors" && ["colors", "typography", "spacing", "materials", "accessibility", "icons"].includes(route)) ||
         (r === "comp-buttons" && route.startsWith("comp-")) ||
         (r === "pat-nav" && (route.startsWith("pat-") || route === "patterns"));
@@ -3993,7 +3992,7 @@
     });
   }
 
-  const initialRoute = (window.location.hash || "#welcome").replace("#", "");
+  const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
 })();
