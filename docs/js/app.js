@@ -20,7 +20,7 @@
     { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list mobile controls" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet drawer popover toast dialog alert" },
     { title: "AI & Conversational UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream chat animation" },
-    { title: "Adaptive Effects", category: "Components", route: "comp-effects", keywords: "border beam voice glow magnetic ui mood recognition" },
+    { title: "Adaptive Effects", category: "Components", route: "comp-effects", keywords: "border beam voice glow mood recognition adaptive ui" },
     { title: "Motion Vault", category: "Components", route: "comp-motion-vault", keywords: "hyperiux vault animation split text odometer phantom cursor trail particle galaxy stacking cards orbit carousel block transition tunnel loader 3d flip card" },
     { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
     { title: "Data Display & Workspace", category: "Components", route: "comp-catalog", keywords: "kpi metric tag input star rating csat radial progress timeline avatar stack privacy ra 10173 attentionbox editableheading tipseen counter colorpicker" },
