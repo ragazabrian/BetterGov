@@ -21,6 +21,8 @@
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
     { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
+    { title: "Extended Catalog", category: "Components", route: "comp-catalog", keywords: "kpi metric tag input star rating csat radial progress timeline avatar stack privacy ra 10173" },
+    { title: "Enterprise & Civic Flows", category: "Patterns", route: "pat-enterprise", keywords: "sortable table fee calculator checkout onboarding checklist helpful feedback" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
     { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k pagination" },
     { title: "Forms, Auth & Upload", category: "Patterns", route: "pat-flows", keywords: "wizard stepper otp login upload dropzone notification inbox" },
@@ -1930,6 +1932,150 @@
   if (inpTextarea && charCountLabel) {
     inpTextarea.addEventListener("input", () => {
       charCountLabel.textContent = `${inpTextarea.value.length} / 280`;
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Extended Catalog & Enterprise Civic Flows Interactions
+  // --------------------------------------------------------------------------
+  // Tag Input
+  const demoTagBox = document.getElementById("demoTagBox");
+  const demoTagInput = document.getElementById("demoTagInput");
+  if (demoTagBox && demoTagInput) {
+    demoTagInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && demoTagInput.value.trim()) {
+        e.preventDefault();
+        const tag = document.createElement("button");
+        tag.type = "button";
+        tag.className = "bg-chip is-selected";
+        tag.setAttribute("data-remove-tag", "");
+        tag.textContent = `${demoTagInput.value.trim()} ×`;
+        demoTagBox.insertBefore(tag, demoTagInput);
+        demoTagInput.value = "";
+      }
+    });
+    demoTagBox.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-tag]");
+      if (btn) btn.remove();
+    });
+  }
+
+  // CSAT Star Rating
+  const demoStars = document.getElementById("demoStarRating");
+  const csatLabel = document.getElementById("csatLabel");
+  const CSAT_TEXT = ["", "1 / 5 · Very Dissatisfied", "2 / 5 · Needs Work", "3 / 5 · Neutral", "4 / 5 · Satisfied with service speed", "5 / 5 · Excellent Public Service"];
+  if (demoStars && csatLabel) {
+    demoStars.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-star]");
+      if (!btn) return;
+      const val = parseInt(btn.dataset.star, 10);
+      demoStars.querySelectorAll("[data-star]").forEach((s) => {
+        s.classList.toggle("is-lit", parseInt(s.dataset.star, 10) <= val);
+      });
+      csatLabel.textContent = CSAT_TEXT[val] || "";
+    });
+  }
+
+  // Radial Progress Ring Slider
+  const radialSlider = document.getElementById("radialSlider");
+  const radialArc = document.getElementById("radialRingArc");
+  const radialTxt = document.getElementById("radialRingTxt");
+  if (radialSlider && radialArc && radialTxt) {
+    radialSlider.addEventListener("input", () => {
+      const pct = parseInt(radialSlider.value, 10);
+      const circ = 201;
+      radialArc.setAttribute("stroke-dashoffset", String(Math.round(circ * (1 - pct / 100))));
+      radialTxt.textContent = `${pct}%`;
+    });
+  }
+
+  // Copy Reference ID & Privacy Consent
+  const copyRefIdBtn = document.getElementById("copyRefIdBtn");
+  if (copyRefIdBtn) copyRefIdBtn.addEventListener("click", () => copyText("PH-TRN-2026-88412", "Copied reference PH-TRN-2026-88412"));
+  const acceptPrivacyBtn = document.getElementById("acceptPrivacyBtn");
+  if (acceptPrivacyBtn) acceptPrivacyBtn.addEventListener("click", () => showToast("Essential privacy preferences saved"));
+  const managePrivacyBtn = document.getElementById("managePrivacyBtn");
+  if (managePrivacyBtn) managePrivacyBtn.addEventListener("click", () => showToast("Privacy settings panel opened"));
+
+  // Sortable Agency Data Table
+  const AGENCY_ROWS = [
+    { agency: "PSA (Civil Registry)", requests: 482000, sla: 3, status: "Operational" },
+    { agency: "DFA (Passports)", requests: 315000, sla: 10, status: "Operational" },
+    { agency: "LTO (LTMS Portal)", requests: 294000, sla: 1, status: "High Traffic" },
+    { agency: "BIR (eFPS Tax)", requests: 188000, sla: 2, status: "Operational" },
+    { agency: "NBI (Clearance)", requests: 265000, sla: 1, status: "Operational" }
+  ];
+  const sortBody = document.getElementById("sortableAgencyBody");
+  const sortTable = document.getElementById("sortableAgencyTable");
+  let sortState = { col: "requests", asc: false };
+  function renderSortTable() {
+    if (!sortBody) return;
+    const sorted = [...AGENCY_ROWS].sort((a, b) => {
+      const vA = a[sortState.col];
+      const vB = b[sortState.col];
+      if (typeof vA === "string") return sortState.asc ? vA.localeCompare(vB) : vB.localeCompare(vA);
+      return sortState.asc ? vA - vB : vB - vA;
+    });
+    sortBody.innerHTML = sorted
+      .map(
+        (r) => `<tr>
+        <td><strong>${r.agency}</strong></td>
+        <td>${r.requests.toLocaleString()}</td>
+        <td>${r.sla} day${r.sla > 1 ? "s" : ""}</td>
+        <td><span class="bg-badge ${r.status === "Operational" ? "bg-badge--blue" : "bg-badge--yellow"}">${r.status}</span></td>
+      </tr>`
+      )
+      .join("");
+  }
+  renderSortTable();
+  if (sortTable) {
+    sortTable.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sort-col]");
+      if (!btn) return;
+      const col = btn.dataset.sortCol;
+      sortState.asc = sortState.col === col ? !sortState.asc : true;
+      sortState.col = col;
+      renderSortTable();
+    });
+  }
+
+  // Live Fee Breakdown Calculator
+  const feeExpress = document.getElementById("feeExpressToggle");
+  const feeCourier = document.getElementById("feeCourierToggle");
+  const feeDisplay = document.getElementById("feeTotalDisplay");
+  function updateFees() {
+    if (!feeDisplay) return;
+    let total = 950;
+    if (feeExpress && feeExpress.checked) total += 250;
+    if (feeCourier && feeCourier.checked) total += 150;
+    feeDisplay.textContent = "₱" + total.toLocaleString("en-PH", { minimumFractionDigits: 2 });
+  }
+  if (feeExpress) feeExpress.addEventListener("change", updateFees);
+  if (feeCourier) feeCourier.addEventListener("change", updateFees);
+
+  // Onboarding Checklist Progress
+  const onboardList = document.getElementById("onboardList");
+  const onboardPct = document.getElementById("onboardPct");
+  const onboardBar = document.getElementById("onboardBar");
+  if (onboardList && onboardPct && onboardBar) {
+    onboardList.addEventListener("change", () => {
+      const all = onboardList.querySelectorAll("input[type='checkbox']");
+      const done = onboardList.querySelectorAll("input[type='checkbox']:checked").length;
+      const pct = Math.round((done / all.length) * 100);
+      onboardPct.textContent = `${pct}%`;
+      onboardBar.style.width = `${pct}%`;
+    });
+  }
+
+  // Page Helpfulness Feedback
+  const helpfulActions = document.getElementById("helpfulActions");
+  const helpfulPrompt = document.getElementById("helpfulPrompt");
+  if (helpfulActions && helpfulPrompt) {
+    helpfulActions.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-helpful]");
+      if (!btn) return;
+      helpfulPrompt.textContent = btn.dataset.helpful === "yes" ? "Salamat! Your feedback helps improve BetterGov.PH." : "Thank you. We will review and improve this guide.";
+      showToast("Feedback recorded");
     });
   }
 
