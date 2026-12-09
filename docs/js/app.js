@@ -553,7 +553,6 @@
   const wbTileTheme = document.getElementById("wbTileTheme");
   const wbTileRatio = document.getElementById("wbTileRatio");
   const wbTileAlign = document.getElementById("wbTileAlign");
-  const wbTileDot = document.getElementById("wbTileDot");
   const wbTileTitle = document.getElementById("wbTileTitle");
   const wbTileCta = document.getElementById("wbTileCta");
   const wbTileStage = document.getElementById("wbTileStage");
@@ -565,7 +564,6 @@
     const theme = wbTileTheme.value;
     const ratio = wbTileRatio.value;
     const align = wbTileAlign.value;
-    const dot = wbTileDot.value;
     const title = (wbTileTitle.value || "PhilSys Digital National ID").replace(/</g, "&lt;");
     const cta = (wbTileCta.value || "Explore Service").replace(/</g, "&lt;");
 
@@ -575,16 +573,9 @@
     if (ratio !== "auto") tileClasses.push(`bg-link-tile--${ratio}`);
     if (align === "top") tileClasses.push("bg-link-tile--top");
 
-    const dotMap = {
-      blue: `<span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>`,
-      red: `<span class="bg-link-tile__dot" style="background:var(--bg-red);"></span>`,
-      yellow: `<span class="bg-link-tile__dot" style="background:var(--bg-yellow);"></span>`,
-      none: ""
-    };
-
     const rawHtml = `<a href="#service" class="${tileClasses.join(" ")}">
   <div class="bg-link-tile__header">
-    <span class="bg-link-tile__kicker">${dotMap[dot]}Flagship Service</span>
+    <span class="bg-link-tile__kicker">Flagship Service</span>
   </div>
   <div class="bg-link-tile__content">
     <h3 class="bg-link-tile__title">${title}</h3>
@@ -620,7 +611,7 @@
   }
 
   if (wbTileTheme) {
-    [wbTileTheme, wbTileRatio, wbTileAlign, wbTileDot].forEach((el) =>
+    [wbTileTheme, wbTileRatio, wbTileAlign].forEach((el) =>
       el.addEventListener("change", updateTileWorkbench)
     );
     [wbTileTitle, wbTileCta].forEach((el) => el.addEventListener("input", updateTileWorkbench));
