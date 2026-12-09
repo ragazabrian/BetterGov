@@ -6,7 +6,7 @@
   "use strict";
 
   const SEARCH_INDEX = [
-    { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
+    { title: "Welcome", category: "Start", route: "overview", keywords: "welcome home overview start designers developers pm" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -1062,7 +1062,7 @@
   const I18N = {
     en: {
       name: "English",
-      nav_start: "Start", nav_overview: "Overview", nav_rules: "Do's & Don'ts",
+      nav_start: "Start", nav_overview: "Welcome", nav_rules: "Do's & Don'ts",
       nav_foundations: "Foundations", nav_color: "Color", nav_typography: "Typography",
       nav_spacing: "Layout & Spacing", nav_materials: "Materials & Surfaces",
       nav_a11y: "Accessibility", nav_icons: "Lucide Icons",
@@ -1092,7 +1092,7 @@
     },
     fil: {
       name: "Filipino (Tagalog)",
-      nav_start: "Simula", nav_overview: "Pangkalahatan", nav_rules: "Mga Alituntunin",
+      nav_start: "Simula", nav_overview: "Maligayang Pagdating", nav_rules: "Mga Alituntunin",
       nav_foundations: "Pundasyon", nav_color: "Kulay", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo at Layout", nav_materials: "Materyales at Ibabaw",
       nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon ng Lucide",
@@ -1122,7 +1122,7 @@
     },
     ceb: {
       name: "Cebuano (Bisaya)",
-      nav_start: "Sugod", nav_overview: "Kinatibuk-an", nav_rules: "Mga Lagda",
+      nav_start: "Sugod", nav_overview: "Maayong Pag-abot", nav_rules: "Mga Lagda",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo ug Layout", nav_materials: "Materyales",
       nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sa Lucide",
@@ -1496,10 +1496,10 @@
     const replyText = lower.includes("passport") || lower.includes("dfa")
       ? civicReplies.passport
       : lower.includes("psa") || lower.includes("birth") || lower.includes("delivery")
-      ? civicReplies.psa
-      : lower.includes("pagasa") || lower.includes("storm") || lower.includes("weather")
-      ? civicReplies.pagasa
-      : civicReplies.default;
+        ? civicReplies.psa
+        : lower.includes("pagasa") || lower.includes("storm") || lower.includes("weather")
+          ? civicReplies.pagasa
+          : civicReplies.default;
 
     const botMsg = document.createElement("div");
     botMsg.className = "bg-chat-msg bg-chat-msg--bot";
