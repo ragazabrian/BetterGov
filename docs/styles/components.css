@@ -1217,3 +1217,189 @@
 @keyframes bgBlink {
   to { visibility: hidden; }
 }
+
+/* --------------------------------------------------------------------------
+   Figma Playground Patterns Adapted for BetterGov (Light & Dark Consistent)
+   - Segmented Step Indicator (3-step citizen tracking)
+   - Interactive Checklist / To-do Card
+   - Floating Pill Tab Bar + Circular AI FAB
+   - VoiceBeam Composer with Suggestion Chips
+   -------------------------------------------------------------------------- */
+
+/* 3-Segment Step Indicator */
+.bg-step-indicator {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.bg-step-indicator__seg {
+  flex: 1 1 0%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-control-gray);
+}
+
+.bg-step-indicator__seg.is-done {
+  background: var(--bg-blue);
+}
+
+[data-theme="dark"] .bg-step-indicator__seg {
+  background: #2c2c2e;
+}
+
+[data-theme="dark"] .bg-step-indicator__seg.is-done {
+  background: var(--bg-blue);
+}
+
+/* Interactive Checklist / To-do Card */
+.bg-checklist {
+  background: var(--color-gallery-white);
+  border-radius: var(--radius-cards);
+  padding: 24px 28px;
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .bg-checklist {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.bg-checklist__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-studio-mist);
+  cursor: pointer;
+}
+
+.bg-checklist__row:last-child {
+  border-bottom: none;
+}
+
+[data-theme="dark"] .bg-checklist__row {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.bg-checklist__check {
+  width: 22px;
+  height: 22px;
+  border-radius: 100%;
+  border: 2px solid var(--color-steel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.bg-checklist__row.is-checked .bg-checklist__check {
+  background: var(--bg-blue);
+  border-color: var(--bg-blue);
+  color: #ffffff;
+}
+
+.bg-checklist__row.is-checked .bg-checklist__text {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* Floating Pill Tab Bar + Circular AI FAB */
+.bg-floating-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bg-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px;
+  padding: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--color-hairline-silver);
+}
+
+[data-theme="dark"] .bg-tab-pill {
+  background: rgba(29, 29, 31, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.bg-tab-pill__btn {
+  width: 56px;
+  height: 44px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--color-slate);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.bg-tab-pill__btn.is-active {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bg-tab-pill__btn {
+  color: #a1a1a6;
+}
+
+[data-theme="dark"] .bg-tab-pill__btn.is-active {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.bg-ai-fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 100%;
+  border: none;
+  background: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .bg-ai-fab {
+  background: #2c2c2e;
+}
+
+/* VoiceBeam Composer Card */
+.bg-composer {
+  position: relative;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  border-radius: var(--radius-cards);
+  padding: 22px 24px 28px 24px;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .bg-composer {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.bg-composer__bloom {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -18px;
+  height: 28px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--bg-blue), var(--bg-yellow), var(--bg-red));
+  filter: blur(18px);
+  opacity: 0.45;
+  pointer-events: none;
+}

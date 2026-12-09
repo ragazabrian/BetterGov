@@ -1024,6 +1024,45 @@
   try { savedLang = localStorage.getItem("bettergov_lang") || "en"; } catch (e) {}
   applyLanguage(savedLang, true);
 
+  // Figma Playground Interactive Patterns (Checklist, VoiceBeam Composer, Floating Tab Pill)
+  const demoChecklist = document.getElementById("demoChecklist");
+  const checklistCounter = document.getElementById("checklistCounter");
+  if (demoChecklist && checklistCounter) {
+    demoChecklist.addEventListener("click", (e) => {
+      const row = e.target.closest("[data-check-row]");
+      if (!row) return;
+      row.classList.toggle("is-checked");
+      const all = demoChecklist.querySelectorAll("[data-check-row]").length;
+      const done = demoChecklist.querySelectorAll("[data-check-row].is-checked").length;
+      checklistCounter.textContent = `${done} of ${all} done`;
+    });
+  }
+
+  const composerSuggestions = document.getElementById("composerSuggestions");
+  const composerPrompt = document.getElementById("composerPrompt");
+  if (composerSuggestions && composerPrompt) {
+    composerSuggestions.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-prompt]");
+      if (!btn) return;
+      composerPrompt.textContent = `Ask BetterGov: "${btn.dataset.prompt}"`;
+    });
+  }
+
+  const demoTabPill = document.getElementById("demoTabPill");
+  if (demoTabPill) {
+    demoTabPill.addEventListener("click", (e) => {
+      const btn = e.target.closest(".bg-tab-pill__btn");
+      if (!btn) return;
+      demoTabPill.querySelectorAll(".bg-tab-pill__btn").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+    });
+  }
+
+  const demoAiFab = document.getElementById("demoAiFab");
+  if (demoAiFab) {
+    demoAiFab.addEventListener("click", () => showToast("BetterGov AI Assistant ready"));
+  }
+
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
