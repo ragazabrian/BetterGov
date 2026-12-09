@@ -111,6 +111,7 @@
           <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-ai"><span data-i18n="nav_ai">AI &amp; Motion UI</span> <span class="nav-item__tag">New</span></button>
           <button class="nav-item" data-route="comp-effects">Effects &amp; Models <span class="nav-item__tag">Kit</span></button>
+          <button class="nav-item" data-route="comp-motion-vault">Motion Vault <span class="nav-item__tag">FX</span></button>
           <button class="nav-item" data-route="comp-civic">Civic Portal Kit <span class="nav-item__tag">PH</span></button>
           <button class="nav-item" data-route="comp-catalog">Extended Catalog <span class="nav-item__tag">10+</span></button>
           <button class="nav-item" data-route="comp-forms" data-i18n="nav_forms">Forms, Alerts &amp; Table</button>
@@ -2848,6 +2849,153 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
                   <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--portal-muted);margin-bottom:10px;">Recommended BetterGov.PH Components</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="ecoInspComponents"></div>
                   <div style="font-size:13px;color:var(--portal-muted);" id="ecoInspNote">Click any component pill above to open its live interactive workbench and code snippet.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           28. COMPONENTS: MOTION VAULT (Production Animation Patterns)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-motion-vault">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Motion Vault</div>
+            <h1 class="doc-header__title">Motion Vault.</h1>
+            <p class="doc-header__lead">
+              Source-first animation and interaction patterns covering kinetic typography, cursor trails,
+              stacking card decks, 3D orbit carousels, block-grid page transitions, numeric loaders,
+              particle atmospheres, and 3D flip cards with automatic reduced-motion accessibility.
+            </p>
+          </div>
+
+          <!-- 1. Typography & Kinetic Text Reveals -->
+          <div class="section-block">
+            <h2 class="section-heading">Kinetic Typography &amp; Numeric Roll</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Split Text Stagger Reveal</span></div>
+                  <div class="bg-split-text" id="demoSplitText" style="margin:14px 0 18px;"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                    <span style="font-size:13px;color:var(--portal-muted);">Character-by-character spring rise for hero headlines.</span>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="replaySplitBtn" type="button">Replay Text</button>
+                  </div>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Numeric Odometer Counter</span></div>
+                  <div style="margin:14px 0 18px;">
+                    <div class="bg-odometer" id="demoOdometer">92,480,120</div>
+                    <div style="font-size:13px;color:var(--portal-muted);">Registered PhilSys Digital National IDs</div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="replayOdometerBtn" type="button">Replay Counter</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Cursor Reactions & Particle Galaxy -->
+          <div class="section-block">
+            <h2 class="section-heading">Cursor Trail &amp; Particle Atmosphere</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Phantom Pointer Trail</span></div>
+                  <div class="bg-motion-canvas-wrap" style="margin:12px 0 14px;">
+                    <canvas id="demoTrailCanvas" width="460" height="170"></canvas>
+                  </div>
+                  <span style="font-size:13px;color:var(--portal-muted);">Move your pointer inside the stage to generate smooth decaying Philippine tri-color trails.</span>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">3D Particle Galaxy Atmosphere</span></div>
+                  <div class="bg-motion-canvas-wrap" style="margin:12px 0 14px;">
+                    <canvas id="demoGalaxyCanvas" width="460" height="170"></canvas>
+                  </div>
+                  <span style="font-size:13px;color:var(--portal-muted);">Interactive spiral particle atmosphere that gently tilts with pointer movement.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Stacking Cards & 3D Orbit Carousel -->
+          <div class="section-block">
+            <h2 class="section-heading">Stacking Deck &amp; 3D Orbit Slider</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Sticky Stacking Deck</span></div>
+                  <div class="bg-stack-deck" id="demoStackDeck"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:13px;color:var(--portal-muted);" id="stackCounterLabel">Card 1 of 3</span>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="nextStackBtn" type="button">Next Card &rarr;</button>
+                  </div>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Orbit-Flip 3D Carousel</span></div>
+                  <div class="bg-orbit-stage" id="demoOrbitStage"></div>
+                  <div style="display:flex;justify-content:center;gap:10px;">
+                    <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="prevOrbitBtn" type="button">&larr; Prev</button>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="nextOrbitBtn" type="button">Next &rarr;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Transitions, Loaders & 3D Flip Card -->
+          <div class="section-block">
+            <h2 class="section-heading">Transitions, Loaders &amp; 3D Flip</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Block-Grid Transition</span></div>
+                  <div class="bg-block-stage" id="demoBlockStage" style="margin:12px 0 16px;">
+                    <div class="bg-block-grid" id="demoBlockGrid" aria-hidden="true"></div>
+                    <span class="bg-badge bg-badge--blue" id="blockViewBadge">Route 1</span>
+                    <div style="font-size:19px;font-weight:600;" id="blockViewTitle">National Services Home</div>
+                    <div style="font-size:13px;color:var(--portal-muted);">Staggered 5x3 grid transition between agency routes.</div>
+                  </div>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" id="runBlockTransBtn" type="button">Run Block Transition</button>
+                </div>
+
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Numeric Tunnel Loader</span></div>
+                  <div class="bg-tunnel-stage">
+                    <span class="bg-tunnel-ring" style="animation-delay:0s;"></span>
+                    <span class="bg-tunnel-ring" style="animation-delay:0.85s;"></span>
+                    <span class="bg-tunnel-ring" style="animation-delay:1.7s;"></span>
+                    <div style="position:relative;z-index:2;text-align:center;">
+                      <div style="font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;" id="tunnelPct">100%</div>
+                      <div style="font-size:12px;color:var(--portal-muted);">Verifying Registry</div>
+                    </div>
+                  </div>
+                  <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="replayTunnelBtn" type="button">Replay Loader</button>
+                </div>
+
+                <div class="bg-link-tile" style="cursor:default;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">3D Civic ID Flip Card</span></div>
+                  <div class="bg-flip-scene" id="demoFlipScene" role="button" tabindex="0" aria-label="Flip Digital ID Card">
+                    <div class="bg-flip-card" id="demoFlipCard">
+                      <div class="bg-flip-face">
+                        <span class="bg-badge bg-badge--blue">Front · PhilSys</span>
+                        <div>
+                          <div style="font-size:18px;font-weight:600;">Juan Dela Cruz</div>
+                          <div style="font-size:12px;color:var(--portal-muted);">PCN: 1234-5678-9012-3456</div>
+                        </div>
+                        <span style="font-size:12px;color:var(--bg-blue);font-weight:500;">Click to flip &rarr;</span>
+                      </div>
+                      <div class="bg-flip-face bg-flip-face--back">
+                        <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.85;">Verified Back · eVerify</span>
+                        <div style="font-size:16px;font-weight:600;">Digital Signature Valid</div>
+                        <span style="font-size:12px;opacity:0.9;">Click to return &larr;</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span style="font-size:13px;color:var(--portal-muted);">Click card or press Enter to flip in 3D space.</span>
                 </div>
               </div>
             </div>

@@ -22,6 +22,7 @@
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
     { title: "Effects & Models", category: "Components", route: "comp-effects", keywords: "border beam liquid gooey voice glow metal fx image mosaic distortion waves magnetic ui voice position mood recognition libraries.dev" },
+    { title: "Motion Vault", category: "Components", route: "comp-motion-vault", keywords: "hyperiux vault animation split text odometer phantom cursor trail particle galaxy stacking cards orbit carousel block transition tunnel loader 3d flip card" },
     { title: "Civic Portal Kit", category: "Components", route: "comp-civic", keywords: "bettergov.ph pst clock weather forex hotlines 911 8888 services directory budget transparency" },
     { title: "Extended Catalog", category: "Components", route: "comp-catalog", keywords: "kpi metric tag input star rating csat radial progress timeline avatar stack privacy ra 10173" },
     { title: "Enterprise & Civic Flows", category: "Patterns", route: "pat-enterprise", keywords: "sortable table fee calculator checkout onboarding checklist helpful feedback" },
@@ -2656,6 +2657,254 @@
 
   if (ecoSearchInput) {
     ecoSearchInput.addEventListener("input", renderEcoGrid);
+  }
+
+  // --------------------------------------------------------------------------
+  // Motion Vault Interactive Playgrounds (Hyperiux-Inspired Suite)
+  // --------------------------------------------------------------------------
+  // 1. Split Text Stagger Reveal
+  const demoSplitText = document.getElementById("demoSplitText");
+  const replaySplitBtn = document.getElementById("replaySplitBtn");
+  function playSplitText() {
+    if (!demoSplitText) return;
+    const phrase = "BetterGov.PH Motion.";
+    demoSplitText.innerHTML = phrase
+      .split("")
+      .map((ch, i) => `<span class="bg-split-char" style="animation-delay:${i * 28}ms;">${ch === " " ? "&nbsp;" : ch}</span>`)
+      .join("");
+  }
+  playSplitText();
+  if (replaySplitBtn) replaySplitBtn.addEventListener("click", playSplitText);
+
+  // 2. Numeric Odometer Counter
+  const demoOdometer = document.getElementById("demoOdometer");
+  const replayOdometerBtn = document.getElementById("replayOdometerBtn");
+  function playOdometer() {
+    if (!demoOdometer) return;
+    const target = 92480120;
+    const start = performance.now();
+    const duration = 1100;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      demoOdometer.textContent = Math.round(target * eased).toLocaleString("en-PH");
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (replayOdometerBtn) replayOdometerBtn.addEventListener("click", playOdometer);
+
+  // 3. Phantom Pointer Trail Canvas
+  const trailCanvas = document.getElementById("demoTrailCanvas");
+  if (trailCanvas && trailCanvas.getContext) {
+    const tCtx = trailCanvas.getContext("2d");
+    const trail = [];
+    const palette = ["#296ef1", "#f9cb11", "#f93b3e"];
+    trailCanvas.addEventListener("mousemove", (e) => {
+      const rect = trailCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * trailCanvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * trailCanvas.height;
+      trail.push({ x, y, r: 16, life: 1, color: palette[trail.length % palette.length] });
+      if (trail.length > 28) trail.shift();
+    });
+    function drawTrail() {
+      tCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const pt = trail[i];
+        pt.life -= 0.025;
+        pt.r *= 0.985;
+        if (pt.life <= 0) {
+          trail.splice(i, 1);
+          continue;
+        }
+        tCtx.save();
+        tCtx.globalAlpha = pt.life * 0.8;
+        tCtx.fillStyle = pt.color;
+        tCtx.beginPath();
+        tCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.restore();
+      }
+      if (trail.length === 0) {
+        tCtx.fillStyle = "rgba(134,134,139,0.55)";
+        tCtx.font = "500 13px system-ui, -apple-system, sans-serif";
+        tCtx.textAlign = "center";
+        tCtx.fillText("Move pointer here to paint a phantom trail", trailCanvas.width / 2, trailCanvas.height / 2 + 4);
+      }
+      requestAnimationFrame(drawTrail);
+    }
+    drawTrail();
+  }
+
+  // 4. 3D Particle Galaxy Atmosphere
+  const galaxyCanvas = document.getElementById("demoGalaxyCanvas");
+  if (galaxyCanvas && galaxyCanvas.getContext) {
+    const gCtx = galaxyCanvas.getContext("2d");
+    const stars = Array.from({ length: 120 }, (_, i) => {
+      const arm = i % 3;
+      const dist = 16 + (i / 120) * 145;
+      const angle = dist * 0.055 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.45;
+      const colors = ["#296ef1", "#f9cb11", "#f93b3e"];
+      return { dist, angle, size: 1.2 + Math.random() * 2, color: colors[arm], yOff: (Math.random() - 0.5) * 26 };
+    });
+    let gRot = 0;
+    let gTilt = 0;
+    galaxyCanvas.addEventListener("mousemove", (e) => {
+      const rect = galaxyCanvas.getBoundingClientRect();
+      gTilt = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
+    });
+    galaxyCanvas.addEventListener("mouseleave", () => { gTilt = 0; });
+    function drawGalaxy() {
+      gCtx.clearRect(0, 0, galaxyCanvas.width, galaxyCanvas.height);
+      gRot += 0.005;
+      const cx = galaxyCanvas.width / 2;
+      const cy = galaxyCanvas.height / 2;
+      stars.forEach((s) => {
+        const a = s.angle + gRot;
+        const x = cx + Math.cos(a) * s.dist;
+        const y = cy + Math.sin(a) * s.dist * (0.42 + gTilt * 0.35) + s.yOff * 0.4;
+        gCtx.fillStyle = s.color;
+        gCtx.globalAlpha = 0.78;
+        gCtx.beginPath();
+        gCtx.arc(x, y, s.size, 0, Math.PI * 2);
+        gCtx.fill();
+      });
+      gCtx.globalAlpha = 1;
+      requestAnimationFrame(drawGalaxy);
+    }
+    drawGalaxy();
+  }
+
+  // 5. Sticky Stacking Cards Deck
+  const demoStackDeck = document.getElementById("demoStackDeck");
+  const nextStackBtn = document.getElementById("nextStackBtn");
+  const stackCounterLabel = document.getElementById("stackCounterLabel");
+  const stackItems = [
+    { badge: "Step 1", title: "Verify PhilSys Identity", desc: "Scan QR or enter your 16-digit PCN for instant verification." },
+    { badge: "Step 2", title: "Select Agency Document", desc: "Choose PSA certificates, DFA passport renewal, or NBI clearance." },
+    { badge: "Step 3", title: "Confirm & Track Delivery", desc: "Receive real-time SMS and courier tracking nationwide." }
+  ];
+  let stackIdx = 0;
+  function renderStackDeck() {
+    if (!demoStackDeck) return;
+    demoStackDeck.innerHTML = stackItems
+      .map((item, i) => {
+        const rel = (i - stackIdx + stackItems.length) % stackItems.length;
+        const y = rel * 10;
+        const scale = 1 - rel * 0.05;
+        const z = stackItems.length - rel;
+        const opacity = 1 - rel * 0.22;
+        return `<div class="bg-stack-card" style="transform:translateY(${y}px) scale(${scale});z-index:${z};opacity:${opacity};">
+          <span class="bg-badge bg-badge--blue" style="align-self:flex-start;">${item.badge}</span>
+          <div>
+            <div style="font-size:18px;font-weight:600;margin-bottom:4px;">${item.title}</div>
+            <div style="font-size:13px;color:var(--portal-muted);">${item.desc}</div>
+          </div>
+        </div>`;
+      })
+      .join("");
+    if (stackCounterLabel) stackCounterLabel.textContent = `Card ${stackIdx + 1} of ${stackItems.length}`;
+  }
+  renderStackDeck();
+  if (nextStackBtn) {
+    nextStackBtn.addEventListener("click", () => {
+      stackIdx = (stackIdx + 1) % stackItems.length;
+      renderStackDeck();
+    });
+  }
+
+  // 6. Orbit-Flip 3D Carousel
+  const demoOrbitStage = document.getElementById("demoOrbitStage");
+  const prevOrbitBtn = document.getElementById("prevOrbitBtn");
+  const nextOrbitBtn = document.getElementById("nextOrbitBtn");
+  const orbitItems = [
+    { tag: "DFA", title: "ePassport Portal", desc: "Online renewal and consular booking." },
+    { tag: "PSA", title: "Civil Registry", desc: "Birth, marriage, and CENOMAR delivery." },
+    { tag: "PAGASA", title: "Weather Advisory", desc: "Live regional warnings and flood radar." }
+  ];
+  let orbitIdx = 0;
+  function renderOrbit() {
+    if (!demoOrbitStage) return;
+    demoOrbitStage.innerHTML = orbitItems
+      .map((item, i) => {
+        const diff = (i - orbitIdx + orbitItems.length) % orbitItems.length;
+        let transform = "translateX(0) scale(1) rotateY(0deg)";
+        let opacity = 1;
+        let z = 3;
+        if (diff === 1) {
+          transform = "translateX(55%) scale(0.84) rotateY(-22deg)";
+          opacity = 0.55;
+          z = 1;
+        } else if (diff === 2) {
+          transform = "translateX(-55%) scale(0.84) rotateY(22deg)";
+          opacity = 0.55;
+          z = 1;
+        }
+        return `<div class="bg-orbit-slide" style="transform:${transform};opacity:${opacity};z-index:${z};">
+          <span class="bg-badge bg-badge--blue" style="margin-bottom:8px;">${item.tag}</span>
+          <div style="font-size:17px;font-weight:600;margin-bottom:4px;">${item.title}</div>
+          <div style="font-size:13px;color:var(--portal-muted);">${item.desc}</div>
+        </div>`;
+      })
+      .join("");
+  }
+  renderOrbit();
+  if (prevOrbitBtn) prevOrbitBtn.addEventListener("click", () => { orbitIdx = (orbitIdx - 1 + orbitItems.length) % orbitItems.length; renderOrbit(); });
+  if (nextOrbitBtn) nextOrbitBtn.addEventListener("click", () => { orbitIdx = (orbitIdx + 1) % orbitItems.length; renderOrbit(); });
+
+  // 7. Block-Grid Transition
+  const demoBlockGrid = document.getElementById("demoBlockGrid");
+  const runBlockTransBtn = document.getElementById("runBlockTransBtn");
+  const blockViewBadge = document.getElementById("blockViewBadge");
+  const blockViewTitle = document.getElementById("blockViewTitle");
+  const blockRoutes = [
+    { badge: "Route 1", title: "National Services Home" },
+    { badge: "Route 2", title: "LGU Permit & Tax Center" },
+    { badge: "Route 3", title: "Open Budget Explorer" }
+  ];
+  let blockIdx = 0;
+  if (demoBlockGrid) {
+    demoBlockGrid.innerHTML = Array.from({ length: 15 }, () => `<span class="bg-block-cell"></span>`).join("");
+  }
+  if (runBlockTransBtn && demoBlockGrid) {
+    runBlockTransBtn.addEventListener("click", () => {
+      const cells = Array.from(demoBlockGrid.querySelectorAll(".bg-block-cell"));
+      cells.forEach((c, i) => setTimeout(() => c.classList.add("is-in"), i * 18));
+      setTimeout(() => {
+        blockIdx = (blockIdx + 1) % blockRoutes.length;
+        if (blockViewBadge) blockViewBadge.textContent = blockRoutes[blockIdx].badge;
+        if (blockViewTitle) blockViewTitle.textContent = blockRoutes[blockIdx].title;
+        cells.forEach((c, i) => setTimeout(() => c.classList.remove("is-in"), i * 18));
+      }, 360);
+    });
+  }
+
+  // 8. Numeric Tunnel Loader
+  const tunnelPct = document.getElementById("tunnelPct");
+  const replayTunnelBtn = document.getElementById("replayTunnelBtn");
+  function playTunnelLoader() {
+    if (!tunnelPct) return;
+    let v = 0;
+    const iv = setInterval(() => {
+      v = Math.min(100, v + 4);
+      tunnelPct.textContent = `${v}%`;
+      if (v >= 100) clearInterval(iv);
+    }, 32);
+  }
+  if (replayTunnelBtn) replayTunnelBtn.addEventListener("click", playTunnelLoader);
+
+  // 9. 3D Flip Card
+  const demoFlipScene = document.getElementById("demoFlipScene");
+  const demoFlipCard = document.getElementById("demoFlipCard");
+  if (demoFlipScene && demoFlipCard) {
+    const toggleFlip = () => demoFlipCard.classList.toggle("is-flipped");
+    demoFlipScene.addEventListener("click", toggleFlip);
+    demoFlipScene.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
   }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

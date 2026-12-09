@@ -3411,3 +3411,245 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Motion Vault (Hyperiux-Inspired Production Animations & Interactions)
+   ========================================================================== */
+.bg-split-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.02em;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+.bg-split-char {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  animation: bgCharRise 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bgCharRise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.bg-odometer {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bg-blue);
+}
+
+/* Phantom Trail & Particle Galaxy Canvas Stage */
+.bg-motion-canvas-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--color-studio-mist);
+  height: 170px;
+}
+
+[data-theme="dark"] .bg-motion-canvas-wrap {
+  background: #141416;
+}
+
+.bg-motion-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Stacking Cards Deck */
+.bg-stack-deck {
+  position: relative;
+  height: 165px;
+  margin: 12px 0 16px;
+}
+
+.bg-stack-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 20px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+[data-theme="dark"] .bg-stack-card {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+/* Orbit-Flip 3D Carousel */
+.bg-orbit-stage {
+  perspective: 800px;
+  height: 165px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 16px;
+}
+
+.bg-orbit-slide {
+  position: absolute;
+  width: 72%;
+  max-width: 280px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease;
+}
+
+[data-theme="dark"] .bg-orbit-slide {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+/* Block-Grid Transition Stage */
+.bg-block-stage {
+  position: relative;
+  border-radius: 20px;
+  padding: 22px;
+  min-height: 155px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+[data-theme="dark"] .bg-block-stage {
+  background: #141416;
+  color: #ffffff;
+}
+
+.bg-block-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bg-block-cell {
+  background: var(--bg-blue);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.bg-block-cell.is-in {
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+/* 3D Flip Card */
+.bg-flip-scene {
+  perspective: 900px;
+  height: 165px;
+  margin: 12px 0 16px;
+  cursor: pointer;
+}
+
+.bg-flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.bg-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+}
+
+.bg-flip-face--back {
+  transform: rotateY(180deg);
+  background: var(--bg-blue);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bg-flip-face:not(.bg-flip-face--back) {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+/* Numeric Tunnel Loader */
+.bg-tunnel-stage {
+  position: relative;
+  height: 155px;
+  border-radius: 20px;
+  background: var(--color-studio-mist);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 12px 0 16px;
+}
+
+[data-theme="dark"] .bg-tunnel-stage {
+  background: #141416;
+}
+
+.bg-tunnel-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg-blue);
+  opacity: 0.25;
+  animation: bgTunnelPulse 2.6s ease-out infinite;
+}
+
+@keyframes bgTunnelPulse {
+  0% {
+    width: 30px;
+    height: 30px;
+    opacity: 0.7;
+  }
+  100% {
+    width: 240px;
+    height: 240px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-split-char,
+  .bg-tunnel-ring,
+  .bg-border-beam::before {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
