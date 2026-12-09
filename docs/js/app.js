@@ -7,7 +7,6 @@
 
   const SEARCH_INDEX = [
     { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
-    { title: "Full Library (200+)", category: "Start", route: "master-registry", keywords: "all components patterns catalog 200 index registry explorer search" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -15,6 +14,7 @@
     { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface glass blur" },
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
     { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
+    { title: "All Components (200+)", category: "Components", route: "master-registry", keywords: "all components patterns catalog 200 index directory explorer search" },
     { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
     { title: "Primitives", category: "Components", route: "comp-primitives", keywords: "radix primitives headless aria dropdown menu tooltip radio avatar" },
