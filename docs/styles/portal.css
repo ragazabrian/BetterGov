@@ -7,6 +7,7 @@
 :root {
   --sidebar-width: 280px;
   --topbar-height: 68px;
+  --page-gutter: clamp(20px, 3.5vw, 40px);
   --portal-bg: #ffffff;
   --portal-surface: #f5f5f7;
   --portal-surface-alt: #fafafc;
@@ -340,6 +341,9 @@ body.sidebar-collapsed .portal-main {
   margin-left: var(--sidebar-width);
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--topbar-height) - 3px);
   transition: margin-left 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -349,6 +353,7 @@ body.sidebar-collapsed .portal-main {
 
 .page-section.is-active {
   display: block;
+  flex: 1;
 }
 
 .content-container {
@@ -1440,15 +1445,28 @@ body.sidebar-collapsed .portal-main {
    Balanced, Fluid Responsive Card Padding & Grids (Mobile -> Desktop)
    ========================================================================== */
 .content-container {
-  --page-gutter: clamp(20px, 3.5vw, 40px);
   max-width: calc(var(--page-max-width) + 2 * var(--page-gutter));
   margin: 0 auto;
   padding: clamp(28px, 4vw, 48px) var(--page-gutter) 64px;
 }
 
 .pds-hero {
-  --page-gutter: clamp(20px, 3.5vw, 40px);
   padding: clamp(32px, 4.5vw, 52px) var(--page-gutter);
+}
+
+.portal-main > .bg-gov-banner {
+  display: block;
+  padding: 10px var(--page-gutter);
+}
+
+.bg-gov-banner__inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .bg-studio-band {
@@ -1461,11 +1479,11 @@ body.sidebar-collapsed .portal-main {
 }
 
 .bg-dark-band {
-  padding: clamp(36px, 5vw, 56px) clamp(20px, 3.5vw, 40px);
+  padding: clamp(36px, 5vw, 56px) var(--page-gutter);
 }
 
 .bg-footer-terminal {
-  padding: clamp(36px, 5vw, 52px) clamp(20px, 3.5vw, 40px) 32px;
+  padding: clamp(36px, 5vw, 52px) var(--page-gutter) 32px;
 }
 
 /* Fluid Responsive Multi-Card Grids (zero cramping, zero giant gaps) */

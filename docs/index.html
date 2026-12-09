@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BetterGov.PH Design System v1.0 | Philippines</title>
-  <meta name="description" content="BetterGov is the shared design system for Philippine digital public services. Built for designers, developers, product managers, and civic teams." />
+  <meta name="description" content="BetterGov.PH is the shared design system for Philippine digital public services and agency portals." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -149,19 +149,21 @@
 
     <!-- Main Content -->
     <main class="portal-main">
-
-      <!-- ================================================================
-           1. OVERVIEW (PDS v4 Homepage Structure)
-           ================================================================ -->
-      <section class="page-section is-active" id="section-overview">
-        <div class="bg-gov-banner">
+      <!-- Official Republic of the Philippines Civic Banner (Global across all pages) -->
+      <div class="bg-gov-banner">
+        <div class="bg-gov-banner__inner">
           <div class="bg-gov-banner__flag">
             <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
             <span data-i18n="gov_banner"><strong>Republic of the Philippines:</strong> BetterGov.PH Unified Design System</span>
           </div>
           <span style="color:var(--color-cool-ash);font-size:13px;" data-i18n="gov_meta">WCAG 2.1 AA · Zero-Shadow System</span>
         </div>
+      </div>
 
+      <!-- ================================================================
+           1. OVERVIEW (PDS v4 Homepage Structure)
+           ================================================================ -->
+      <section class="page-section is-active" id="section-overview">
         <div class="pds-hero">
           <div class="pds-hero__inner">
             <div class="pds-hero__eyebrow">
@@ -353,25 +355,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Terminal Footer -->
-        <footer class="bg-footer-terminal">
-          <div style="max-width:var(--page-max-width);margin:0 auto;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);">
-              <div style="font-size:52px;font-weight:500;letter-spacing:-1.2px;line-height:1;">BetterGov<span style="color:var(--bg-blue);">.PH</span></div>
-              <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:17px;">
-                <a href="#colors" data-route="colors" style="color:var(--color-cool-ash);text-decoration:none;">Color</a>
-                <a href="#typography" data-route="typography" style="color:var(--color-cool-ash);text-decoration:none;">Typography</a>
-                <a href="#comp-buttons" data-route="comp-buttons" style="color:var(--color-cool-ash);text-decoration:none;">Components</a>
-                <a href="#tokens" data-route="tokens" style="color:var(--color-cool-ash);text-decoration:none;">Tokens</a>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;font-size:14px;color:var(--color-cool-ash);">
-              <span>&copy; 2026 Brian Jess Ragaza · BetterGov.PH Design System · All Rights Reserved</span>
-              <span>Proprietary · No unauthorized copying or redistribution</span>
-            </div>
-          </div>
-        </footer>
       </section>
 
       <!-- ================================================================
@@ -557,7 +540,7 @@
             <div class="doc-header__eyebrow">Components · Button</div>
             <h1 class="doc-header__title">Button.</h1>
             <p class="doc-header__lead">
-              Buttons trigger primary and secondary citizen actions. Every BetterGov button uses a 1000px
+              Buttons trigger primary and secondary citizen actions. Every BetterGov.PH button uses a 1000px
               pill radius, 17px bold label, and zero drop shadow.
             </p>
           </div>
@@ -748,7 +731,7 @@
             <h1 class="doc-header__title">Cards &amp; Tiles.</h1>
             <p class="doc-header__lead">
               Built on the Porsche Design System v4 tile architecture (Link Tile and Service Tile) and
-              styled with BetterGov Philippine colors, sharp 0px corners, subtle hover zoom, and zero drop shadows.
+              styled with BetterGov.PH Philippine colors, sharp 0px corners, subtle hover zoom, and zero drop shadows.
             </p>
           </div>
 
@@ -966,7 +949,7 @@
             <div style="display:grid;gap:16px;">
               <div class="bg-alert bg-alert--info">
                 <div class="bg-alert__title">PhilSys Digital ID Verification Live</div>
-                <p class="bg-alert__text">Citizens can now verify their National ID online through the unified BetterGov login gateway.</p>
+                <p class="bg-alert__text">Citizens can now verify their National ID online through the unified BetterGov.PH login gateway.</p>
               </div>
               <div class="bg-alert bg-alert--warning">
                 <div class="bg-alert__title">Scheduled Maintenance: BIR eFPS</div>
@@ -1034,7 +1017,7 @@
             <div class="doc-header__eyebrow">Patterns · Civic Templates</div>
             <h1 class="doc-header__title">Civic Page Templates.</h1>
             <p class="doc-header__lead">
-              Every BetterGov website follows the same predictable flow: an official top verification banner,
+              Every BetterGov.PH website follows the same predictable flow: an official top verification banner,
               white content sections, one featured service panel, a dark support band, and a Deep Ink footer.
             </p>
           </div>
@@ -1064,7 +1047,7 @@
             <div class="bg-accordion" id="demoAccordion">
               <div class="bg-accordion__item">
                 <button class="bg-accordion__trigger" type="button" aria-expanded="true">
-                  <span>Why does BetterGov avoid drop shadows?</span>
+                  <span>Why does BetterGov.PH avoid drop shadows?</span>
                   <span>−</span>
                 </button>
                 <div class="bg-accordion__panel">
@@ -1168,7 +1151,7 @@
                 </div>
                 <div class="bg-link-tile__content" style="margin-top:12px;">
                   <h3 class="bg-link-tile__title" style="font-size:21px;">Verify Citizen Identity</h3>
-                  <p class="bg-link-tile__desc">Live preview powered directly by BetterGov semantic and 12-step color tokens.</p>
+                  <p class="bg-link-tile__desc">Live preview powered directly by BetterGov.PH semantic and 12-step color tokens.</p>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;">
                     <button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Continue</button>
                     <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button">Learn More</button>
@@ -1247,7 +1230,7 @@
             <div class="doc-header__eyebrow">Foundations · Materials &amp; Surfaces</div>
             <h1 class="doc-header__title">Materials &amp; Surfaces.</h1>
             <p class="doc-header__lead">
-              BetterGov separates foreground controls from
+              BetterGov.PH separates foreground controls from
               content using solid gallery surfaces and translucent vibrancy materials without drop shadows.
             </p>
           </div>
@@ -1558,7 +1541,7 @@
             <div class="doc-header__eyebrow">Inputs · Multi-Modal Interaction</div>
             <h1 class="doc-header__title">Touch, Keyboard &amp; Voice.</h1>
             <p class="doc-header__lead">
-              Design every BetterGov form and service to work effortlessly with touchscreens, hardware
+              Design every BetterGov.PH form and service to work effortlessly with touchscreens, hardware
               keyboards, and assistive voice dictation.
             </p>
           </div>
@@ -1820,7 +1803,7 @@
             <h1 class="doc-header__title">Primitives.</h1>
             <p class="doc-header__lead">
               Low-level, WAI-ARIA compliant UI primitives with full keyboard navigation, screen reader
-              support, and composable parts (Root, Trigger, Content, Item), styled with BetterGov tokens.
+              support, and composable parts (Root, Trigger, Content, Item), styled with BetterGov.PH tokens.
             </p>
           </div>
 
@@ -2502,6 +2485,25 @@
           </div>
         </div>
       </section>
+
+      <!-- Terminal Footer (Global across all pages) -->
+      <footer class="bg-footer-terminal">
+        <div style="max-width:var(--page-max-width);margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);">
+            <div style="font-size:52px;font-weight:500;letter-spacing:-1.2px;line-height:1;">BetterGov<span style="color:var(--bg-blue);">.PH</span></div>
+            <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:17px;">
+              <a href="#colors" data-route="colors" style="color:var(--color-cool-ash);text-decoration:none;">Color</a>
+              <a href="#typography" data-route="typography" style="color:var(--color-cool-ash);text-decoration:none;">Typography</a>
+              <a href="#comp-buttons" data-route="comp-buttons" style="color:var(--color-cool-ash);text-decoration:none;">Components</a>
+              <a href="#tokens" data-route="tokens" style="color:var(--color-cool-ash);text-decoration:none;">Tokens</a>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:24px;font-size:14px;color:var(--color-cool-ash);">
+            <span>&copy; 2026 Brian Jess Ragaza · BetterGov.PH Design System · All Rights Reserved</span>
+            <span>Proprietary · No unauthorized copying or redistribution</span>
+          </div>
+        </div>
+      </footer>
 
     </main>
   </div>
