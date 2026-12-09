@@ -2031,6 +2031,14 @@ canvas {
   font-weight: 500;
 }
 
+body.is-welcome-page .bg-footer-terminal {
+  display: none;
+}
+
+body.is-welcome-page .vibe-welcome-canvas {
+  min-height: calc(100vh - var(--topbar-height) - 84px);
+}
+
 .vibe-welcome-canvas {
   position: relative;
   min-height: calc(100vh - 190px);

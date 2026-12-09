@@ -280,6 +280,7 @@
     if (!target) return;
     sections.forEach((s) => s.classList.remove("is-active"));
     target.classList.add("is-active");
+    document.body.classList.toggle("is-welcome-page", route === "welcome");
     navItems.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.route === route));
     const mobBtns = document.querySelectorAll(".mobile-bottom-nav__btn[data-route]");
     mobBtns.forEach((b) => {
