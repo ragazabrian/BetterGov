@@ -3133,17 +3133,27 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
               <div class="bg-tile-grid bg-tile-grid--2">
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Split Text Stagger Reveal</span></div>
-                  <div class="bg-split-text" id="demoSplitText" style="margin:14px 0 18px;"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-                    <span style="font-size:13px;color:var(--portal-muted);">Character-by-character spring rise for hero headlines.</span>
+                  <div class="bg-split-text" id="demoSplitText" style="margin:12px 0 14px;"></div>
+                  <div class="bg-motion-ctrl-grid">
+                    <label class="bg-motion-ctrl">Custom Text<input id="splitTextInput" type="text" value="BetterGov.PH Motion." /></label>
+                    <label class="bg-motion-ctrl">Split Mode<select id="splitModeSelect"><option value="char" selected>By Character</option><option value="word">By Word</option></select></label>
+                    <label class="bg-motion-ctrl">Style<select id="splitStyleSelect"><option value="rise" selected>Rise Up</option><option value="blur">Blur Fade</option><option value="pop">Scale Pop</option><option value="slide">Slide Right</option></select></label>
+                    <label class="bg-motion-ctrl">Easing<select id="splitEaseSelect"><option value="cubic-bezier(0.22,1,0.36,1)" selected>Spring</option><option value="ease-out">Smooth Out</option><option value="linear">Linear</option></select></label>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <label style="font-size:12px;color:var(--portal-muted);display:flex;align-items:center;gap:6px;flex:1;">Stagger: <span id="splitStaggerVal">28ms</span><input class="bg-slider" id="splitStaggerSlider" type="range" min="10" max="90" value="28" style="flex:1;" /></label>
                     <button class="bg-btn bg-btn--blue bg-btn--sm" id="replaySplitBtn" type="button">Replay Text</button>
                   </div>
                 </div>
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Numeric Odometer Counter</span></div>
-                  <div style="margin:14px 0 18px;">
+                  <div style="margin:12px 0 14px;">
                     <div class="bg-odometer" id="demoOdometer">92,480,120</div>
                     <div style="font-size:13px;color:var(--portal-muted);">Registered PhilSys Digital National IDs</div>
+                  </div>
+                  <div class="bg-motion-ctrl-grid">
+                    <label class="bg-motion-ctrl">Target Number<input id="odoTargetInput" type="number" value="92480120" min="1" /></label>
+                    <label class="bg-motion-ctrl">Duration (<span id="odoDurVal">1100ms</span>)<input class="bg-slider" id="odoDurSlider" type="range" min="400" max="2400" step="100" value="1100" /></label>
                   </div>
                   <div style="display:flex;justify-content:flex-end;">
                     <button class="bg-btn bg-btn--blue bg-btn--sm" id="replayOdometerBtn" type="button">Replay Counter</button>
@@ -3160,17 +3170,23 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
               <div class="bg-tile-grid bg-tile-grid--2">
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Phantom Pointer Trail</span></div>
-                  <div class="bg-motion-canvas-wrap" style="margin:12px 0 14px;">
+                  <div class="bg-motion-canvas-wrap" style="margin:12px 0 12px;">
                     <canvas id="demoTrailCanvas" width="460" height="170"></canvas>
                   </div>
-                  <span style="font-size:13px;color:var(--portal-muted);">Move your pointer inside the stage to generate smooth decaying Philippine tri-color trails.</span>
+                  <div class="bg-motion-ctrl-grid" style="margin-bottom:0;">
+                    <label class="bg-motion-ctrl">Palette<select id="trailPaletteSelect"><option value="ph" selected>PH Tri-Color</option><option value="blue">Sovereign Blue</option><option value="mono">Monochrome</option></select></label>
+                    <label class="bg-motion-ctrl">Particle Size<input class="bg-slider" id="trailSizeSlider" type="range" min="8" max="28" value="16" /></label>
+                  </div>
                 </div>
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">3D Particle Galaxy Atmosphere</span></div>
-                  <div class="bg-motion-canvas-wrap" style="margin:12px 0 14px;">
+                  <div class="bg-motion-canvas-wrap" style="margin:12px 0 12px;">
                     <canvas id="demoGalaxyCanvas" width="460" height="170"></canvas>
                   </div>
-                  <span style="font-size:13px;color:var(--portal-muted);">Interactive spiral particle atmosphere that gently tilts with pointer movement.</span>
+                  <div class="bg-motion-ctrl-grid" style="margin-bottom:0;">
+                    <label class="bg-motion-ctrl">Rotation Speed<input class="bg-slider" id="galaxySpeedSlider" type="range" min="1" max="20" value="5" /></label>
+                    <label class="bg-motion-ctrl">Density<select id="galaxyCountSelect"><option value="70">Light (70)</option><option value="120" selected>Balanced (120)</option><option value="200">Dense (200)</option></select></label>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3213,6 +3229,10 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
                     <span class="bg-badge bg-badge--blue" id="blockViewBadge">Route 1</span>
                     <div style="font-size:19px;font-weight:600;" id="blockViewTitle">National Services Home</div>
                     <div style="font-size:13px;color:var(--portal-muted);">Staggered 5x3 grid transition between agency routes.</div>
+                  </div>
+                  <div class="bg-motion-ctrl-grid">
+                    <label class="bg-motion-ctrl">Pattern<select id="blockPatternSelect"><option value="seq" selected>Sequential</option><option value="rand">Random</option><option value="center">Center-Out</option></select></label>
+                    <label class="bg-motion-ctrl">Color<select id="blockColorSelect"><option value="var(--bg-blue)" selected>Blue</option><option value="var(--bg-red)">Red</option><option value="var(--bg-yellow)">Yellow</option><option value="#1d1d1f">Ink</option></select></label>
                   </div>
                   <button class="bg-btn bg-btn--blue bg-btn--sm" id="runBlockTransBtn" type="button">Run Block Transition</button>
                 </div>

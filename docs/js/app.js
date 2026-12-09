@@ -2775,28 +2775,50 @@
   // --------------------------------------------------------------------------
   // Motion Vault Interactive Playgrounds (Hyperiux-Inspired Suite)
   // --------------------------------------------------------------------------
-  // 1. Split Text Stagger Reveal
+  // 1. Split Text Stagger Reveal (Configurable Text, Split Mode, Style, Stagger, Easing)
   const demoSplitText = document.getElementById("demoSplitText");
   const replaySplitBtn = document.getElementById("replaySplitBtn");
+  const splitTextInput = document.getElementById("splitTextInput");
+  const splitModeSelect = document.getElementById("splitModeSelect");
+  const splitStyleSelect = document.getElementById("splitStyleSelect");
+  const splitEaseSelect = document.getElementById("splitEaseSelect");
+  const splitStaggerSlider = document.getElementById("splitStaggerSlider");
+  const splitStaggerVal = document.getElementById("splitStaggerVal");
+
   function playSplitText() {
     if (!demoSplitText) return;
-    const phrase = "BetterGov.PH Motion.";
-    demoSplitText.innerHTML = phrase
-      .split("")
-      .map((ch, i) => `<span class="bg-split-char" style="animation-delay:${i * 28}ms;">${ch === " " ? "&nbsp;" : ch}</span>`)
+    const phrase = (splitTextInput && splitTextInput.value.trim()) || "BetterGov.PH Motion.";
+    const mode = splitModeSelect ? splitModeSelect.value : "char";
+    const style = splitStyleSelect ? splitStyleSelect.value : "rise";
+    const ease = splitEaseSelect ? splitEaseSelect.value : "cubic-bezier(0.22,1,0.36,1)";
+    const stagger = splitStaggerSlider ? Number(splitStaggerSlider.value) : 28;
+    if (splitStaggerVal) splitStaggerVal.textContent = `${stagger}ms`;
+
+    const modClass = style === "rise" ? "" : ` bg-split-char--${style}`;
+    const units = mode === "word" ? phrase.split(/\s+/) : phrase.split("");
+    demoSplitText.style.gap = mode === "word" ? "0.28em" : "0.02em";
+    demoSplitText.innerHTML = units
+      .map((u, i) => `<span class="bg-split-char${modClass}" style="animation-delay:${i * stagger}ms;animation-timing-function:${ease};">${u === " " ? "&nbsp;" : u.replace(/</g, "&lt;")}</span>`)
       .join("");
   }
   playSplitText();
   if (replaySplitBtn) replaySplitBtn.addEventListener("click", playSplitText);
+  [splitTextInput, splitModeSelect, splitStyleSelect, splitEaseSelect, splitStaggerSlider].forEach((el) => {
+    if (el) el.addEventListener("input", playSplitText);
+  });
 
-  // 2. Numeric Odometer Counter
+  // 2. Numeric Odometer Counter (Configurable Target & Duration)
   const demoOdometer = document.getElementById("demoOdometer");
   const replayOdometerBtn = document.getElementById("replayOdometerBtn");
+  const odoTargetInput = document.getElementById("odoTargetInput");
+  const odoDurSlider = document.getElementById("odoDurSlider");
+  const odoDurVal = document.getElementById("odoDurVal");
   function playOdometer() {
     if (!demoOdometer) return;
-    const target = 92480120;
+    const target = Math.max(1, Number(odoTargetInput ? odoTargetInput.value : 92480120) || 92480120);
+    const duration = Number(odoDurSlider ? odoDurSlider.value : 1100);
+    if (odoDurVal) odoDurVal.textContent = `${duration}ms`;
     const start = performance.now();
-    const duration = 1100;
     function tick(now) {
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -2806,18 +2828,27 @@
     requestAnimationFrame(tick);
   }
   if (replayOdometerBtn) replayOdometerBtn.addEventListener("click", playOdometer);
+  if (odoDurSlider) odoDurSlider.addEventListener("input", () => { if (odoDurVal) odoDurVal.textContent = `${odoDurSlider.value}ms`; });
 
-  // 3. Phantom Pointer Trail Canvas
+  // 3. Phantom Pointer Trail Canvas (Configurable Palette & Size)
   const trailCanvas = document.getElementById("demoTrailCanvas");
+  const trailPaletteSelect = document.getElementById("trailPaletteSelect");
+  const trailSizeSlider = document.getElementById("trailSizeSlider");
   if (trailCanvas && trailCanvas.getContext) {
     const tCtx = trailCanvas.getContext("2d");
     const trail = [];
-    const palette = ["#296ef1", "#f9cb11", "#f93b3e"];
+    const palettes = {
+      ph: ["#296ef1", "#f9cb11", "#f93b3e"],
+      blue: ["#296ef1", "#538af4", "#7fa9f7"],
+      mono: ["#1d1d1f", "#707070", "#a1a1a6"]
+    };
     trailCanvas.addEventListener("mousemove", (e) => {
       const rect = trailCanvas.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * trailCanvas.width;
       const y = ((e.clientY - rect.top) / rect.height) * trailCanvas.height;
-      trail.push({ x, y, r: 16, life: 1, color: palette[trail.length % palette.length] });
+      const pal = palettes[trailPaletteSelect ? trailPaletteSelect.value : "ph"] || palettes.ph;
+      const r = trailSizeSlider ? Number(trailSizeSlider.value) : 16;
+      trail.push({ x, y, r, life: 1, color: pal[trail.length % pal.length] });
       if (trail.length > 28) trail.shift();
     });
     function drawTrail() {
@@ -2849,17 +2880,24 @@
     drawTrail();
   }
 
-  // 4. 3D Particle Galaxy Atmosphere
+  // 4. 3D Particle Galaxy Atmosphere (Configurable Speed & Star Density)
   const galaxyCanvas = document.getElementById("demoGalaxyCanvas");
+  const galaxySpeedSlider = document.getElementById("galaxySpeedSlider");
+  const galaxyCountSelect = document.getElementById("galaxyCountSelect");
   if (galaxyCanvas && galaxyCanvas.getContext) {
     const gCtx = galaxyCanvas.getContext("2d");
-    const stars = Array.from({ length: 120 }, (_, i) => {
-      const arm = i % 3;
-      const dist = 16 + (i / 120) * 145;
-      const angle = dist * 0.055 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.45;
-      const colors = ["#296ef1", "#f9cb11", "#f93b3e"];
-      return { dist, angle, size: 1.2 + Math.random() * 2, color: colors[arm], yOff: (Math.random() - 0.5) * 26 };
-    });
+    const makeStars = (count) =>
+      Array.from({ length: count }, (_, i) => {
+        const arm = i % 3;
+        const dist = 16 + (i / count) * 145;
+        const angle = dist * 0.055 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.45;
+        const colors = ["#296ef1", "#f9cb11", "#f93b3e"];
+        return { dist, angle, size: 1.2 + Math.random() * 2, color: colors[arm], yOff: (Math.random() - 0.5) * 26 };
+      });
+    let stars = makeStars(120);
+    if (galaxyCountSelect) {
+      galaxyCountSelect.addEventListener("change", () => { stars = makeStars(Number(galaxyCountSelect.value)); });
+    }
     let gRot = 0;
     let gTilt = 0;
     galaxyCanvas.addEventListener("mousemove", (e) => {
@@ -2869,7 +2907,8 @@
     galaxyCanvas.addEventListener("mouseleave", () => { gTilt = 0; });
     function drawGalaxy() {
       gCtx.clearRect(0, 0, galaxyCanvas.width, galaxyCanvas.height);
-      gRot += 0.005;
+      const spd = galaxySpeedSlider ? Number(galaxySpeedSlider.value) * 0.001 : 0.005;
+      gRot += spd;
       const cx = galaxyCanvas.width / 2;
       const cy = galaxyCanvas.height / 2;
       stars.forEach((s) => {
@@ -2979,16 +3018,30 @@
   if (demoBlockGrid) {
     demoBlockGrid.innerHTML = Array.from({ length: 15 }, () => `<span class="bg-block-cell"></span>`).join("");
   }
+  const blockPatternSelect = document.getElementById("blockPatternSelect");
+  const blockColorSelect = document.getElementById("blockColorSelect");
   if (runBlockTransBtn && demoBlockGrid) {
     runBlockTransBtn.addEventListener("click", () => {
       const cells = Array.from(demoBlockGrid.querySelectorAll(".bg-block-cell"));
-      cells.forEach((c, i) => setTimeout(() => c.classList.add("is-in"), i * 18));
+      const color = blockColorSelect ? blockColorSelect.value : "var(--bg-blue)";
+      const pattern = blockPatternSelect ? blockPatternSelect.value : "seq";
+      cells.forEach((c) => { c.style.background = color; });
+      const delays = cells.map((_, i) => {
+        if (pattern === "rand") return Math.random() * 220;
+        if (pattern === "center") {
+          const r = Math.floor(i / 5) - 1;
+          const col = (i % 5) - 2;
+          return Math.hypot(r, col) * 70;
+        }
+        return i * 18;
+      });
+      cells.forEach((c, i) => setTimeout(() => c.classList.add("is-in"), delays[i]));
       setTimeout(() => {
         blockIdx = (blockIdx + 1) % blockRoutes.length;
         if (blockViewBadge) blockViewBadge.textContent = blockRoutes[blockIdx].badge;
         if (blockViewTitle) blockViewTitle.textContent = blockRoutes[blockIdx].title;
-        cells.forEach((c, i) => setTimeout(() => c.classList.remove("is-in"), i * 18));
-      }, 360);
+        cells.forEach((c, i) => setTimeout(() => c.classList.remove("is-in"), delays[i]));
+      }, 380);
     });
   }
 

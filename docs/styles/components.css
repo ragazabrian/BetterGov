@@ -4206,3 +4206,74 @@
   outline: 2px solid var(--bg-blue);
   outline-offset: 3px;
 }
+
+
+/* Motion Vault Extended Setup Keyframes & Controls */
+.bg-split-char--blur {
+  transform: translateY(10px);
+  filter: blur(8px);
+  opacity: 0;
+  animation-name: bgCharBlur;
+}
+
+.bg-split-char--pop {
+  transform: scale(0.4);
+  opacity: 0;
+  animation-name: bgCharPop;
+}
+
+.bg-split-char--slide {
+  transform: translateX(-18px);
+  opacity: 0;
+  animation-name: bgCharSlide;
+}
+
+@keyframes bgCharBlur {
+  to {
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bgCharPop {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bgCharSlide {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.bg-motion-ctrl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bg-motion-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--portal-muted);
+}
+
+.bg-motion-ctrl select,
+.bg-motion-ctrl input[type="text"],
+.bg-motion-ctrl input[type="number"] {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--portal-border);
+  background: var(--sem-bg-surface);
+  color: var(--sem-text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
