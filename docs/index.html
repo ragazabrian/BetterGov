@@ -39,7 +39,15 @@
         </svg>
       </button>
       <a href="#overview" class="portal-brand" data-route="overview">
-        <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+        <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true">
+          <rect width="36" height="10" fill="#296ef1" />
+          <rect y="10" width="36" height="10" fill="#f93b3e" />
+          <polygon points="0,0 16,10 0,20" fill="#ffffff" />
+          <circle cx="5.6" cy="10" r="2.4" fill="#f9cb11" />
+          <circle cx="2.3" cy="3.6" r="1" fill="#f9cb11" />
+          <circle cx="2.3" cy="16.4" r="1" fill="#f9cb11" />
+          <circle cx="12.2" cy="10" r="1" fill="#f9cb11" />
+        </svg>
         <span class="portal-brand__wordmark">BetterGov<span class="portal-brand__dot">.PH</span></span>
         <span class="portal-brand__sub">Design System v1.0</span>
       </a>
@@ -47,7 +55,8 @@
 
     <div class="portal-topbar__right">
       <button class="cmd-search-btn" id="openSearchBtn" type="button" aria-label="Search documentation">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
@@ -75,8 +84,22 @@
       </select>
 
       <button class="theme-pill-btn" id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme">
-        <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
         <span id="themeToggleLabel">Dark</span>
       </button>
 
@@ -116,7 +139,8 @@
       <!-- Live Sidebar Component Filter -->
       <div class="sidebar-search-wrap">
         <i class="sidebar-search-icon" data-lucide="search" width="15" height="15"></i>
-        <input class="sidebar-search-input" id="sidebarSearchInput" type="search" placeholder="Search for components..." autocomplete="off" aria-label="Filter navigation" />
+        <input class="sidebar-search-input" id="sidebarSearchInput" type="search" placeholder="Search for components..."
+          autocomplete="off" aria-label="Filter navigation" />
       </div>
 
       <div class="nav-accordion">
@@ -146,6 +170,9 @@
           <button class="nav-item" data-route="icons" data-i18n="nav_icons">Icons</button>
           <button class="nav-item" data-route="found-writing">UX Writing &amp; Content</button>
           <button class="nav-item" data-route="found-token-arch">Token Architecture</button>
+          <button class="nav-item" data-route="found-states">Interaction States</button>
+          <button class="nav-item" data-route="found-dataviz">Data Visualization</button>
+          <button class="nav-item" data-route="found-i18n">Localization (8 PH)</button>
         </div>
       </div>
 
@@ -206,6 +233,7 @@
           <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
           <button class="nav-item" data-route="dev-layout-text">Layout, Text &amp; A11y</button>
           <button class="nav-item" data-route="dev-anatomy">Component Anatomy</button>
+          <button class="nav-item" data-route="dev-status">Component Status</button>
           <button class="nav-item" data-route="dev-governance">Governance &amp; Metrics</button>
           <button class="nav-item" data-route="dev-hooks" hidden>Hooks</button>
           <button class="nav-item" data-route="dev-skill" hidden>Agent Skill <span
@@ -220,7 +248,15 @@
       <div class="bg-gov-banner">
         <div class="bg-gov-banner__inner">
           <div class="bg-gov-banner__flag">
-            <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+            <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true">
+              <rect width="36" height="10" fill="#296ef1" />
+              <rect y="10" width="36" height="10" fill="#f93b3e" />
+              <polygon points="0,0 16,10 0,20" fill="#ffffff" />
+              <circle cx="5.6" cy="10" r="2.4" fill="#f9cb11" />
+              <circle cx="2.3" cy="3.6" r="1" fill="#f9cb11" />
+              <circle cx="2.3" cy="16.4" r="1" fill="#f9cb11" />
+              <circle cx="12.2" cy="10" r="1" fill="#f9cb11" />
+            </svg>
             <span data-i18n="gov_banner"><strong>Republic of the Philippines:</strong> BetterGov.PH Unified Design
               System</span>
           </div>
@@ -234,7 +270,8 @@
            ================================================================ -->
       <section class="page-section" id="section-welcome" hidden>
         <div class="vibe-announce-bar">
-          <strong>BetterGov.PH v1.0</strong> · Unified Philippine Civic Design System · <a href="#dev-guide" data-route="dev-guide">Read the Developer Guide &rarr;</a>
+          <strong>BetterGov.PH v1.0</strong> · Unified Philippine Civic Design System · <a href="#dev-guide"
+            data-route="dev-guide">Read the Developer Guide &rarr;</a>
         </div>
 
         <div class="vibe-welcome-canvas" id="welcomeLiquidStage">
@@ -243,7 +280,15 @@
           <!-- Centered Editorial Copy & Action Pills -->
           <div class="vibe-welcome-center">
             <div class="vibe-welcome-kicker">
-              <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+              <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true">
+                <rect width="36" height="10" fill="#296ef1" />
+                <rect y="10" width="36" height="10" fill="#f93b3e" />
+                <polygon points="0,0 16,10 0,20" fill="#ffffff" />
+                <circle cx="5.6" cy="10" r="2.4" fill="#f9cb11" />
+                <circle cx="2.3" cy="3.6" r="1" fill="#f9cb11" />
+                <circle cx="2.3" cy="16.4" r="1" fill="#f9cb11" />
+                <circle cx="12.2" cy="10" r="1" fill="#f9cb11" />
+              </svg>
               <span>Republic of the Philippines · Design Standard</span>
             </div>
             <h1 class="vibe-welcome-title">Design public services<br>citizens actually trust.</h1>
@@ -252,16 +297,22 @@
               Built for speed, accessibility, and clarity across eight Philippine languages.
             </p>
             <div class="vibe-welcome-pills">
-              <button class="bg-btn bg-btn--blue bg-btn--sm" style="height:42px;padding:0 20px;" type="button" data-route="overview">
+              <button class="bg-btn bg-btn--blue bg-btn--sm" style="height:42px;padding:0 20px;" type="button"
+                data-route="overview">
                 <span>Get Started</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
-              <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" style="height:42px;padding:0 20px;" type="button" data-route="dev-guide">
+              <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" style="height:42px;padding:0 20px;" type="button"
+                data-route="dev-guide">
                 <i data-lucide="book-open" width="16" height="16"></i>
                 <span>Developer Guide</span>
               </button>
-              <a class="bg-btn bg-btn--ghost-dark bg-btn--sm" style="height:42px;padding:0 20px;" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <a class="bg-btn bg-btn--ghost-dark bg-btn--sm" style="height:42px;padding:0 20px;"
+                href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
                 <span>GitHub</span>
               </a>
             </div>
@@ -351,8 +402,12 @@
             </div>
           </div>
 
-          <button class="pds-hero__scroll-cue" type="button" id="overviewScrollCue" aria-label="Scroll to explore" title="Scroll to explore">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <button class="pds-hero__scroll-cue" type="button" id="overviewScrollCue" aria-label="Scroll to explore"
+            title="Scroll to explore">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </button>
         </div>
 
@@ -435,7 +490,8 @@
           <div class="section-block">
             <div class="axa-split">
               <div class="axa-split__intro">
-                <h2 class="axa-section-title" style="margin-top:0;">More than guidelines.<br>A unified civic foundation.</h2>
+                <h2 class="axa-section-title" style="margin-top:0;">More than guidelines.<br>A unified civic foundation.
+                </h2>
                 <p class="axa-section-lead">
                   BetterGov.PH brings together principles, tokens, and production components so every national agency
                   and local government unit ships consistent, trustworthy digital services.
@@ -452,28 +508,32 @@
                     <div class="vibe-pillar-icon"><i data-lucide="sparkles" width="20" height="20"></i></div>
                   </div>
                   <h3 class="axa-principle-card__title">Clarity Over Decoration</h3>
-                  <p class="axa-principle-card__body">Zero drop shadows, generous whitespace, and crisp hairline dividers keep citizen tasks focused and calm.</p>
+                  <p class="axa-principle-card__body">Zero drop shadows, generous whitespace, and crisp hairline
+                    dividers keep citizen tasks focused and calm.</p>
                 </div>
                 <div class="axa-principle-card">
                   <div class="axa-card-top">
                     <div class="vibe-pillar-icon"><i data-lucide="accessibility" width="20" height="20"></i></div>
                   </div>
                   <h3 class="axa-principle-card__title">Accessible by Default</h3>
-                  <p class="axa-principle-card__body">Every token, focus state, and interactive primitive meets WCAG 2.1 AA contrast and keyboard standards.</p>
+                  <p class="axa-principle-card__body">Every token, focus state, and interactive primitive meets WCAG 2.1
+                    AA contrast and keyboard standards.</p>
                 </div>
                 <div class="axa-principle-card">
                   <div class="axa-card-top">
                     <div class="vibe-pillar-icon"><i data-lucide="braces" width="20" height="20"></i></div>
                   </div>
                   <h3 class="axa-principle-card__title">Single Token Source</h3>
-                  <p class="axa-principle-card__body">CSS custom properties, Tailwind v4 themes, and W3C JSON stay synchronized across every framework.</p>
+                  <p class="axa-principle-card__body">CSS custom properties, Tailwind v4 themes, and W3C JSON stay
+                    synchronized across every framework.</p>
                 </div>
                 <div class="axa-principle-card">
                   <div class="axa-card-top">
                     <div class="vibe-pillar-icon"><i data-lucide="languages" width="20" height="20"></i></div>
                   </div>
                   <h3 class="axa-principle-card__title">Eight Philippine Languages</h3>
-                  <p class="axa-principle-card__body">Flexible layouts and spacious typography adapt seamlessly from English to Filipino, Cebuano, and regional languages.</p>
+                  <p class="axa-principle-card__body">Flexible layouts and spacious typography adapt seamlessly from
+                    English to Filipino, Cebuano, and regional languages.</p>
                 </div>
               </div>
             </div>
@@ -499,7 +559,8 @@
                   </div>
                   <div class="axa-gateway-card__body">
                     <h3 class="bg-link-tile__title">Foundations</h3>
-                    <p class="bg-link-tile__desc">Philippine primary palette, 12-step color ramps, responsive typography, spacing grid, materials, icons, and accessibility.</p>
+                    <p class="bg-link-tile__desc">Philippine primary palette, 12-step color ramps, responsive
+                      typography, spacing grid, materials, icons, and accessibility.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">Browse Foundations</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -517,7 +578,8 @@
                   </div>
                   <div class="axa-gateway-card__body">
                     <h3 class="bg-link-tile__title">Components</h3>
-                    <p class="bg-link-tile__desc">Interactive buttons, cards, forms, accessible primitives, overlays, workspace controls, civic utilities, AI assistant, and motion.</p>
+                    <p class="bg-link-tile__desc">Interactive buttons, cards, forms, accessible primitives, overlays,
+                      workspace controls, civic utilities, AI assistant, and motion.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">Explore Components</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -537,7 +599,8 @@
                   </div>
                   <div class="axa-gateway-card__body">
                     <h3 class="bg-link-tile__title">Patterns &amp; Flows</h3>
-                    <p class="bg-link-tile__desc">Scoped instant search, multi-step application wizards, enterprise civic queues, loading states, and full page templates.</p>
+                    <p class="bg-link-tile__desc">Scoped instant search, multi-step application wizards, enterprise
+                      civic queues, loading states, and full page templates.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">View Patterns</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -554,7 +617,8 @@
                   </div>
                   <div class="axa-gateway-card__body">
                     <h3 class="bg-link-tile__title">Design Tokens &amp; Code</h3>
-                    <p class="bg-link-tile__desc">Live token inspector, CSS variables, W3C Design Tokens JSON, Tailwind v4 themes, and developer integration guides.</p>
+                    <p class="bg-link-tile__desc">Live token inspector, CSS variables, W3C Design Tokens JSON, Tailwind
+                      v4 themes, and developer integration guides.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">Inspect Tokens</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -574,12 +638,14 @@
               <div class="bg-tile-grid">
                 <a href="#comp-catalog" class="bg-link-tile" data-route="comp-catalog">
                   <div class="bg-link-tile__header">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;"><i data-lucide="star" width="20" height="20"></i></div>
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;"><i data-lucide="star" width="20"
+                        height="20"></i></div>
                     <span class="bg-link-tile__kicker">Components</span>
                   </div>
                   <div class="bg-link-tile__content">
                     <h3 class="bg-link-tile__title">Workspace &amp; CSAT Kit</h3>
-                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading, Tipseen coachmarks, counters, and palette pickers.</p>
+                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading,
+                      Tipseen coachmarks, counters, and palette pickers.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">Inspect Kit</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -589,12 +655,14 @@
 
                 <a href="#dev-guide" class="bg-link-tile" data-route="dev-guide">
                   <div class="bg-link-tile__header">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;"><i data-lucide="book-open" width="20" height="20"></i></div>
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;"><i data-lucide="book-open" width="20"
+                        height="20"></i></div>
                     <span class="bg-link-tile__kicker">Developing</span>
                   </div>
                   <div class="bg-link-tile__content">
                     <h3 class="bg-link-tile__title">Developer Implementation Guide</h3>
-                    <p class="bg-link-tile__desc">Step-by-step setup for HTML, React, Vue, Angular, and Tailwind v4 with zero-flash theme persistence and WCAG checklists.</p>
+                    <p class="bg-link-tile__desc">Step-by-step setup for HTML, React, Vue, Angular, and Tailwind v4 with
+                      zero-flash theme persistence and WCAG checklists.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">Read Guide</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -604,12 +672,14 @@
 
                 <a href="#accessibility" class="bg-link-tile" data-route="accessibility">
                   <div class="bg-link-tile__header">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;"><i data-lucide="check-circle-2" width="20" height="20"></i></div>
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;"><i data-lucide="check-circle-2" width="20"
+                        height="20"></i></div>
                     <span class="bg-link-tile__kicker">Standards</span>
                   </div>
                   <div class="bg-link-tile__content">
                     <h3 class="bg-link-tile__title">Contextual Do's &amp; Don'ts</h3>
-                    <p class="bg-link-tile__desc">Every Foundation, Component, Pattern, and Input page now includes tailored Do's &amp; Don'ts right alongside its live previews.</p>
+                    <p class="bg-link-tile__desc">Every Foundation, Component, Pattern, and Input page now includes
+                      tailored Do's &amp; Don'ts right alongside its live previews.</p>
                     <div class="bg-link-tile__footer">
                       <span class="bg-link-tile__action-text">View Standards</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
@@ -659,11 +729,14 @@
             <div class="axa-support-bar">
               <div>
                 <h3 class="axa-support-bar__title" style="margin-top:0;">Building a national or LGU portal?</h3>
-                <p class="axa-support-bar__desc">Start with the implementation guide, inspect live design tokens, or explore the source repository.</p>
+                <p class="axa-support-bar__desc">Start with the implementation guide, inspect live design tokens, or
+                  explore the source repository.</p>
               </div>
               <div class="axa-support-bar__actions">
-                <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-route="dev-guide">Developer Guide</button>
-                <a class="bg-btn bg-btn--ghost-dark bg-btn--sm" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">GitHub Repository</a>
+                <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" data-route="dev-guide">Developer
+                  Guide</button>
+                <a class="bg-btn bg-btn--ghost-dark bg-btn--sm" href="https://github.com/ragazabrian/BetterGov"
+                  target="_blank" rel="noopener">GitHub Repository</a>
               </div>
             </div>
           </div>
@@ -1551,14 +1624,30 @@
             <div style="display:grid;gap:16px;">
               <div class="bg-gov-banner" style="border:1px solid var(--portal-border);">
                 <div class="bg-gov-banner__flag">
-                  <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+                  <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true">
+                    <rect width="36" height="10" fill="#296ef1" />
+                    <rect y="10" width="36" height="10" fill="#f93b3e" />
+                    <polygon points="0,0 16,10 0,20" fill="#ffffff" />
+                    <circle cx="5.6" cy="10" r="2.4" fill="#f9cb11" />
+                    <circle cx="2.3" cy="3.6" r="1" fill="#f9cb11" />
+                    <circle cx="2.3" cy="16.4" r="1" fill="#f9cb11" />
+                    <circle cx="12.2" cy="10" r="1" fill="#f9cb11" />
+                  </svg>
                   <span>An official website of the <strong>Republic of the Philippines</strong></span>
                 </div>
                 <span class="bg-badge bg-badge--neutral">.gov.ph verified</span>
               </div>
               <div class="bg-gov-banner bg-gov-banner--dark">
                 <div class="bg-gov-banner__flag">
-                  <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true"><rect width="36" height="10" fill="#296ef1"/><rect y="10" width="36" height="10" fill="#f93b3e"/><polygon points="0,0 16,10 0,20" fill="#ffffff"/><circle cx="5.6" cy="10" r="2.4" fill="#f9cb11"/><circle cx="2.3" cy="3.6" r="1" fill="#f9cb11"/><circle cx="2.3" cy="16.4" r="1" fill="#f9cb11"/><circle cx="12.2" cy="10" r="1" fill="#f9cb11"/></svg>
+                  <svg class="bg-ph-flag" viewBox="0 0 36 20" aria-hidden="true">
+                    <rect width="36" height="10" fill="#296ef1" />
+                    <rect y="10" width="36" height="10" fill="#f93b3e" />
+                    <polygon points="0,0 16,10 0,20" fill="#ffffff" />
+                    <circle cx="5.6" cy="10" r="2.4" fill="#f9cb11" />
+                    <circle cx="2.3" cy="3.6" r="1" fill="#f9cb11" />
+                    <circle cx="2.3" cy="16.4" r="1" fill="#f9cb11" />
+                    <circle cx="12.2" cy="10" r="1" fill="#f9cb11" />
+                  </svg>
                   <span>An official website of the <strong>Republic of the Philippines</strong></span>
                 </div>
                 <span class="bg-badge bg-badge--blue">.gov.ph verified</span>
@@ -2061,25 +2150,30 @@
                         Toast</button>
                     </div>
                     <div class="bg-context-wrap">
-                      <button class="bg-context-zone" id="demoContextZone" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="demoContextMenu">
+                      <button class="bg-context-zone" id="demoContextZone" type="button" aria-haspopup="menu"
+                        aria-expanded="false" aria-controls="demoContextMenu">
                         <i data-lucide="mouse-pointer-click" width="16" height="16"></i>
                         <span>Click or right-click for citizen record actions</span>
                       </button>
                       <div class="bg-context-menu" id="demoContextMenu" role="menu" hidden>
-                        <button class="bg-context-menu__item" type="button" role="menuitem" data-ctx-action="Opened Citizen Case #PH-2026-0419">
+                        <button class="bg-context-menu__item" type="button" role="menuitem"
+                          data-ctx-action="Opened Citizen Case #PH-2026-0419">
                           <i data-lucide="file-text" width="15" height="15"></i>
                           <span>View Citizen Case</span>
                         </button>
-                        <button class="bg-context-menu__item" type="button" role="menuitem" data-ctx-action="Downloaded official receipt PDF">
+                        <button class="bg-context-menu__item" type="button" role="menuitem"
+                          data-ctx-action="Downloaded official receipt PDF">
                           <i data-lucide="download" width="15" height="15"></i>
                           <span>Download Official PDF</span>
                         </button>
-                        <button class="bg-context-menu__item" type="button" role="menuitem" data-ctx-action="Copied Ref: PH-2026-0419">
+                        <button class="bg-context-menu__item" type="button" role="menuitem"
+                          data-ctx-action="Copied Ref: PH-2026-0419">
                           <i data-lucide="copy" width="15" height="15"></i>
                           <span>Copy Reference ID</span>
                         </button>
                         <div class="bg-context-menu__sep" role="separator"></div>
-                        <button class="bg-context-menu__item bg-context-menu__item--danger" type="button" role="menuitem" data-ctx-action="Record archived">
+                        <button class="bg-context-menu__item bg-context-menu__item--danger" type="button"
+                          role="menuitem" data-ctx-action="Record archived">
                           <i data-lucide="archive" width="15" height="15"></i>
                           <span>Archive Record</span>
                         </button>
@@ -2815,15 +2909,28 @@
 
                 <div class="bg-live-fx">
                   <div class="bg-fx-dropdown" id="stripFxDropdown">
-                    <button class="bg-fx-trigger bg-fx-trigger--compact" id="stripFxDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <button class="bg-fx-trigger bg-fx-trigger--compact" id="stripFxDropdownBtn" type="button"
+                      aria-haspopup="listbox" aria-expanded="false">
                       <span class="bg-fx-flag" id="stripFxFlag" aria-hidden="true"></span>
                       <span id="stripFxCode">USD</span>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
                     </button>
-                    <div class="bg-fx-menu bg-fx-menu--right" id="stripFxDropdownMenu" role="listbox" aria-label="Select global currency" hidden></div>
+                    <div class="bg-fx-menu bg-fx-menu--right" id="stripFxDropdownMenu" role="listbox"
+                      aria-label="Select global currency" hidden></div>
                   </div>
                   <span class="bg-fx-arrow" aria-hidden="true">&rarr;</span>
-                  <span class="bg-fx-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#296ef1"/><rect y="12" width="24" height="12" fill="#f93b3e"/><polygon points="0,0 12.5,12 0,24" fill="#ffffff"/><circle cx="4.8" cy="12" r="2.3" fill="#f9cb11"/><circle cx="2.2" cy="6" r="0.9" fill="#f9cb11"/><circle cx="2.2" cy="18" r="0.9" fill="#f9cb11"/><circle cx="9.6" cy="12" r="0.9" fill="#f9cb11"/></svg></span>
+                  <span class="bg-fx-flag" aria-hidden="true"><svg viewBox="0 0 24 24">
+                      <rect width="24" height="12" fill="#296ef1" />
+                      <rect y="12" width="24" height="12" fill="#f93b3e" />
+                      <polygon points="0,0 12.5,12 0,24" fill="#ffffff" />
+                      <circle cx="4.8" cy="12" r="2.3" fill="#f9cb11" />
+                      <circle cx="2.2" cy="6" r="0.9" fill="#f9cb11" />
+                      <circle cx="2.2" cy="18" r="0.9" fill="#f9cb11" />
+                      <circle cx="9.6" cy="12" r="0.9" fill="#f9cb11" />
+                    </svg></span>
                   <span class="bg-live-fx__rate" id="stripFxRate">₱58.20</span>
                 </div>
               </div>
@@ -2832,10 +2939,13 @@
               <div class="bg-dir-card" style="overflow:visible;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                   <div style="display:inline-flex;align-items:center;gap:12px;">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="arrow-left-right" width="18" height="18"></i></div>
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i
+                        data-lucide="arrow-left-right" width="18" height="18"></i></div>
                     <div>
-                      <span style="font-size:14px;color:var(--portal-text);font-weight:600;display:block;">Global Currency &amp; Philippine Peso (₱) Converter</span>
-                      <span id="forexDirectionLabel" style="font-size:12px;color:var(--portal-muted);">International &rarr; Philippine Peso (PHP)</span>
+                      <span style="font-size:14px;color:var(--portal-text);font-weight:600;display:block;">Global
+                        Currency &amp; Philippine Peso (₱) Converter</span>
+                      <span id="forexDirectionLabel" style="font-size:12px;color:var(--portal-muted);">International
+                        &rarr; Philippine Peso (PHP)</span>
                     </div>
                   </div>
                   <span class="bg-badge bg-badge--blue" id="fxLiveBadge">Real-Time Rates</span>
@@ -2847,15 +2957,28 @@
                       aria-label="Currency amount to convert" />
                   </div>
                   <div class="bg-fx-dropdown" id="forexDropdown">
-                    <button class="bg-fx-trigger" id="forexDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <button class="bg-fx-trigger" id="forexDropdownBtn" type="button" aria-haspopup="listbox"
+                      aria-expanded="false">
                       <span class="bg-fx-flag" id="forexFromFlag" aria-hidden="true"></span>
                       <span id="forexFromLabel">USD (US Dollar)</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
                     </button>
-                    <div class="bg-fx-menu" id="forexDropdownMenu" role="listbox" aria-label="Select currency" hidden></div>
+                    <div class="bg-fx-menu" id="forexDropdownMenu" role="listbox" aria-label="Select currency" hidden>
+                    </div>
                   </div>
-                  <button class="bg-fx-swap-btn" id="forexSwapBtn" type="button" aria-label="Swap conversion direction between National PHP and International currency" title="Switch PHP / International direction">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                  <button class="bg-fx-swap-btn" id="forexSwapBtn" type="button"
+                    aria-label="Swap conversion direction between National PHP and International currency"
+                    title="Switch PHP / International direction">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m16 3 4 4-4 4" />
+                      <path d="M20 7H4" />
+                      <path d="m8 21-4-4 4-4" />
+                      <path d="M4 17h16" />
+                    </svg>
                   </button>
                   <div class="bg-fx-result-pill">
                     <span class="bg-fx-flag" id="forexResultFlag" aria-hidden="true"></span>
@@ -2906,7 +3029,9 @@
               <div class="bg-hotline-grid" id="hotlineGrid">
                 <button class="bg-hotline-card" type="button" data-copy-hotline="911">
                   <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;color:var(--bg-red);"><i data-lucide="siren" width="18" height="18"></i></div>
+                    <div class="vibe-pillar-icon"
+                      style="margin-bottom:0;width:38px;height:38px;border-radius:11px;color:var(--bg-red);"><i
+                        data-lucide="siren" width="18" height="18"></i></div>
                     <span class="bg-badge bg-badge--red" style="width:fit-content;">Emergency</span>
                   </div>
                   <span class="bg-hotline-card__num" style="color:var(--bg-red);">911</span>
@@ -2915,7 +3040,8 @@
                 </button>
                 <button class="bg-hotline-card" type="button" data-copy-hotline="8888">
                   <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="phone-call" width="18" height="18"></i></div>
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i
+                        data-lucide="phone-call" width="18" height="18"></i></div>
                     <span class="bg-badge bg-badge--blue" style="width:fit-content;">Citizen Desk</span>
                   </div>
                   <span class="bg-hotline-card__num" style="color:var(--bg-blue);">8888</span>
@@ -2924,7 +3050,9 @@
                 </button>
                 <button class="bg-hotline-card" type="button" data-copy-hotline="143">
                   <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;color:var(--bg-red);"><i data-lucide="heart-pulse" width="18" height="18"></i></div>
+                    <div class="vibe-pillar-icon"
+                      style="margin-bottom:0;width:38px;height:38px;border-radius:11px;color:var(--bg-red);"><i
+                        data-lucide="heart-pulse" width="18" height="18"></i></div>
                     <span class="bg-badge bg-badge--red" style="width:fit-content;">Rescue</span>
                   </div>
                   <span class="bg-hotline-card__num">143</span>
@@ -2933,7 +3061,8 @@
                 </button>
                 <button class="bg-hotline-card" type="button" data-copy-hotline="(02) 8911-5061">
                   <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="cloud-lightning" width="18" height="18"></i></div>
+                    <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i
+                        data-lucide="cloud-lightning" width="18" height="18"></i></div>
                     <span class="bg-badge bg-badge--yellow" style="width:fit-content;">Disaster</span>
                   </div>
                   <span class="bg-hotline-card__num" style="font-size:21px;">(02) 8911-5061</span>
@@ -2960,8 +3089,11 @@
               </div>
               <div class="bg-dir-card">
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
-                  <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i data-lucide="landmark" width="18" height="18"></i></div>
-                  <span style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-blue);">National Budget Allocation</span>
+                  <div class="vibe-pillar-icon" style="margin-bottom:0;width:38px;height:38px;border-radius:11px;"><i
+                      data-lucide="landmark" width="18" height="18"></i></div>
+                  <span
+                    style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-blue);">National
+                    Budget Allocation</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
                   <div>
@@ -4405,7 +4537,10 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                       <span style="font-size:15px;font-weight:600;">December 2026 · Public Release</span>
                     </div>
                     <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
-                      Launched 12-Step Functional Color Scales, Data Display &amp; Workspace Kit (AttentionBox, EditableHeading, Tipseen, Counter, ColorPicker, Modern CSAT Stars), Scoped Instant Search, Side Inspector Drawer, Destructive Alert Dialog, Developer Guide, UX Writing Handbook, Layout/Text Primitives, Hooks Reference, and Desktop/Tablet/Native Mobile views.
+                      Launched 12-Step Functional Color Scales, Data Display &amp; Workspace Kit (AttentionBox,
+                      EditableHeading, Tipseen, Counter, ColorPicker, Modern CSAT Stars), Scoped Instant Search, Side
+                      Inspector Drawer, Destructive Alert Dialog, Developer Guide, UX Writing Handbook, Layout/Text
+                      Primitives, Hooks Reference, and Desktop/Tablet/Native Mobile views.
                     </p>
                   </div>
                 </div>
@@ -4417,7 +4552,9 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                       <span style="font-size:15px;font-weight:600;">Civic Portal Kit &amp; AI Motion</span>
                     </div>
                     <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
-                      Added live Asia/Manila PST clock, 4-city Open-Meteo weather strip, 18-currency PHP converter, AI Thinking Orb (Idle/Thinking/Listening), Citizen Assistant Chat UI, Motion Vault with live configurators, and 8-language Philippine translation engine.
+                      Added live Asia/Manila PST clock, 4-city Open-Meteo weather strip, 18-currency PHP converter, AI
+                      Thinking Orb (Idle/Thinking/Listening), Citizen Assistant Chat UI, Motion Vault with live
+                      configurators, and 8-language Philippine translation engine.
                     </p>
                   </div>
                 </div>
@@ -4429,7 +4566,9 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                       <span style="font-size:15px;font-weight:600;">Core Foundations &amp; Tokens</span>
                     </div>
                     <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">
-                      Established Philippine National Primary Palette (#296ef1, #f93b3e, #f9cb11), zero-shadow Light &amp; Dark Gallery surfaces, H1-H6 (500/600) &amp; P1-P6 (400) typography, and multi-framework token exports.
+                      Established Philippine National Primary Palette (#296ef1, #f93b3e, #f9cb11), zero-shadow Light
+                      &amp; Dark Gallery surfaces, H1-H6 (500/600) &amp; P1-P6 (400) typography, and multi-framework
+                      token exports.
                     </p>
                   </div>
                 </div>
@@ -4458,19 +4597,23 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
             <div class="bg-feature-grid">
               <div class="bg-feature-block">
                 <h3 class="bg-feature-block__title">Clear Over Official Jargon</h3>
-                <p class="bg-feature-block__body">Write for citizens first, not legal memos. Replace bureaucratic acronyms with everyday words in English and Filipino.</p>
+                <p class="bg-feature-block__body">Write for citizens first, not legal memos. Replace bureaucratic
+                  acronyms with everyday words in English and Filipino.</p>
               </div>
               <div class="bg-feature-block">
                 <h3 class="bg-feature-block__title">Transparent Fees &amp; Timelines</h3>
-                <p class="bg-feature-block__body">Always state exact PHP fees, processing working days, and required documents upfront before a citizen starts a form.</p>
+                <p class="bg-feature-block__body">Always state exact PHP fees, processing working days, and required
+                  documents upfront before a citizen starts a form.</p>
               </div>
               <div class="bg-feature-block">
                 <h3 class="bg-feature-block__title">Action-Led Button Labels</h3>
-                <p class="bg-feature-block__body">Start CTAs with a clear verb + noun ("Book Passport Slot", "Download ePhilID") instead of vague "Submit" or "OK".</p>
+                <p class="bg-feature-block__body">Start CTAs with a clear verb + noun ("Book Passport Slot", "Download
+                  ePhilID") instead of vague "Submit" or "OK".</p>
               </div>
               <div class="bg-feature-block">
                 <h3 class="bg-feature-block__title">Helpful Error Recovery</h3>
-                <p class="bg-feature-block__body">Never blame the user. Explain what happened and give one immediate next step to fix it without losing form data.</p>
+                <p class="bg-feature-block__body">Never blame the user. Explain what happened and give one immediate
+                  next step to fix it without losing form data.</p>
               </div>
             </div>
           </div>
@@ -4481,13 +4624,17 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
               <div class="bg-tile-grid bg-tile-grid--2">
                 <div class="bg-link-tile" style="cursor:default;min-height:auto;">
                   <div class="bg-link-tile__header"><span class="bg-badge bg-badge--red">Avoid</span></div>
-                  <p style="margin:10px 0 6px;font-size:15px;font-weight:500;">"Error 400: Invalid PCN format. Submission rejected."</p>
-                  <p style="margin:0;font-size:13px;color:var(--portal-muted);">Technical jargon that leaves the citizen unsure how to fix their input.</p>
+                  <p style="margin:10px 0 6px;font-size:15px;font-weight:500;">"Error 400: Invalid PCN format.
+                    Submission rejected."</p>
+                  <p style="margin:0;font-size:13px;color:var(--portal-muted);">Technical jargon that leaves the citizen
+                    unsure how to fix their input.</p>
                 </div>
                 <div class="bg-link-tile" style="cursor:default;min-height:auto;">
                   <div class="bg-link-tile__header"><span class="bg-badge bg-badge--blue">Use BetterGov.PH</span></div>
-                  <p style="margin:10px 0 6px;font-size:15px;font-weight:500;">"Enter all 16 digits of your PhilSys Number (e.g. 1234-5678-9012-3456)."</p>
-                  <p style="margin:0;font-size:13px;color:var(--portal-muted);">Calm, specific, and shows an exact example so the citizen succeeds immediately.</p>
+                  <p style="margin:10px 0 6px;font-size:15px;font-weight:500;">"Enter all 16 digits of your PhilSys
+                    Number (e.g. 1234-5678-9012-3456)."</p>
+                  <p style="margin:0;font-size:13px;color:var(--portal-muted);">Calm, specific, and shows an exact
+                    example so the citizen succeeds immediately.</p>
                 </div>
               </div>
             </div>
@@ -4516,20 +4663,24 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                 <!-- TextWithHighlight Live Demo -->
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">TextWithHighlight</span></div>
-                  <input class="bg-input" id="demoHighlightInput" type="text" value="PhilSys" placeholder="Type word to highlight..." style="margin:10px 0 14px;" />
+                  <input class="bg-input" id="demoHighlightInput" type="text" value="PhilSys"
+                    placeholder="Type word to highlight..." style="margin:10px 0 14px;" />
                   <p id="demoHighlightOutput" style="margin:0;font-size:15px;line-height:1.6;">
-                    Verify your <mark class="bg-highlight-mark">PhilSys</mark> Digital National ID online to access PSA, DFA, and LGU services nationwide.
+                    Verify your <mark class="bg-highlight-mark">PhilSys</mark> Digital National ID online to access PSA,
+                    DFA, and LGU services nationwide.
                   </p>
                 </div>
 
                 <!-- Flex Primitive Live Demo -->
                 <div class="bg-link-tile" style="cursor:default;">
-                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Box &amp; Flex Primitive</span></div>
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Box &amp; Flex Primitive</span>
+                  </div>
                   <div style="display:flex;gap:8px;margin:10px 0 14px;" id="flexDirBtns">
                     <button class="bg-chip is-selected" type="button" data-dir="row">Row</button>
                     <button class="bg-chip" type="button" data-dir="column">Column</button>
                   </div>
-                  <div id="demoFlexStage" style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;padding:14px;border-radius:16px;background:var(--portal-surface);">
+                  <div id="demoFlexStage"
+                    style="display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;padding:14px;border-radius:16px;background:var(--portal-surface);">
                     <span class="bg-badge bg-badge--blue">Box 1</span>
                     <span class="bg-badge bg-badge--yellow">Box 2</span>
                     <span class="bg-badge bg-badge--red">Box 3</span>
@@ -4543,10 +4694,18 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
             <h2 class="section-heading">Theming &amp; Accessibility Helpers</h2>
             <div class="bg-studio-band">
               <div class="bg-hook-list">
-                <div class="bg-hook-card"><code>ThemeProvider</code><span style="font-size:13px;color:var(--portal-muted);">Applies data-theme="light|dark" and persists preference in localStorage.</span></div>
-                <div class="bg-hook-card"><code>Clickable</code><span style="font-size:13px;color:var(--portal-muted);">Adds Enter/Space keyboard activation and focus-visible rings to custom containers.</span></div>
-                <div class="bg-hook-card"><code>HiddenText (.sr-only)</code><span style="font-size:13px;color:var(--portal-muted);">Visually hidden label exposed cleanly to NVDA, JAWS, and VoiceOver screen readers.</span></div>
-                <div class="bg-hook-card"><code>Heading / Text</code><span style="font-size:13px;color:var(--portal-muted);">Enforces BetterGov.PH H1-H6 (500/600) and P1-P6 (400) scale automatically.</span></div>
+                <div class="bg-hook-card"><code>ThemeProvider</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Applies data-theme="light|dark" and persists
+                    preference in localStorage.</span></div>
+                <div class="bg-hook-card"><code>Clickable</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Adds Enter/Space keyboard activation and
+                    focus-visible rings to custom containers.</span></div>
+                <div class="bg-hook-card"><code>HiddenText (.sr-only)</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Visually hidden label exposed cleanly to NVDA,
+                    JAWS, and VoiceOver screen readers.</span></div>
+                <div class="bg-hook-card"><code>Heading / Text</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Enforces BetterGov.PH H1-H6 (500/600) and P1-P6
+                    (400) scale automatically.</span></div>
               </div>
             </div>
           </div>
@@ -4573,17 +4732,26 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
             <div class="bg-studio-band">
               <div class="bg-tile-grid">
                 <div class="bg-dir-card">
-                  <div style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">useMediaQuery</div>
+                  <div
+                    style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">
+                    useMediaQuery</div>
                   <div style="font-size:20px;font-weight:600;" id="hookMediaVal">Desktop</div>
-                  <div style="font-size:12px;color:var(--portal-muted);" id="hookMediaWidth">Live viewport width tracking</div>
+                  <div style="font-size:12px;color:var(--portal-muted);" id="hookMediaWidth">Live viewport width
+                    tracking</div>
                 </div>
                 <div class="bg-dir-card">
-                  <div style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">useDebounceEvent (350ms)</div>
-                  <input class="bg-input" id="hookDebounceInput" type="text" placeholder="Type fast to test debounce..." style="margin-bottom:8px;" />
-                  <div style="font-size:12px;color:var(--portal-muted);" id="hookDebounceOut">Debounced value: (empty)</div>
+                  <div
+                    style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">
+                    useDebounceEvent (350ms)</div>
+                  <input class="bg-input" id="hookDebounceInput" type="text" placeholder="Type fast to test debounce..."
+                    style="margin-bottom:8px;" />
+                  <div style="font-size:12px;color:var(--portal-muted);" id="hookDebounceOut">Debounced value: (empty)
+                  </div>
                 </div>
                 <div class="bg-dir-card">
-                  <div style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">useSwitch</div>
+                  <div
+                    style="font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--bg-blue);margin-bottom:6px;">
+                    useSwitch</div>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;">
                     <span style="font-size:14px;" id="hookSwitchState">State: ON</span>
                     <button class="bg-btn bg-btn--blue bg-btn--sm" id="hookSwitchBtn" type="button">Toggle</button>
@@ -4598,18 +4766,42 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
             <h2 class="section-heading">Complete Hooks Catalog</h2>
             <div class="bg-studio-band">
               <div class="bg-hook-list">
-                <div class="bg-hook-card"><code>useClickOutside</code><span style="font-size:13px;color:var(--portal-muted);">Closes dropdowns, popovers, and drawers on outside click.</span></div>
-                <div class="bg-hook-card"><code>useKeyEvent</code><span style="font-size:13px;color:var(--portal-muted);">Handles Escape, Enter, and Cmd+K shortcuts safely.</span></div>
-                <div class="bg-hook-card"><code>useDebounceEvent</code><span style="font-size:13px;color:var(--portal-muted);">Throttles live agency search queries by 300-400ms.</span></div>
-                <div class="bg-hook-card"><code>useMediaQuery</code><span style="font-size:13px;color:var(--portal-muted);">Reacts to Desktop (&gt;1024px), Tablet, and Mobile (&lt;=640px).</span></div>
-                <div class="bg-hook-card"><code>useWizard</code><span style="font-size:13px;color:var(--portal-muted);">Manages step index, validation, and draft state in multi-step forms.</span></div>
-                <div class="bg-hook-card"><code>useSwitch</code><span style="font-size:13px;color:var(--portal-muted);">Boolean toggle state with explicit on/off/toggle handlers.</span></div>
-                <div class="bg-hook-card"><code>useGridKeyboardNavigation</code><span style="font-size:13px;color:var(--portal-muted);">Arrow-key navigation across 12-step color ramps and icon grids.</span></div>
-                <div class="bg-hook-card"><code>useActiveDescendantListFocus</code><span style="font-size:13px;color:var(--portal-muted);">ARIA roving focus for command palettes and comboboxes.</span></div>
-                <div class="bg-hook-card"><code>useSetFocus</code><span style="font-size:13px;color:var(--portal-muted);">Restores focus to trigger buttons after closing modals or sheets.</span></div>
-                <div class="bg-hook-card"><code>useIsOverflowing</code><span style="font-size:13px;color:var(--portal-muted);">Detects truncated text to show tooltips only when needed.</span></div>
-                <div class="bg-hook-card"><code>useHover</code><span style="font-size:13px;color:var(--portal-muted);">Tracks pointer hover state with touch-device safety.</span></div>
-                <div class="bg-hook-card"><code>usePrevious</code><span style="font-size:13px;color:var(--portal-muted);">Retains prior prop or theme value for transition comparisons.</span></div>
+                <div class="bg-hook-card"><code>useClickOutside</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Closes dropdowns, popovers, and drawers on outside
+                    click.</span></div>
+                <div class="bg-hook-card"><code>useKeyEvent</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Handles Escape, Enter, and Cmd+K shortcuts
+                    safely.</span></div>
+                <div class="bg-hook-card"><code>useDebounceEvent</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Throttles live agency search queries by
+                    300-400ms.</span></div>
+                <div class="bg-hook-card"><code>useMediaQuery</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Reacts to Desktop (&gt;1024px), Tablet, and Mobile
+                    (&lt;=640px).</span></div>
+                <div class="bg-hook-card"><code>useWizard</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Manages step index, validation, and draft state in
+                    multi-step forms.</span></div>
+                <div class="bg-hook-card"><code>useSwitch</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Boolean toggle state with explicit on/off/toggle
+                    handlers.</span></div>
+                <div class="bg-hook-card"><code>useGridKeyboardNavigation</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Arrow-key navigation across 12-step color ramps
+                    and icon grids.</span></div>
+                <div class="bg-hook-card"><code>useActiveDescendantListFocus</code><span
+                    style="font-size:13px;color:var(--portal-muted);">ARIA roving focus for command palettes and
+                    comboboxes.</span></div>
+                <div class="bg-hook-card"><code>useSetFocus</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Restores focus to trigger buttons after closing
+                    modals or sheets.</span></div>
+                <div class="bg-hook-card"><code>useIsOverflowing</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Detects truncated text to show tooltips only when
+                    needed.</span></div>
+                <div class="bg-hook-card"><code>useHover</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Tracks pointer hover state with touch-device
+                    safety.</span></div>
+                <div class="bg-hook-card"><code>usePrevious</code><span
+                    style="font-size:13px;color:var(--portal-muted);">Retains prior prop or theme value for transition
+                    comparisons.</span></div>
               </div>
             </div>
           </div>
@@ -4796,6 +4988,175 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
         </div>
       </section>
 
+      <!-- ================================================================
+           37. FOUNDATIONS: INTERACTION STATES MATRIX
+           ================================================================ -->
+      <section class="page-section" id="section-found-states">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Interaction States.</h1>
+            <p class="doc-header__lead">
+              Every interactive element across BetterGov.PH implements a complete, predictable state matrix so keyboard,
+              pointer, and touch users always receive immediate visual confirmation.
+            </p>
+          </div>
+          <div class="section-block">
+            <h2 class="section-heading">Universal State Matrix</h2>
+            <div class="bg-studio-band">
+              <div class="bg-feature-grid">
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <span class="bg-badge bg-badge--neutral" style="width:fit-content;">Default</span>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" type="button">Primary Action</button>
+                  <p class="bg-feature-block__body">Resting surface at full contrast with zero shadow.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <span class="bg-badge bg-badge--blue" style="width:fit-content;">Hover / Active</span>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" type="button" style="background:#1d5bd6;">Hover State</button>
+                  <p class="bg-feature-block__body">1 step darker tone shift (160ms ease); cards shift surface without adding border strokes.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <span class="bg-badge bg-badge--blue" style="width:fit-content;">Focus Visible</span>
+                  <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button" style="outline:2px solid var(--bg-blue);outline-offset:2px;">Keyboard Focus</button>
+                  <p class="bg-feature-block__body">2px Sovereign Blue ring with 2px offset on all interactive controls.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <span class="bg-badge bg-badge--red" style="width:fit-content;">Disabled / Error</span>
+                  <button class="bg-btn bg-btn--ink bg-btn--sm" type="button" disabled style="opacity:0.42;cursor:not-allowed;">Disabled</button>
+                  <p class="bg-feature-block__body">Reduced opacity with `disabled` attribute; errors pair Valor Red with plain recovery copy.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           38. FOUNDATIONS: DATA VISUALIZATION
+           ================================================================ -->
+      <section class="page-section" id="section-found-dataviz">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Data Visualization.</h1>
+            <p class="doc-header__lead">
+              Accessible, colorblind-safe chart palettes and tabular formatting standards for national budget tracking,
+              flood control dashboards, and agency service telemetry.
+            </p>
+          </div>
+          <div class="section-block">
+            <h2 class="section-heading">Civic Categorical Palette</h2>
+            <div class="bg-studio-band">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;">
+                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#296ef1;"></div><strong>Series 1 · Primary</strong><code style="font-size:12px;color:var(--portal-muted);">#296ef1</code></div>
+                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#10b981;"></div><strong>Series 2 · Verified</strong><code style="font-size:12px;color:var(--portal-muted);">#10b981</code></div>
+                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#f59e0b;"></div><strong>Series 3 · Advisory</strong><code style="font-size:12px;color:var(--portal-muted);">#f59e0b</code></div>
+                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#f93b3e;"></div><strong>Series 4 · Alert</strong><code style="font-size:12px;color:var(--portal-muted);">#f93b3e</code></div>
+                <div class="ds-trace-card"><div style="height:40px;border-radius:12px;background:#6366f1;"></div><strong>Series 5 · Secondary</strong><code style="font-size:12px;color:var(--portal-muted);">#6366f1</code></div>
+              </div>
+            </div>
+          </div>
+          <div class="section-block">
+            <h2 class="section-heading">Accessible Bar Allocation Pattern</h2>
+            <div class="bg-studio-band">
+              <div class="ds-trace-card" style="gap:16px;">
+                <div style="display:flex;flex-direction:column;gap:14px;font-variant-numeric:tabular-nums;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Education (DepEd · CHED · SUCs)</span><strong>PHP 977.6B (78%)</strong></div>
+                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;"><div style="width:78%;height:100%;background:#296ef1;border-radius:999px;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Infrastructure &amp; Flood Control (DPWH · DOTr)</span><strong>PHP 822.2B (64%)</strong></div>
+                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;"><div style="width:64%;height:100%;background:#10b981;border-radius:999px;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Public Health (DOH · PhilHealth)</span><strong>PHP 318.4B (82%)</strong></div>
+                    <div style="height:10px;border-radius:999px;background:var(--portal-surface);overflow:hidden;"><div style="width:82%;height:100%;background:#f59e0b;border-radius:999px;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           39. FOUNDATIONS: LOCALIZATION (8 PHILIPPINE LANGUAGES)
+           ================================================================ -->
+      <section class="page-section" id="section-found-i18n">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Localization (8 PH).</h1>
+            <p class="doc-header__lead">
+              Philippine civic interfaces must adapt gracefully across English, Filipino/Tagalog, Cebuano/Bisaya,
+              Ilocano, Hiligaynon, Bikol, Waray, and Kapampangan without text truncation or layout overflow.
+            </p>
+          </div>
+          <div class="section-block">
+            <h2 class="section-heading">Text Expansion &amp; Formatting Rules</h2>
+            <div class="bg-studio-band">
+              <div class="bg-feature-grid">
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <h3 class="bg-feature-block__title">+40% Expansion Budget</h3>
+                  <p class="bg-feature-block__body">Buttons, tabs, and headings use flexible heights (`min-height`) and `overflow-wrap: break-word` for longer Filipino and regional labels.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <h3 class="bg-feature-block__title">Philippine Standard Time</h3>
+                  <p class="bg-feature-block__body">Always format live timestamps with `Asia/Manila` (`PHT`) and tabular numerals.</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <h3 class="bg-feature-block__title">PHP Currency Clarity</h3>
+                  <p class="bg-feature-block__body">Display amounts with `₱` or `PHP`, two decimals, and `en-PH` thousand separators (`₱5,820.00`).</p>
+                </div>
+                <div class="bg-feature-block" style="background:var(--portal-bg);border-radius:22px;">
+                  <h3 class="bg-feature-block__title">Semantic `lang` Attribute</h3>
+                  <p class="bg-feature-block__body">Sync `<html lang="...">` on language switch so screen readers pronounce Filipino and regional words accurately.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           40. DEVELOPING: COMPONENT STATUS & LIFECYCLE MATRIX
+           ================================================================ -->
+      <section class="page-section" id="section-dev-status">
+        <div class="content-container">
+          <div class="doc-header">
+            <h1 class="doc-header__title">Component Status.</h1>
+            <p class="doc-header__lead">
+              Live maturity matrix tracking every BetterGov.PH component across Web, Flutter Mobile, Dark Mode,
+              WCAG 2.1 AA verification, and 8-language localization parity.
+            </p>
+          </div>
+          <div class="section-block">
+            <h2 class="section-heading">Cross-Platform Readiness Matrix</h2>
+            <div class="bg-studio-band" style="overflow-x:auto;">
+              <table class="bg-table">
+                <thead>
+                  <tr>
+                    <th>Component / System</th>
+                    <th>Web (HTML/React/Vue/Angular)</th>
+                    <th>Mobile (Flutter)</th>
+                    <th>Dark Mode</th>
+                    <th>WCAG 2.1 AA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Buttons &amp; Pill Actions</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>Cards &amp; Civic Tiles</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>Forms, Alerts &amp; Tables</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>Sheets, Modals &amp; Context Menus</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>Accessible ARIA Primitives</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>Civic Portal Kit (PST, Weather, FX)</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>AI Thinking Orb &amp; VoiceBeam</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td>Verified</td><td>Verified</td></tr>
+                  <tr><td><strong>Motion Vault &amp; Adaptive Effects</strong></td><td><span class="bg-badge bg-badge--blue">Stable</span></td><td><span class="bg-badge bg-badge--neutral">Beta</span></td><td>Verified</td><td>Reduced-Motion</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Terminal Footer (Global across all pages) -->
       <footer class="bg-footer-terminal">
         <div style="max-width:var(--page-max-width);margin:0 auto;">
@@ -4935,11 +5296,19 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
   <div class="cmd-modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Search documentation">
     <div class="cmd-modal">
       <div class="cmd-modal__header">
-        <svg class="cmd-modal__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <svg class="cmd-modal__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
         <input class="cmd-modal__input" id="cmdModalInput" type="search"
           placeholder="Search foundations, components, patterns, tokens..." autocomplete="off" />
         <button class="cmd-modal__close" id="closeSearchBtn" type="button" aria-label="Close search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
       </div>
       <div class="cmd-modal__list" id="cmdModalList" role="listbox" aria-label="Search results"></div>

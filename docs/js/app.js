@@ -16,7 +16,11 @@
     { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "UX Writing & Content", category: "Foundations", route: "found-writing", keywords: "ux writing handbook content voice tone plain language microcopy" },
     { title: "Token Architecture", category: "Foundations", route: "found-token-arch", keywords: "token architecture primitives semantic component layers modes dark light" },
+    { title: "Interaction States", category: "Foundations", route: "found-states", keywords: "states default hover focus active disabled error loading matrix" },
+    { title: "Data Visualization", category: "Foundations", route: "found-dataviz", keywords: "data visualization charts colors categorical budget bar telemetry" },
+    { title: "Localization (8 PH)", category: "Foundations", route: "found-i18n", keywords: "internationalization localization i18n philippine languages expansion pst php" },
     { title: "Component Anatomy", category: "Developing", route: "dev-anatomy", keywords: "component anatomy specs redline slots properties api accessibility" },
+    { title: "Component Status", category: "Developing", route: "dev-status", keywords: "component status lifecycle readiness matrix stable beta flutter web" },
     { title: "Governance & Metrics", category: "Developing", route: "dev-governance", keywords: "governance metrics adoption health contribution lifecycle pr readiness" },
     { title: "Buttons & Actions", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile featured panel hero highlight" },
@@ -4187,6 +4191,34 @@
       items: [
         { type: "do", title: "Audit existing patterns before creating new components", body: "Check Foundations, Components, and Patterns first, and validate every addition against WCAG 2.1 AA and mobile breakpoints." },
         { type: "dont", title: "Avoid shipping undocumented one-off components", body: "Never merge undocumented custom styles or silently break existing semantic token names without a migration path." }
+      ]
+    },
+    "section-found-states": {
+      lead: "Every interactive control must clearly communicate resting, hover, keyboard focus, disabled, and error states.",
+      items: [
+        { type: "do", title: "Keep keyboard focus rings unmistakable", body: "Maintain a 2px Sovereign Blue focus outline with 2px offset across buttons, inputs, cards, and custom dropdowns." },
+        { type: "dont", title: "Avoid removing focus outlines for aesthetics", body: "Never apply outline: none without providing an equally high-contrast :focus-visible replacement." }
+      ]
+    },
+    "section-found-dataviz": {
+      lead: "Design public charts so citizens understand spending and service metrics accurately at a glance.",
+      items: [
+        { type: "do", title: "Pair color series with direct labels and tabular numerals", body: "Always label bars and totals directly in PHP with font-variant-numeric: tabular-nums so values align cleanly." },
+        { type: "dont", title: "Avoid relying on color alone or 3D pie charts", body: "Never encode critical public budget data solely through hue without text values or accessible legend labels." }
+      ]
+    },
+    "section-found-i18n": {
+      lead: "Plan every layout for up to 40% text expansion across all eight Philippine languages.",
+      items: [
+        { type: "do", title: "Use flexible heights and semantic lang attributes", body: "Allow multi-line wrapping inside buttons, tabs, and headings, and keep Philippine dates in Asia/Manila (PHT)." },
+        { type: "dont", title: "Avoid fixed-width text containers that truncate translations", body: "Never clip localized labels with rigid fixed pixel widths or single-line ellipsis on primary CTAs." }
+      ]
+    },
+    "section-dev-status": {
+      lead: "Use the cross-platform readiness matrix to verify component maturity before adopting in production portals.",
+      items: [
+        { type: "do", title: "Ship Stable components for mission-critical citizen flows", body: "Verify Dark Mode, WCAG 2.1 AA, and 8-language status before deploying forms, payments, or ID workflows." },
+        { type: "dont", title: "Avoid deploying Beta motion effects without reduced-motion guards", body: "Always test prefers-reduced-motion before enabling experimental effects in production." }
       ]
     }
   };
