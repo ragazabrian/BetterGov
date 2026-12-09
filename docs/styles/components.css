@@ -375,7 +375,7 @@
   color: var(--color-deep-ink);
   background-color: var(--color-pure-white);
   border: 1px solid var(--color-pebble);
-  border-radius: 14px;
+  border-radius: 12px;
   transition: border-color var(--transition-fast);
 }
 
@@ -562,7 +562,7 @@
 }
 
 .bg-link-tile--mist:hover {
-  background: #ececef;
+  background: #ebebef;
 }
 
 .bg-link-tile--black {
@@ -693,7 +693,7 @@
   border: none;
   border-radius: var(--radius-cards);
   color: var(--color-ink);
-  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
   overflow: hidden;
   box-shadow: none;
 }
@@ -786,226 +786,4 @@
   line-height: 1.47;
   color: var(--color-slate);
   margin: 0 0 14px 0;
-}
-
-/* --------------------------------------------------------------------------
-   Figma Auto Layout Primitives in CSS (Flexbox Mapping)
-   - .bg-hstack  -> Auto Layout Horizontal (flex-direction: row)
-   - .bg-vstack  -> Auto Layout Vertical (flex-direction: column)
-   - .bg-hug     -> Resizing: Hug contents (width: fit-content)
-   - .bg-fill    -> Resizing: Fill container (flex: 1 1 0%; width: 100%)
-   - .bg-gap-*   -> Item spacing (4, 8, 12, 16, 20, 24, 32)
-   -------------------------------------------------------------------------- */
-.bg-hstack {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.bg-vstack {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.bg-wrap { flex-wrap: wrap; }
-.bg-hug { width: fit-content; height: fit-content; flex: 0 0 auto; }
-.bg-fill { flex: 1 1 0%; min-width: 0; }
-.bg-gap-4 { gap: 4px; }
-.bg-gap-8 { gap: 8px; }
-.bg-gap-12 { gap: 12px; }
-.bg-gap-16 { gap: 16px; }
-.bg-gap-20 { gap: 20px; }
-.bg-gap-24 { gap: 24px; }
-.bg-gap-32 { gap: 32px; }
-
-/* --------------------------------------------------------------------------
-   Apple iOS / iPadOS Inspired UI Kit Controls (White, Mist, Ink, PH Accents)
-   -------------------------------------------------------------------------- */
-
-/* Segmented Control (Apple Pill Track) */
-.bg-segmented {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 9999px;
-  background: var(--color-studio-mist);
-  gap: 2px;
-}
-
-.bg-segmented__btn {
-  border: none;
-  background: transparent;
-  color: var(--color-slate);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  padding: 8px 18px;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.bg-segmented__btn.is-active {
-  background: var(--color-gallery-white);
-  color: var(--color-ink);
-}
-
-/* Toggle Switch (iOS Style) */
-.bg-switch {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 500;
-  user-select: none;
-}
-
-.bg-switch input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.bg-switch__track {
-  width: 50px;
-  height: 30px;
-  border-radius: 9999px;
-  background: var(--color-control-gray);
-  position: relative;
-  transition: background-color 180ms ease;
-  flex-shrink: 0;
-}
-
-.bg-switch__thumb {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
-  border-radius: 100%;
-  background: #ffffff;
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.bg-switch input:checked + .bg-switch__track {
-  background: var(--bg-blue);
-}
-
-.bg-switch input:checked + .bg-switch__track .bg-switch__thumb {
-  transform: translateX(20px);
-}
-
-/* Inset Grouped List (Apple iOS Settings Pattern, 28px Radius) */
-.bg-list-group {
-  background: var(--color-gallery-white);
-  border-radius: var(--radius-cards);
-  overflow: hidden;
-}
-
-.bg-list-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--color-studio-mist);
-  color: var(--color-ink);
-}
-
-.bg-list-row:last-child {
-  border-bottom: none;
-}
-
-.bg-list-row__left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.bg-list-row__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--color-studio-mist);
-  color: var(--color-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.bg-list-row__title {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.bg-list-row__sub {
-  font-size: 13px;
-  color: var(--color-slate);
-}
-
-/* Filter Chips (M3 + Apple Pill Chips) */
-.bg-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  border: none;
-  background: var(--color-studio-mist);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.bg-chip.is-selected {
-  background: var(--color-ink);
-  color: #ffffff;
-}
-
-/* Progress Bar (Flat Pill Track) */
-.bg-progress {
-  width: 100%;
-  height: 8px;
-  border-radius: 9999px;
-  background: var(--color-studio-mist);
-  overflow: hidden;
-}
-
-.bg-progress__fill {
-  height: 100%;
-  border-radius: 9999px;
-  background: var(--bg-blue);
-  transition: width 260ms ease;
-}
-
-/* Apple Sheet / Dialog Modal (28px Radius, Zero Shadow) */
-.bg-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(29, 29, 31, 0.55);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  z-index: 260;
-}
-
-.bg-sheet-backdrop.is-open {
-  display: flex;
-}
-
-.bg-sheet {
-  width: min(500px, 100%);
-  background: var(--color-gallery-white);
-  color: var(--color-ink);
-  border-radius: var(--radius-cards);
-  padding: 32px;
 }

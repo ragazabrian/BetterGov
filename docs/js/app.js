@@ -1,130 +1,139 @@
 /* ==========================================================================
-   BetterGov Philippines Design System: M3 Rail + Figma Auto Layout + UI Kit
+   BetterGov Philippines Design System: PDS v4 Interactive Portal Engine
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const SEARCH_INDEX = [
-    { title: "Home", category: "Start", route: "overview", keywords: "home overview start hero" },
-    { title: "Styles (Color, Type, Spacing)", category: "Foundations", route: "styles", keywords: "color blue red yellow white black typography font spacing radius responsive" },
-    { title: "Components (Cards, Buttons, iOS Kit)", category: "Components", route: "components", keywords: "card tile button switch segmented chip modal list table alert" },
-    { title: "Icons (Lucide)", category: "Foundations", route: "icons", keywords: "svg icon stroke lucide rounded" },
-    { title: "Patterns & Gov Banner", category: "Patterns", route: "patterns", keywords: "banner accordion template gov.ph" },
-    { title: "Design Tokens", category: "Engineering", route: "tokens", keywords: "css variables tailwind json export" },
-    { title: "Do's & Don'ts", category: "Rules", route: "guidelines", keywords: "rules governance review checklist" }
+    { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
+    { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
+    { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
+    { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
+    { title: "Spacing & Radius", category: "Styles", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
+    { title: "Lucide Icons", category: "Styles", route: "icons", keywords: "icon lucide svg stroke" },
+    { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
+    { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
+    { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
+    { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
+    { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
   ];
 
   const PH_COLORS = [
-    { name: "Philippine Blue", hex: "#296ef1", token: "--bg-blue", role: "Primary action pills, inline links, active indicators", text: "#ffffff" },
-    { name: "Philippine Red", hex: "#f93b3e", token: "--bg-red", role: "Urgent alerts, errors, destructive confirmations", text: "#ffffff" },
-    { name: "Philippine Yellow", hex: "#f9cb11", token: "--bg-yellow", role: "Advisories and highlights (pair with #1d1d1f text)", text: "#1d1d1f" },
-    { name: "Parchment White", hex: "#f0ede7", token: "--bg-parchment", role: "Warm civic secondary neutral", text: "#1d1d1f" },
-    { name: "Obsidian Black", hex: "#100f13", token: "--bg-obsidian", role: "High-contrast dark neutral", text: "#ffffff" }
+    { name: "Sovereign Blue", hex: "#296ef1", token: "--bg-blue", role: "Primary civic action, institutional trust, featured offering panel", text: "#ffffff" },
+    { name: "Valor Red", hex: "#f93b3e", token: "--bg-red", role: "Urgent advisories, emergency banners, errors, destructive confirmations", text: "#ffffff" },
+    { name: "Sun Gold", hex: "#f9cb11", token: "--bg-yellow", role: "Highlights and warnings (always pair with Deep Ink #000d10 text)", text: "#000d10" },
+    { name: "Parchment White", hex: "#f0ede7", token: "--bg-parchment", role: "Warm secondary surface and official .gov.ph top banner", text: "#000d10" },
+    { name: "Obsidian Black", hex: "#100f13", token: "--bg-obsidian", role: "High-contrast dark ink neutral", text: "#ffffff" }
   ];
 
   const NEUTRAL_COLORS = [
-    { name: "Gallery White", hex: "#ffffff", token: "--color-gallery-white", role: "Primary page canvas and card surface", text: "#1d1d1f" },
-    { name: "Studio Mist", hex: "#f5f5f7", token: "--color-studio-mist", role: "Alternate section backdrop behind white cards", text: "#1d1d1f" },
-    { name: "Paper Frost", hex: "#fafafc", token: "--color-paper-frost", role: "Subtle navigation and utility surfaces", text: "#1d1d1f" },
-    { name: "Hairline Silver", hex: "#d6d6d6", token: "--color-hairline-silver", role: "1px dividers and subtle separators", text: "#1d1d1f" },
-    { name: "Apple Ink Black", hex: "#1d1d1f", token: "--color-ink", role: "Headlines, primary copy, dark cards, and footer", text: "#ffffff" },
-    { name: "Slate", hex: "#707070", token: "--color-slate", role: "Secondary body copy and muted labels", text: "#ffffff" }
+    { name: "Deep Ink", hex: "#000d10", token: "--color-deep-ink", role: "Primary text, filled CTAs, icon strokes, site footer", text: "#ffffff" },
+    { name: "Pure White", hex: "#ffffff", token: "--color-pure-white", role: "Page canvas, standard cards, text on dark surfaces", text: "#000d10" },
+    { name: "Cool Ash", hex: "#8e8e95", token: "--color-cool-ash", role: "Secondary body copy, muted labels, footer links", text: "#ffffff" },
+    { name: "Pebble", hex: "#d5d3d4", token: "--color-pebble", role: "1px hairline borders and section dividers", text: "#000d10" },
+    { name: "Midnight Hull", hex: "#0f0f1c", token: "--color-midnight-hull", role: "Full-width dark support & multilingual sections", text: "#ffffff" },
+    { name: "Charcoal Deck", hex: "#151623", token: "--color-charcoal-deck", role: "Elevated dark panels in dark mode", text: "#ffffff" }
   ];
 
   const TYPE_SCALE = [
-    { role: "hero", token: "--text-hero", size: "clamp(48px, 6vw, 80px)", specSize: "80px", lh: "1.05", tracking: "-1.2px", weight: 700 },
-    { role: "heading-lg", token: "--text-heading-lg", size: "52px", specSize: "52px", lh: "1.05", tracking: "-0.52px", weight: 700 },
-    { role: "heading", token: "--text-heading", size: "37px", specSize: "37px", lh: "1.08", tracking: "-0.37px", weight: 700 },
-    { role: "heading-sm", token: "--text-heading-sm", size: "30px", specSize: "30px", lh: "1.10", tracking: "-0.2px", weight: 700 },
-    { role: "subheading", token: "--text-subheading", size: "23px", specSize: "23px", lh: "1.15", tracking: "-0.23px", weight: 700 },
+    { role: "hero", token: "--text-hero", size: "clamp(56px, 8vw, 187px)", specSize: "187px", lh: "0.80", tracking: "-3.74px", weight: 700 },
+    { role: "display-xl", token: "--text-display-xl", size: "clamp(48px, 6vw, 131px)", specSize: "131px", lh: "1.00", tracking: "-2.62px", weight: 700 },
+    { role: "display", token: "--text-display", size: "63px", specSize: "63px", lh: "1.00", tracking: "-1.26px", weight: 700 },
+    { role: "heading-lg", token: "--text-heading-lg", size: "52px", specSize: "52px", lh: "1.00", tracking: "-0.52px", weight: 700 },
+    { role: "heading", token: "--text-heading", size: "37px", specSize: "37px", lh: "1.00", tracking: "-0.37px", weight: 700 },
+    { role: "heading-sm", token: "--text-heading-sm", size: "30px", specSize: "30px", lh: "1.00", tracking: "0px", weight: 700 },
+    { role: "subheading", token: "--text-subheading", size: "23px", specSize: "23px", lh: "1.00", tracking: "-0.23px", weight: 700 },
+    { role: "nav", token: "--text-nav", size: "20px", specSize: "20px", lh: "1.00", tracking: "0px", weight: 400 },
     { role: "body", token: "--text-body", size: "18px", specSize: "18px", lh: "1.61", tracking: "0px", weight: 400 },
-    { role: "caption", token: "--text-caption", size: "14px", specSize: "14px", lh: "1.35", tracking: "0px", weight: 400 }
+    { role: "caption", token: "--text-caption", size: "17px", specSize: "17px", lh: "1.00", tracking: "0px", weight: 400 }
   ];
 
-  const SPACING_SCALE = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64, 80];
-
-  /* Official Lucide Icons (24x24, 1.75px stroke) */
-  const LUCIDE_ICONS = [
-    "home", "search", "user", "shield-check", "file-text", "calendar",
-    "bell", "map-pin", "globe", "landmark", "id-card", "circle-check",
-    "triangle-alert", "download", "upload", "lock", "mail", "phone",
-    "settings", "columns-2", "layout-grid", "arrow-right", "chevron-down",
-    "bookmark", "share-2", "printer", "circle-help", "info", "clock",
-    "heart-handshake", "building-2", "folder"
-  ];
-
-  function refreshLucide() {
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-      window.lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
-    }
-  }
-
-  function toPascalCase(str) {
-    return str
-      .split("-")
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join("");
-  }
+  const SPACING_SCALE = [11, 13, 15, 16, 17, 21, 22, 23, 31, 34, 38, 52, 53, 59, 68, 80, 119];
 
   const TOKEN_SNIPPETS = {
     css: {
       label: "tokens/tokens.css",
       code: `:root {
-  /* Apple White & Black Gallery Surfaces */
-  --color-gallery-white: #ffffff;
-  --color-studio-mist: #f5f5f7;
-  --color-paper-frost: #fafafc;
-  --color-hairline-silver: #d6d6d6;
-  --color-ink: #1d1d1f;
-  --color-slate: #707070;
-
-  /* Philippine Primary Accents */
+  /* Philippine Primary Palette */
   --bg-blue: #296ef1;
   --bg-red: #f93b3e;
   --bg-yellow: #f9cb11;
+  --bg-parchment: #f0ede7;
+  --bg-obsidian: #100f13;
+
+  /* Neutral & Dark Surface Stack */
+  --color-deep-ink: #000d10;
+  --color-pure-white: #ffffff;
+  --color-cool-ash: #8e8e95;
+  --color-pebble: #d5d3d4;
+  --color-midnight-hull: #0f0f1c;
+  --color-charcoal-deck: #151623;
+
+  /* Typography */
+  --font-display: 'HelveticaNowDisplay', 'Helvetica Neue', 'Inter', sans-serif;
+  --text-body: 18px;
+  --leading-body: 1.61;
+  --text-hero: 187px;
+  --tracking-hero: -3.74px;
 
   /* Radii & Zero-Shadow Policy */
-  --radius-cards: 28px;
-  --radius-pill: 9999px;
+  --radius-pill: 1000px;
+  --radius-none: 0px;
+  --radius-circle: 100%;
   --shadow-none: none;
 }`
     },
     tailwind: {
       label: "tokens/tailwind.css",
       code: `@theme {
-  --color-gallery-white: #ffffff;
-  --color-studio-mist: #f5f5f7;
-  --color-ink: #1d1d1f;
-  --color-slate: #707070;
   --color-bg-blue: #296ef1;
   --color-bg-red: #f93b3e;
   --color-bg-yellow: #f9cb11;
-  --radius-cards: 28px;
-  --radius-pill: 9999px;
+  --color-bg-parchment: #f0ede7;
+  --color-bg-obsidian: #100f13;
+
+  --color-deep-ink: #000d10;
+  --color-pure-white: #ffffff;
+  --color-cool-ash: #8e8e95;
+  --color-pebble: #d5d3d4;
+  --color-midnight-hull: #0f0f1c;
+  --color-charcoal-deck: #151623;
+
+  --font-display: 'HelveticaNowDisplay', 'Helvetica Neue', 'Inter', sans-serif;
+  --radius-pill: 1000px;
+  --radius-none: 0px;
 }`
     },
     json: {
       label: "tokens/tokens.json",
       code: `{
-  "surface": {
-    "galleryWhite": { "$value": "#ffffff", "$type": "color" },
-    "studioMist": { "$value": "#f5f5f7", "$type": "color" },
-    "inkBlack": { "$value": "#1d1d1f", "$type": "color" }
-  },
-  "philippine": {
-    "blue": { "$value": "#296ef1", "$type": "color" },
-    "red": { "$value": "#f93b3e", "$type": "color" },
-    "yellow": { "$value": "#f9cb11", "$type": "color" }
-  },
-  "radius": { "cards": "28px", "pill": "9999px" }
+  "color": {
+    "philippine": {
+      "sovereignBlue": { "$value": "#296ef1", "$type": "color" },
+      "valorRed": { "$value": "#f93b3e", "$type": "color" },
+      "sunGold": { "$value": "#f9cb11", "$type": "color" },
+      "parchment": { "$value": "#f0ede7", "$type": "color" },
+      "obsidian": { "$value": "#100f13", "$type": "color" }
+    },
+    "neutral": {
+      "deepInk": { "$value": "#000d10", "$type": "color" },
+      "pureWhite": { "$value": "#ffffff", "$type": "color" },
+      "coolAsh": { "$value": "#8e8e95", "$type": "color" },
+      "pebble": { "$value": "#d5d3d4", "$type": "color" },
+      "midnightHull": { "$value": "#0f0f1c", "$type": "color" },
+      "charcoalDeck": { "$value": "#151623", "$type": "color" }
+    }
+  }
 }`
     }
   };
 
   let currentFramework = "html";
 
-  // Toast & Copy
+  // --------------------------------------------------------------------------
+  // Toast & Copy Helpers
+  // --------------------------------------------------------------------------
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {
@@ -133,6 +142,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2000);
   }
+
   function copyText(text, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast(label || "Copied to clipboard"));
@@ -141,37 +151,62 @@
     }
   }
 
-  // Theme Toggle (M3 Rail Bottom)
+  // --------------------------------------------------------------------------
+  // Global Theme Switcher (PDS v4 Light / Dark Mode)
+  // --------------------------------------------------------------------------
   const themeToggleBtn = document.getElementById("themeToggleBtn");
+  const themeToggleLabel = document.getElementById("themeToggleLabel");
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      showToast(`Switched to ${next} theme`);
+      themeToggleLabel.textContent = next === "dark" ? "Light" : "Dark";
     });
   }
 
-  // Mobile Rail Toggle
-  const m3Rail = document.getElementById("m3Rail");
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener("click", () => m3Rail.classList.toggle("is-open"));
+  // --------------------------------------------------------------------------
+  // Collapsible Sidebar & Sidebar Accordions
+  // --------------------------------------------------------------------------
+  const sidebar = document.getElementById("sidebar");
+  const sidebarToggle = document.getElementById("sidebarToggle");
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener("click", () => {
+      if (window.innerWidth <= 860) {
+        sidebar.classList.toggle("is-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    });
   }
 
-  // Router
+  document.querySelectorAll(".nav-accordion__btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      btn.querySelector("span:last-child").textContent = expanded ? "+" : "−";
+      const list = btn.nextElementSibling;
+      if (list) list.hidden = expanded;
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // Client-Side Router
+  // --------------------------------------------------------------------------
   const sections = document.querySelectorAll(".page-section");
-  const railItems = document.querySelectorAll(".m3-rail__item[data-route]");
+  const navItems = document.querySelectorAll(".nav-item[data-route]");
 
   function navigate(route) {
     const target = document.getElementById("section-" + route);
     if (!target) return;
     sections.forEach((s) => s.classList.remove("is-active"));
     target.classList.add("is-active");
-    railItems.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.route === route));
-    m3Rail.classList.remove("is-open");
+    navItems.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.route === route));
+    sidebar.classList.remove("is-open");
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (window.location.hash !== "#" + route) history.replaceState(null, "", "#" + route);
+    if (window.location.hash !== "#" + route) {
+      history.replaceState(null, "", "#" + route);
+    }
   }
 
   document.addEventListener("click", (e) => {
@@ -182,7 +217,9 @@
     }
   });
 
-  // Tabs
+  // --------------------------------------------------------------------------
+  // PDS v4 Component Tabs (Configurator | Usage | Props | Accessibility)
+  // --------------------------------------------------------------------------
   document.querySelectorAll(".pds-tabs").forEach((tabBar) => {
     tabBar.addEventListener("click", (e) => {
       const btn = e.target.closest(".pds-tab[data-tab]");
@@ -196,47 +233,9 @@
     });
   });
 
-  // Segmented Control & Chips Interactive Demos
-  document.querySelectorAll(".bg-segmented").forEach((seg) => {
-    seg.addEventListener("click", (e) => {
-      const btn = e.target.closest(".bg-segmented__btn");
-      if (!btn) return;
-      seg.querySelectorAll(".bg-segmented__btn").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-    });
-  });
-
-  const demoChips = document.getElementById("demoChips");
-  if (demoChips) {
-    demoChips.addEventListener("click", (e) => {
-      const chip = e.target.closest(".bg-chip");
-      if (chip) chip.classList.toggle("is-selected");
-    });
-  }
-
-  // Sheet Modal
-  const demoSheet = document.getElementById("demoSheet");
-  const openSheetBtn = document.getElementById("openSheetBtn");
-  const closeSheet = () => demoSheet && demoSheet.classList.remove("is-open");
-  if (openSheetBtn) openSheetBtn.addEventListener("click", () => demoSheet.classList.add("is-open"));
-  ["closeSheetBtn", "cancelSheetBtn"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener("click", closeSheet);
-  });
-  const confirmSheetBtn = document.getElementById("confirmSheetBtn");
-  if (confirmSheetBtn) {
-    confirmSheetBtn.addEventListener("click", () => {
-      closeSheet();
-      showToast("Application submitted");
-    });
-  }
-  if (demoSheet) {
-    demoSheet.addEventListener("click", (e) => {
-      if (e.target === demoSheet) closeSheet();
-    });
-  }
-
-  // Command Search Modal (Cmd+K)
+  // --------------------------------------------------------------------------
+  // PDS v4 Command Search Modal (Cmd+K)
+  // --------------------------------------------------------------------------
   const cmdModal = document.getElementById("cmdModal");
   const cmdInput = document.getElementById("cmdModalInput");
   const cmdList = document.getElementById("cmdModalList");
@@ -245,11 +244,19 @@
   function renderSearchResults(q) {
     const query = (q || "").trim().toLowerCase();
     const matches = SEARCH_INDEX.filter(
-      (i) => i.title.toLowerCase().includes(query) || i.keywords.includes(query)
+      (item) =>
+        item.title.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        item.keywords.includes(query)
     );
     cmdList.innerHTML = matches.length
-      ? matches.map((m) => `<button class="cmd-modal__item" type="button" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`).join("")
-      : `<div style="padding:16px;font-size:14px;color:var(--portal-muted);">No matching pages.</div>`;
+      ? matches
+          .map(
+            (m) =>
+              `<button class="cmd-modal__item" type="button" data-search-route="${m.route}"><span>${m.title}</span><span class="cmd-modal__cat">${m.category}</span></button>`
+          )
+          .join("")
+      : `<div style="padding:16px;font-size:14px;color:var(--portal-muted);">No matching documentation pages.</div>`;
   }
 
   function openSearch() {
@@ -258,7 +265,10 @@
     renderSearchResults("");
     cmdInput.focus();
   }
-  function closeSearch() { cmdModal.classList.remove("is-open"); }
+
+  function closeSearch() {
+    cmdModal.classList.remove("is-open");
+  }
 
   if (openSearchBtn) openSearchBtn.addEventListener("click", openSearch);
   if (cmdModal) {
@@ -271,165 +281,167 @@
       }
     });
   }
-  if (cmdInput) cmdInput.addEventListener("input", () => renderSearchResults(cmdInput.value));
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => renderSearchResults(cmdInput.value));
+  }
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       openSearch();
-    } else if (e.key === "Escape") {
+    } else if (e.key === "Escape" && cmdModal.classList.contains("is-open")) {
       closeSearch();
-      closeSheet();
     }
   });
 
   // --------------------------------------------------------------------------
-  // Figma Auto Layout Interactive Playground
+  // Render Swatches, Typography, Spacing
   // --------------------------------------------------------------------------
-  const alFrame = document.getElementById("alPreviewFrame");
-  const alDir = document.getElementById("alDirection");
-  const alGap = document.getElementById("alGap");
-  const alPad = document.getElementById("alPadding");
-  const alResize = document.getElementById("alResize");
-  const alAlignGrid = document.getElementById("alAlignGrid");
-  const alCodeOut = document.getElementById("alCodeOut");
-  const alCodeLabel = document.getElementById("alCodeLabel");
-  let alJustify = "center";
-  let alAlign = "center";
-
-  function updateAutoLayout() {
-    if (!alFrame) return;
-    const dir = alDir.value;
-    const gap = alGap.value;
-    const pad = alPad.value;
-    const resize = alResize.value;
-
-    alFrame.style.flexDirection = dir;
-    alFrame.style.gap = gap + "px";
-    alFrame.style.padding = pad + "px";
-    alFrame.style.justifyContent = alJustify;
-    alFrame.style.alignItems = alAlign;
-
-    const childClass = resize === "fill" ? "bg-fill" : "bg-hug";
-    const childStyle = resize === "fill"
-      ? "flex:1 1 0%;min-width:0;padding:16px 20px;border-radius:16px;font-weight:700;font-size:14px;text-align:center;"
-      : "padding:14px 20px;border-radius:16px;font-weight:700;font-size:14px;";
-
-    alFrame.innerHTML = `
-      <div class="${childClass}" style="${childStyle}background:#1d1d1f;color:#ffffff;">Item 1</div>
-      <div class="${childClass}" style="${childStyle}background:#296ef1;color:#ffffff;">Item 2</div>
-      <div class="${childClass}" style="${childStyle}background:#f5f5f7;color:#1d1d1f;">Item 3</div>
-    `;
-
-    const stackCls = dir === "row" ? "bg-hstack" : "bg-vstack";
-    if (currentFramework === "tailwind") {
-      const twDir = dir === "row" ? "flex-row" : "flex-col";
-      const twChild = resize === "fill" ? "flex-1 min-w-0" : "w-fit";
-      alCodeLabel.textContent = "TAILWIND V4";
-      alCodeOut.textContent = `<div class="flex ${twDir} gap-[${gap}px] p-[${pad}px]" style="justify-content:${alJustify};align-items:${alAlign}">\n  <div class="${twChild}">Item 1</div>\n  <div class="${twChild}">Item 2</div>\n  <div class="${twChild}">Item 3</div>\n</div>`;
-    } else {
-      alCodeLabel.textContent = currentFramework.toUpperCase() + " (Auto Layout Flexbox)";
-      const attr = currentFramework === "react" ? "className" : "class";
-      alCodeOut.textContent = `<div ${attr}="${stackCls} bg-gap-${gap}" style="padding:${pad}px; justify-content:${alJustify}; align-items:${alAlign};">\n  <div ${attr}="${childClass}">Item 1</div>\n  <div ${attr}="${childClass}">Item 2</div>\n  <div ${attr}="${childClass}">Item 3</div>\n</div>`;
-    }
-  }
-
-  if (alAlignGrid) {
-    alAlignGrid.addEventListener("click", (e) => {
-      const cell = e.target.closest(".figma-align-cell");
-      if (!cell) return;
-      alAlignGrid.querySelectorAll(".figma-align-cell").forEach((c) => c.classList.remove("is-active"));
-      cell.classList.add("is-active");
-      alJustify = cell.dataset.justify;
-      alAlign = cell.dataset.align;
-      updateAutoLayout();
-    });
-    [alDir, alGap, alPad, alResize].forEach((el) => el.addEventListener("change", updateAutoLayout));
-    updateAutoLayout();
-  }
-
-  // --------------------------------------------------------------------------
-  // Lucide Icon Library Grid
-  // --------------------------------------------------------------------------
-  const iconGrid = document.getElementById("iconLibraryGrid");
-  const iconSearch = document.getElementById("iconSearchInput");
-  function renderIcons(filter) {
-    if (!iconGrid) return;
-    const q = (filter || "").trim().toLowerCase();
-    const list = LUCIDE_ICONS.filter((name) => name.includes(q));
-    iconGrid.innerHTML = list
-      .map(
-        (name) =>
-          `<button class="icon-tile" type="button" data-icon-name="${name}"><i data-lucide="${name}" width="22" height="22"></i><span>${name}</span></button>`
-      )
-      .join("");
-    refreshLucide();
-  }
-  renderIcons("");
-  if (iconSearch) iconSearch.addEventListener("input", () => renderIcons(iconSearch.value));
-  if (iconGrid) {
-    iconGrid.addEventListener("click", (e) => {
-      const tile = e.target.closest("[data-icon-name]");
-      if (!tile) return;
-      const name = tile.dataset.iconName;
-      const comp = toPascalCase(name);
-      let snippet = `<i data-lucide="${name}"></i>`;
-      if (currentFramework === "react") snippet = `<${comp} size={20} strokeWidth={1.75} />`;
-      else if (currentFramework === "vue") snippet = `<${comp} :size="20" :stroke-width="1.75" />`;
-      copyText(snippet, `Copied ${name} (${currentFramework.toUpperCase()})`);
-    });
-  }
-
-  // Swatches, Type, Spacing
-  function renderSwatches(id, list) {
-    const el = document.getElementById(id);
+  function renderSwatches(containerId, list) {
+    const el = document.getElementById(containerId);
     if (!el) return;
     el.innerHTML = list
       .map(
-        (c) => `<div class="swatch-card" data-copy-hex="${c.hex}">
-          <div class="swatch-card__color" style="background:${c.hex};color:${c.text};">
-            <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;">${c.hex}</span>
-            <span class="swatch-card__badge">Copy</span>
-          </div>
-          <div class="swatch-card__info">
-            <div class="swatch-card__name">${c.name}</div>
-            <div class="swatch-card__token">${c.token}</div>
-            <p class="swatch-card__role">${c.role}</p>
-          </div>
-        </div>`
+        (c) => `
+      <div class="swatch-card" data-copy-hex="${c.hex}" title="Click to copy ${c.hex}">
+        <div class="swatch-card__color" style="background:${c.hex};color:${c.text};${c.hex === "#ffffff" ? "border-bottom:1px solid var(--portal-border);" : ""}">
+          <span style="font-family:var(--font-mono);font-size:13px;font-weight:700;">${c.hex}</span>
+          <span class="swatch-card__badge">Copy</span>
+        </div>
+        <div class="swatch-card__info">
+          <div class="swatch-card__name">${c.name}</div>
+          <div class="swatch-card__token">${c.token}</div>
+          <p class="swatch-card__role">${c.role}</p>
+        </div>
+      </div>`
       )
       .join("");
+
     el.addEventListener("click", (e) => {
       const card = e.target.closest("[data-copy-hex]");
       if (card) copyText(card.dataset.copyHex, `Copied ${card.dataset.copyHex}`);
     });
   }
+
   renderSwatches("phSwatchGrid", PH_COLORS);
   renderSwatches("neutralSwatchGrid", NEUTRAL_COLORS);
 
-  const typeList = document.getElementById("typeSpecimenList");
-  const typeInput = document.getElementById("typeTesterInput");
-  function renderType(txt) {
-    if (!typeList) return;
-    const s = (txt || "Republic of the Philippines.").replace(/</g, "&lt;");
-    typeList.innerHTML = TYPE_SCALE.map(
-      (t) => `<div class="type-row">
-        <div><div class="type-meta__token">${t.token}</div><div class="type-meta__specs">${t.specSize} · wt ${t.weight} · lh ${t.lh}</div></div>
-        <div class="type-sample" style="font-size:${t.size};font-weight:${t.weight};line-height:${t.lh};letter-spacing:${t.tracking};">${s}</div>
+  const typeSpecimenList = document.getElementById("typeSpecimenList");
+  const typeTesterInput = document.getElementById("typeTesterInput");
+  function renderTypeSpecimens(sampleText) {
+    if (!typeSpecimenList) return;
+    const text = sampleText || "Republic of the Philippines.";
+    typeSpecimenList.innerHTML = TYPE_SCALE.map(
+      (t) => `
+      <div class="type-row">
+        <div>
+          <div class="type-meta__token">${t.token}</div>
+          <div class="type-meta__specs">${t.specSize} · wt ${t.weight} · lh ${t.lh} · ls ${t.tracking}</div>
+        </div>
+        <div class="type-sample" style="font-size:${t.size};font-weight:${t.weight};line-height:${t.lh};letter-spacing:${t.tracking};">
+          ${text.replace(/</g, "&lt;")}
+        </div>
       </div>`
     ).join("");
   }
-  renderType(typeInput ? typeInput.value : "");
-  if (typeInput) typeInput.addEventListener("input", () => renderType(typeInput.value));
+  renderTypeSpecimens(typeTesterInput ? typeTesterInput.value : "");
+  if (typeTesterInput) {
+    typeTesterInput.addEventListener("input", () => renderTypeSpecimens(typeTesterInput.value));
+  }
 
   const spacingList = document.getElementById("spacingScaleList");
   if (spacingList) {
     spacingList.innerHTML = SPACING_SCALE.map(
-      (px) => `<div class="spacing-row"><code style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);">--spacing-${px}</code><span style="font-size:14px;font-weight:700;">${px}px</span><div><div class="spacing-bar" style="width:${Math.min(px * 4, 340)}px;"></div></div></div>`
+      (px) => `
+      <div class="spacing-row">
+        <code style="font-family:var(--font-mono);font-size:13px;color:var(--bg-blue);">--spacing-${px}</code>
+        <span style="font-size:14px;font-weight:700;">${px}px</span>
+        <div><div class="spacing-bar" style="width:${Math.min(px * 3, 360)}px;"></div></div>
+      </div>`
     ).join("");
   }
 
-  // Card Configurator
+  // --------------------------------------------------------------------------
+  // Multi-Framework Code Generator (Synced with Topbar Framework Selector)
+  // --------------------------------------------------------------------------
+  const frameworkSelect = document.getElementById("frameworkSelect");
+  const wbBtnVariant = document.getElementById("wbBtnVariant");
+  const wbBtnSize = document.getElementById("wbBtnSize");
+  const wbBtnState = document.getElementById("wbBtnState");
+  const wbBtnLabel = document.getElementById("wbBtnLabel");
+  const wbBtnSurface = document.getElementById("wbBtnSurface");
+  const wbBtnStage = document.getElementById("wbBtnStage");
+  const wbBtnCode = document.getElementById("wbBtnCode");
+  const wbBtnFwLabel = document.getElementById("wbBtnFrameworkLabel");
+
+  function formatButtonCode(cls, label, disabled) {
+    const fw = currentFramework;
+    const disHtml = disabled ? " disabled" : "";
+    const disReact = disabled ? " disabled={true}" : "";
+    if (fw === "react") return `<button className="${cls}"${disReact}>\n  ${label}\n</button>`;
+    if (fw === "vue") return `<template>\n  <button class="${cls}"${disHtml}>${label}</button>\n</template>`;
+    if (fw === "angular") return `<button class="${cls}" [disabled]="${disabled}">${label}</button>`;
+    if (fw === "tailwind") {
+      const bgMap = {
+        blue: "bg-bg-blue text-pure-white",
+        ink: "bg-deep-ink text-pure-white",
+        red: "bg-bg-red text-pure-white",
+        yellow: "bg-bg-yellow text-deep-ink",
+        "ghost-dark": "bg-transparent text-deep-ink border border-deep-ink",
+        "ghost-white": "bg-transparent text-pure-white border border-pure-white"
+      };
+      const v = wbBtnVariant.value;
+      const pad = wbBtnSize.value === "sm" ? "px-[17px] py-[11px] text-[15px]" : "px-[22px] py-[15px] text-[17px]";
+      return `<button class="rounded-pill font-bold leading-none ${pad} ${bgMap[v]}"${disHtml}>\n  ${label}\n</button>`;
+    }
+    return `<button class="${cls}"${disHtml}>${label}</button>`;
+  }
+
+  function updateBtnWorkbench() {
+    if (!wbBtnStage) return;
+    const v = wbBtnVariant.value;
+    const s = wbBtnSize.value;
+    const disabled = wbBtnState.value === "disabled";
+    const label = (wbBtnLabel.value || "Action").replace(/</g, "&lt;");
+    const classes = ["bg-btn", `bg-btn--${v}`];
+    if (s === "sm") classes.push("bg-btn--sm");
+    const cls = classes.join(" ");
+    wbBtnStage.innerHTML = `<button class="${cls}"${disabled ? " disabled" : ""}>${label}</button>`;
+    wbBtnFwLabel.textContent = currentFramework.toUpperCase();
+    wbBtnCode.textContent = formatButtonCode(cls, label, disabled);
+  }
+
+  const wbCardTone = document.getElementById("wbCardTone");
+  const wbCardTitle = document.getElementById("wbCardTitle");
+  const wbCardStage = document.getElementById("wbCardStage");
+  const wbCardCode = document.getElementById("wbCardCode");
+  const wbCardFwLabel = document.getElementById("wbCardFrameworkLabel");
+
+  function updateCardWorkbench() {
+    if (!wbCardStage) return;
+    const tone = wbCardTone.value;
+    const title = (wbCardTitle.value || "Unified Citizen Portal.").replace(/</g, "&lt;");
+    const cls = tone === "blue" ? "bg-featured-card" : `bg-featured-card bg-featured-card--${tone}`;
+    const btnCls = tone === "yellow" ? "bg-btn bg-btn--ink" : "bg-btn bg-btn--ghost-white";
+    const rawHtml = `<div class="${cls}">
+  <div class="bg-featured-card__eyebrow">Republic of the Philippines · Featured Service</div>
+  <h3 class="bg-featured-card__title">${title}</h3>
+  <p class="bg-featured-card__body">One verified login for PhilSys, PSA civil registry, DFA passports, and local government permits, presented in a clean 0px featured panel.</p>
+  <button class="${btnCls}">Launch Service</button>
+</div>`;
+    wbCardStage.innerHTML = rawHtml;
+    wbCardFwLabel.textContent = currentFramework.toUpperCase();
+    if (currentFramework === "react") {
+      wbCardCode.textContent = rawHtml.replace(/class=/g, "className=");
+    } else if (currentFramework === "vue") {
+      wbCardCode.textContent = `<template>\n${rawHtml}\n</template>`;
+    } else {
+      wbCardCode.textContent = rawHtml;
+    }
+  }
+
   const wbTileTheme = document.getElementById("wbTileTheme");
+  const wbTileRatio = document.getElementById("wbTileRatio");
+  const wbTileAlign = document.getElementById("wbTileAlign");
   const wbTileDot = document.getElementById("wbTileDot");
   const wbTileTitle = document.getElementById("wbTileTitle");
   const wbTileCta = document.getElementById("wbTileCta");
@@ -440,13 +452,17 @@
   function updateTileWorkbench() {
     if (!wbTileStage) return;
     const theme = wbTileTheme.value;
+    const ratio = wbTileRatio.value;
+    const align = wbTileAlign.value;
     const dot = wbTileDot.value;
     const title = (wbTileTitle.value || "PhilSys Digital National ID").replace(/</g, "&lt;");
     const cta = (wbTileCta.value || "Explore Service").replace(/</g, "&lt;");
 
-    const cls = ["bg-link-tile"];
-    if (theme === "mist") cls.push("bg-link-tile--mist");
-    if (theme === "black") cls.push("bg-link-tile--black");
+    const tileClasses = ["bg-link-tile"];
+    if (theme === "mist") tileClasses.push("bg-link-tile--mist");
+    if (theme === "black") tileClasses.push("bg-link-tile--black");
+    if (ratio !== "auto") tileClasses.push(`bg-link-tile--${ratio}`);
+    if (align === "top") tileClasses.push("bg-link-tile--top");
 
     const dotMap = {
       blue: `<span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>`,
@@ -455,64 +471,59 @@
       none: ""
     };
 
-    const raw = `<a href="#service" class="${cls.join(" ")}">
+    const rawHtml = `<a href="#service" class="${tileClasses.join(" ")}">
   <div class="bg-link-tile__header">
     <span class="bg-link-tile__kicker">${dotMap[dot]}Flagship Service</span>
   </div>
   <div class="bg-link-tile__content">
     <h3 class="bg-link-tile__title">${title}</h3>
-    <p class="bg-link-tile__desc">Clean white and black card surface with 28px corners, zero hover stroke, and zero drop shadow.</p>
+    <p class="bg-link-tile__desc">Clean white and black card surface with 28px corners, zero gradients, and zero drop shadows.</p>
     <div class="bg-link-tile__footer">
       <span class="bg-link-tile__action-text">${cta}</span>
       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
     </div>
   </div>
 </a>`;
+
     wbTileStage.style.background = theme === "mist" ? "#ffffff" : "#f5f5f7";
-    wbTileStage.innerHTML = `<div style="max-width:420px;margin:0 auto;">${raw}</div>`;
+    wbTileStage.innerHTML = `<div style="max-width:440px;margin:0 auto;">${rawHtml}</div>`;
     wbTileFwLabel.textContent = currentFramework.toUpperCase();
-    wbTileCode.textContent = currentFramework === "react" ? raw.replace(/class=/g, "className=") : raw;
+    if (currentFramework === "react") {
+      wbTileCode.textContent = rawHtml.replace(/class=/g, "className=");
+    } else if (currentFramework === "vue") {
+      wbTileCode.textContent = `<template>\n${rawHtml}\n</template>`;
+    } else {
+      wbTileCode.textContent = rawHtml;
+    }
   }
 
-  // Button Configurator
-  const wbBtnVariant = document.getElementById("wbBtnVariant");
-  const wbBtnSize = document.getElementById("wbBtnSize");
-  const wbBtnState = document.getElementById("wbBtnState");
-  const wbBtnLabel = document.getElementById("wbBtnLabel");
-  const wbBtnSurface = document.getElementById("wbBtnSurface");
-  const wbBtnStage = document.getElementById("wbBtnStage");
-  const wbBtnCode = document.getElementById("wbBtnCode");
-  const wbBtnFwLabel = document.getElementById("wbBtnFrameworkLabel");
-
-  function updateBtnWorkbench() {
-    if (!wbBtnStage) return;
-    const v = wbBtnVariant.value;
-    const s = wbBtnSize.value;
-    const disabled = wbBtnState.value === "disabled";
-    const label = (wbBtnLabel.value || "Action").replace(/</g, "&lt;");
-    const cls = ["bg-btn", `bg-btn--${v}`, s === "sm" ? "bg-btn--sm" : ""].filter(Boolean).join(" ");
-    wbBtnStage.innerHTML = `<button class="${cls}"${disabled ? " disabled" : ""}>${label}</button>`;
-    wbBtnFwLabel.textContent = currentFramework.toUpperCase();
-    const attr = currentFramework === "react" ? "className" : "class";
-    wbBtnCode.textContent = `<button ${attr}="${cls}"${disabled ? " disabled" : ""}>${label}</button>`;
-  }
-
-  const frameworkSelect = document.getElementById("frameworkSelect");
   if (frameworkSelect) {
     frameworkSelect.addEventListener("change", () => {
       currentFramework = frameworkSelect.value;
       updateBtnWorkbench();
+      updateCardWorkbench();
       updateTileWorkbench();
-      updateAutoLayout();
-      showToast(`Code switched to ${currentFramework.toUpperCase()}`);
+      showToast(`Code examples switched to ${currentFramework.toUpperCase()}`);
     });
   }
 
   if (wbTileTheme) {
-    [wbTileTheme, wbTileDot].forEach((el) => el.addEventListener("change", updateTileWorkbench));
+    [wbTileTheme, wbTileRatio, wbTileAlign, wbTileDot].forEach((el) =>
+      el.addEventListener("change", updateTileWorkbench)
+    );
     [wbTileTitle, wbTileCta].forEach((el) => el.addEventListener("input", updateTileWorkbench));
     updateTileWorkbench();
   }
+
+  // Service Tile Bookmark Toggle
+  document.addEventListener("click", (e) => {
+    const saveBtn = e.target.closest(".bg-service-tile__save");
+    if (!saveBtn) return;
+    const pressed = saveBtn.getAttribute("aria-pressed") === "true";
+    saveBtn.setAttribute("aria-pressed", String(!pressed));
+    const name = saveBtn.dataset.serviceName || "Service";
+    showToast(!pressed ? `Saved ${name}` : `Removed ${name} from saved`);
+  });
 
   if (wbBtnVariant) {
     [wbBtnVariant, wbBtnSize, wbBtnState].forEach((el) => el.addEventListener("change", updateBtnWorkbench));
@@ -529,14 +540,11 @@
     updateBtnWorkbench();
   }
 
-  // Service Card Save Toggle
-  document.addEventListener("click", (e) => {
-    const saveBtn = e.target.closest(".bg-service-tile__save");
-    if (!saveBtn) return;
-    const pressed = saveBtn.getAttribute("aria-pressed") === "true";
-    saveBtn.setAttribute("aria-pressed", String(!pressed));
-    showToast(!pressed ? `Saved ${saveBtn.dataset.serviceName}` : `Removed ${saveBtn.dataset.serviceName}`);
-  });
+  if (wbCardTone) {
+    wbCardTone.addEventListener("change", updateCardWorkbench);
+    wbCardTitle.addEventListener("input", updateCardWorkbench);
+    updateCardWorkbench();
+  }
 
   // Accordion
   document.querySelectorAll(".bg-accordion__trigger").forEach((trigger) => {
@@ -554,9 +562,9 @@
   const tokenCode = document.getElementById("tokenExportCode");
   const tokenLabel = document.getElementById("tokenFormatLabel");
   function renderTokens(fmt) {
-    const d = TOKEN_SNIPPETS[fmt] || TOKEN_SNIPPETS.css;
-    if (tokenLabel) tokenLabel.textContent = d.label;
-    if (tokenCode) tokenCode.textContent = d.code;
+    const data = TOKEN_SNIPPETS[fmt] || TOKEN_SNIPPETS.css;
+    if (tokenLabel) tokenLabel.textContent = data.label;
+    if (tokenCode) tokenCode.textContent = data.code;
   }
   if (tokenToggle) {
     tokenToggle.addEventListener("click", (e) => {
@@ -576,6 +584,52 @@
     const target = document.getElementById(copyBtn.dataset.copyTarget);
     if (target) copyText(target.textContent, "Code copied to clipboard");
   });
+
+  // Lucide Icons Library
+  const LUCIDE_ICONS = [
+    "home", "search", "user", "shield-check", "file-text", "calendar",
+    "bell", "map-pin", "globe", "landmark", "id-card", "circle-check",
+    "triangle-alert", "download", "upload", "lock", "mail", "phone",
+    "settings", "columns-2", "layout-grid", "arrow-right", "chevron-down",
+    "bookmark", "share-2", "printer", "circle-help", "info", "clock",
+    "heart-handshake", "building-2", "folder"
+  ];
+
+  function refreshLucide() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+    }
+  }
+
+  function toPascalCase(str) {
+    return str.split("-").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
+  }
+
+  const iconGrid = document.getElementById("iconLibraryGrid");
+  const iconSearch = document.getElementById("iconSearchInput");
+  function renderIcons(filter) {
+    if (!iconGrid) return;
+    const q = (filter || "").trim().toLowerCase();
+    const list = LUCIDE_ICONS.filter((name) => name.includes(q));
+    iconGrid.innerHTML = list
+      .map((name) => `<button class="icon-tile" type="button" data-icon-name="${name}"><i data-lucide="${name}" width="22" height="22"></i><span>${name}</span></button>`)
+      .join("");
+    refreshLucide();
+  }
+  renderIcons("");
+  if (iconSearch) iconSearch.addEventListener("input", () => renderIcons(iconSearch.value));
+  if (iconGrid) {
+    iconGrid.addEventListener("click", (e) => {
+      const tile = e.target.closest("[data-icon-name]");
+      if (!tile) return;
+      const name = tile.dataset.iconName;
+      const comp = toPascalCase(name);
+      let snippet = `<i data-lucide="${name}"></i>`;
+      if (currentFramework === "react") snippet = `<${comp} size={20} strokeWidth={1.75} />`;
+      else if (currentFramework === "vue") snippet = `<${comp} :size="20" :stroke-width="1.75" />`;
+      copyText(snippet, `Copied ${name} (${currentFramework.toUpperCase()})`);
+    });
+  }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
