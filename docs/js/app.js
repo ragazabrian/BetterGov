@@ -18,6 +18,7 @@
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
     { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list ios apple" },
     { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
+    { title: "AI & Motion UI", category: "Components", route: "comp-ai", keywords: "ai orb voice wave beam stream libraries.dev animation" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
     { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k" },
     { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
@@ -699,6 +700,51 @@
   const triggerToastBtn = document.getElementById("triggerToastBtn");
   if (triggerToastBtn) {
     triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov profile"));
+  }
+
+  // Libraries.dev Inspired AI & Motion UI Interactions
+  const demoAiOrb = document.getElementById("demoAiOrb");
+  const aiOrbStateBadge = document.getElementById("aiOrbStateBadge");
+  const aiOrbControls = document.getElementById("aiOrbControls");
+  if (aiOrbControls && demoAiOrb) {
+    aiOrbControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-orb]");
+      if (!btn) return;
+      aiOrbControls.querySelectorAll("button").forEach((b) => b.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      const mode = btn.dataset.orb;
+      demoAiOrb.classList.remove("is-thinking", "is-listening");
+      if (mode === "thinking") demoAiOrb.classList.add("is-thinking");
+      if (mode === "listening") demoAiOrb.classList.add("is-listening");
+      if (aiOrbStateBadge) aiOrbStateBadge.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+    });
+  }
+
+  const demoVoiceWave = document.getElementById("demoVoiceWave");
+  const toggleVoiceBtn = document.getElementById("toggleVoiceBtn");
+  if (toggleVoiceBtn && demoVoiceWave) {
+    toggleVoiceBtn.addEventListener("click", () => {
+      const active = demoVoiceWave.classList.toggle("is-active");
+      toggleVoiceBtn.textContent = active ? "Pause Listening" : "Start Listening";
+    });
+  }
+
+  const replayStreamBtn = document.getElementById("replayStreamBtn");
+  const demoStreamText = document.getElementById("demoStreamText");
+  let streamTimer = null;
+  if (replayStreamBtn && demoStreamText) {
+    const fullText = demoStreamText.textContent;
+    replayStreamBtn.addEventListener("click", () => {
+      clearInterval(streamTimer);
+      const words = fullText.split(" ");
+      let idx = 0;
+      demoStreamText.textContent = "";
+      streamTimer = setInterval(() => {
+        demoStreamText.textContent += (idx === 0 ? "" : " ") + words[idx];
+        idx++;
+        if (idx >= words.length) clearInterval(streamTimer);
+      }, 55);
+    });
   }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

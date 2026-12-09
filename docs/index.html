@@ -93,6 +93,7 @@
           <button class="nav-item" data-route="comp-cards">Cards &amp; Tiles</button>
           <button class="nav-item" data-route="comp-controls">Selection &amp; Controls</button>
           <button class="nav-item" data-route="comp-overlays">Sheets &amp; Overlays</button>
+          <button class="nav-item" data-route="comp-ai">AI &amp; Motion UI <span class="nav-item__tag">New</span></button>
           <button class="nav-item" data-route="comp-forms">Forms, Alerts &amp; Table</button>
         </div>
       </div>
@@ -1356,6 +1357,87 @@
                   <tr><td><strong>Voice &amp; Assistive</strong></td><td>Clear visible labels</td><td>Every input pairs a visible <code>&lt;label&gt;</code> and helper text for VoiceOver and TalkBack</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           19. COMPONENTS: AI & MOTION UI (Libraries.dev Inspired)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-ai">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · AI &amp; Dynamic UI</div>
+            <h1 class="doc-header__title">AI &amp; Motion UI.</h1>
+            <p class="doc-header__lead">
+              Dynamic feedback components inspired by Libraries.dev for modern Philippine eGov AI
+              assistants, voice queries, and live verification flows.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <!-- Thinking Orb -->
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">AI Thinking Orb</span>
+                    <span class="bg-badge bg-badge--blue" id="aiOrbStateBadge">Thinking</span>
+                  </div>
+                  <div class="bg-ai-orb-wrap">
+                    <div class="bg-ai-orb is-thinking" id="demoAiOrb" aria-label="AI status indicator"></div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" id="aiOrbControls">
+                    <button class="bg-chip" type="button" data-orb="idle">Idle</button>
+                    <button class="bg-chip is-selected" type="button" data-orb="thinking">Thinking</button>
+                    <button class="bg-chip" type="button" data-orb="listening">Listening</button>
+                  </div>
+                </div>
+
+                <!-- Voice Waveform Visualizer -->
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header">
+                    <span class="bg-link-tile__kicker">Voice Visualizer</span>
+                    <span style="font-size:12px;color:var(--color-slate);">Filipino / English</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px 0;">
+                    <div class="bg-voice-wave is-active" id="demoVoiceWave" aria-label="Voice waveform">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <button class="bg-btn bg-btn--blue bg-btn--sm" id="toggleVoiceBtn" type="button">Pause Listening</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Processing Beam Card -->
+          <div class="section-block">
+            <h2 class="section-heading">Processing Beam Card</h2>
+            <div class="bg-studio-band">
+              <div class="bg-beam-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+                  <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-blue);">Live Verification</span>
+                  <span class="bg-badge bg-badge--neutral">Processing</span>
+                </div>
+                <h3 style="margin:0 0 8px 0;font-size:22px;font-weight:700;">Verifying PhilSys Digital Identity...</h3>
+                <p style="margin:0;font-size:15px;color:var(--color-slate);">A subtle Philippine tri-color beam travels across the top edge to signal active background work without blocking the interface.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Streaming Text Response Demo -->
+          <div class="section-block">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+              <h2 class="section-heading" style="margin:0;">Generative Streaming Response</h2>
+              <button class="bg-btn bg-btn--ink bg-btn--sm" id="replayStreamBtn" type="button">Replay Stream</button>
+            </div>
+            <div class="bg-studio-band">
+              <div class="bg-stream-box">
+                <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-slate);margin-bottom:8px;">BetterGov Assistant</div>
+                <span id="demoStreamText">To renew your Philippine passport, book an appointment online at passport.gov.ph, bring your current ePassport and valid government ID, and pay PHP 950 for regular processing (10 working days).</span><span class="bg-stream-cursor" aria-hidden="true"></span>
+              </div>
             </div>
           </div>
         </div>

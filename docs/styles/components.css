@@ -1086,3 +1086,134 @@
 .bg-popover.is-open {
   display: block;
 }
+
+/* --------------------------------------------------------------------------
+   Libraries.dev Inspired AI & Dynamic Civic UI Components
+   (Thinking Orb, Voice Waveform, Animated Processing Beam, Streaming Loader)
+   -------------------------------------------------------------------------- */
+
+/* 1. AI Thinking Orb (Philippine Tri-Color Motion on Clean Gallery Stage) */
+.bg-ai-orb-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.bg-ai-orb {
+  width: 76px;
+  height: 76px;
+  border-radius: 100%;
+  background: conic-gradient(from 0deg, var(--bg-blue), var(--bg-red), var(--bg-yellow), var(--bg-blue));
+  position: relative;
+  transition: transform 240ms ease;
+}
+
+.bg-ai-orb::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 100%;
+  background: var(--color-gallery-white);
+}
+
+.bg-ai-orb.is-thinking {
+  animation: bgOrbSpin 1.8s linear infinite, bgOrbPulse 1.6s ease-in-out infinite;
+}
+
+.bg-ai-orb.is-listening {
+  animation: bgOrbSpin 3.4s linear infinite, bgOrbPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes bgOrbSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bgOrbPulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.09; }
+}
+
+/* 2. Voice Waveform Visualizer */
+.bg-voice-wave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+}
+
+.bg-voice-wave span {
+  width: 4px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #ffffff;
+  transition: height 180ms ease;
+}
+
+.bg-voice-wave.is-active span:nth-child(1) { background: var(--bg-blue); animation: bgWave 0.7s ease-in-out infinite 0.0s; }
+.bg-voice-wave.is-active span:nth-child(2) { background: #ffffff; animation: bgWave 0.6s ease-in-out infinite 0.1s; }
+.bg-voice-wave.is-active span:nth-child(3) { background: var(--bg-yellow); animation: bgWave 0.75s ease-in-out infinite 0.2s; }
+.bg-voice-wave.is-active span:nth-child(4) { background: #ffffff; animation: bgWave 0.65s ease-in-out infinite 0.15s; }
+.bg-voice-wave.is-active span:nth-child(5) { background: var(--bg-red); animation: bgWave 0.7s ease-in-out infinite 0.05s; }
+.bg-voice-wave.is-active span:nth-child(6) { background: var(--bg-blue); animation: bgWave 0.58s ease-in-out infinite 0.25s; }
+.bg-voice-wave.is-active span:nth-child(7) { background: #ffffff; animation: bgWave 0.68s ease-in-out infinite 0.12s; }
+
+@keyframes bgWave {
+  0%, 100% { height: 8px; }
+  50% { height: 28px; }
+}
+
+/* 3. Animated Processing Beam Card (Zero Drop Shadow, 28px Radius) */
+.bg-beam-card {
+  position: relative;
+  border-radius: var(--radius-cards);
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  padding: 28px;
+  overflow: hidden;
+}
+
+.bg-beam-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--bg-blue), var(--bg-yellow), var(--bg-red), transparent);
+  animation: bgBeamSlide 2.2s linear infinite;
+}
+
+@keyframes bgBeamSlide {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+/* 4. Generative Streaming Response Box */
+.bg-stream-box {
+  background: var(--color-gallery-white);
+  border-radius: var(--radius-cards);
+  padding: 24px 28px;
+  min-height: 112px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.bg-stream-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--bg-blue);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: bgBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes bgBlink {
+  to { visibility: hidden; }
+}
