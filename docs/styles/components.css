@@ -1765,24 +1765,38 @@
 
 .bg-composer__bloom {
   position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -18px;
-  height: 28px;
+  left: 4%;
+  right: 4%;
+  bottom: -14px;
+  height: 36px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--bg-blue), var(--bg-yellow), var(--bg-red));
-  filter: blur(18px);
-  opacity: 0.45;
+  background: linear-gradient(90deg, #f42b7b 0%, #c048e8 28%, #8b5cf6 52%, #22b8f0 78%, #38bdf8 100%);
+  background-size: 200% 100%;
+  filter: blur(20px);
+  opacity: 0.76;
   pointer-events: none;
+  animation: bgBloomFlow 5.5s ease-in-out infinite alternate;
 }
 
 @keyframes bgBloomFlow {
   0% {
     background-position: 0% 50%;
+    opacity: 0.68;
+  }
+
+  50% {
+    opacity: 0.88;
   }
 
   100% {
-    background-position: 200% 50%;
+    background-position: 100% 50%;
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-composer__bloom {
+    animation: none;
   }
 }
 
