@@ -217,203 +217,71 @@
       </div>
 
       <!-- ================================================================
-           0. WELCOME (Vibe Design System Landing Structure)
+           0. WELCOME (Exact Vibe v4 Minimalist Centered Canvas)
            ================================================================ -->
       <section class="page-section is-active" id="section-welcome">
-        <div class="content-container">
-          <!-- 1. Vibe-Style Colorful Hero Banner (Philippine Sovereign Blue) -->
-          <div class="vibe-welcome-banner">
-            <div>
-              <div class="vibe-welcome-banner__eyebrow">
-                <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span>BetterGov.PH · Design System v1.0</span>
-              </div>
-              <h1 class="vibe-welcome-banner__title">Welcome to BetterGov.PH.</h1>
-              <p class="vibe-welcome-banner__desc">
-                Our unified design system for building clear, accessible, and multilingual Philippine
-                government portals. Everything designers, developers, and product teams need in one place.
-              </p>
-              <div class="pds-hero__actions">
-                <button class="bg-btn" style="background:#ffffff;color:#1d1d1f;border-color:#ffffff;" type="button" data-route="overview">Get Started</button>
-                <button class="bg-btn bg-btn--ghost-white" type="button" data-route="comp-buttons">Explore Components</button>
-              </div>
-            </div>
-            <div class="vibe-welcome-art" aria-hidden="true">
-              <div class="vibe-welcome-art__row">
-                <span class="vibe-welcome-art__pill" style="width:44%;background:#ffffff;"></span>
-                <span class="vibe-welcome-art__pill" style="width:26%;background:var(--bg-yellow);"></span>
-                <span class="vibe-welcome-art__pill" style="width:18%;background:var(--bg-red);"></span>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div class="vibe-welcome-stat">
-                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Color Scales</div>
-                  <div style="font-size:20px;font-weight:600;">12-Step</div>
-                </div>
-                <div class="vibe-welcome-stat">
-                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Accessibility</div>
-                  <div style="font-size:20px;font-weight:600;">WCAG AA</div>
-                </div>
-                <div class="vibe-welcome-stat">
-                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Languages</div>
-                  <div style="font-size:20px;font-weight:600;">8 PH</div>
-                </div>
-                <div class="vibe-welcome-stat">
-                  <div style="font-size:11px;opacity:0.82;margin-bottom:4px;">Themes</div>
-                  <div style="font-size:20px;font-weight:600;">Light &amp; Dark</div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="vibe-announce-bar">
+          <strong>BetterGov.PH v1.0 is here!</strong> Check out the <a href="#dev-guide" data-route="dev-guide">developer implementation guide</a>
+        </div>
 
-          <!-- 2. Capabilities 2x2 Grid (Vibe-Style Icon + Text Cards) -->
-          <div class="section-block">
-            <h2 class="section-heading">Start Exploring</h2>
-            <div class="bg-studio-band">
-              <div class="vibe-cap-grid">
-                <a href="#overview" class="vibe-cap-card" data-route="overview">
-                  <div class="vibe-pillar-icon"><i data-lucide="rocket" width="22" height="22"></i></div>
-                  <div>
-                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Get Started</h3>
-                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">Role-based entry for designers, developers, and product managers with core rules and civic cards.</p>
-                  </div>
-                </a>
+        <div class="vibe-welcome-canvas">
+          <!-- Floating Bold-Outlined Philippine Palette Geometric Shapes -->
+          <svg class="vibe-float-shape vibe-shape--1" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6L36 24L52 14L40 28L58 32L40 36L52 50L36 40L32 58L28 40L12 50L24 36L6 32L24 28L12 14L28 24L32 6Z" fill="#f9cb11"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--2" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" fill="#7fa9f7"/>
+            <circle cx="32" cy="32" r="11" fill="#1d1d1f"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 54C32 54 10 40 10 23C10 15 16 10 23 10C27.5 10 30.8 12.6 32 16C33.2 12.6 36.5 10 41 10C48 10 54 15 54 23C54 40 32 54 32 54Z" fill="#f93b3e"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--4" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="11" fill="#296ef1"/>
+            <circle cx="42" cy="22" r="11" fill="#296ef1"/>
+            <circle cx="22" cy="42" r="11" fill="#296ef1"/>
+            <circle cx="42" cy="42" r="11" fill="#296ef1"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="11" fill="#538af4"/>
+            <circle cx="42" cy="22" r="11" fill="#538af4"/>
+            <circle cx="22" cy="42" r="11" fill="#538af4"/>
+            <circle cx="42" cy="42" r="11" fill="#538af4"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M12 42C12 28 24 18 38 18C48 18 54 23 54 30C54 37 46 40 36 38C28 36 22 40 18 48" fill="#7fa9f7"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" fill="#296ef1"/>
+            <circle cx="32" cy="32" r="11" fill="#1d1d1f"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--8" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="10" fill="#7fa9f7"/>
+            <circle cx="42" cy="22" r="10" fill="#7fa9f7"/>
+            <circle cx="22" cy="42" r="10" fill="#7fa9f7"/>
+            <circle cx="42" cy="42" r="10" fill="#7fa9f7"/>
+          </svg>
+          <svg class="vibe-float-shape vibe-shape--9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6L36 24L52 14L40 28L58 32L40 36L52 50L36 40L32 58L28 40L12 50L24 36L6 32L24 28L12 14L28 24L32 6Z" fill="#f9cb11"/>
+          </svg>
 
-                <a href="#colors" class="vibe-cap-card" data-route="colors">
-                  <div class="vibe-pillar-icon"><i data-lucide="palette" width="22" height="22"></i></div>
-                  <div>
-                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Foundations</h3>
-                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">Philippine primary colors, Radix 12-step scales, typography, layout spacing, materials, and icons.</p>
-                  </div>
-                </a>
-
-                <a href="#comp-buttons" class="vibe-cap-card" data-route="comp-buttons">
-                  <div class="vibe-pillar-icon"><i data-lucide="layers" width="22" height="22"></i></div>
-                  <div>
-                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Components</h3>
-                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">Categorized interactive components across buttons, cards, forms, primitives, overlays, civic kits, and AI.</p>
-                  </div>
-                </a>
-
-                <a href="#accessibility" class="vibe-cap-card" data-route="accessibility">
-                  <div class="vibe-pillar-icon"><i data-lucide="accessibility" width="22" height="22"></i></div>
-                  <div>
-                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Accessibility</h3>
-                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">WCAG 2.1 AA contrast, 44px touch targets, keyboard navigation, and reduced-motion safeguards.</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. What's New (Vibe-Style Visual Preview Cards) -->
-          <div class="section-block">
-            <h2 class="section-heading">What's New</h2>
-            <div class="bg-studio-band">
-              <div class="bg-tile-grid bg-tile-grid--2">
-                <a href="#comp-catalog" class="bg-link-tile" data-route="comp-catalog">
-                  <div>
-                    <div class="vibe-update-visual" aria-hidden="true">
-                      <span class="bg-badge bg-badge--blue">AttentionBox</span>
-                      <span class="bg-badge bg-badge--yellow">4.0 / 5.0</span>
-                      <span class="bg-counter">5</span>
-                    </div>
-                    <h3 class="bg-link-tile__title">Data Display &amp; Workspace Kit</h3>
-                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading, Tipseen coachmarks, counters, and palette color pickers.</p>
-                  </div>
-                </a>
-
-                <a href="#accessibility" class="vibe-cap-card" data-route="accessibility">
-                  <div class="vibe-pillar-icon"><i data-lucide="accessibility" width="22" height="22"></i></div>
-                  <div>
-                    <h3 style="margin:0 0 6px 0;font-size:19px;font-weight:600;">Accessibility</h3>
-                    <p style="margin:0;font-size:14px;line-height:1.55;color:var(--portal-muted);">WCAG 2.1 AA contrast,
-                      44px touch targets, keyboard navigation, and reduced-motion safeguards.</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. What's New (Vibe-Style Visual Preview Cards) -->
-          <div class="section-block">
-            <h2 class="section-heading">What's New</h2>
-            <div class="bg-studio-band">
-              <div class="bg-tile-grid bg-tile-grid--2">
-                <a href="#comp-catalog" class="bg-link-tile" data-route="comp-catalog">
-                  <div>
-                    <div class="vibe-update-visual" aria-hidden="true">
-                      <span class="bg-badge bg-badge--blue">AttentionBox</span>
-                      <span class="bg-badge bg-badge--yellow">4.0 / 5.0</span>
-                      <span class="bg-counter">5</span>
-                    </div>
-                    <h3 class="bg-link-tile__title">Data Display &amp; Workspace Kit</h3>
-                    <p class="bg-link-tile__desc">Modern rounded SVG star ratings, AttentionBox, EditableHeading,
-                      Tipseen coachmarks, counters, and palette color pickers.</p>
-                  </div>
-                  <div class="bg-link-tile__footer">
-                    <span class="bg-link-tile__action-text">Explore Workspace Kit</span>
-                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#colors" class="bg-link-tile" data-route="colors">
-                  <div>
-                    <div class="vibe-update-visual" aria-hidden="true">
-                      <span style="width:28px;height:28px;border-radius:8px;background:#296ef1;"></span>
-                      <span style="width:28px;height:28px;border-radius:8px;background:#f93b3e;"></span>
-                      <span style="width:28px;height:28px;border-radius:8px;background:#f9cb11;"></span>
-                      <span style="width:28px;height:28px;border-radius:8px;background:#1d1d1f;"></span>
-                    </div>
-                    <h3 class="bg-link-tile__title">Radix 12-Step Color Scales &amp; Dark Theme</h3>
-                    <p class="bg-link-tile__desc">Clean 1-12 functional color scales, persistent Light and Dark themes, and dark-reactive glass materials.</p>
-                  </div>
-                  <div class="bg-link-tile__footer">
-                    <span class="bg-link-tile__action-text">View Color System</span>
-                    <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. Developer & Team Resources (3-Column Compact Cards) -->
-          <div class="section-block">
-            <h2 class="section-heading">Resources</h2>
-            <div class="bg-studio-band">
-              <div class="bg-tile-grid">
-                <a href="#dev-guide" class="bg-link-tile" style="min-height:160px;" data-route="dev-guide">
-                  <div>
-                    <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Developing</span></div>
-                    <h3 class="bg-link-tile__title" style="font-size:20px;">Developer Guide</h3>
-                    <p class="bg-link-tile__desc">Setup snippets for HTML, React, Vue, Angular, and Tailwind v4.</p>
-                  </div>
-                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Read Guide</span><span class="bg-link-tile__arrow">&rarr;</span></div>
-                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Read Guide</span><span
-                      class="bg-link-tile__arrow">&rarr;</span></div>
-                </a>
-
-                <a href="#tokens" class="bg-link-tile" style="min-height:160px;" data-route="tokens">
-                  <div>
-                    <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Tokens</span></div>
-                    <h3 class="bg-link-tile__title" style="font-size:20px;">Design Tokens</h3>
-                    <p class="bg-link-tile__desc">Inspect CSS variables, semantic tokens, JSON, and Tailwind config.</p>
-                  </div>
-                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Open Tokens</span><span class="bg-link-tile__arrow">&rarr;</span></div>
-                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Open Tokens</span><span
-                      class="bg-link-tile__arrow">&rarr;</span></div>
-                </a>
-
-                <a href="#guidelines" class="bg-link-tile" style="min-height:160px;" data-route="guidelines">
-                  <div>
-                    <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Standards</span></div>
-                    <h3 class="bg-link-tile__title" style="font-size:20px;">Do's &amp; Don'ts</h3>
-                    <p class="bg-link-tile__desc">Shared design, engineering, and PM review checklist for agencies.</p>
-                  </div>
-                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Review Standards</span><span class="bg-link-tile__arrow">&rarr;</span></div>
-                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Review Standards</span><span
-                      class="bg-link-tile__arrow">&rarr;</span></div>
-                </a>
-              </div>
+          <!-- Centered Editorial Title & Action Pills -->
+          <div class="vibe-welcome-center">
+            <h1 class="vibe-welcome-title">BetterGov.PH design system<br>for the Philippines</h1>
+            <p class="vibe-welcome-sub">Resources for building great Philippine digital public service experiences.</p>
+            <div class="vibe-welcome-pills">
+              <button class="vibe-pill-link" type="button" data-route="overview">
+                <i data-lucide="rocket" width="16" height="16"></i>
+                <span>Get Started</span>
+              </button>
+              <a class="vibe-pill-link" href="https://github.com/ragazabrian/BetterGov" target="_blank" rel="noopener">
+                <i data-lucide="github" width="16" height="16"></i>
+                <span>GitHub</span>
+              </a>
+              <button class="vibe-pill-link" type="button" data-route="dev-guide">
+                <i data-lucide="book-open" width="16" height="16"></i>
+                <span>Developer Guide</span>
+              </button>
             </div>
           </div>
         </div>
