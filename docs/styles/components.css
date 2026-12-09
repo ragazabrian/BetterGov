@@ -787,3 +787,302 @@
   color: var(--color-slate);
   margin: 0 0 14px 0;
 }
+
+/* --------------------------------------------------------------------------
+   Apple HIG Foundations & Components (Materials, Controls, Feedback, Overlays)
+   -------------------------------------------------------------------------- */
+
+/* Translucent Material / Vibrancy Surface (Apple HIG Materials) */
+.bg-material-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  border-radius: var(--radius-cards);
+  padding: 28px;
+  color: var(--color-ink);
+}
+
+.bg-material-glass--dark {
+  background: rgba(29, 29, 31, 0.74);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-cards);
+  padding: 28px;
+  color: #ffffff;
+}
+
+/* Segmented Control (Apple Pill Track) */
+.bg-segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--color-studio-mist);
+  gap: 2px;
+}
+
+.bg-segmented__btn {
+  border: none;
+  background: transparent;
+  color: var(--color-slate);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.bg-segmented__btn.is-active {
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+}
+
+/* Toggle Switch (iOS Style) */
+.bg-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.bg-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.bg-switch__track {
+  width: 50px;
+  height: 30px;
+  border-radius: 9999px;
+  background: var(--color-control-gray);
+  position: relative;
+  transition: background-color 180ms ease;
+  flex-shrink: 0;
+}
+
+.bg-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 100%;
+  background: #ffffff;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bg-switch input:checked + .bg-switch__track {
+  background: var(--bg-blue);
+}
+
+.bg-switch input:checked + .bg-switch__track .bg-switch__thumb {
+  transform: translateX(20px);
+}
+
+/* Range Slider (Apple Clean Track) */
+.bg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-control-gray);
+  outline: none;
+}
+
+.bg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 100%;
+  background: var(--bg-blue);
+  cursor: pointer;
+  border: 3px solid #ffffff;
+}
+
+/* Filter Chips */
+.bg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.bg-chip.is-selected {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+/* Inset Grouped List (Apple Settings Pattern) */
+.bg-list-group {
+  background: var(--color-gallery-white);
+  border-radius: var(--radius-cards);
+  overflow: hidden;
+}
+
+.bg-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-studio-mist);
+  color: var(--color-ink);
+}
+
+.bg-list-row:last-child {
+  border-bottom: none;
+}
+
+.bg-list-row__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bg-list-row__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--color-studio-mist);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bg-list-row__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bg-list-row__sub {
+  font-size: 13px;
+  color: var(--color-slate);
+}
+
+/* Breadcrumbs (Navigation Pattern) */
+.bg-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-slate);
+}
+
+.bg-breadcrumbs a {
+  color: var(--bg-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.bg-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Progress Bar & Skeleton Loader (Loading & Feedback Pattern) */
+.bg-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-studio-mist);
+  overflow: hidden;
+}
+
+.bg-progress__fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--bg-blue);
+  transition: width 260ms ease;
+}
+
+.bg-skeleton {
+  background: var(--color-studio-mist);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: bgShimmer 1.4s infinite;
+}
+
+@keyframes bgShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Sheet Modal Overlay (Apple HIG Presentation) */
+.bg-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 29, 31, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 260;
+}
+
+.bg-sheet-backdrop.is-open {
+  display: flex;
+}
+
+.bg-sheet {
+  width: min(500px, 100%);
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  border-radius: var(--radius-cards);
+  padding: 32px;
+}
+
+/* Popover Card (Apple HIG Presentation) */
+.bg-popover-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.bg-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 260px;
+  background: var(--color-gallery-white);
+  border: 1px solid var(--color-hairline-silver);
+  border-radius: 20px;
+  padding: 16px;
+  color: var(--color-ink);
+  display: none;
+  z-index: 60;
+}
+
+.bg-popover.is-open {
+  display: block;
+}

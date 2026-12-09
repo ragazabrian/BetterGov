@@ -10,12 +10,19 @@
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
-    { title: "Spacing & Radius", category: "Styles", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
-    { title: "Lucide Icons", category: "Styles", route: "icons", keywords: "icon lucide svg stroke" },
+    { title: "Spacing & Radius", category: "Foundations", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
+    { title: "Materials & Surfaces", category: "Foundations", route: "materials", keywords: "glass vibrancy blur translucent surface apple hig" },
+    { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
+    { title: "Lucide Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "Button", category: "Components", route: "comp-buttons", keywords: "pill cta icon button configurator" },
     { title: "Cards & Tiles", category: "Components", route: "comp-cards", keywords: "card tile link-tile service-tile porsche panel hero highlight" },
+    { title: "Selection & Controls", category: "Components", route: "comp-controls", keywords: "segmented switch toggle slider chip inset list ios apple" },
+    { title: "Sheets & Overlays", category: "Components", route: "comp-overlays", keywords: "modal sheet popover toast dialog" },
     { title: "Forms, Alerts & Table", category: "Components", route: "comp-forms", keywords: "input select error alert badge table" },
+    { title: "Navigation & Search", category: "Patterns", route: "pat-nav", keywords: "breadcrumbs sidebar search cmd+k" },
+    { title: "Loading & Feedback", category: "Patterns", route: "pat-feedback", keywords: "skeleton progress bar spinner loading" },
     { title: "Civic Page Templates", category: "Patterns", route: "patterns", keywords: "gov banner accordion multilingual footer" },
+    { title: "Touch, Keyboard & Voice", category: "Inputs", route: "inputs", keywords: "touch keyboard voice dictation inputmode" },
     { title: "Design Tokens", category: "Developing", route: "tokens", keywords: "css variables tailwind json export" }
   ];
 
@@ -629,6 +636,69 @@
       else if (currentFramework === "vue") snippet = `<${comp} :size="20" :stroke-width="1.75" />`;
       copyText(snippet, `Copied ${name} (${currentFramework.toUpperCase()})`);
     });
+  }
+
+  // Apple HIG Interactive Controls (Segmented, Chips, Slider, Sheet, Popover, Toast)
+  const higSegmented = document.getElementById("higSegmented");
+  if (higSegmented) {
+    higSegmented.addEventListener("click", (e) => {
+      const btn = e.target.closest(".bg-segmented__btn");
+      if (!btn) return;
+      higSegmented.querySelectorAll(".bg-segmented__btn").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+    });
+  }
+
+  const higChips = document.getElementById("higChips");
+  if (higChips) {
+    higChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".bg-chip");
+      if (chip) chip.classList.toggle("is-selected");
+    });
+  }
+
+  const higSlider = document.getElementById("higSlider");
+  const higSliderVal = document.getElementById("higSliderVal");
+  if (higSlider && higSliderVal) {
+    higSlider.addEventListener("input", () => {
+      higSliderVal.textContent = higSlider.value + "%";
+    });
+  }
+
+  const demoSheet = document.getElementById("demoSheet");
+  const closeSheet = () => demoSheet && demoSheet.classList.remove("is-open");
+  const openSheetBtn = document.getElementById("openSheetBtn");
+  if (openSheetBtn) openSheetBtn.addEventListener("click", () => demoSheet.classList.add("is-open"));
+  ["closeSheetBtn", "cancelSheetBtn"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", closeSheet);
+  });
+  const confirmSheetBtn = document.getElementById("confirmSheetBtn");
+  if (confirmSheetBtn) {
+    confirmSheetBtn.addEventListener("click", () => {
+      closeSheet();
+      showToast("PhilSys request submitted");
+    });
+  }
+  if (demoSheet) {
+    demoSheet.addEventListener("click", (e) => {
+      if (e.target === demoSheet) closeSheet();
+    });
+  }
+
+  const togglePopoverBtn = document.getElementById("togglePopoverBtn");
+  const demoPopover = document.getElementById("demoPopover");
+  if (togglePopoverBtn && demoPopover) {
+    togglePopoverBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      demoPopover.classList.toggle("is-open");
+    });
+    document.addEventListener("click", () => demoPopover.classList.remove("is-open"));
+  }
+
+  const triggerToastBtn = document.getElementById("triggerToastBtn");
+  if (triggerToastBtn) {
+    triggerToastBtn.addEventListener("click", () => showToast("Saved to your BetterGov profile"));
   }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

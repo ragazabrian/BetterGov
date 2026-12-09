@@ -72,12 +72,14 @@
 
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Styles</span><span>−</span>
+          <span>Foundations</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="colors">Color <span class="nav-item__tag">PH</span></button>
           <button class="nav-item" data-route="typography">Typography</button>
-          <button class="nav-item" data-route="spacing">Spacing &amp; Radius</button>
+          <button class="nav-item" data-route="spacing">Layout &amp; Spacing</button>
+          <button class="nav-item" data-route="materials">Materials &amp; Surfaces</button>
+          <button class="nav-item" data-route="accessibility">Accessibility</button>
           <button class="nav-item" data-route="icons">Lucide Icons</button>
         </div>
       </div>
@@ -89,6 +91,8 @@
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="comp-buttons">Button</button>
           <button class="nav-item" data-route="comp-cards">Cards &amp; Tiles</button>
+          <button class="nav-item" data-route="comp-controls">Selection &amp; Controls</button>
+          <button class="nav-item" data-route="comp-overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-forms">Forms, Alerts &amp; Table</button>
         </div>
       </div>
@@ -98,7 +102,18 @@
           <span>Patterns</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
+          <button class="nav-item" data-route="pat-nav">Navigation &amp; Search</button>
+          <button class="nav-item" data-route="pat-feedback">Loading &amp; Feedback</button>
           <button class="nav-item" data-route="patterns">Civic Page Templates</button>
+        </div>
+      </div>
+
+      <div class="nav-accordion">
+        <button class="nav-accordion__btn" type="button" aria-expanded="true">
+          <span>Inputs</span><span>−</span>
+        </button>
+        <div class="nav-accordion__list">
+          <button class="nav-item" data-route="inputs">Touch, Keyboard &amp; Voice</button>
         </div>
       </div>
 
@@ -1055,7 +1070,317 @@
         </div>
       </section>
 
+      <!-- ================================================================
+           12. FOUNDATIONS: MATERIALS & SURFACES (Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-materials">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Foundations · Materials &amp; Surfaces</div>
+            <h1 class="doc-header__title">Materials &amp; Surfaces.</h1>
+            <p class="doc-header__lead">
+              Adapted from Apple Human Interface Guidelines. BetterGov separates foreground controls from
+              content using solid gallery surfaces and translucent vibrancy materials without drop shadows.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Translucent Glass Materials (Light &amp; Dark)</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:36px;border-radius:28px;background:linear-gradient(135deg,#dce8fc 0%,#f5f5f7 50%,#fce8e8 100%);">
+              <div class="bg-material-glass">
+                <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-blue);margin-bottom:8px;">Regular Light Material</div>
+                <h3 style="margin:0 0 8px 0;font-size:22px;font-weight:700;">Translucent Light</h3>
+                <p style="margin:0;font-size:15px;line-height:1.5;color:#55555c;">Uses rgba(255,255,255,0.72) with backdrop-filter: blur(20px) for sticky topbars, popovers, and floating toolbars.</p>
+              </div>
+              <div class="bg-material-glass--dark">
+                <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--bg-yellow);margin-bottom:8px;">Regular Dark Material</div>
+                <h3 style="margin:0 0 8px 0;font-size:22px;font-weight:700;">Translucent Dark</h3>
+                <p style="margin:0;font-size:15px;line-height:1.5;color:#d1d1d6;">Uses rgba(29,29,31,0.74) with backdrop-filter: blur(20px) for dark-mode overlays and media controls.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           13. FOUNDATIONS: ACCESSIBILITY (Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-accessibility">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Foundations · Accessibility</div>
+            <h1 class="doc-header__title">Accessibility.</h1>
+            <p class="doc-header__lead">
+              Every Philippine public service must work for every citizen, regardless of vision, motor,
+              hearing, or device constraints.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-feature-grid">
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Color Contrast (WCAG 2.1 AA)</h3>
+                <p class="bg-feature-block__body">Primary text (#1d1d1f on #ffffff) achieves 16.9:1 contrast. Sun Gold (#f9cb11) always pairs with #1d1d1f text, never white.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Minimum 44pt / 48px Touch Targets</h3>
+                <p class="bg-feature-block__body">All interactive buttons, switches, and dropdowns maintain generous tap targets for reliable one-handed mobile use.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Dynamic Type &amp; Zoom</h3>
+                <p class="bg-feature-block__body">Layouts support 200% browser text zoom without horizontal scrolling or clipped labels.</p>
+              </div>
+              <div class="bg-feature-block">
+                <h3 class="bg-feature-block__title">Reduced Motion &amp; Screen Readers</h3>
+                <p class="bg-feature-block__body">All dialogs use role="dialog" and aria-modal="true", icons use aria-hidden="true", and transitions respect prefers-reduced-motion.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           14. COMPONENTS: SELECTION & CONTROLS (Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-controls">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Selection &amp; Controls</div>
+            <h1 class="doc-header__title">Selection &amp; Controls.</h1>
+            <p class="doc-header__lead">
+              Apple HIG selection patterns adapted for Philippine government apps: Segmented Controls,
+              Toggle Switches, Filter Chips, Sliders, and Inset Grouped Lists.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Segmented Control &amp; Chips</span></div>
+                  <div style="display:flex;flex-direction:column;gap:18px;margin-top:18px;">
+                    <div class="bg-segmented" id="higSegmented">
+                      <button class="bg-segmented__btn is-active" type="button">Citizen</button>
+                      <button class="bg-segmented__btn" type="button">Business</button>
+                      <button class="bg-segmented__btn" type="button">LGU</button>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;" id="higChips">
+                      <button class="bg-chip is-selected" type="button">Online Only</button>
+                      <button class="bg-chip" type="button">No Fee</button>
+                      <button class="bg-chip" type="button">Verified .gov.ph</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Toggle Switches &amp; Slider</span></div>
+                  <div style="display:flex;flex-direction:column;gap:18px;margin-top:18px;">
+                    <label class="bg-switch">
+                      <input type="checkbox" checked />
+                      <span class="bg-switch__track"><span class="bg-switch__thumb"></span></span>
+                      <span>NDRRMC Emergency SMS Alerts</span>
+                    </label>
+                    <label class="bg-switch">
+                      <input type="checkbox" />
+                      <span class="bg-switch__track"><span class="bg-switch__thumb"></span></span>
+                      <span>Auto-fill PhilSys Profile</span>
+                    </label>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px;">
+                        <span>Text Scale Preview</span>
+                        <span id="higSliderVal">100%</span>
+                      </div>
+                      <input class="bg-slider" id="higSlider" type="range" min="85" max="130" value="100" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Inset Grouped List (Settings Pattern)</h2>
+            <div class="bg-studio-band">
+              <div class="bg-list-group">
+                <div class="bg-list-row">
+                  <div class="bg-list-row__left">
+                    <div class="bg-list-row__icon"><i data-lucide="shield-check" width="18" height="18"></i></div>
+                    <div>
+                      <div class="bg-list-row__title">eGov PH Single Sign-On</div>
+                      <div class="bg-list-row__sub">Verified with PhilSys Digital ID</div>
+                    </div>
+                  </div>
+                  <span class="bg-badge bg-badge--blue">Active</span>
+                </div>
+                <div class="bg-list-row">
+                  <div class="bg-list-row__left">
+                    <div class="bg-list-row__icon"><i data-lucide="globe" width="18" height="18"></i></div>
+                    <div>
+                      <div class="bg-list-row__title">Preferred Language</div>
+                      <div class="bg-list-row__sub">English, Filipino, Cebuano, Ilocano</div>
+                    </div>
+                  </div>
+                  <span style="font-size:14px;color:var(--color-slate);font-weight:600;">English &rsaquo;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           15. COMPONENTS: SHEETS & OVERLAYS (Apple HIG Presentation)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-overlays">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Presentation &amp; Overlays</div>
+            <h1 class="doc-header__title">Sheets &amp; Overlays.</h1>
+            <p class="doc-header__lead">
+              Modal sheets, popovers, and toast notifications for focused citizen confirmations without
+              leaving the current task.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+                <button class="bg-btn bg-btn--blue" id="openSheetBtn" type="button">Open Sheet Modal</button>
+                <div class="bg-popover-wrap">
+                  <button class="bg-btn bg-btn--ghost-dark" id="togglePopoverBtn" type="button">Toggle Popover</button>
+                  <div class="bg-popover" id="demoPopover">
+                    <div style="font-size:14px;font-weight:700;margin-bottom:6px;">Agency Verification</div>
+                    <p style="margin:0;font-size:13px;line-height:1.5;color:var(--color-slate);">This portal is verified under the Republic of the Philippines .gov.ph registry.</p>
+                  </div>
+                </div>
+                <button class="bg-btn bg-btn--ink" id="triggerToastBtn" type="button">Show Toast Notification</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           16. PATTERNS: NAVIGATION & SEARCH (Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-pat-nav">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Patterns · Navigation &amp; Search</div>
+            <h1 class="doc-header__title">Navigation &amp; Search.</h1>
+            <p class="doc-header__lead">
+              Consistent orientation across large multi-agency websites using breadcrumbs, collapsible
+              sidebars, and Cmd+K global search.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Breadcrumbs</h2>
+            <div class="bg-studio-band" style="padding:24px 28px;">
+              <nav class="bg-breadcrumbs" aria-label="Breadcrumb">
+                <a href="#overview" data-route="overview">BetterGov</a>
+                <span>/</span>
+                <a href="#comp-cards" data-route="comp-cards">Citizen Services</a>
+                <span>/</span>
+                <span style="color:var(--color-ink);font-weight:700;">PhilSys National ID</span>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           17. PATTERNS: LOADING & FEEDBACK (Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-pat-feedback">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Patterns · Loading &amp; Feedback</div>
+            <h1 class="doc-header__title">Loading &amp; Feedback.</h1>
+            <p class="doc-header__lead">
+              Keep citizens informed during form uploads, verification checks, and slow provincial
+              connections using progress bars and skeleton placeholders.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid bg-tile-grid--2">
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Determinate Progress</span></div>
+                  <div style="margin-top:20px;display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;">
+                      <span>Uploading PhilSys Documents</span><span>72%</span>
+                    </div>
+                    <div class="bg-progress"><div class="bg-progress__fill" style="width:72%;"></div></div>
+                  </div>
+                </div>
+                <div class="bg-link-tile" style="cursor:default;min-height:auto;">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Skeleton Placeholder</span></div>
+                  <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;">
+                    <div class="bg-skeleton" style="height:20px;width:60%;"></div>
+                    <div class="bg-skeleton" style="height:14px;width:95%;"></div>
+                    <div class="bg-skeleton" style="height:14px;width:80%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           18. INPUTS: TOUCH, KEYBOARD & VOICE (Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-inputs">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Inputs · Multi-Modal Interaction</div>
+            <h1 class="doc-header__title">Touch, Keyboard &amp; Voice.</h1>
+            <p class="doc-header__lead">
+              Design every BetterGov form and service to work effortlessly with touchscreens, hardware
+              keyboards, and assistive voice dictation.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <div class="bg-table-wrap">
+              <table class="bg-table">
+                <thead>
+                  <tr><th>Modality</th><th>Standard</th><th>Implementation</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Touch</strong></td><td>44pt / 48px minimum hit area</td><td>All pill buttons, switches, and selects meet 40px to 48px height</td></tr>
+                  <tr><td><strong>Keyboard</strong></td><td>Full Tab, Enter, Space, Esc support</td><td>Cmd/Ctrl+K opens global search; Esc closes sheets and modals</td></tr>
+                  <tr><td><strong>Mobile Keyboards</strong></td><td>Contextual virtual keyboards</td><td>Use <code>inputmode="numeric"</code> for PhilSys PCN &amp; TIN, <code>type="tel"</code> for PH mobile numbers</td></tr>
+                  <tr><td><strong>Voice &amp; Assistive</strong></td><td>Clear visible labels</td><td>Every input pairs a visible <code>&lt;label&gt;</code> and helper text for VoiceOver and TalkBack</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
+  </div>
+
+  <!-- Apple HIG Sheet Modal -->
+  <div class="bg-sheet-backdrop" id="demoSheet" role="dialog" aria-modal="true" aria-label="Confirm Application">
+    <div class="bg-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;">Confirm Application</h3>
+        <button class="bg-icon-btn bg-icon-btn--outline" id="closeSheetBtn" type="button" style="width:36px;height:36px;border:none;background:var(--color-studio-mist);" aria-label="Close">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <p style="margin:0 0 24px 0;font-size:16px;line-height:1.55;color:var(--color-slate);">
+        Your PhilSys Digital ID request is ready to submit. You will receive an SMS confirmation on your registered mobile number.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:12px;">
+        <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" id="cancelSheetBtn" type="button">Cancel</button>
+        <button class="bg-btn bg-btn--blue bg-btn--sm" id="confirmSheetBtn" type="button">Submit Request</button>
+      </div>
+    </div>
   </div>
 
   <!-- PDS v4 Command Search Modal (Cmd+K) -->
