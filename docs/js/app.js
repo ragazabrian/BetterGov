@@ -995,7 +995,7 @@
       nav_start: "Start", nav_overview: "Overview", nav_rules: "Do's & Don'ts",
       nav_foundations: "Foundations", nav_color: "Color", nav_typography: "Typography",
       nav_spacing: "Layout & Spacing", nav_materials: "Materials & Surfaces",
-      nav_a11y: "Accessibility", nav_icons: "Icons",
+      nav_a11y: "Accessibility", nav_icons: "Lucide Icons",
       nav_components: "Components", nav_button: "Button", nav_cards: "Cards & Tiles",
       nav_controls: "Selection & Controls", nav_overlays: "Sheets & Overlays",
       nav_ai: "AI & Motion UI", nav_forms: "Forms, Alerts & Table",
@@ -1025,7 +1025,7 @@
       nav_start: "Simula", nav_overview: "Pangkalahatan", nav_rules: "Mga Alituntunin",
       nav_foundations: "Pundasyon", nav_color: "Kulay", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo at Layout", nav_materials: "Materyales at Ibabaw",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon ng Lucide",
       nav_components: "Mga Bahagi", nav_button: "Pindutan", nav_cards: "Mga Card at Tile",
       nav_controls: "Pagpili at Kontrol", nav_overlays: "Mga Sheet at Overlay",
       nav_ai: "AI at Motion UI", nav_forms: "Form, Alerto at Talahanayan",
@@ -1055,7 +1055,7 @@
       nav_start: "Sugod", nav_overview: "Kinatibuk-an", nav_rules: "Mga Lagda",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo ug Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sa Lucide",
       nav_components: "Mga Bahin", nav_button: "Butones", nav_cards: "Mga Card ug Tile",
       nav_controls: "Pagpili ug Kontrol", nav_overlays: "Mga Sheet ug Overlay",
       nav_ai: "AI ug Motion UI", nav_forms: "Form, Alerto ug Talaan",
@@ -1085,7 +1085,7 @@
       nav_start: "Rugi", nav_overview: "Pakabuklan", nav_rules: "Pagannurotan",
       nav_foundations: "Pundasion", nav_color: "Maris", nav_typography: "Tipograpia",
       nav_spacing: "Espasio ken Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Dagiti Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Dagiti Icon ti Lucide",
       nav_components: "Dagiti Paset", nav_button: "Buton", nav_cards: "Dagiti Card ken Tile",
       nav_controls: "Panagpili ken Kontrol", nav_overlays: "Dagiti Sheet ken Overlay",
       nav_ai: "AI ken Motion UI", nav_forms: "Form, Alerto ken Tabla",
@@ -1115,7 +1115,7 @@
       nav_start: "Sugod", nav_overview: "Kabilugan", nav_rules: "Mga Sulundan",
       nav_foundations: "Pundasyon", nav_color: "Duag", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo kag Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sang Lucide",
       nav_components: "Mga Bahin", nav_button: "Buton", nav_cards: "Mga Card kag Tile",
       nav_controls: "Pagpili kag Kontrol", nav_overlays: "Mga Sheet kag Overlay",
       nav_ai: "AI kag Motion UI", nav_forms: "Form, Alerto kag Talaan",
@@ -1145,7 +1145,7 @@
       nav_start: "Poon", nav_overview: "Kabilugan", nav_rules: "Mga Patakaran",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo asin Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon kan Lucide",
       nav_components: "Mga Parte", nav_button: "Buton", nav_cards: "Mga Card asin Tile",
       nav_controls: "Pagpili asin Kontrol", nav_overlays: "Mga Sheet asin Overlay",
       nav_ai: "AI asin Motion UI", nav_forms: "Form, Alerto asin Talaan",
@@ -1175,7 +1175,7 @@
       nav_start: "Tikang", nav_overview: "Kabug-osan", nav_rules: "Mga Surundon",
       nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyo ngan Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon han Lucide",
       nav_components: "Mga Bahin", nav_button: "Buton", nav_cards: "Mga Card ngan Tile",
       nav_controls: "Pagpili ngan Kontrol", nav_overlays: "Mga Sheet ngan Overlay",
       nav_ai: "AI ngan Motion UI", nav_forms: "Form, Alerto ngan Talaan",
@@ -1205,7 +1205,7 @@
       nav_start: "Umpisa", nav_overview: "Kabilugan", nav_rules: "Tuntunan",
       nav_foundations: "Pundasyun", nav_color: "Kule", nav_typography: "Tipograpiya",
       nav_spacing: "Espasyu at Layout", nav_materials: "Materyales",
-      nav_a11y: "Aksesibilidad", nav_icons: "Deng Icon",
+      nav_a11y: "Aksesibilidad", nav_icons: "Deng Icon ning Lucide",
       nav_components: "Deng Dake", nav_button: "Butones", nav_cards: "Deng Card at Tile",
       nav_controls: "Pamili at Kontrol", nav_overlays: "Deng Sheet at Overlay",
       nav_ai: "AI at Motion UI", nav_forms: "Form, Alerto at Talaan",
@@ -1304,7 +1304,7 @@
     "Spacing & Radius.": { fil: "Espasyo at Radius.", ceb: "Espasyo ug Radius.", ilo: "Espasio ken Radius.", hil: "Espasyo kag Radius.", bik: "Espasyo asin Radius.", war: "Espasyo ngan Radius.", pam: "Espasyu at Radius." },
     "Materials & Surfaces.": { fil: "Materyales at Ibabaw.", ceb: "Materyales ug Ibabaw.", ilo: "Materyales ken Rabaw.", hil: "Materyales kag Ibabaw.", bik: "Materyales asin Ibabaw.", war: "Materyales ngan Ibabaw.", pam: "Materyales at Babo." },
     "Accessibility.": { fil: "Aksesibilidad.", ceb: "Aksesibilidad.", ilo: "Aksesibilidad.", hil: "Aksesibilidad.", bik: "Aksesibilidad.", war: "Aksesibilidad.", pam: "Aksesibilidad." },
-    "Icons.": { fil: "Mga Icon.", ceb: "Mga Icon.", ilo: "Dagiti Icon.", hil: "Mga Icon.", bik: "Mga Icon.", war: "Mga Icon.", pam: "Deng Icon." },
+    "Lucide Icons.": { fil: "Mga Icon ng Lucide.", ceb: "Mga Icon sa Lucide.", ilo: "Dagiti Icon ti Lucide.", hil: "Mga Icon sang Lucide.", bik: "Mga Icon kan Lucide.", war: "Mga Icon han Lucide.", pam: "Deng Icon ning Lucide." },
     "Button.": { fil: "Pindutan.", ceb: "Butones.", ilo: "Buton.", hil: "Buton.", bik: "Buton.", war: "Buton.", pam: "Butones." },
     "Cards & Tiles.": { fil: "Mga Card at Tile.", ceb: "Mga Card ug Tile.", ilo: "Dagiti Card ken Tile.", hil: "Mga Card kag Tile.", bik: "Mga Card asin Tile.", war: "Mga Card ngan Tile.", pam: "Deng Card at Tile." },
     "Selection & Controls.": { fil: "Pagpili at Kontrol.", ceb: "Pagpili ug Kontrol.", ilo: "Panagpili ken Kontrol.", hil: "Pagpili kag Kontrol.", bik: "Pagpili asin Kontrol.", war: "Pagpili ngan Kontrol.", pam: "Pamili at Kontrol." },
@@ -1418,6 +1418,64 @@
     });
   }
 
+  // Cursor-Following Bottom Gradient Bloom on Chat UI Composer
+  const demoVoiceComposer = document.getElementById("demoVoiceComposer");
+  if (demoVoiceComposer) {
+    demoVoiceComposer.addEventListener("mousemove", (e) => {
+      const rect = demoVoiceComposer.getBoundingClientRect();
+      const pct = Math.max(12, Math.min(88, ((e.clientX - rect.left) / rect.width) * 100));
+      demoVoiceComposer.style.setProperty("--bloom-x", pct.toFixed(1) + "%");
+    });
+    demoVoiceComposer.addEventListener("mouseleave", () => {
+      demoVoiceComposer.style.setProperty("--bloom-x", "50%");
+    });
+  }
+
+  // Mini Listening 3D Dotted Tri-Color Orb inside the Floating AI FAB
+  const fabOrbCanvas = document.getElementById("fabOrbCanvas");
+  if (fabOrbCanvas && fabOrbCanvas.getContext) {
+    const fCtx = fabOrbCanvas.getContext("2d");
+    const fN = 48;
+    const fPts = [];
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < fN; i++) {
+      const y = 1 - (i / (fN - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const theta = golden * i;
+      fPts.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+    }
+    let ft = 0;
+    function drawFabOrb() {
+      const w = fabOrbCanvas.width;
+      const h = fabOrbCanvas.height;
+      fCtx.clearRect(0, 0, w, h);
+      ft += 0.024;
+      const cY = Math.cos(ft);
+      const sY = Math.sin(ft);
+      const proj = fPts.map((p) => {
+        const x = p.x * cY - p.z * sY;
+        const z = p.x * sY + p.z * cY;
+        const radial = 1 + 0.12 * Math.sin(ft * 4.2 + p.y * 5);
+        return { sx: w / 2 + x * 15 * radial, sy: h / 2 + p.y * 15 * radial, z, y: p.y };
+      });
+      proj.sort((a, b) => a.z - b.z);
+      proj.forEach((p) => {
+        const depth = (p.z + 1.2) / 2.2;
+        const alpha = 0.35 + depth * 0.65;
+        const band = Math.abs(p.y);
+        let color = `rgba(41,110,241,${alpha})`;
+        if (band < 0.28) color = `rgba(249,59,62,${alpha})`;
+        else if (band < 0.56) color = `rgba(249,203,17,${alpha})`;
+        fCtx.beginPath();
+        fCtx.arc(p.sx, p.sy, 0.9 + depth * 1.35, 0, Math.PI * 2);
+        fCtx.fillStyle = color;
+        fCtx.fill();
+      });
+      requestAnimationFrame(drawFabOrb);
+    }
+    requestAnimationFrame(drawFabOrb);
+  }
+
   const demoAiFab = document.getElementById("demoAiFab");
   if (demoAiFab) {
     demoAiFab.addEventListener("click", () => showToast("BetterGov.PH AI Assistant ready"));
@@ -1485,7 +1543,7 @@
           day: "numeric",
           year: "numeric"
         }).format(now);
-      } catch (e) {}
+      } catch (e) { }
     }
     if (!pstClockEl) return;
     try {
@@ -1521,7 +1579,7 @@
           el.textContent = `${Math.round(data.current.temperature_2m)}°C`;
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   });
 
   // 3. Real-Time Global Currency -> Philippine Peso (₱) Rates (open.er-api.com)
@@ -1571,7 +1629,7 @@
         if (fxLiveBadge) fxLiveBadge.textContent = "Live Today";
       }
     })
-    .catch(() => {});
+    .catch(() => { });
 
   // 3B. BetterGov.PH Open Datasets Explorer (Hugging Face API + Verified Fallback)
   const HF_FALLBACK = [
@@ -1620,7 +1678,7 @@
           );
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }
 
   // 4. Searchable Government Services Directory
