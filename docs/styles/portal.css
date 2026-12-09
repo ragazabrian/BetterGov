@@ -2701,6 +2701,34 @@ body.is-welcome-page .vibe-welcome-canvas {
   background: #242426;
 }
 
+.axa-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.axa-card-top .vibe-pillar-icon {
+  margin-bottom: 0;
+  background: var(--portal-bg);
+}
+
+[data-theme="dark"] .axa-card-top .vibe-pillar-icon {
+  background: #2c2c2e;
+}
+
+.pds-entry-tile .vibe-pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--portal-bg);
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .pds-entry-tile .vibe-pillar-icon {
+  background: #2c2c2e;
+}
+
 .axa-index {
   display: inline-block;
   font-family: var(--font-mono);
