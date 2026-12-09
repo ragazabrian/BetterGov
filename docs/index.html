@@ -41,6 +41,17 @@
         <kbd>⌘K</kbd>
       </button>
 
+      <select class="topbar-select" id="langSelect" aria-label="Language">
+        <option value="en" selected>English</option>
+        <option value="fil">Filipino (Tagalog)</option>
+        <option value="ceb">Cebuano (Bisaya)</option>
+        <option value="ilo">Ilocano</option>
+        <option value="hil">Hiligaynon (Ilonggo)</option>
+        <option value="bik">Bikol</option>
+        <option value="war">Waray</option>
+        <option value="pam">Kapampangan</option>
+      </select>
+
       <select class="topbar-select" id="frameworkSelect" aria-label="Code framework">
         <option value="html" selected>HTML</option>
         <option value="react">React</option>
@@ -62,68 +73,68 @@
     <aside class="portal-sidebar" id="sidebar" aria-label="Design System Navigation">
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Start</span><span>−</span>
+          <span data-i18n="nav_start">Start</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item is-active" data-route="overview">Overview</button>
-          <button class="nav-item" data-route="guidelines">Do's &amp; Don'ts</button>
+          <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Overview</button>
+          <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
       </div>
 
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Foundations</span><span>−</span>
+          <span data-i18n="nav_foundations">Foundations</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item" data-route="colors">Color <span class="nav-item__tag">PH</span></button>
-          <button class="nav-item" data-route="typography">Typography</button>
-          <button class="nav-item" data-route="spacing">Layout &amp; Spacing</button>
-          <button class="nav-item" data-route="materials">Materials &amp; Surfaces</button>
-          <button class="nav-item" data-route="accessibility">Accessibility</button>
-          <button class="nav-item" data-route="icons">Lucide Icons</button>
+          <button class="nav-item" data-route="colors"><span data-i18n="nav_color">Color</span> <span class="nav-item__tag">PH</span></button>
+          <button class="nav-item" data-route="typography" data-i18n="nav_typography">Typography</button>
+          <button class="nav-item" data-route="spacing" data-i18n="nav_spacing">Layout &amp; Spacing</button>
+          <button class="nav-item" data-route="materials" data-i18n="nav_materials">Materials &amp; Surfaces</button>
+          <button class="nav-item" data-route="accessibility" data-i18n="nav_a11y">Accessibility</button>
+          <button class="nav-item" data-route="icons" data-i18n="nav_icons">Lucide Icons</button>
         </div>
       </div>
 
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Components</span><span>−</span>
+          <span data-i18n="nav_components">Components</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item" data-route="comp-buttons">Button</button>
-          <button class="nav-item" data-route="comp-cards">Cards &amp; Tiles</button>
-          <button class="nav-item" data-route="comp-controls">Selection &amp; Controls</button>
-          <button class="nav-item" data-route="comp-overlays">Sheets &amp; Overlays</button>
-          <button class="nav-item" data-route="comp-ai">AI &amp; Motion UI <span class="nav-item__tag">New</span></button>
-          <button class="nav-item" data-route="comp-forms">Forms, Alerts &amp; Table</button>
+          <button class="nav-item" data-route="comp-buttons" data-i18n="nav_button">Button</button>
+          <button class="nav-item" data-route="comp-cards" data-i18n="nav_cards">Cards &amp; Tiles</button>
+          <button class="nav-item" data-route="comp-controls" data-i18n="nav_controls">Selection &amp; Controls</button>
+          <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
+          <button class="nav-item" data-route="comp-ai"><span data-i18n="nav_ai">AI &amp; Motion UI</span> <span class="nav-item__tag">New</span></button>
+          <button class="nav-item" data-route="comp-forms" data-i18n="nav_forms">Forms, Alerts &amp; Table</button>
         </div>
       </div>
 
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Patterns</span><span>−</span>
+          <span data-i18n="nav_patterns">Patterns</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item" data-route="pat-nav">Navigation &amp; Search</button>
-          <button class="nav-item" data-route="pat-feedback">Loading &amp; Feedback</button>
-          <button class="nav-item" data-route="patterns">Civic Page Templates</button>
+          <button class="nav-item" data-route="pat-nav" data-i18n="nav_pat_nav">Navigation &amp; Search</button>
+          <button class="nav-item" data-route="pat-feedback" data-i18n="nav_pat_feedback">Loading &amp; Feedback</button>
+          <button class="nav-item" data-route="patterns" data-i18n="nav_pat_templates">Civic Page Templates</button>
         </div>
       </div>
 
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Inputs</span><span>−</span>
+          <span data-i18n="nav_inputs">Inputs</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item" data-route="inputs">Touch, Keyboard &amp; Voice</button>
+          <button class="nav-item" data-route="inputs" data-i18n="nav_input_modes">Touch, Keyboard &amp; Voice</button>
         </div>
       </div>
 
       <div class="nav-accordion">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
-          <span>Developing</span><span>−</span>
+          <span data-i18n="nav_developing">Developing</span><span>−</span>
         </button>
         <div class="nav-accordion__list">
-          <button class="nav-item" data-route="tokens">Design Tokens</button>
+          <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
         </div>
       </div>
     </aside>
@@ -138,28 +149,28 @@
         <div class="bg-gov-banner">
           <div class="bg-gov-banner__flag">
             <span class="bg-flag-bar" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span><strong>Republic of the Philippines:</strong> BetterGov Unified Design System</span>
+            <span data-i18n="gov_banner"><strong>Republic of the Philippines:</strong> BetterGov Unified Design System</span>
           </div>
-          <span style="color:var(--color-cool-ash);font-size:13px;">WCAG 2.1 AA · Zero-Shadow System</span>
+          <span style="color:var(--color-cool-ash);font-size:13px;" data-i18n="gov_meta">WCAG 2.1 AA · Zero-Shadow System</span>
         </div>
 
         <div class="pds-hero">
           <div class="pds-hero__inner">
             <div class="pds-hero__eyebrow">
-              <span class="bg-badge bg-badge--blue">v1.0 Release</span>
+              <span class="bg-badge bg-badge--blue" data-i18n="hero_badge">v1.0 Release</span>
             </div>
 
             <div class="pds-hero__grid">
-              <h1 class="pds-hero__title">BetterGov<br>Design System.</h1>
+              <h1 class="pds-hero__title" data-i18n="hero_title">BetterGov<br>Design System.</h1>
               <div>
-                <p class="pds-hero__desc">
+                <p class="pds-hero__desc" data-i18n="hero_desc">
                   The shared UI foundation for Philippine government websites and digital apps.
                   Use one consistent palette, type scale, and interactive component library so every team
                   ships accessible citizen services faster.
                 </p>
                 <div class="pds-hero__actions">
-                  <button class="bg-btn bg-btn--blue" data-route="comp-buttons">Explore Components</button>
-                  <button class="bg-btn bg-btn--ink" data-route="tokens">Get Design Tokens</button>
+                  <button class="bg-btn bg-btn--blue" data-route="comp-buttons" data-i18n="hero_cta_1">Explore Components</button>
+                  <button class="bg-btn bg-btn--ink" data-route="tokens" data-i18n="hero_cta_2">Get Design Tokens</button>
                 </div>
               </div>
             </div>
@@ -168,38 +179,38 @@
             <div class="pds-entry-grid">
               <button class="pds-entry-tile" type="button" data-route="colors">
                 <div>
-                  <div class="pds-entry-tile__kicker">Designing</div>
-                  <h2 class="pds-entry-tile__title">For Designers</h2>
-                  <p class="pds-entry-tile__desc">Philippine primary colors, type scale, spacing grid, and clear surface rules ready for Figma.</p>
+                  <div class="pds-entry-tile__kicker" data-i18n="tile_1_kicker">Designing</div>
+                  <h2 class="pds-entry-tile__title" data-i18n="tile_1_title">For Designers</h2>
+                  <p class="pds-entry-tile__desc" data-i18n="tile_1_desc">Philippine primary colors, type scale, spacing grid, and clear surface rules ready for Figma.</p>
                 </div>
-                <span class="pds-entry-tile__link">View Styles &rarr;</span>
+                <span class="pds-entry-tile__link" data-i18n="tile_1_link">View Styles &rarr;</span>
               </button>
 
               <button class="pds-entry-tile" type="button" data-route="tokens">
                 <div>
-                  <div class="pds-entry-tile__kicker">Developing</div>
-                  <h2 class="pds-entry-tile__title">For Developers</h2>
-                  <p class="pds-entry-tile__desc">Copy-paste HTML, React, Vue, Angular, and Tailwind v4 snippets synced with CSS tokens.</p>
+                  <div class="pds-entry-tile__kicker" data-i18n="tile_2_kicker">Developing</div>
+                  <h2 class="pds-entry-tile__title" data-i18n="tile_2_title">For Developers</h2>
+                  <p class="pds-entry-tile__desc" data-i18n="tile_2_desc">Copy-paste HTML, React, Vue, Angular, and Tailwind v4 snippets synced with CSS tokens.</p>
                 </div>
-                <span class="pds-entry-tile__link">Get Tokens &rarr;</span>
+                <span class="pds-entry-tile__link" data-i18n="tile_2_link">Get Tokens &rarr;</span>
               </button>
 
               <button class="pds-entry-tile" type="button" data-route="guidelines">
                 <div>
-                  <div class="pds-entry-tile__kicker">Product &amp; QA</div>
-                  <h2 class="pds-entry-tile__title">For Product Managers</h2>
-                  <p class="pds-entry-tile__desc">Clear Do's &amp; Don'ts, WCAG 2.1 AA checklists, and predictable agency UI standards.</p>
+                  <div class="pds-entry-tile__kicker" data-i18n="tile_3_kicker">Product &amp; QA</div>
+                  <h2 class="pds-entry-tile__title" data-i18n="tile_3_title">For Product Managers</h2>
+                  <p class="pds-entry-tile__desc" data-i18n="tile_3_desc">Clear Do's &amp; Don'ts, WCAG 2.1 AA checklists, and predictable agency UI standards.</p>
                 </div>
-                <span class="pds-entry-tile__link">Read Guidelines &rarr;</span>
+                <span class="pds-entry-tile__link" data-i18n="tile_3_link">Read Guidelines &rarr;</span>
               </button>
 
               <button class="pds-entry-tile" type="button" data-route="comp-buttons">
                 <div>
-                  <div class="pds-entry-tile__kicker">Interactive</div>
-                  <h2 class="pds-entry-tile__title">Configurator</h2>
-                  <p class="pds-entry-tile__desc">Test components live across Light, Parchment, and Dark surfaces and export clean code.</p>
+                  <div class="pds-entry-tile__kicker" data-i18n="tile_4_kicker">Interactive</div>
+                  <h2 class="pds-entry-tile__title" data-i18n="tile_4_title">Configurator</h2>
+                  <p class="pds-entry-tile__desc" data-i18n="tile_4_desc">Test components live across Light, Parchment, and Dark surfaces and export clean code.</p>
                 </div>
-                <span class="pds-entry-tile__link">Open Workbench &rarr;</span>
+                <span class="pds-entry-tile__link" data-i18n="tile_4_link">Open Workbench &rarr;</span>
               </button>
             </div>
           </div>
@@ -210,19 +221,19 @@
           <div class="section-block">
             <div class="bg-studio-band">
               <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
-                <h2 class="section-heading" style="margin:0;color:#1d1d1f;">Civic Service Cards.</h2>
-                <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-route="comp-cards">Open Cards Configurator</button>
+                <h2 class="section-heading" style="margin:0;color:#1d1d1f;" data-i18n="civic_cards_heading">Civic Service Cards.</h2>
+                <button class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-route="comp-cards" data-i18n="civic_cards_cta">Open Cards Configurator</button>
               </div>
               <div class="bg-tile-grid">
                 <a href="#comp-cards" class="bg-link-tile" data-route="comp-cards">
                   <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span>Flagship Service</span>
+                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-blue);"></span><span data-i18n="card_1_kicker">Flagship Service</span></span>
                   </div>
                   <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">PhilSys Digital National ID</h3>
-                    <p class="bg-link-tile__desc">Verify your identity and access official government portals with one national digital ID.</p>
+                    <h3 class="bg-link-tile__title" data-i18n="card_1_title">PhilSys Digital National ID</h3>
+                    <p class="bg-link-tile__desc" data-i18n="card_1_desc">Verify your identity and access official government portals with one national digital ID.</p>
                     <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Explore Service</span>
+                      <span class="bg-link-tile__action-text" data-i18n="card_1_cta">Explore Service</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
                     </div>
                   </div>
@@ -230,13 +241,13 @@
 
                 <a href="#comp-cards" class="bg-link-tile bg-link-tile--black" data-route="comp-cards">
                   <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-yellow);"></span>24/7 Online</span>
+                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-yellow);"></span><span data-i18n="card_2_kicker">24/7 Online</span></span>
                   </div>
                   <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">PSA Civil Registry &amp; Passports</h3>
-                    <p class="bg-link-tile__desc">Book consular appointments and order official certificates with nationwide delivery.</p>
+                    <h3 class="bg-link-tile__title" data-i18n="card_2_title">PSA Civil Registry &amp; Passports</h3>
+                    <p class="bg-link-tile__desc" data-i18n="card_2_desc">Book consular appointments and order official certificates with nationwide delivery.</p>
                     <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">Book Appointment</span>
+                      <span class="bg-link-tile__action-text" data-i18n="card_2_cta">Book Appointment</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
                     </div>
                   </div>
@@ -244,13 +255,13 @@
 
                 <a href="#comp-cards" class="bg-link-tile" data-route="comp-cards">
                   <div class="bg-link-tile__header">
-                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-red);"></span>Public Advisory</span>
+                    <span class="bg-link-tile__kicker"><span class="bg-link-tile__dot" style="background:var(--bg-red);"></span><span data-i18n="card_3_kicker">Public Advisory</span></span>
                   </div>
                   <div class="bg-link-tile__content">
-                    <h3 class="bg-link-tile__title">PAGASA &amp; NDRRMC Bulletins</h3>
-                    <p class="bg-link-tile__desc">Real-time weather warnings, flood alerts, and LGU suspension announcements.</p>
+                    <h3 class="bg-link-tile__title" data-i18n="card_3_title">PAGASA &amp; NDRRMC Bulletins</h3>
+                    <p class="bg-link-tile__desc" data-i18n="card_3_desc">Real-time weather warnings, flood alerts, and LGU suspension announcements.</p>
                     <div class="bg-link-tile__footer">
-                      <span class="bg-link-tile__action-text">View Advisories</span>
+                      <span class="bg-link-tile__action-text" data-i18n="card_3_cta">View Advisories</span>
                       <span class="bg-link-tile__arrow" aria-hidden="true">&rarr;</span>
                     </div>
                   </div>
@@ -313,21 +324,23 @@
         <div class="bg-dark-band">
           <div style="max-width:var(--page-max-width);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
             <div>
-              <span class="bg-badge bg-badge--yellow" style="margin-bottom:20px;">Multilingual Citizen Access</span>
-              <h2 style="font-size:var(--text-heading);font-weight:700;line-height:1;letter-spacing:-0.37px;margin:0 0 18px 0;">Built for Every Filipino.</h2>
+              <span class="bg-badge bg-badge--yellow" style="margin-bottom:20px;" data-i18n="lang_band_badge">Multilingual Citizen Access</span>
+              <h2 style="font-size:var(--text-heading);font-weight:700;line-height:1;letter-spacing:-0.37px;margin:0 0 18px 0;" data-i18n="lang_band_title">Built for Every Filipino.</h2>
             </div>
             <div>
-              <p style="font-size:18px;line-height:1.61;color:#d5d3d4;margin:0 0 24px 0;">
-                Layouts and button labels allow generous room for longer translations across Philippine
-                languages, while maintaining fast load times on provincial mobile networks.
+              <p style="font-size:18px;line-height:1.61;color:#d5d3d4;margin:0 0 24px 0;" data-i18n="lang_band_desc">
+                Click any Philippine language below (or use the top bar switcher) to translate the interface
+                live across major Philippine languages.
               </p>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Filipino / Tagalog</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">English</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Cebuano</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Ilocano</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Hiligaynon</span>
-                <span class="bg-badge bg-badge--ink" style="border:1px solid rgba(255,255,255,0.22);">Bikol</span>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;" id="langBandPills">
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="en" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">English</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="fil" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Filipino / Tagalog</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="ceb" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Cebuano / Bisaya</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="ilo" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Ilocano</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="hil" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Hiligaynon / Ilonggo</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="bik" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Bikol</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="war" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Waray</button>
+                <button type="button" class="bg-badge bg-badge--ink" data-set-lang="pam" style="cursor:pointer;border:1px solid rgba(255,255,255,0.22);">Kapampangan</button>
               </div>
             </div>
           </div>

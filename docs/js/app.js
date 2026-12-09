@@ -747,6 +747,283 @@
     });
   }
 
+  // --------------------------------------------------------------------------
+  // Philippine Multilingual i18n Engine (8 Major Philippine Languages)
+  // --------------------------------------------------------------------------
+  const I18N = {
+    en: {
+      name: "English",
+      nav_start: "Start", nav_overview: "Overview", nav_rules: "Do's & Don'ts",
+      nav_foundations: "Foundations", nav_color: "Color", nav_typography: "Typography",
+      nav_spacing: "Layout & Spacing", nav_materials: "Materials & Surfaces",
+      nav_a11y: "Accessibility", nav_icons: "Lucide Icons",
+      nav_components: "Components", nav_button: "Button", nav_cards: "Cards & Tiles",
+      nav_controls: "Selection & Controls", nav_overlays: "Sheets & Overlays",
+      nav_ai: "AI & Motion UI", nav_forms: "Forms, Alerts & Table",
+      nav_patterns: "Patterns", nav_pat_nav: "Navigation & Search",
+      nav_pat_feedback: "Loading & Feedback", nav_pat_templates: "Civic Page Templates",
+      nav_inputs: "Inputs", nav_input_modes: "Touch, Keyboard & Voice",
+      nav_developing: "Developing", nav_tokens: "Design Tokens",
+      gov_banner: "<strong>Republic of the Philippines:</strong> BetterGov Unified Design System",
+      gov_meta: "WCAG 2.1 AA · Zero-Shadow System",
+      hero_badge: "v1.0 Release",
+      hero_title: "BetterGov<br>Design System.",
+      hero_desc: "The shared UI foundation for Philippine government websites and digital apps. Use one consistent palette, type scale, and interactive component library so every team ships accessible citizen services faster.",
+      hero_cta_1: "Explore Components", hero_cta_2: "Get Design Tokens",
+      tile_1_kicker: "Designing", tile_1_title: "For Designers", tile_1_desc: "Philippine primary colors, type scale, spacing grid, and clear surface rules ready for Figma.", tile_1_link: "View Styles &rarr;",
+      tile_2_kicker: "Developing", tile_2_title: "For Developers", tile_2_desc: "Copy-paste HTML, React, Vue, Angular, and Tailwind v4 snippets synced with CSS tokens.", tile_2_link: "Get Tokens &rarr;",
+      tile_3_kicker: "Product & QA", tile_3_title: "For Product Managers", tile_3_desc: "Clear Do's & Don'ts, WCAG 2.1 AA checklists, and predictable agency UI standards.", tile_3_link: "Read Guidelines &rarr;",
+      tile_4_kicker: "Interactive", tile_4_title: "Configurator", tile_4_desc: "Test components live across Light, Mist, and Dark surfaces and export clean code.", tile_4_link: "Open Workbench &rarr;",
+      civic_cards_heading: "Civic Service Cards.", civic_cards_cta: "Open Cards Configurator",
+      card_1_kicker: "Flagship Service", card_1_title: "PhilSys Digital National ID", card_1_desc: "Verify your identity and access official government portals with one national digital ID.", card_1_cta: "Explore Service",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry & Passports", card_2_desc: "Book consular appointments and order official certificates with nationwide delivery.", card_2_cta: "Book Appointment",
+      card_3_kicker: "Public Advisory", card_3_title: "PAGASA & NDRRMC Bulletins", card_3_desc: "Real-time weather warnings, flood alerts, and LGU suspension announcements.", card_3_cta: "View Advisories",
+      lang_band_badge: "Multilingual Citizen Access", lang_band_title: "Built for Every Filipino.",
+      lang_band_desc: "Click any Philippine language below (or use the top bar switcher) to translate the interface live across major Philippine languages."
+    },
+    fil: {
+      name: "Filipino (Tagalog)",
+      nav_start: "Simula", nav_overview: "Pangkalahatan", nav_rules: "Mga Alituntunin",
+      nav_foundations: "Pundasyon", nav_color: "Kulay", nav_typography: "Tipograpiya",
+      nav_spacing: "Espasyo at Layout", nav_materials: "Materyales at Ibabaw",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon ng Lucide",
+      nav_components: "Mga Bahagi", nav_button: "Pindutan", nav_cards: "Mga Card at Tile",
+      nav_controls: "Pagpili at Kontrol", nav_overlays: "Mga Sheet at Overlay",
+      nav_ai: "AI at Motion UI", nav_forms: "Form, Alerto at Talahanayan",
+      nav_patterns: "Mga Pattern", nav_pat_nav: "Nabigasyon at Paghahanap",
+      nav_pat_feedback: "Pag-load at Tugon", nav_pat_templates: "Template ng Pahina",
+      nav_inputs: "Pagpasok", nav_input_modes: "Pindot, Keyboard at Boses",
+      nav_developing: "Pagbuo", nav_tokens: "Mga Design Token",
+      gov_banner: "<strong>Republika ng Pilipinas:</strong> Pinag-isang Sistema ng Disenyo ng BetterGov",
+      gov_meta: "WCAG 2.1 AA · Walang Anino",
+      hero_badge: "Bersyon 1.0",
+      hero_title: "BetterGov<br>Sistema ng Disenyo.",
+      hero_desc: "Ang pinag-isang pundasyon ng UI para sa mga website at digital na app ng gobyerno ng Pilipinas. Gumamit ng iisang kulay, laki ng teksto, at mga handang bahagi upang mas mabilis makapaghatid ng serbisyo sa mamamayan.",
+      hero_cta_1: "Tingnan ang mga Bahagi", hero_cta_2: "Kunin ang mga Token",
+      tile_1_kicker: "Pagdidisenyo", tile_1_title: "Para sa mga Designer", tile_1_desc: "Mga pangunahing kulay ng Pilipinas, tipograpiya, at malinaw na panuntunan para sa Figma.", tile_1_link: "Tingnan ang Estilo &rarr;",
+      tile_2_kicker: "Pagprograma", tile_2_title: "Para sa mga Developer", tile_2_desc: "Handang kopyahin na HTML, React, Vue, Angular, at Tailwind v4 na naka-sync sa CSS tokens.", tile_2_link: "Kunin ang Tokens &rarr;",
+      tile_3_kicker: "Produkto at QA", tile_3_title: "Para sa Product Manager", tile_3_desc: "Malinaw na dapat at hindi dapat gawin, checklist ng WCAG 2.1 AA, at pamantayan ng ahensya.", tile_3_link: "Basahin ang Gabay &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Subukan nang live ang mga bahagi sa Maliwanag at Madilim na tema at kopyahin ang code.", tile_4_link: "Buksan ang Workbench &rarr;",
+      civic_cards_heading: "Mga Card ng Serbisyong Publiko.", civic_cards_cta: "Buksan ang Cards Configurator",
+      card_1_kicker: "Pangunahing Serbisyo", card_1_title: "PhilSys Digital National ID", card_1_desc: "Patunayan ang iyong pagkakakilanlan at gumamit ng mga opisyal na portal gamit ang isang digital ID.", card_1_cta: "Tingnan ang Serbisyo",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry at Pasaporte", card_2_desc: "Magpa-appointment sa konsulado at umorder ng opisyal na sertipiko na ihahatid sa buong bansa.", card_2_cta: "Magpa-Appointment",
+      card_3_kicker: "Abiso sa Publiko", card_3_title: "Mga Abiso ng PAGASA at NDRRMC", card_3_desc: "Mga babala sa panahon, alerto sa baha, at anunsyo ng suspensyon mula sa LGU.", card_3_cta: "Tingnan ang mga Abiso",
+      lang_band_badge: "Serbisyo sa Bawat Wika", lang_band_title: "Ginawa para sa Bawat Pilipino.",
+      lang_band_desc: "Pumindot ng kahit anong wika ng Pilipinas sa ibaba (o sa itaas) upang agad maisalin ang buong pahina."
+    },
+    ceb: {
+      name: "Cebuano (Bisaya)",
+      nav_start: "Sugod", nav_overview: "Kinatibuk-an", nav_rules: "Mga Lagda",
+      nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
+      nav_spacing: "Espasyo ug Layout", nav_materials: "Materyales",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sa Lucide",
+      nav_components: "Mga Bahin", nav_button: "Butones", nav_cards: "Mga Card ug Tile",
+      nav_controls: "Pagpili ug Kontrol", nav_overlays: "Mga Sheet ug Overlay",
+      nav_ai: "AI ug Motion UI", nav_forms: "Form, Alerto ug Talaan",
+      nav_patterns: "Mga Pattern", nav_pat_nav: "Nabigasyon ug Pangita",
+      nav_pat_feedback: "Pag-load ug Tubag", nav_pat_templates: "Template sa Panid",
+      nav_inputs: "Pagsulod", nav_input_modes: "Hikap, Keyboard ug Tingog",
+      nav_developing: "Paghimo", nav_tokens: "Mga Design Token",
+      gov_banner: "<strong>Republika sa Pilipinas:</strong> Nahiusang Sistema sa Disenyo sa BetterGov",
+      gov_meta: "WCAG 2.1 AA · Walay Anino",
+      hero_badge: "Bersyon 1.0",
+      hero_title: "BetterGov<br>Sistema sa Disenyo.",
+      hero_desc: "Ang hiniusang pundasyon sa UI alang sa mga website ug digital app sa gobyerno sa Pilipinas. Gamita ang usa ka paleta sa kolor ug mga andam nga bahin aron mas paspas ang serbisyo sa katawhan.",
+      hero_cta_1: "Tan-awa ang mga Bahin", hero_cta_2: "Kuhaa ang mga Token",
+      tile_1_kicker: "Pagdisenyo", tile_1_title: "Alang sa mga Designer", tile_1_desc: "Mga nag-unang kolor sa Pilipinas, tipograpiya, ug tin-aw nga lagda nga andam alang sa Figma.", tile_1_link: "Tan-awa ang Estilo &rarr;",
+      tile_2_kicker: "Pagprograma", tile_2_title: "Alang sa mga Developer", tile_2_desc: "Andam kopyahon nga HTML, React, Vue, Angular, ug Tailwind v4 nga konektado sa CSS tokens.", tile_2_link: "Kuhaa ang Tokens &rarr;",
+      tile_3_kicker: "Produkto ug QA", tile_3_title: "Alang sa Product Manager", tile_3_desc: "Tin-aw nga angay ug dili angay buhaton, checklist sa WCAG 2.1 AA, ug sumbanan sa ahensya.", tile_3_link: "Basaha ang Giya &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Sulayi ang mga bahin sa Hayag ug Ngitngit nga tema ug kopyaha dayon ang code.", tile_4_link: "Ablihi ang Workbench &rarr;",
+      civic_cards_heading: "Mga Card sa Serbisyong Publiko.", civic_cards_cta: "Ablihi ang Cards Configurator",
+      card_1_kicker: "Nag-unang Serbisyo", card_1_title: "PhilSys Digital National ID", card_1_desc: "Pamatud-i ang imong pagkatawo ug gamita ang mga opisyal nga portal gamit ang usa ka digital ID.", card_1_cta: "Susiha ang Serbisyo",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry ug Pasaporte", card_2_desc: "Magpa-appointment ug mag-order og opisyal nga sertipiko nga ihatod sa tibuok nasud.", card_2_cta: "Magpa-Appointment",
+      card_3_kicker: "Pahibalo sa Publiko", card_3_title: "Mga Pahibalo sa PAGASA ug NDRRMC", card_3_desc: "Mga pasidaan sa panahon, alerto sa baha, ug pahibalo sa LGU.", card_3_cta: "Tan-awa ang Pahibalo",
+      lang_band_badge: "Serbisyo sa Matag Pinulongan", lang_band_title: "Gihimo alang sa Matag Pilipino.",
+      lang_band_desc: "Pislita ang bisan unsang pinulongan sa Pilipinas sa ubos aron mahubad dayon ang tibuok panid."
+    },
+    ilo: {
+      name: "Ilocano",
+      nav_start: "Rugi", nav_overview: "Pakabuklan", nav_rules: "Pagannurotan",
+      nav_foundations: "Pundasion", nav_color: "Maris", nav_typography: "Tipograpia",
+      nav_spacing: "Espasio ken Layout", nav_materials: "Materyales",
+      nav_a11y: "Aksesibilidad", nav_icons: "Dagiti Icon ti Lucide",
+      nav_components: "Dagiti Paset", nav_button: "Buton", nav_cards: "Dagiti Card ken Tile",
+      nav_controls: "Panagpili ken Kontrol", nav_overlays: "Dagiti Sheet ken Overlay",
+      nav_ai: "AI ken Motion UI", nav_forms: "Form, Alerto ken Tabla",
+      nav_patterns: "Dagiti Pattern", nav_pat_nav: "Nabigasion ken Panagbirok",
+      nav_pat_feedback: "Panag-load ken Sungbat", nav_pat_templates: "Template ti Panid",
+      nav_inputs: "Panagiserrek", nav_input_modes: "Sagid, Keyboard ken Timek",
+      nav_developing: "Panagaramid", nav_tokens: "Dagiti Design Token",
+      gov_banner: "<strong>Republika ti Pilipinas:</strong> Nagkaykaysa a Sistema ti Disenio ti BetterGov",
+      gov_meta: "WCAG 2.1 AA · Awan Anniniwan",
+      hero_badge: "Bersion 1.0",
+      hero_title: "BetterGov<br>Sistema ti Disenio.",
+      hero_desc: "Ti nagkaykaysa a pundasion ti UI para kadagiti website ken app ti gobierno ti Pilipinas. Agaramat iti maysa a maris ken komponente tapno napardas ti serbisio iti umili.",
+      hero_cta_1: "Kitaen dagiti Paset", hero_cta_2: "Alaen dagiti Token",
+      tile_1_kicker: "Panagdisenio", tile_1_title: "Para kadagiti Designer", tile_1_desc: "Dagiti kangrunaan a maris ti Pilipinas, tipograpia, ken nalawag a pagannurotan para iti Figma.", tile_1_link: "Kitaen ti Estilo &rarr;",
+      tile_2_kicker: "Panagprograma", tile_2_title: "Para kadagiti Developer", tile_2_desc: "Nakagana a kopiaen nga HTML, React, Vue, Angular, ken Tailwind v4 a naisilpo iti CSS tokens.", tile_2_link: "Alaen ti Tokens &rarr;",
+      tile_3_kicker: "Produkto ken QA", tile_3_title: "Para iti Product Manager", tile_3_desc: "Nalawag a rumbeng ken saan a rumbeng nga aramiden ken pagannurotan ti WCAG 2.1 AA.", tile_3_link: "Basaen ti Giya &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Padasen dagiti paset iti Nalawag ken Nasipnget a tema ket kopiaen ti code.", tile_4_link: "Lukatan ti Workbench &rarr;",
+      civic_cards_heading: "Dagiti Card ti Serbisio Publiko.", civic_cards_cta: "Lukatan ti Cards Configurator",
+      card_1_kicker: "Kangrunaan a Serbisio", card_1_title: "PhilSys Digital National ID", card_1_desc: "Paneknekan ti pakabigbigam ken agaramat kadagiti opisyal a portal babaen iti maysa a digital ID.", card_1_cta: "Kitaen ti Serbisio",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry ken Pasaporte", card_2_desc: "Agpa-appointment ken ag-order kadagiti opisyal a sertipiko a maitulod iti intero a pagilian.", card_2_cta: "Agpa-Appointment",
+      card_3_kicker: "Pakaammo iti Publiko", card_3_title: "Dagiti Pakaammo ti PAGASA ken NDRRMC", card_3_desc: "Dagiti ballaag iti paniempo, layus, ken pakaammo manipud kadagiti LGU.", card_3_cta: "Kitaen ti Pakaammo",
+      lang_band_badge: "Serbisio iti Tunggal Pagsasao", lang_band_title: "Naaramid para iti Tunggal Pilipino.",
+      lang_band_desc: "Pinduten ti aniaman a pagsasao ti Pilipinas iti baba tapno maipatarus a dagus daytoy a panid."
+    },
+    hil: {
+      name: "Hiligaynon (Ilonggo)",
+      nav_start: "Sugod", nav_overview: "Kabilugan", nav_rules: "Mga Sulundan",
+      nav_foundations: "Pundasyon", nav_color: "Duag", nav_typography: "Tipograpiya",
+      nav_spacing: "Espasyo kag Layout", nav_materials: "Materyales",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon sang Lucide",
+      nav_components: "Mga Bahin", nav_button: "Buton", nav_cards: "Mga Card kag Tile",
+      nav_controls: "Pagpili kag Kontrol", nav_overlays: "Mga Sheet kag Overlay",
+      nav_ai: "AI kag Motion UI", nav_forms: "Form, Alerto kag Talaan",
+      nav_patterns: "Mga Pattern", nav_pat_nav: "Nabigasyon kag Pagpangita",
+      nav_pat_feedback: "Pag-load kag Sabat", nav_pat_templates: "Template sang Pahina",
+      nav_inputs: "Pagsulod", nav_input_modes: "Tandog, Keyboard kag Tingog",
+      nav_developing: "Paghimo", nav_tokens: "Mga Design Token",
+      gov_banner: "<strong>Republika sang Pilipinas:</strong> Nahiusa nga Sistema sang Disenyo sang BetterGov",
+      gov_meta: "WCAG 2.1 AA · Wala Landong",
+      hero_badge: "Bersyon 1.0",
+      hero_title: "BetterGov<br>Sistema sang Disenyo.",
+      hero_desc: "Ang nahiusa nga pundasyon sang UI para sa mga website kag digital app sang gobyerno sang Pilipinas. Gamita ang isa ka duag kag mga handa nga bahin para mas madasig ang serbisyo sa pumuluyo.",
+      hero_cta_1: "Lantawa ang mga Bahin", hero_cta_2: "Kuhaa ang mga Token",
+      tile_1_kicker: "Pagdisenyo", tile_1_title: "Para sa mga Designer", tile_1_desc: "Mga panguna nga duag sang Pilipinas, tipograpiya, kag maathag nga sulundan para sa Figma.", tile_1_link: "Lantawa ang Estilo &rarr;",
+      tile_2_kicker: "Pagprograma", tile_2_title: "Para sa mga Developer", tile_2_desc: "Handa kopyahon nga HTML, React, Vue, Angular, kag Tailwind v4 nga naka-sync sa CSS tokens.", tile_2_link: "Kuhaa ang Tokens &rarr;",
+      tile_3_kicker: "Produkto kag QA", tile_3_title: "Para sa Product Manager", tile_3_desc: "Maathag nga dapat kag indi dapat himuon, checklist sang WCAG 2.1 AA, kag talaksan sang ahensya.", tile_3_link: "Basaha ang Giya &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Tilawi ang mga bahin sa Masanag kag Madulom nga tema kag kopyaha ang code.", tile_4_link: "Buksi ang Workbench &rarr;",
+      civic_cards_heading: "Mga Card sang Serbisyo Publiko.", civic_cards_cta: "Buksi ang Cards Configurator",
+      card_1_kicker: "Panguna nga Serbisyo", card_1_title: "PhilSys Digital National ID", card_1_desc: "Pamatud-i ang imo pagkatawo kag gamita ang opisyal nga mga portal paagi sa isa ka digital ID.", card_1_cta: "Lantawa ang Serbisyo",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry kag Pasaporte", card_2_desc: "Magpa-appointment kag mag-order sang opisyal nga sertipiko nga ginadul-ong sa bug-os nga pungsod.", card_2_cta: "Magpa-Appointment",
+      card_3_kicker: "Pahibalo sa Publiko", card_3_title: "Mga Pahibalo sang PAGASA kag NDRRMC", card_3_desc: "Mga paandam sa panahon, alerto sa baha, kag pahibalo halin sa LGU.", card_3_cta: "Lantawa ang Pahibalo",
+      lang_band_badge: "Serbisyo sa Kada Lenggwahe", lang_band_title: "Ginhimo para sa Kada Pilipino.",
+      lang_band_desc: "Pinduta ang bisan ano nga lenggwahe sang Pilipinas sa idalom agud malubad dayon ang pahina."
+    },
+    bik: {
+      name: "Bikol",
+      nav_start: "Poon", nav_overview: "Kabilugan", nav_rules: "Mga Patakaran",
+      nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
+      nav_spacing: "Espasyo asin Layout", nav_materials: "Materyales",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon kan Lucide",
+      nav_components: "Mga Parte", nav_button: "Buton", nav_cards: "Mga Card asin Tile",
+      nav_controls: "Pagpili asin Kontrol", nav_overlays: "Mga Sheet asin Overlay",
+      nav_ai: "AI asin Motion UI", nav_forms: "Form, Alerto asin Talaan",
+      nav_patterns: "Mga Pattern", nav_pat_nav: "Nabigasyon asin Paghanap",
+      nav_pat_feedback: "Pag-load asin Simbag", nav_pat_templates: "Template kan Pahina",
+      nav_inputs: "Paglaog", nav_input_modes: "Duta, Keyboard asin Tingog",
+      nav_developing: "Paggibo", nav_tokens: "Mga Design Token",
+      gov_banner: "<strong>Republika kan Pilipinas:</strong> Sararong Sistema nin Disenyo kan BetterGov",
+      gov_meta: "WCAG 2.1 AA · Mayong Anino",
+      hero_badge: "Bersyon 1.0",
+      hero_title: "BetterGov<br>Sistema nin Disenyo.",
+      hero_desc: "An sararong pundasyon nin UI para sa mga website asin digital app kan gobyerno kan Pilipinas. Maggamit nin sarong paleta asin andam na parte tanganing mas marikas an serbisyo sa namamanwaan.",
+      hero_cta_1: "Hilingon an mga Parte", hero_cta_2: "Kuanon an mga Token",
+      tile_1_kicker: "Pagdisenyo", tile_1_title: "Para sa mga Designer", tile_1_desc: "Mga panginot na kolor kan Pilipinas, tipograpiya, asin malinaw na patakaran para sa Figma.", tile_1_link: "Hilingon an Estilo &rarr;",
+      tile_2_kicker: "Pagprograma", tile_2_title: "Para sa mga Developer", tile_2_desc: "Andam kopyahon na HTML, React, Vue, Angular, asin Tailwind v4 na naka-sync sa CSS tokens.", tile_2_link: "Kuanon an Tokens &rarr;",
+      tile_3_kicker: "Produkto asin QA", tile_3_title: "Para sa Product Manager", tile_3_desc: "Malinaw na dapat asin dai dapat gibuhon, checklist kan WCAG 2.1 AA, asin pamantayan kan ahensya.", tile_3_link: "Basahon an Giya &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Purbahan an mga parte sa Maliwanag asin Madiklom na tema asin kopyahon an code.", tile_4_link: "Buksan an Workbench &rarr;",
+      civic_cards_heading: "Mga Card nin Serbisyong Publiko.", civic_cards_cta: "Buksan an Cards Configurator",
+      card_1_kicker: "Panginot na Serbisyo", card_1_title: "PhilSys Digital National ID", card_1_desc: "Patunayan an saimong pagkatawo asin maggamit kan opisyal na portal gamit an sarong digital ID.", card_1_cta: "Hilingon an Serbisyo",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry asin Pasaporte", card_2_desc: "Magpa-appointment asin mag-order nin opisyal na sertipiko na ihahatod sa bilog na nasyon.", card_2_cta: "Magpa-Appointment",
+      card_3_kicker: "Paisi sa Publiko", card_3_title: "Mga Paisi kan PAGASA asin NDRRMC", card_3_desc: "Mga patanid sa panahon, alerto sa baha, asin anunsyo hale sa LGU.", card_3_cta: "Hilingon an Paisi",
+      lang_band_badge: "Serbisyo sa Lambang Tataramon", lang_band_title: "Gibo para sa Lambang Pilipino.",
+      lang_band_desc: "Pinduton an arin man na tataramon kan Pilipinas sa ibaba tanganing maisalin tulos an pahina."
+    },
+    war: {
+      name: "Waray",
+      nav_start: "Tikang", nav_overview: "Kabug-osan", nav_rules: "Mga Surundon",
+      nav_foundations: "Pundasyon", nav_color: "Kolor", nav_typography: "Tipograpiya",
+      nav_spacing: "Espasyo ngan Layout", nav_materials: "Materyales",
+      nav_a11y: "Aksesibilidad", nav_icons: "Mga Icon han Lucide",
+      nav_components: "Mga Bahin", nav_button: "Buton", nav_cards: "Mga Card ngan Tile",
+      nav_controls: "Pagpili ngan Kontrol", nav_overlays: "Mga Sheet ngan Overlay",
+      nav_ai: "AI ngan Motion UI", nav_forms: "Form, Alerto ngan Talaan",
+      nav_patterns: "Mga Pattern", nav_pat_nav: "Nabigasyon ngan Pamiling",
+      nav_pat_feedback: "Pag-load ngan Baton", nav_pat_templates: "Template han Pahina",
+      nav_inputs: "Pagsulod", nav_input_modes: "Kapot, Keyboard ngan Tingog",
+      nav_developing: "Paghimo", nav_tokens: "Mga Design Token",
+      gov_banner: "<strong>Republika han Pilipinas:</strong> Nahiusa nga Sistema han Disenyo han BetterGov",
+      gov_meta: "WCAG 2.1 AA · Waray Lambong",
+      hero_badge: "Bersyon 1.0",
+      hero_title: "BetterGov<br>Sistema han Disenyo.",
+      hero_desc: "An nahiusa nga pundasyon han UI para han mga website ngan digital app han gobyerno han Pilipinas. Gamita an usa nga kolor ngan andam nga bahin para mas malaksi an serbisyo ha katawhan.",
+      hero_cta_1: "Kitaa an mga Bahin", hero_cta_2: "Kuhaa an mga Token",
+      tile_1_kicker: "Pagdisenyo", tile_1_title: "Para han mga Designer", tile_1_desc: "Mga nangunguna nga kolor han Pilipinas, tipograpiya, ngan klaro nga surundon para ha Figma.", tile_1_link: "Kitaa an Estilo &rarr;",
+      tile_2_kicker: "Pagprograma", tile_2_title: "Para han mga Developer", tile_2_desc: "Andam kopyahon nga HTML, React, Vue, Angular, ngan Tailwind v4 nga konektado ha CSS tokens.", tile_2_link: "Kuhaa an Tokens &rarr;",
+      tile_3_kicker: "Produkto ngan QA", tile_3_title: "Para han Product Manager", tile_3_desc: "Klaro nga angay ngan diri angay buhaton, checklist han WCAG 2.1 AA, ngan surundon han ahensya.", tile_3_link: "Basaha an Giya &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Sulayi an mga bahin ha Masanag ngan Madulom nga tema ngan kopyaha an code.", tile_4_link: "Abrihi an Workbench &rarr;",
+      civic_cards_heading: "Mga Card han Serbisyo Publiko.", civic_cards_cta: "Abrihi an Cards Configurator",
+      card_1_kicker: "Nangunguna nga Serbisyo", card_1_title: "PhilSys Digital National ID", card_1_desc: "Pamatud-i an imo pagkatawo ngan gamita an opisyal nga portal gamit an usa nga digital ID.", card_1_cta: "Kitaa an Serbisyo",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry ngan Pasaporte", card_2_desc: "Magpa-appointment ngan mag-order hin opisyal nga sertipiko nga ihahatod ha bug-os nga nasud.", card_2_cta: "Magpa-Appointment",
+      card_3_kicker: "Pahibaro ha Publiko", card_3_title: "Mga Pahibaro han PAGASA ngan NDRRMC", card_3_desc: "Mga pahimangno ha panahon, alerto ha baha, ngan pahibaro tikang ha LGU.", card_3_cta: "Kitaa an Pahibaro",
+      lang_band_badge: "Serbisyo ha Kada Yinaknan", lang_band_title: "Ginhimo para ha Kada Pilipino.",
+      lang_band_desc: "Pinduta an bisan ano nga yinaknan han Pilipinas ha ubos para maihubad dayon an pahina."
+    },
+    pam: {
+      name: "Kapampangan",
+      nav_start: "Umpisa", nav_overview: "Kabilugan", nav_rules: "Tuntunan",
+      nav_foundations: "Pundasyun", nav_color: "Kule", nav_typography: "Tipograpiya",
+      nav_spacing: "Espasyu at Layout", nav_materials: "Materyales",
+      nav_a11y: "Aksesibilidad", nav_icons: "Deng Icon ning Lucide",
+      nav_components: "Deng Dake", nav_button: "Butones", nav_cards: "Deng Card at Tile",
+      nav_controls: "Pamili at Kontrol", nav_overlays: "Deng Sheet at Overlay",
+      nav_ai: "AI at Motion UI", nav_forms: "Form, Alerto at Talaan",
+      nav_patterns: "Deng Pattern", nav_pat_nav: "Nabigasyun at Pamanyaliksik",
+      nav_pat_feedback: "Pag-load at Pakibat", nav_pat_templates: "Template ning Pahina",
+      nav_inputs: "Pamanlub", nav_input_modes: "Tapik, Keyboard at Siwala",
+      nav_developing: "Pamangawa", nav_tokens: "Deng Design Token",
+      gov_banner: "<strong>Republika ning Pilipinas:</strong> Makisanmetung a Sistema ning Disenyu ning BetterGov",
+      gov_meta: "WCAG 2.1 AA · Alang Anino",
+      hero_badge: "Bersyun 1.0",
+      hero_title: "BetterGov<br>Sistema ning Disenyu.",
+      hero_desc: "Ing makisanmetung a pundasyun ning UI para kareng website at digital app ning gubyernu ning Pilipinas. Gumamit metung a kule at makasadyang dake ban mas mabilis ing serbisyu kareng memalen.",
+      hero_cta_1: "Lawen deng Dake", hero_cta_2: "Kuanan deng Token",
+      tile_1_kicker: "Pamagdisenyu", tile_1_title: "Para kareng Designer", tile_1_desc: "Deng pekamaragul a kule ning Pilipinas, tipograpiya, at malino a tuntunan para king Figma.", tile_1_link: "Lawen ing Estilo &rarr;",
+      tile_2_kicker: "Pamagprograma", tile_2_title: "Para kareng Developer", tile_2_desc: "Makasadyang kopyan a HTML, React, Vue, Angular, at Tailwind v4 a makakabit kareng CSS tokens.", tile_2_link: "Kuanan deng Tokens &rarr;",
+      tile_3_kicker: "Produkto at QA", tile_3_title: "Para kareng Product Manager", tile_3_desc: "Malino a dapat at e dapat gawan, checklist ning WCAG 2.1 AA, at pamantayan ning ahensya.", tile_3_link: "Basan ing Giya &rarr;",
+      tile_4_kicker: "Interaktibo", tile_4_title: "Configurator", tile_4_desc: "Subukan deng dake king Maslag at Madalumdum a tema at kopyan ing code.", tile_4_link: "Buklat ing Workbench &rarr;",
+      civic_cards_heading: "Deng Card ning Serbisyung Publiko.", civic_cards_cta: "Buklat ing Cards Configurator",
+      card_1_kicker: "Pekamaragul a Serbisyu", card_1_title: "PhilSys Digital National ID", card_1_desc: "Patunayan ing kekang pagkatau at gumamit kareng opisyal a portal kapamilatan ning metung a digital ID.", card_1_cta: "Lawen ing Serbisyu",
+      card_2_kicker: "24/7 Online", card_2_title: "PSA Civil Registry at Pasaporte", card_2_desc: "Magpa-appointment at mag-order opisyal a sertipiku a idala king mabilug a bansa.", card_2_cta: "Magpa-Appointment",
+      card_3_kicker: "Pabalu king Publiko", card_3_title: "Deng Pabalu ning PAGASA at NDRRMC", card_3_desc: "Deng babala king panaun, alerto king albug, at anunsyu manibat kareng LGU.", card_3_cta: "Lawen deng Pabalu",
+      lang_band_badge: "Serbisyu king Balang Amanu", lang_band_title: "Gewa para king Balang Pilipinu.",
+      lang_band_desc: "Pindutan ing nanumang amanu ning Pilipinas king lalam ban agad malikas ining pahina."
+    }
+  };
+
+  const langSelect = document.getElementById("langSelect");
+
+  function applyLanguage(code, silent) {
+    const dict = I18N[code] || I18N.en;
+    document.documentElement.setAttribute("lang", code);
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    if (langSelect && langSelect.value !== code) langSelect.value = code;
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      const isActive = btn.getAttribute("data-set-lang") === code;
+      btn.style.background = isActive ? "var(--bg-blue)" : "";
+      btn.style.borderColor = isActive ? "var(--bg-blue)" : "rgba(255,255,255,0.22)";
+    });
+    try { localStorage.setItem("bettergov_lang", code); } catch (e) {}
+    if (!silent) showToast(`Language: ${dict.name}`);
+  }
+
+  if (langSelect) {
+    langSelect.addEventListener("change", () => applyLanguage(langSelect.value, false));
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-set-lang]");
+    if (btn) applyLanguage(btn.getAttribute("data-set-lang"), false);
+  });
+
+  let savedLang = "en";
+  try { savedLang = localStorage.getItem("bettergov_lang") || "en"; } catch (e) {}
+  applyLanguage(savedLang, true);
+
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
