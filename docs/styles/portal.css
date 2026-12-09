@@ -916,33 +916,40 @@ body.sidebar-collapsed .portal-main {
 
 .dodont-card {
   border: 1px solid var(--portal-border);
-  border-top-width: 4px;
-  padding: 28px;
+  border-radius: 24px;
+  padding: 26px 28px;
   background: var(--portal-bg);
 }
 
-.dodont-card--do {
-  border-top-color: var(--bg-blue);
-}
-
-.dodont-card--dont {
-  border-top-color: var(--bg-red);
-}
-
 .dodont-card__label {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
 }
 
 .dodont-card--do .dodont-card__label {
+  background: rgba(41, 110, 241, 0.1);
   color: var(--bg-blue);
 }
 
 .dodont-card--dont .dodont-card__label {
+  background: rgba(249, 59, 62, 0.1);
   color: var(--bg-red);
+}
+
+[data-theme="dark"] .dodont-card--do .dodont-card__label {
+  background: rgba(41, 110, 241, 0.22);
+  color: #6ea3ff;
+}
+
+[data-theme="dark"] .dodont-card--dont .dodont-card__label {
+  background: rgba(249, 59, 62, 0.22);
+  color: #ff6b6d;
 }
 
 .dodont-card__title {
@@ -3903,4 +3910,75 @@ body.is-welcome-page .vibe-welcome-canvas {
     animation: none !important;
     transition: background-color 160ms ease, color 160ms ease !important;
   }
+}
+
+/* ==========================================================================
+   Impeccable Craft Floor: Browser Surfaces, Typographic Balance & Tabular Data
+   ========================================================================== */
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(41, 110, 241, 0.2);
+  color: inherit;
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(41, 110, 241, 0.42);
+  color: #ffffff;
+}
+
+input,
+textarea {
+  caret-color: var(--bg-blue);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bg-blue);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+.doc-header__title,
+.section-heading,
+.axa-section-title {
+  text-wrap: balance;
+}
+
+p,
+.doc-header__lead,
+.pds-hero__desc,
+.dodont-lead {
+  text-wrap: pretty;
+}
+
+.doc-header__lead,
+.dodont-lead {
+  max-width: 64ch;
+}
+
+table,
+.bg-pst-clock,
+.bg-live-fx__rate,
+.bg-fx-result-pill,
+.bg-hotline-card__num,
+.bg-kpi-val,
+.bg-counter-val,
+.bg-tunnel-pct {
+  font-variant-numeric: tabular-nums;
 }
