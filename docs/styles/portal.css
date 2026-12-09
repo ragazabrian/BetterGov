@@ -3016,9 +3016,9 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 .axa-preview-stage {
-  height: 128px;
-  background: var(--portal-surface);
-  border-bottom: 1px solid var(--portal-border);
+  height: 132px;
+  background: #eceef2;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3028,6 +3028,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 
 [data-theme="dark"] .axa-preview-stage {
   background: #101012;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .axa-gateway-card__body {
