@@ -2123,13 +2123,23 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 @keyframes bgAuroraDriftA {
-  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
-  100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
 }
 
 @keyframes bgAuroraDriftB {
-  0% { transform: translate3d(2%, 1%, 0) scale(1.04); }
-  100% { transform: translate3d(-3%, -2%, 0) scale(0.98); }
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(0.98);
+  }
 }
 
 [data-theme="dark"] .vibe-welcome-canvas {
@@ -2230,6 +2240,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .vibe-welcome-canvas::before,
   .vibe-welcome-canvas::after {
     animation: none !important;
@@ -3031,6 +3042,7 @@ body.is-welcome-page .vibe-welcome-canvas {
 }
 
 @media (max-width: 640px) {
+
   .axa-principles-grid,
   .axa-gateway-grid {
     grid-template-columns: 1fr;
@@ -3159,5 +3171,161 @@ body.is-welcome-page .vibe-welcome-canvas {
   #section-overview .pds-entry-tile:hover::after,
   #section-overview .pds-entry-tile:focus-visible::after {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Unified Spacing QA System (Consistent 4px Rhythm Across Desktop, Tablet, Mobile)
+   ========================================================================== */
+.content-container {
+  padding: clamp(40px, 5vw, 64px) var(--page-gutter) clamp(56px, 6vw, 80px);
+}
+
+.doc-header {
+  padding-bottom: 28px;
+  margin-bottom: 44px;
+}
+
+.section-block {
+  margin-bottom: 72px;
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+}
+
+.section-block--dodont {
+  padding-top: 48px;
+  border-top: 1px solid var(--portal-border);
+}
+
+.dodont-lead {
+  font-size: 15px;
+  color: var(--portal-muted);
+  margin: 0 0 24px 0;
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.dodont-grid {
+  gap: 20px;
+}
+
+.dodont-card {
+  padding: 24px 26px;
+}
+
+.pds-entry-grid {
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.pds-entry-tile {
+  padding: 24px;
+  min-height: 212px;
+  gap: 18px;
+}
+
+.bg-studio-band {
+  padding: clamp(20px, 2.6vw, 28px);
+}
+
+.bg-tile-grid,
+.axa-gateway-grid,
+.axa-principles-grid,
+.bg-feature-grid {
+  gap: 20px;
+}
+
+.bg-feature-block {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bg-feature-block__title {
+  margin: 0;
+}
+
+.bg-feature-block__body {
+  margin: 0;
+}
+
+.axa-support-bar {
+  margin-top: 40px;
+  padding: 32px 36px;
+}
+
+@media (max-width: 1024px) {
+  .section-block {
+    margin-bottom: 56px;
+  }
+
+  .section-block--dodont {
+    padding-top: 36px;
+  }
+
+  .pds-entry-grid {
+    margin-top: 32px;
+    gap: 16px;
+  }
+
+  .pds-entry-tile {
+    padding: 22px;
+    min-height: 196px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content-container {
+    padding: 28px var(--page-gutter) 44px;
+  }
+
+  .doc-header {
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+
+  .section-block {
+    margin-bottom: 44px;
+  }
+
+  .section-block--dodont {
+    padding-top: 32px;
+  }
+
+  .pds-entry-grid {
+    margin-top: 24px;
+    gap: 14px;
+  }
+
+  .pds-entry-tile {
+    padding: 20px;
+    min-height: auto;
+    gap: 14px;
+  }
+
+  .bg-studio-band {
+    padding: 16px;
+  }
+
+  .bg-tile-grid,
+  .axa-gateway-grid,
+  .axa-principles-grid,
+  .bg-feature-grid,
+  .dodont-grid {
+    gap: 14px;
+  }
+
+  .dodont-card,
+  .bg-feature-block,
+  .axa-principle-card {
+    padding: 20px;
+  }
+
+  .axa-support-bar {
+    margin-top: 28px;
+    padding: 22px 20px;
   }
 }

@@ -3882,10 +3882,10 @@
     const container = sec.querySelector(":scope > .content-container");
     if (!container) return;
     const block = document.createElement("div");
-    block.className = "section-block";
+    block.className = "section-block section-block--dodont";
     block.innerHTML = `
-      <h2 class="section-heading">Do's &amp; Don'ts.</h2>
-      <p style="font-size:15px;color:var(--portal-muted);margin:-10px 0 22px 0;max-width:720px;line-height:1.6;">${cfg.lead}</p>
+      <h2 class="section-heading" style="margin-bottom:10px;">Do's &amp; Don'ts.</h2>
+      <p class="dodont-lead">${cfg.lead}</p>
       <div class="dodont-grid">
         ${cfg.items.map((item) => `
           <div class="dodont-card dodont-card--${item.type}">
