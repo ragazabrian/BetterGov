@@ -264,6 +264,7 @@
     if (!sidebar) return;
     sidebar.classList.toggle("is-open", open);
     if (sidebarBackdrop) sidebarBackdrop.classList.toggle("is-open", open);
+    if (mobileMenuTabBtn) mobileMenuTabBtn.classList.toggle("is-active", open);
   }
 
   if (sidebarToggle) {

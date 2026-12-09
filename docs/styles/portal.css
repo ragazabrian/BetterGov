@@ -1997,9 +1997,9 @@ canvas {
     color: var(--portal-text);
   }
 
+  /* Mobile uses bottom tab bar menu instead of top-left hamburger */
   .sidebar-collapse-btn {
-    width: 38px;
-    height: 38px;
+    display: none;
   }
 
   /* Single-line compact official RP banner on mobile */
