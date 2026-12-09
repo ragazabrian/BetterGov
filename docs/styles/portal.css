@@ -3057,3 +3057,107 @@ body.is-welcome-page .vibe-welcome-canvas {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   Get Started Role Cards: Animated Aurora Edge Beam + Soft Halo on Hover
+   ========================================================================== */
+@property --aurora-beam-angle {
+  syntax: "<angle>";
+  initial-value: 35deg;
+  inherits: false;
+}
+
+@keyframes bgAuroraBeamSpin {
+  from {
+    --aurora-beam-angle: 0deg;
+  }
+  to {
+    --aurora-beam-angle: 360deg;
+  }
+}
+
+#section-overview .pds-entry-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#section-overview .pds-entry-tile > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Soft diffused inner aurora halo hugging the traveling light corner */
+#section-overview .pds-entry-tile::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--aurora-beam-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(56, 189, 248, 0.55) 268deg,
+    rgba(139, 92, 246, 0.52) 298deg,
+    rgba(244, 43, 123, 0.62) 326deg,
+    transparent 356deg
+  );
+  filter: blur(36px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 280ms ease;
+}
+
+/* Crisp luminous aurora perimeter beam (masked to 1.5px edge ring) */
+#section-overview .pds-entry-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--aurora-beam-angle),
+    transparent 0deg,
+    transparent 215deg,
+    #38bdf8 258deg,
+    #a855f7 292deg,
+    #f42b7b 324deg,
+    rgba(255, 255, 255, 0.92) 340deg,
+    transparent 358deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 260ms ease;
+}
+
+#section-overview .pds-entry-tile:hover::before,
+#section-overview .pds-entry-tile:focus-visible::before {
+  opacity: 1;
+  animation: bgAuroraBeamSpin 4.2s linear infinite;
+}
+
+#section-overview .pds-entry-tile:hover::after,
+#section-overview .pds-entry-tile:focus-visible::after {
+  opacity: 0.22;
+  animation: bgAuroraBeamSpin 4.2s linear infinite;
+}
+
+[data-theme="dark"] #section-overview .pds-entry-tile:hover::after,
+[data-theme="dark"] #section-overview .pds-entry-tile:focus-visible::after {
+  opacity: 0.36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #section-overview .pds-entry-tile:hover::before,
+  #section-overview .pds-entry-tile:focus-visible::before,
+  #section-overview .pds-entry-tile:hover::after,
+  #section-overview .pds-entry-tile:focus-visible::after {
+    animation: none;
+  }
+}
