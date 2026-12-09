@@ -3952,3 +3952,77 @@
   background: #141416;
   color: #a1a1a6;
 }
+
+
+/* ==========================================================================
+   Scoped Instant Search Component (Navigation & Search Pattern)
+   ========================================================================== */
+.bg-search-shell {
+  border-radius: 24px;
+  padding: 22px;
+  background: var(--sem-bg-elevated);
+  color: var(--sem-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bg-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-studio-mist);
+  border-radius: 9999px;
+  padding: 4px 10px 4px 16px;
+  gap: 10px;
+}
+
+[data-theme="dark"] .bg-search-field {
+  background: #141416;
+}
+
+.bg-search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+}
+
+.bg-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bg-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+  background: var(--color-studio-mist);
+  color: inherit;
+  text-align: left;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.bg-search-row:hover {
+  background: #ebebef;
+}
+
+[data-theme="dark"] .bg-search-row {
+  background: #2c2c2e;
+}
+
+[data-theme="dark"] .bg-search-row:hover {
+  background: #3a3a3c;
+}

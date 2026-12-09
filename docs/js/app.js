@@ -3022,6 +3022,88 @@
     });
   }
 
+  // Navigation & Search: Scoped Instant Search Component
+  const navSearchInput = document.getElementById("demoNavSearchInput");
+  const navSearchClear = document.getElementById("demoNavSearchClear");
+  const navSearchScope = document.getElementById("navSearchScope");
+  const navSearchQuickChips = document.getElementById("navSearchQuickChips");
+  const navSearchResults = document.getElementById("demoNavSearchResults");
+  const navSearchCount = document.getElementById("navSearchCount");
+  const navOpenCmdKBtn = document.getElementById("navOpenCmdKBtn");
+
+  if (navOpenCmdKBtn && openSearchBtn) {
+    navOpenCmdKBtn.addEventListener("click", () => openSearchBtn.click());
+  }
+
+  if (navSearchInput && navSearchResults) {
+    const NAV_SEARCH_DATA = [
+      { title: "DFA ePassport Renewal Appointment", scope: "service", tag: "DFA · Service", meta: "PHP 950 · 10 working days" },
+      { title: "PhilSys Digital National ID (ePhilID)", scope: "service", tag: "PSA · Service", meta: "Free · Instant QR verification" },
+      { title: "PSA Birth & Marriage Certificate Delivery", scope: "form", tag: "PSA · Form", meta: "Nationwide courier delivery" },
+      { title: "NBI Multi-Purpose Clearance Application", scope: "form", tag: "NBI · Form", meta: "PHP 130 · Online renewal" },
+      { title: "PAGASA Live Typhoon & Rainfall Advisory", scope: "agency", tag: "DOST · Agency", meta: "Real-time regional bulletins" },
+      { title: "BIR eFPS & Annual Income Tax Form 1700", scope: "form", tag: "BIR · Form", meta: "Electronic filing portal" }
+    ];
+    let activeScope = "all";
+
+    function renderNavSearch() {
+      const q = navSearchInput.value.trim().toLowerCase();
+      const matches = NAV_SEARCH_DATA.filter((item) => {
+        const okScope = activeScope === "all" || item.scope === activeScope;
+        const okQ = !q || item.title.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q);
+        return okScope && okQ;
+      });
+      if (navSearchCount) navSearchCount.textContent = `Showing ${matches.length} result${matches.length === 1 ? "" : "s"}`;
+      if (!matches.length) {
+        navSearchResults.innerHTML = `<div style="padding:18px;border-radius:14px;background:var(--color-studio-mist);text-align:center;font-size:13px;color:var(--portal-muted);">No matching records for "${q}". Try Passport, PhilSys, PSA, or NBI.</div>`;
+        return;
+      }
+      navSearchResults.innerHTML = matches
+        .map(
+          (m) => `<button class="bg-search-row" type="button" data-pick="${m.title}">
+            <div>
+              <div style="font-size:14px;font-weight:600;">${m.title}</div>
+              <div style="font-size:12px;color:var(--portal-muted);margin-top:2px;">${m.meta}</div>
+            </div>
+            <span class="bg-badge bg-badge--neutral">${m.tag}</span>
+          </button>`
+        )
+        .join("");
+    }
+
+    renderNavSearch();
+    navSearchInput.addEventListener("input", renderNavSearch);
+    if (navSearchClear) {
+      navSearchClear.addEventListener("click", () => {
+        navSearchInput.value = "";
+        renderNavSearch();
+        navSearchInput.focus();
+      });
+    }
+    if (navSearchScope) {
+      navSearchScope.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-scope]");
+        if (!btn) return;
+        navSearchScope.querySelectorAll(".bg-segmented__btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeScope = btn.dataset.scope;
+        renderNavSearch();
+      });
+    }
+    if (navSearchQuickChips) {
+      navSearchQuickChips.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-q]");
+        if (!chip) return;
+        navSearchInput.value = chip.dataset.q;
+        renderNavSearch();
+      });
+    }
+    navSearchResults.addEventListener("click", (e) => {
+      const row = e.target.closest("[data-pick]");
+      if (row) showToast(`Selected: ${row.dataset.pick}`);
+    });
+  }
+
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
