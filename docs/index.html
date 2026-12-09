@@ -80,6 +80,7 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Overview</button>
+          <button class="nav-item" data-route="ecosystem-hub">Products &amp; AI Hub <span class="nav-item__tag">New</span></button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules">Do's &amp; Don'ts</button>
         </div>
       </div>
@@ -2765,6 +2766,89 @@ description: Design system skill for BetterGov.PH (Philippines Digital Public Se
 - Magnetic UI: `[data-magnetic]`
 - Voice Position: `.bg-vpos-card` (`rotateY`)
 - Mood Recognition: `#demoMoodPanel` (`calm` | `confused` | `frustrated`)</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           27. START: PRODUCTS, PLATFORMS, AI & INNOVATION HUB
+           ================================================================ -->
+      <section class="page-section" id="section-ecosystem-hub">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Ecosystem · Products, Platforms, AI &amp; Innovation</div>
+            <h1 class="doc-header__title">Products &amp; AI Hub.</h1>
+            <p class="doc-header__lead">
+              Explore every product, developer platform, foundational AI model, and civic innovation lab
+              built on BetterGov.PH. Filter by layer or click any initiative to inspect its recommended
+              design system components.
+            </p>
+          </div>
+
+          <!-- Editorial Spotlight (Switchable Flagship Launches) -->
+          <div class="section-block">
+            <div class="bg-studio-band">
+              <div class="bg-eco-spotlight">
+                <div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="ecoSpotlightTabs">
+                    <button class="bg-chip is-selected" type="button" data-spot="0">AI Civic Search</button>
+                    <button class="bg-chip" type="button" data-spot="1">Offline LGU Edge AI</button>
+                    <button class="bg-chip" type="button" data-spot="2">AI Flood &amp; Crisis Hub</button>
+                  </div>
+                  <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--bg-blue);margin-bottom:8px;" id="ecoSpotEyebrow">Product Launch · AI &amp; Search</div>
+                  <h2 style="margin:0 0 12px 0;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;letter-spacing:-0.02em;" id="ecoSpotTitle">Multilingual AI Mode for National &amp; LGU Portals.</h2>
+                  <p style="margin:0 0 20px 0;font-size:16px;line-height:1.58;color:var(--portal-muted);" id="ecoSpotDesc">
+                    Citizens ask plain-language questions in English, Filipino, Cebuano, or Ilocano and get step-by-step requirements, official fees, and direct links across all agencies.
+                  </p>
+                  <button class="bg-btn bg-btn--blue bg-btn--sm" id="ecoSpotCta" type="button" data-route="comp-ai">Inspect AI Components &rarr;</button>
+                </div>
+                <div class="bg-eco-spotlight__visual">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--portal-muted);">Live Readiness</span>
+                    <span class="bg-badge bg-badge--blue" id="ecoSpotBadge">Production Ready</span>
+                  </div>
+                  <div style="font-size:32px;font-weight:600;letter-spacing:-0.03em;" id="ecoSpotMetric">8 PH Languages</div>
+                  <div style="font-size:13px;color:var(--portal-muted);" id="ecoSpotSub">WCAG 2.1 AA · Zero-Shadow Surfaces · Mobile-First</div>
+                  <div class="bg-progress" style="margin-top:4px;"><div class="bg-progress__fill" id="ecoSpotBar" style="width:94%;"></div></div>
+                </div>
+              </div>
+
+              <!-- Filter + Search Bar -->
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;" id="ecoCategoryFilters">
+                  <button class="bg-chip is-selected" type="button" data-eco-cat="all">All (12)</button>
+                  <button class="bg-chip" type="button" data-eco-cat="products">Products</button>
+                  <button class="bg-chip" type="button" data-eco-cat="platforms">Platforms</button>
+                  <button class="bg-chip" type="button" data-eco-cat="ai">AI &amp; Models</button>
+                  <button class="bg-chip" type="button" data-eco-cat="innovation">Innovation &amp; Labs</button>
+                </div>
+                <input class="bg-input bg-input--pill" id="ecoSearchInput" type="search" placeholder="Search products, platforms, AI..." style="max-width:300px;" />
+              </div>
+
+              <!-- 12 Ecosystem Cards Grid -->
+              <div class="bg-eco-grid" id="ecoCardsGrid"></div>
+
+              <!-- Live Stack & Component Mapping Inspector -->
+              <div class="bg-eco-inspector" id="ecoInspector">
+                <div>
+                  <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--bg-blue);margin-bottom:6px;" id="ecoInspCat">Products · Citizen Experience</div>
+                  <h3 style="margin:0 0 8px 0;font-size:22px;font-weight:600;" id="ecoInspTitle">AI Civic Search</h3>
+                  <p style="margin:0 0 14px 0;font-size:15px;line-height:1.58;color:var(--portal-muted);" id="ecoInspDesc">
+                    Multilingual natural-language search across national and LGU portals with grounded agency citations.
+                  </p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;" id="ecoInspMeta">
+                    <span class="bg-badge bg-badge--neutral">Citizens &amp; OFWs</span>
+                    <span class="bg-badge bg-badge--neutral">WCAG 2.1 AA</span>
+                    <span class="bg-badge bg-badge--neutral">8 PH Languages</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--portal-muted);margin-bottom:10px;">Recommended BetterGov.PH Components</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="ecoInspComponents"></div>
+                  <div style="font-size:13px;color:var(--portal-muted);" id="ecoInspNote">Click any component pill above to open its live interactive workbench and code snippet.</div>
+                </div>
               </div>
             </div>
           </div>

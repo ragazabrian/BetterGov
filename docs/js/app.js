@@ -7,6 +7,7 @@
 
   const SEARCH_INDEX = [
     { title: "Overview", category: "Start", route: "overview", keywords: "home start designers developers pm" },
+    { title: "Products & AI Hub", category: "Start", route: "ecosystem-hub", keywords: "products platforms ai innovation search workspace maps cloud android chrome labs flood hub edge ai" },
     { title: "Do's & Don'ts", category: "Start", route: "guidelines", keywords: "rules governance review checklist" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
@@ -2360,6 +2361,301 @@
       if (moodDesc) moodDesc.textContent = m.desc;
       if (moodActionWrap) moodActionWrap.style.display = m.help ? "block" : "none";
     });
+  }
+
+  // --------------------------------------------------------------------------
+  // Products, Platforms, AI & Innovation Hub
+  // --------------------------------------------------------------------------
+  const ecoSpotlights = [
+    {
+      eyebrow: "Product Launch · AI & Search",
+      title: "Multilingual AI Mode for National & LGU Portals.",
+      desc: "Citizens ask plain-language questions in English, Filipino, Cebuano, or Ilocano and get step-by-step requirements, official fees, and direct links across all agencies.",
+      ctaText: "Inspect AI Components",
+      ctaRoute: "comp-ai",
+      badge: "Production Ready",
+      metric: "8 PH Languages",
+      sub: "WCAG 2.1 AA · Zero-Shadow Surfaces · Mobile-First",
+      pct: 94
+    },
+    {
+      eyebrow: "On-Device AI · Offline LGU Mode",
+      title: "Edge AI Form Assistant for Low-Connectivity Barangays.",
+      desc: "Runs compact on-device models inside mobile browsers and kiosks so citizens can fill forms, scan IDs, and queue submissions even without mobile data.",
+      ctaText: "Inspect Effects & Models",
+      ctaRoute: "comp-effects",
+      badge: "Edge Ready",
+      metric: "0 KB Offline Sync",
+      sub: "On-Device Inference · Local Draft Persistence · PWA",
+      pct: 88
+    },
+    {
+      eyebrow: "Civic Innovation · Crisis Response",
+      title: "Project NOAH + AI Flood & Typhoon Forecasting Hub.",
+      desc: "Combines 7-day river basin flood models with PAGASA live weather strips, evacuation shelter routing, and instant SMS/broadcast advisories.",
+      ctaText: "Inspect Civic Portal Kit",
+      ctaRoute: "comp-civic",
+      badge: "Live Telemetry",
+      metric: "1,634 LGUs Covered",
+      sub: "Open-Meteo · Hugging Face Open Datasets · Hotline 911",
+      pct: 91
+    }
+  ];
+
+  const ecoSpotTabs = document.getElementById("ecoSpotlightTabs");
+  if (ecoSpotTabs) {
+    ecoSpotTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-spot]");
+      if (!btn) return;
+      const s = ecoSpotlights[Number(btn.dataset.spot)];
+      if (!s) return;
+      ecoSpotTabs.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      document.getElementById("ecoSpotEyebrow").textContent = s.eyebrow;
+      document.getElementById("ecoSpotTitle").textContent = s.title;
+      document.getElementById("ecoSpotDesc").textContent = s.desc;
+      const cta = document.getElementById("ecoSpotCta");
+      cta.innerHTML = `${s.ctaText} &rarr;`;
+      cta.setAttribute("data-route", s.ctaRoute);
+      document.getElementById("ecoSpotBadge").textContent = s.badge;
+      document.getElementById("ecoSpotMetric").textContent = s.metric;
+      document.getElementById("ecoSpotSub").textContent = s.sub;
+      document.getElementById("ecoSpotBar").style.width = `${s.pct}%`;
+    });
+  }
+
+  const ecoItems = [
+    {
+      id: "ai-search",
+      cat: "products",
+      catLabel: "Products · Search & Discovery",
+      title: "AI Civic Search",
+      desc: "Multilingual natural-language search across national and LGU portals with grounded agency citations.",
+      audience: "Citizens & OFWs",
+      components: [
+        { label: "AI & Motion UI", route: "comp-ai" },
+        { label: "Navigation & Search", route: "pat-nav" },
+        { label: "Inputs", route: "inputs" }
+      ]
+    },
+    {
+      id: "workspace",
+      cat: "products",
+      catLabel: "Products · Productivity",
+      title: "Agency Workspace Suite",
+      desc: "Unified documents, procurement sheets, memos, and approval workflows for civil servants.",
+      audience: "Government Staff",
+      components: [
+        { label: "Enterprise Flows", route: "pat-enterprise" },
+        { label: "Primitives", route: "comp-primitives" },
+        { label: "Forms & Table", route: "comp-forms" }
+      ]
+    },
+    {
+      id: "maps",
+      cat: "products",
+      catLabel: "Products · Maps & Local",
+      title: "GeoCivic Maps & Transit",
+      desc: "Locate nearest PhilSys registration centers, DFA consular offices, public transit, and shelters.",
+      audience: "All Citizens",
+      components: [
+        { label: "Civic Portal Kit", route: "comp-civic" },
+        { label: "Cards & Tiles", route: "comp-cards" },
+        { label: "Sheets & Overlays", route: "comp-overlays" }
+      ]
+    },
+    {
+      id: "govpay",
+      cat: "products",
+      catLabel: "Products · Payments",
+      title: "GovPay & Digital Receipts",
+      desc: "Transparent itemized fee breakdowns, PhilSys verification, and instant digital official receipts.",
+      audience: "Citizens & Businesses",
+      components: [
+        { label: "Enterprise Flows", route: "pat-enterprise" },
+        { label: "Forms, Auth & Upload", route: "pat-flows" },
+        { label: "Extended Catalog", route: "comp-catalog" }
+      ]
+    },
+    {
+      id: "cloud",
+      cat: "platforms",
+      catLabel: "Platforms · Cloud & APIs",
+      title: "eGov Cloud & Open API Gateway",
+      desc: "Interoperable agency APIs, Hugging Face open datasets, and zero-trust identity federation.",
+      audience: "Engineers & Architects",
+      components: [
+        { label: "Civic Portal Kit", route: "comp-civic" },
+        { label: "Design Tokens", route: "tokens" },
+        { label: "Agent Skill", route: "dev-skill" }
+      ]
+    },
+    {
+      id: "mobile",
+      cat: "platforms",
+      catLabel: "Platforms · Mobile & Web",
+      title: "Cross-Platform Mobile & Web Shell",
+      desc: "Responsive PWA, Android, and iOS runtime with biometric passkeys and 44px touch targets.",
+      audience: "Mobile & Web Teams",
+      components: [
+        { label: "Selection & Controls", route: "comp-controls" },
+        { label: "Touch & Voice Inputs", route: "inputs" },
+        { label: "Accessibility", route: "accessibility" }
+      ]
+    },
+    {
+      id: "aistudio",
+      cat: "platforms",
+      catLabel: "Platforms · Developer Tools",
+      title: "Civic AI Studio & Agent Sandbox",
+      desc: "Prompt evaluation, agency guardrails, and structured tool-calling workbench for public sector teams.",
+      audience: "Developers & PMs",
+      components: [
+        { label: "Agent Skill", route: "dev-skill" },
+        { label: "Effects & Models", route: "comp-effects" },
+        { label: "AI & Motion UI", route: "comp-ai" }
+      ]
+    },
+    {
+      id: "security",
+      cat: "platforms",
+      catLabel: "Platforms · Privacy & Trust",
+      title: "RA 10173 Privacy & Cyber Defense",
+      desc: "Built-in Data Privacy Act consent banners, 6-digit SMS OTP, and transparent audit trails.",
+      audience: "Security & Compliance",
+      components: [
+        { label: "Extended Catalog", route: "comp-catalog" },
+        { label: "Forms, Auth & Upload", route: "pat-flows" },
+        { label: "Do's & Don'ts", route: "guidelines" }
+      ]
+    },
+    {
+      id: "models-lang",
+      cat: "ai",
+      catLabel: "AI & Models · Intelligence",
+      title: "Philippine Multilingual Models",
+      desc: "Native reasoning and translation across English, Filipino, Cebuano, Ilocano, Hiligaynon, Bikol, Waray, and Kapampangan.",
+      audience: "Nationwide Access",
+      components: [
+        { label: "AI & Motion UI", route: "comp-ai" },
+        { label: "Typography", route: "typography" },
+        { label: "Overview", route: "overview" }
+      ]
+    },
+    {
+      id: "edge-ai",
+      cat: "ai",
+      catLabel: "AI & Models · On-Device",
+      title: "On-Device Edge AI & Adaptive Kits",
+      desc: "Client-side Mood Recognition, Voice Position, and Magnetic UI that adapt interfaces with zero server latency.",
+      audience: "Frontend & Mobile Engineers",
+      components: [
+        { label: "Effects & Models", route: "comp-effects" },
+        { label: "Loading & Feedback", route: "pat-feedback" },
+        { label: "Materials", route: "materials" }
+      ]
+    },
+    {
+      id: "flood-hub",
+      cat: "innovation",
+      catLabel: "Innovation · Crisis & Climate",
+      title: "Project NOAH & AI Flood Hub",
+      desc: "Real-time rainfall, 4-city weather telemetry, and AI flood forecasts paired with LGU emergency alerts.",
+      audience: "DRRMO & Citizens",
+      components: [
+        { label: "Civic Portal Kit", route: "comp-civic" },
+        { label: "Effects & Models", route: "comp-effects" },
+        { label: "Civic Page Templates", route: "patterns" }
+      ]
+    },
+    {
+      id: "civic-labs",
+      cat: "innovation",
+      catLabel: "Innovation · Experimental",
+      title: "BetterGov.PH Civic Labs",
+      desc: "Experimental voice-first applications, real-time open-budget trackers, and liquid motion prototypes.",
+      audience: "Designers & Researchers",
+      components: [
+        { label: "Effects & Models", route: "comp-effects" },
+        { label: "AI & Motion UI", route: "comp-ai" },
+        { label: "Button Configurator", route: "comp-buttons" }
+      ]
+    }
+  ];
+
+  const ecoCardsGrid = document.getElementById("ecoCardsGrid");
+  const ecoCategoryFilters = document.getElementById("ecoCategoryFilters");
+  const ecoSearchInput = document.getElementById("ecoSearchInput");
+  let activeEcoCat = "all";
+  let selectedEcoId = ecoItems[0].id;
+
+  function renderEcoInspector(item) {
+    if (!item) return;
+    document.getElementById("ecoInspCat").textContent = item.catLabel;
+    document.getElementById("ecoInspTitle").textContent = item.title;
+    document.getElementById("ecoInspDesc").textContent = item.desc;
+    document.getElementById("ecoInspMeta").innerHTML = `
+      <span class="bg-badge bg-badge--neutral">${item.audience}</span>
+      <span class="bg-badge bg-badge--neutral">WCAG 2.1 AA</span>
+      <span class="bg-badge bg-badge--neutral">Light &amp; Dark Ready</span>
+    `;
+    const compWrap = document.getElementById("ecoInspComponents");
+    compWrap.innerHTML = item.components
+      .map((c) => `<button class="bg-btn bg-btn--ghost-dark bg-btn--sm" type="button" data-route="${c.route}">${c.label} &rarr;</button>`)
+      .join("");
+  }
+
+  function renderEcoGrid() {
+    if (!ecoCardsGrid) return;
+    const q = (ecoSearchInput ? ecoSearchInput.value : "").trim().toLowerCase();
+    const filtered = ecoItems.filter((item) => {
+      const matchCat = activeEcoCat === "all" || item.cat === activeEcoCat;
+      const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.catLabel.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+    if (!filtered.length) {
+      ecoCardsGrid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--portal-muted);">No matching ecosystem items found.</div>`;
+      return;
+    }
+    ecoCardsGrid.innerHTML = filtered
+      .map(
+        (item) => `<button class="bg-eco-card ${item.id === selectedEcoId ? "is-selected" : ""}" type="button" data-eco-id="${item.id}">
+          <div>
+            <div class="bg-eco-card__cat">${item.catLabel}</div>
+            <h3 class="bg-eco-card__title" style="margin-top:6px;">${item.title}</h3>
+          </div>
+          <p class="bg-eco-card__desc">${item.desc}</p>
+        </button>`
+      )
+      .join("");
+  }
+
+  if (ecoCardsGrid) {
+    renderEcoGrid();
+    renderEcoInspector(ecoItems[0]);
+    ecoCardsGrid.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-eco-id]");
+      if (!card) return;
+      selectedEcoId = card.dataset.ecoId;
+      const item = ecoItems.find((i) => i.id === selectedEcoId);
+      renderEcoGrid();
+      renderEcoInspector(item);
+    });
+  }
+
+  if (ecoCategoryFilters) {
+    ecoCategoryFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-eco-cat]");
+      if (!btn) return;
+      ecoCategoryFilters.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      activeEcoCat = btn.dataset.ecoCat;
+      renderEcoGrid();
+    });
+  }
+
+  if (ecoSearchInput) {
+    ecoSearchInput.addEventListener("input", renderEcoGrid);
   }
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

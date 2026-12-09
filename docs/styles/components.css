@@ -3280,3 +3280,134 @@
   background: #141416 !important;
   color: #ffffff;
 }
+
+
+/* ==========================================================================
+   Products, Platforms, AI & Innovation Hub (Editorial Ecosystem Architecture)
+   ========================================================================== */
+.bg-eco-spotlight {
+  border-radius: var(--radius-cards);
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  padding: clamp(22px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+[data-theme="dark"] .bg-eco-spotlight {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.bg-eco-spotlight__visual {
+  border-radius: 20px;
+  padding: 24px;
+  background: var(--color-studio-mist);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-theme="dark"] .bg-eco-spotlight__visual {
+  background: #141416;
+}
+
+.bg-eco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 16px;
+}
+
+.bg-eco-card {
+  border-radius: 24px;
+  padding: 22px;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-body);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.bg-eco-card:hover {
+  background: #fafafc;
+  transform: translateY(-2px);
+}
+
+.bg-eco-card.is-selected {
+  background: var(--bg-blue);
+  color: #ffffff;
+}
+
+.bg-eco-card.is-selected .bg-eco-card__cat,
+.bg-eco-card.is-selected .bg-eco-card__desc {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme="dark"] .bg-eco-card {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .bg-eco-card:hover {
+  background: #2c2c2e;
+}
+
+[data-theme="dark"] .bg-eco-card.is-selected {
+  background: var(--bg-blue);
+  color: #ffffff;
+}
+
+.bg-eco-card__cat {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bg-blue);
+}
+
+.bg-eco-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bg-eco-card__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--portal-muted);
+}
+
+.bg-eco-inspector {
+  margin-top: 20px;
+  border-radius: 24px;
+  padding: 24px;
+  background: var(--color-gallery-white);
+  color: var(--color-ink);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+[data-theme="dark"] .bg-eco-inspector {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .bg-eco-spotlight,
+  .bg-eco-inspector {
+    grid-template-columns: 1fr;
+  }
+}
