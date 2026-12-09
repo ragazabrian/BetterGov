@@ -3432,6 +3432,112 @@
     });
   }
 
+  // Welcome Interactive Liquid Grid Canvas (Subtle Opacity + Cursor Fluid Warp)
+  const welcomeStage = document.getElementById("welcomeLiquidStage");
+  const welcomeCanvas = document.getElementById("welcomeLiquidGrid");
+  if (welcomeStage && welcomeCanvas && welcomeCanvas.getContext) {
+    const wCtx = welcomeCanvas.getContext("2d");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cw = 0;
+    let ch = 0;
+    let pointer = { x: -9999, y: -9999, active: false };
+    let smooth = { x: -9999, y: -9999, strength: 0 };
+    let tWave = 0;
+
+    function resizeWelcomeCanvas() {
+      const rect = welcomeStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.max(1, Math.floor(rect.width));
+      ch = Math.max(1, Math.floor(rect.height));
+      welcomeCanvas.width = Math.floor(cw * dpr);
+      welcomeCanvas.height = Math.floor(ch * dpr);
+      wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeWelcomeCanvas();
+    window.addEventListener("resize", resizeWelcomeCanvas);
+
+    welcomeStage.addEventListener("mousemove", (e) => {
+      const rect = welcomeStage.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+    welcomeStage.addEventListener("mouseleave", () => {
+      pointer.active = false;
+    });
+
+    function warpPoint(x, y) {
+      let wx = x;
+      let wy = y;
+      // Gentle ambient liquid drift
+      if (!reducedMotion) {
+        wx += Math.sin(y * 0.012 + tWave) * 2.2;
+        wy += Math.cos(x * 0.012 + tWave * 0.9) * 2.2;
+      }
+      if (smooth.strength > 0.005) {
+        const dx = x - smooth.x;
+        const dy = y - smooth.y;
+        const dist = Math.hypot(dx, dy);
+        const radius = 190;
+        if (dist < radius && dist > 0.1) {
+          const force = Math.pow(1 - dist / radius, 2) * 26 * smooth.strength;
+          const wave = Math.sin(dist * 0.045 - tWave * 2.6) * 0.35 + 1;
+          wx += (dx / dist) * force * wave;
+          wy += (dy / dist) * force * wave;
+        }
+      }
+      return [wx, wy];
+    }
+
+    function drawLiquidGrid() {
+      const welcomeSec = document.getElementById("section-welcome");
+      if (welcomeSec && welcomeSec.classList.contains("is-active")) {
+        if (cw === 0 || ch === 0) resizeWelcomeCanvas();
+        wCtx.clearRect(0, 0, cw, ch);
+        if (!reducedMotion) tWave += 0.018;
+
+        if (pointer.active) {
+          if (smooth.x < -5000) { smooth.x = pointer.x; smooth.y = pointer.y; }
+          smooth.x += (pointer.x - smooth.x) * 0.14;
+          smooth.y += (pointer.y - smooth.y) * 0.14;
+          smooth.strength += (1 - smooth.strength) * 0.12;
+        } else {
+          smooth.strength *= 0.92;
+        }
+
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const spacing = 52;
+        const step = 18;
+        wCtx.lineWidth = 1;
+        wCtx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.045)" : "rgba(29, 29, 31, 0.036)";
+
+        // Vertical liquid lines
+        for (let x = 0; x <= cw + spacing; x += spacing) {
+          wCtx.beginPath();
+          for (let y = 0; y <= ch + step; y += step) {
+            const [wx, wy] = warpPoint(x, y);
+            if (y === 0) wCtx.moveTo(wx, wy);
+            else wCtx.lineTo(wx, wy);
+          }
+          wCtx.stroke();
+        }
+
+        // Horizontal liquid lines
+        for (let y = 0; y <= ch + spacing; y += spacing) {
+          wCtx.beginPath();
+          for (let x = 0; x <= cw + step; x += step) {
+            const [wx, wy] = warpPoint(x, y);
+            if (x === 0) wCtx.moveTo(wx, wy);
+            else wCtx.lineTo(wx, wy);
+          }
+          wCtx.stroke();
+        }
+      }
+      requestAnimationFrame(drawLiquidGrid);
+    }
+    drawLiquidGrid();
+  }
+
   const initialRoute = (window.location.hash || "#welcome").replace("#", "");
   navigate(initialRoute);
   refreshLucide();
