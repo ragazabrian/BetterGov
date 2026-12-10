@@ -4173,3 +4173,32 @@ html:not([lang="en"]) .pds-hero__title {
   display: block;
   flex-shrink: 0;
 }
+
+/* Smooth Scrolling & Section Scroll-Triggered Reveal */
+html {
+  scroll-behavior: smooth;
+}
+
+.page-section.is-active .section-block.ds-scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.page-section.is-active .section-block.ds-scroll-reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-section.is-active .section-block.ds-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

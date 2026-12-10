@@ -4485,7 +4485,41 @@
     govList.addEventListener("change", syncGov);
   }
 
+  function initSectionScrollReveal() {
+    const activePage = document.querySelector(".page-section.is-active");
+    if (!activePage) return;
+    const blocks = Array.from(activePage.querySelectorAll(".section-block"));
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      blocks.forEach((b) => { b.classList.remove("ds-scroll-reveal"); b.classList.add("is-inview"); });
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+    );
+    blocks.forEach((b) => {
+      b.classList.add("ds-scroll-reveal");
+      const rect = b.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        b.classList.add("is-inview");
+      } else {
+        b.classList.remove("is-inview");
+        obs.observe(b);
+      }
+    });
+  }
+
+  window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
+
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
   navigate(initialRoute);
+  setTimeout(initSectionScrollReveal, 40);
   refreshLucide();
 })();
