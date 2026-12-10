@@ -4431,6 +4431,17 @@ body {
   transform: scale(1);
 }
 
+.studio-density-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.studio-density-row .studio-pill {
+  padding: 0 8px;
+  font-size: 11px;
+}
+
 .studio-mode-card__foot {
   display: flex;
   justify-content: flex-end;

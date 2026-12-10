@@ -4562,6 +4562,20 @@
   }
   syncStudioModeCard();
 
+  const densityBtns = document.querySelectorAll("[data-studio-density]");
+  densityBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const d = btn.dataset.studioDensity || "default";
+      document.documentElement.setAttribute("data-density", d);
+      densityBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("studio-pill--solid", active);
+        b.classList.toggle("studio-pill--ghost", !active);
+        b.setAttribute("aria-checked", String(active));
+      });
+    });
+  });
+
   window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

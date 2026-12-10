@@ -24,9 +24,11 @@
   ],
   "exports": {
     "./tokens.css": "./tokens/tokens.css",
+    "./foundations.css": "./tokens/foundations.css",
     "./tailwind.css": "./tokens/tailwind.css",
     "./tokens.json": "./tokens/tokens.json",
     "./components.css": "./docs/styles/components.css",
+    "./icons/sprite.svg": "./tokens/icons/sprite.svg",
     "./logo.svg": "./docs/assets/bettergov-logo.svg",
     "./favicon.svg": "./docs/assets/favicon.svg"
   },

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-density="default">
 
 <head>
   <meta charset="UTF-8" />
@@ -14,6 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/foundations.css" />
   <link rel="stylesheet" href="styles/components.css" />
   <link rel="stylesheet" href="styles/portal.css" />
   <script>
@@ -255,6 +256,14 @@
             </span>
             <span class="studio-mode-opt__check" aria-hidden="true">✓</span>
           </button>
+        </div>
+        <div class="studio-mode-card__head">
+          <div class="studio-mode-card__title">Density</div>
+        </div>
+        <div class="studio-density-row" role="radiogroup" aria-label="Spacing density">
+          <button type="button" class="studio-pill studio-pill--ghost" data-studio-density="compact" role="radio" aria-checked="false">Compact</button>
+          <button type="button" class="studio-pill studio-pill--solid" data-studio-density="default" role="radio" aria-checked="true">Default</button>
+          <button type="button" class="studio-pill studio-pill--ghost" data-studio-density="comfortable" role="radio" aria-checked="false">Comfy</button>
         </div>
         <div class="studio-mode-card__foot">
           <button type="button" class="studio-pill studio-pill--ghost" data-route="found-token-arch">Tokens</button>
