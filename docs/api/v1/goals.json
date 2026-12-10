@@ -1,0 +1,19 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-11T00:00:00Z",
+  "owner": "Brian Jess Ragaza",
+  "problem": "Fragmented agency portals duplicate CSS, break WCAG contrast, and slow down citizen transactions on mobile networks.",
+  "evidenceStatus": "verified",
+  "outcomes": [
+    { "statement": "Agency teams ship WCAG 2.1 AA compliant mobile forms in half the review cycles.", "signal": "Zero axe-core blockers in CI" },
+    { "statement": "Every portal supports all 8 Philippine languages from one shared token and i18n architecture.", "signal": "100% key parity across 8 languages" }
+  ],
+  "constraints": [
+    "Zero external runtime bloat for low-bandwidth rural 3G users",
+    "Preserve canonical BetterGov.PH font stack across all surfaces"
+  ],
+  "nonGoals": [
+    "No bespoke one-off marketing themes per agency",
+    "No proprietary third-party SaaS lock-in"
+  ]
+}

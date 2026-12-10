@@ -5000,6 +5000,121 @@
       }
     }
 
+    // BetterGov.PH Live REST API Client + Static Edge JSON Fallback
+    const BetterGovAPI = (() => {
+      const ENDPOINTS = {
+        guides: { rest: "/api/v1/guides", static: "./api/v1/guides.json" },
+        tokens: { rest: "/api/v1/tokens", static: "./api/v1/tokens.json" },
+        roadmap: { rest: "/api/v1/roadmap", static: "./api/v1/roadmap.json" },
+        goals: { rest: "/api/v1/goals", static: "./api/v1/goals.json" },
+        skills: { rest: "/api/v1/skills", static: "./api/v1/skills.json" },
+        "mcp-context": { rest: "/api/v1/mcp/context", static: "./api/v1/mcp-context.json" },
+        openapi: { rest: "/api/v1/openapi.json", static: "./api/v1/openapi.json" },
+        health: { rest: "/api/v1/health", static: "./api/v1/health.json" }
+      };
+
+      async function get(key) {
+        const ep = ENDPOINTS[key];
+        if (!ep) throw new Error(`Unknown API endpoint: ${key}`);
+        const base = window.BETTERGOV_API_URL || "";
+        const t0 = performance.now();
+        // Prefer static JSON on GitHub Pages, live REST when served via Node server or custom API URL
+        const isStaticHost = !base && /github\.io$/i.test(window.location.hostname);
+        const primary = isStaticHost ? ep.static : `${base}${ep.rest}`;
+        const fallback = isStaticHost ? ep.rest : ep.static;
+        let res = await fetch(primary).catch(() => null);
+        let usedUrl = primary;
+        if (!res || !res.ok || !(res.headers.get("content-type") || "").includes("json")) {
+          res = await fetch(fallback);
+          usedUrl = fallback;
+        }
+        const data = await res.json();
+        return { status: res.status, ms: Math.max(1, Math.round(performance.now() - t0)), url: usedUrl, data };
+      }
+
+      async function saveRoadmap(items) {
+        try {
+          localStorage.setItem("bettergov_roadmap_v1", JSON.stringify(items));
+        } catch (e) { }
+        const base = window.BETTERGOV_API_URL || "";
+        if (!base && /github\.io$/i.test(window.location.hostname)) {
+          return { persisted: "localStorage" };
+        }
+        try {
+          const res = await fetch(`${base}/api/v1/roadmap`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items })
+          });
+          if (res.ok) return { persisted: "api" };
+        } catch (e) { }
+        return { persisted: "localStorage" };
+      }
+
+      return { get, saveRoadmap };
+    })();
+    window.BetterGovAPI = BetterGovAPI;
+
+    // Hydrate saved AI-Ready Roadmap statuses from localStorage / API & persist changes
+    if (roadmapList) {
+      try {
+        const saved = JSON.parse(localStorage.getItem("bettergov_roadmap_v1") || "null");
+        if (Array.isArray(saved)) {
+          const rows = Array.from(roadmapList.querySelectorAll(".ds-roadmap-row"));
+          const labels = { verified: "Verified", progress: "In Progress", gap: "Gap" };
+          rows.forEach((row, i) => {
+            if (saved[i] && labels[saved[i].status]) {
+              row.dataset.status = saved[i].status;
+              const b = row.querySelector(".ds-rm-badge");
+              if (b) b.textContent = labels[saved[i].status];
+            }
+          });
+          const elV = document.getElementById("dsRmVerified");
+          const elP = document.getElementById("dsRmProgress");
+          const elG = document.getElementById("dsRmGap");
+          if (elV) elV.textContent = String(rows.filter((r) => r.dataset.status === "verified").length);
+          if (elP) elP.textContent = String(rows.filter((r) => r.dataset.status === "progress").length);
+          if (elG) elG.textContent = String(rows.filter((r) => r.dataset.status === "gap").length);
+        }
+      } catch (e) { }
+      roadmapList.addEventListener("click", () => {
+        const rows = Array.from(roadmapList.querySelectorAll(".ds-roadmap-row"));
+        const payload = rows.map((r, i) => ({
+          id: `f-${i + 1}`,
+          order: i + 1,
+          title: (r.querySelector("strong") || {}).textContent || "",
+          detail: (r.querySelector("small") || {}).textContent || "",
+          status: r.dataset.status || "progress"
+        }));
+        BetterGovAPI.saveRoadmap(payload);
+      });
+    }
+
+    // Wire Live BetterGov.PH REST API Explorer
+    const apiExplorerBtns = document.getElementById("dsApiExplorerBtns");
+    const apiExplorerStatus = document.getElementById("dsApiExplorerStatus");
+    const apiExplorerOutput = document.getElementById("dsApiExplorerOutput");
+    if (apiExplorerBtns && apiExplorerStatus && apiExplorerOutput) {
+      const runApiExplorer = async (epKey) => {
+        apiExplorerStatus.textContent = `Fetching ${epKey}...`;
+        try {
+          const result = await BetterGovAPI.get(epKey);
+          apiExplorerStatus.textContent = `${result.status} OK · ${result.ms}ms · ${result.url}`;
+          apiExplorerOutput.textContent = JSON.stringify(result.data, null, 2);
+        } catch (err) {
+          apiExplorerStatus.textContent = `Error · ${err.message}`;
+          apiExplorerOutput.textContent = JSON.stringify({ error: err.message }, null, 2);
+        }
+      };
+      apiExplorerBtns.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-api-ep]");
+        if (!btn) return;
+        apiExplorerBtns.querySelectorAll("[data-api-ep]").forEach((b) => b.classList.toggle("is-selected", b === btn));
+        runApiExplorer(btn.dataset.apiEp);
+      });
+      runApiExplorer("guides");
+    }
+
     window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
 
     const initialRoute = (window.location.hash || "#overview").replace("#", "");

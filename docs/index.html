@@ -6393,6 +6393,30 @@ export function verifyAgencyWebhook(rawBody, signatureHeader, signingSecret) {
 }</code></pre>
             </div>
           </div>
+          <div class="section-block">
+            <h2 class="section-heading">3. Live BetterGov.PH REST API Explorer (v1.1.0)</h2>
+            <p class="section-block__sub" style="margin-bottom:14px;">
+              Test real BetterGov.PH Design System API endpoints live. Works out of the box against static edge JSON on GitHub Pages and upgrades automatically to full read/write REST persistence when running <code>npm start</code> (<code>server/index.mjs</code>).
+            </p>
+            <div class="ds-guides-filter" id="dsApiExplorerBtns" role="group" aria-label="Test live API endpoints" style="margin-bottom:14px;">
+              <button type="button" class="bg-chip is-selected" data-api-ep="guides">GET /api/v1/guides</button>
+              <button type="button" class="bg-chip" data-api-ep="tokens">GET /api/v1/tokens</button>
+              <button type="button" class="bg-chip" data-api-ep="roadmap">GET /api/v1/roadmap</button>
+              <button type="button" class="bg-chip" data-api-ep="skills">GET /api/v1/skills</button>
+              <button type="button" class="bg-chip" data-api-ep="mcp-context">GET /api/v1/mcp/context</button>
+              <button type="button" class="bg-chip" data-api-ep="openapi">GET /api/v1/openapi.json</button>
+            </div>
+            <div class="workbench__code">
+              <div class="workbench__code-bar">
+                <span id="dsApiExplorerStatus">200 OK · ./api/v1/guides.json</span>
+                <div style="display:flex;gap:8px;">
+                  <a href="api/v1/openapi.json" target="_blank" rel="noopener" class="bg-btn bg-btn--ghost bg-btn--sm">OpenAPI 3.1 ↗</a>
+                  <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsApiExplorerOutput">Copy JSON</button>
+                </div>
+              </div>
+              <pre style="max-height:360px;overflow:auto;"><code id="dsApiExplorerOutput">Loading live API response...</code></pre>
+            </div>
+          </div>
         </div>
       </section>
 

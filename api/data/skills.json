@@ -1,0 +1,29 @@
+{
+  "version": "1.1.0",
+  "skills": [
+    {
+      "id": "token-review",
+      "name": "bettergov-token-review",
+      "title": "Token Review Skill",
+      "filename": "bettergov-token-review/SKILL.md",
+      "summary": "Audit a UI component against BetterGov.PH semantic tokens and WCAG AA rules.",
+      "markdown": "---\nname: bettergov-token-review\ndescription: Audit a UI component against BetterGov.PH semantic tokens and WCAG AA rules.\n---\n# Scope & Boundaries\n- Only inspect semantic token usage, contrast, focus rings, and 4px spacing alignment.\n- Do not rewrite unrelated business logic or swap the BetterGov.PH font stack.\n\n# Required Context\n- tokens/foundations.css\n- tokens/tokens.css\n- TOKENS.md\n\n# Done Criteria\n1. Zero hardcoded hex colors or raw pixel spacing outside the 4px scale.\n2. Focus rings visible at 2px with >= 3:1 non-text contrast in Light and Dark modes.\n3. Report lists exact file, line, failing rule, and drop-in semantic token replacement."
+    },
+    {
+      "id": "component-docs",
+      "name": "bettergov-component-docs",
+      "title": "Component Documentation Skill",
+      "filename": "bettergov-component-docs/SKILL.md",
+      "summary": "Generate BetterGov.PH anatomy specs, state matrices, and WCAG tables from component code.",
+      "markdown": "---\nname: bettergov-component-docs\ndescription: Generate BetterGov.PH anatomy specs, state matrices, and WCAG tables from component code.\n---\n# Scope & Boundaries\n- Read the target component CSS/JSX and extract slots, states, keyboard bindings, and ARIA roles.\n- Keep copy concise, plain-language, and free of em-dashes or third-party brand mentions.\n\n# Required Context\n- tokens/tokens.css\n- docs/index.html (existing component section structure)\n\n# Done Criteria\n1. Anatomy table lists every slot, semantic token, and min touch target (44px/48px).\n2. State matrix covers Default, Hover, Focus-Visible, Active, Disabled, and Error.\n3. Accessibility section specifies ARIA roles, keyboard shortcuts, and screen reader labels."
+    },
+    {
+      "id": "design-review",
+      "name": "bettergov-design-review",
+      "title": "Design Review Skill",
+      "filename": "bettergov-design-review/SKILL.md",
+      "summary": "Grade pull requests and Figma frames against BetterGov.PH foundations and citizen UX rules.",
+      "markdown": "---\nname: bettergov-design-review\ndescription: Grade pull requests and Figma frames against BetterGov.PH foundations and citizen UX rules.\n---\n# Scope & Boundaries\n- Evaluate spacing, concentric corner radii, Light/Dark contrast, mobile reflow (320px), and 8-language i18n readiness.\n- Prioritize blocking accessibility defects over subjective visual preferences.\n\n# Required Context\n- tokens/foundations.css\n- Figma MCP get_variable_defs (when reviewing Figma frames)\n\n# Done Criteria\n1. Every finding cites the exact BetterGov.PH foundation rule and severity (Blocker / Warning).\n2. Verifies nested radius formula: innerRadius = max(0, outerRadius - padding).\n3. Confirms zero horizontal overflow at 320px and prefers-reduced-motion compliance."
+    }
+  ]
+}

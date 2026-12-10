@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bettergov-design-system-api
+    runtime: node
+    plan: free
+    buildCommand: "node scripts/build-static-api.mjs"
+    startCommand: "node server/index.mjs"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production

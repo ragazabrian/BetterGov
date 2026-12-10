@@ -1,0 +1,26 @@
+{
+  "version": "1.1.0",
+  "system": "BetterGov.PH Design System",
+  "owner": "Brian Jess Ragaza",
+  "files": [
+    "TOKENS.md",
+    "tokens/tokens.css",
+    "tokens/foundations.css",
+    "tokens/tokens.json",
+    "icons/sprite.svg"
+  ],
+  "guardrails": [
+    "Use only BetterGov.PH semantic variables (--sem-*, --color-*, --space-*, --radius-*).",
+    "Never hardcode raw hex colors or arbitrary pixel spacing outside the 4px scale.",
+    "Verify WCAG 2.1 AA contrast in both Light and Dark themes.",
+    "Maintain 2px focus-visible rings with concentric corner radii and prefers-reduced-motion support."
+  ],
+  "mcpConfig": {
+    "mcpServers": {
+      "figma-dev-mode": {
+        "url": "http://127.0.0.1:3845/mcp",
+        "transport": "sse"
+      }
+    }
+  }
+}

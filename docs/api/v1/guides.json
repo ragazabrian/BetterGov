@@ -1,0 +1,188 @@
+{
+  "version": "1.1.0",
+  "owner": "Brian Jess Ragaza",
+  "guides": [
+    {
+      "slug": "get-started-library",
+      "category": "Start Here",
+      "tags": ["general"],
+      "title": "Get started with the library",
+      "summary": "How the library is organized across Start, Foundations, Components, Patterns, Inputs, and Developing, and what each layer owns.",
+      "route": "overview",
+      "steps": [
+        "Start in Foundations to review Primitive (--prim-*) and Semantic (--sem-*) tokens before building screens.",
+        "Use Components for accessible, theme-aware building blocks (Buttons, Cards, Menus, Widgets, Tables).",
+        "Follow Patterns for multi-step citizen flows, empty/offline recovery, and editorial layouts.",
+        "Consult Developing for AI Context bundles, Figma MCP setup, and reusable SKILL.md templates."
+      ]
+    },
+    {
+      "slug": "give-ai-system-context",
+      "category": "Start Here",
+      "tags": ["general", "ai-context"],
+      "title": "Give AI the context of your design system",
+      "summary": "Why AI assistants need explicit token and rule files, how to attach them, and how to combine multiple foundation specs in one session.",
+      "route": "dev-ai-context",
+      "steps": [
+        "Attach tokens/tokens.css, tokens/foundations.css, and TOKENS.md at the start of every AI session.",
+        "Instruct the assistant to consume only semantic variables (--sem-*, --color-*, --space-*, --radius-*).",
+        "Keep one task per conversation and grade outputs in a fresh session to catch guessed values."
+      ]
+    },
+    {
+      "slug": "foundation-build-order",
+      "category": "Start Here",
+      "tags": ["general"],
+      "title": "Choose which foundation to build first",
+      "summary": "Follow the natural dependency order: Color, Typography, Borders & Radii, Elevation, Spacing, Layout, then Motion.",
+      "route": "start-roadmap",
+      "steps": [
+        "Lock Color tonal primitives and Light/Dark semantic roles first so every surface has verified contrast.",
+        "Establish Typography rem primitives and 5-tier Dynamic Type roles next.",
+        "Define Borders & Radii (hairline, control, 2px focus ring, concentric inner radius math).",
+        "Layer Elevation planes, 4px Spacing density modes, responsive Layout grids, and Motion tokens."
+      ]
+    },
+    {
+      "slug": "setup-figma-libraries",
+      "category": "Start Here",
+      "tags": ["general", "figma"],
+      "title": "Set up foundation libraries in Figma",
+      "summary": "Import foundations into your workspace, publish them as team libraries, and keep variable modes synchronized across product files.",
+      "route": "found-token-arch",
+      "steps": [
+        "Organize Figma Variable Collections into Primitives (hidden from publishing) and Semantics (Light / Dark modes).",
+        "Publish foundation libraries separately from product-specific component kits so updates roll out safely.",
+        "Pin library versions before major agency portal releases to avoid unexpected token drift."
+      ]
+    },
+    {
+      "slug": "keep-foundations-consistent",
+      "category": "Start Here",
+      "tags": ["general", "figma"],
+      "title": "Keep foundations consistent with each other",
+      "summary": "Align shared decisions across layers: semantic naming, 4px base grid units, and Light/Dark variable modes so everything reads as one system.",
+      "route": "found-token-arch",
+      "steps": [
+        "Use one consistent naming convention (--prim-* for raw scales, --sem-* for adaptive roles).",
+        "Tie padding, gap, icon sizes, and focus offsets to the 4px base grid.",
+        "Verify Light and Dark modes together whenever editing borders, shadows, or surface containers."
+      ]
+    },
+    {
+      "slug": "connect-figma-mcp",
+      "category": "Start Here",
+      "tags": ["general", "figma", "ai-context"],
+      "title": "Connect your Figma file to AI with MCP",
+      "summary": "Let AI read live Figma variables directly over MCP so generated UI uses verified semantic tokens instead of guessed hex values.",
+      "route": "dev-ai-context",
+      "steps": [
+        "Enable the Figma Desktop MCP server or remote Figma MCP endpoint in your AI client config (mcp.json).",
+        "Select a component frame in Figma and run get_variable_defs + get_design_context.",
+        "Diff live Figma variable values against tokens/tokens.css and tokens/foundations.css before opening a PR."
+      ]
+    },
+    {
+      "slug": "run-staged-prompts",
+      "category": "Start Here",
+      "tags": ["general", "prompts"],
+      "title": "Run staged prompts from the library",
+      "summary": "Structure prompts by stage (Audit, Adapt, Verify), attach only the required foundation files, and isolate each check into a clean conversation.",
+      "route": "dev-agents",
+      "steps": [
+        "Stage 1 (Audit): Pass existing component code with tokens.css to list hardcoded values and WCAG gaps.",
+        "Stage 2 (Adapt): Apply semantic token replacements without altering layout or font stacks.",
+        "Stage 3 (Verify): Run a clean verification check for 320px reflow, 2px focus rings, and Light/Dark contrast."
+      ]
+    },
+    {
+      "slug": "developer-handoff",
+      "category": "Start Here",
+      "tags": ["general", "handoff"],
+      "title": "Hand off foundations to developers",
+      "summary": "Combine handoff output from every foundation into one unified CSS/JSON token package with shared naming and instant theme switching.",
+      "route": "dev-resources",
+      "steps": [
+        "Export tokens/tokens.css and tokens/foundations.css as versioned immutable release artifacts.",
+        "Run node scripts/dss-check.mjs in CI to block unapproved hex colors or raw pixel overrides.",
+        "Verify [data-theme='dark'] switching updates every surface, border, and label automatically."
+      ]
+    },
+    {
+      "slug": "color-foundation",
+      "category": "Foundation Playbook",
+      "tags": ["figma", "ai-context", "prompts"],
+      "title": "Color Foundation Playbook",
+      "summary": "Tonal reference ramps (0-100), semantic roles, surface containers, Light/Dark modes, and WCAG AA/AAA contrast audits.",
+      "route": "colors",
+      "steps": [
+        "Map brand and civic colors into 0-100 tonal primitives (--prim-blue-*, --prim-red-*, --prim-neutral-*).",
+        "Bind components strictly to semantic roles (--sem-color-primary, --sem-surface-default, --sem-label-primary).",
+        "Never convey selection or error state by color alone; pair with stroke weight or iconography."
+      ]
+    },
+    {
+      "slug": "typography-foundation",
+      "category": "Foundation Playbook",
+      "tags": ["figma", "ai-context", "prompts"],
+      "title": "Typography Foundation Playbook",
+      "summary": "Atomic rem size/weight/leading primitives mapped to 5-tier Dynamic Type semantic roles with 200% zoom reflow checks.",
+      "route": "typography",
+      "steps": [
+        "Preserve the canonical BetterGov.PH font stack (--prim-font-display, --prim-font-body, --prim-font-mono).",
+        "Use rem-based size primitives (--prim-text-11 through --prim-text-64) so user browser zoom works seamlessly.",
+        "Apply semantic roles (Display, Headline, Title, Body, Label) consistently across desktop and mobile."
+      ]
+    },
+    {
+      "slug": "border-radius-foundation",
+      "category": "Foundation Playbook",
+      "tags": ["figma", "ai-context", "prompts"],
+      "title": "Borders & Radii Foundation Playbook",
+      "summary": "Hairline, control, and 2px focus stroke hierarchy paired with concentric nested corner radius math.",
+      "route": "found-border-radius",
+      "steps": [
+        "Use 1px hairline borders for dark-mode surface edge separation and 1.5px borders for form controls.",
+        "Enforce 2px visible :focus-visible outlines with 2px offset and matching corner radius.",
+        "Compute nested corners using innerRadius = max(0, outerRadius - padding)."
+      ]
+    },
+    {
+      "slug": "elevation-foundation",
+      "category": "Foundation Playbook",
+      "tags": ["figma", "ai-context", "prompts"],
+      "title": "Elevation Foundation Playbook",
+      "summary": "4 surface planes, light and dark shadow pairs, hairline dark-mode borders, and overlay stacking rules.",
+      "route": "found-elevation",
+      "steps": [
+        "Separate canvas, cards, floating menus, and modal dialogs across 4 explicit elevation planes.",
+        "In Dark Mode, pair subtle elevation shadows with 1px translucent hairline borders so edges stay legible."
+      ]
+    },
+    {
+      "slug": "spacing-layout-foundation",
+      "category": "Foundation Playbook",
+      "tags": ["figma", "ai-context", "prompts"],
+      "title": "Spacing & Layout Foundation Playbook",
+      "summary": "4px base spacing scale, density modes, responsive grid containers, and 320px narrow-viewport reflow.",
+      "route": "spacing",
+      "steps": [
+        "Keep all padding and gaps on the 4px base grid (4, 8, 12, 16, 20, 24, 32, 48, 64px).",
+        "Maintain minimum 44px/48px touch targets on mobile interactive controls.",
+        "Verify zero horizontal overflow across 320px mobile, 768px tablet, and 1440px desktop viewports."
+      ]
+    },
+    {
+      "slug": "motion-foundation",
+      "category": "Foundation Playbook",
+      "tags": ["figma", "ai-context", "prompts"],
+      "title": "Motion Foundation Playbook",
+      "summary": "Duration, easing, and distance tokens with strict prefers-reduced-motion compliance.",
+      "route": "found-motion-density",
+      "steps": [
+        "Use exponential deceleration curves for UI transitions and keep micro-interactions under 250ms.",
+        "Always honor @media (prefers-reduced-motion: reduce) to eliminate disorienting motion."
+      ]
+    }
+  ]
+}

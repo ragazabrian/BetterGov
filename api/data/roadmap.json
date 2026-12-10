@@ -1,0 +1,62 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-10T16:59:05.773Z",
+  "items": [
+    {
+      "id": "color",
+      "order": 1,
+      "title": "Color Foundation",
+      "detail": "Semantic roles, Light/Dark modes, WCAG AA/AAA checked",
+      "status": "verified"
+    },
+    {
+      "id": "typography",
+      "order": 2,
+      "title": "Typography Foundation",
+      "detail": "Responsive display/body/mono scale with reading line-height",
+      "status": "verified"
+    },
+    {
+      "id": "border",
+      "order": 3,
+      "title": "Border Foundation",
+      "detail": "Hairline, control, and 2px focus ring stroke hierarchy",
+      "status": "verified"
+    },
+    {
+      "id": "radius",
+      "order": 4,
+      "title": "Radius Foundation",
+      "detail": "Shape categories, nested corner math, focus geometry",
+      "status": "verified"
+    },
+    {
+      "id": "elevation",
+      "order": 5,
+      "title": "Elevation Foundation",
+      "detail": "4 surface planes with dark-mode hairline fallbacks",
+      "status": "verified"
+    },
+    {
+      "id": "spacing",
+      "order": 6,
+      "title": "Spacing Foundation",
+      "detail": "4px base scale & density modes audited across components",
+      "status": "progress"
+    },
+    {
+      "id": "layout",
+      "order": 7,
+      "title": "Layout Foundation",
+      "detail": "Container max-widths, sidebar panes & 320px mobile reflow",
+      "status": "progress"
+    },
+    {
+      "id": "motion",
+      "order": 8,
+      "title": "Motion Foundation",
+      "detail": "Intent tokens verified with automated reduced-motion tests",
+      "status": "gap"
+    }
+  ]
+}

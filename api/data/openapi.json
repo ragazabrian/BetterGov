@@ -1,0 +1,65 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BetterGov.PH Design System API",
+    "version": "1.1.0",
+    "description": "Production REST API for BetterGov.PH Design System guides, primitive and semantic tokens, AI-ready roadmap persistence, goals records, reusable AI skills, and MCP context bundles.",
+    "contact": {
+      "name": "Brian Jess Ragaza",
+      "url": "https://github.com/ragazabrian/BetterGov"
+    }
+  },
+  "servers": [
+    { "url": "http://localhost:8787", "description": "Local Node.js API server" },
+    { "url": "https://ragazabrian.github.io/BetterGov", "description": "Static JSON API on GitHub Pages" }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": { "summary": "Service health and uptime", "responses": { "200": { "description": "Healthy" } } }
+    },
+    "/api/v1/guides": {
+      "get": {
+        "summary": "List all design system guides and foundation playbooks",
+        "parameters": [
+          { "name": "tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Array of guides" } }
+      }
+    },
+    "/api/v1/guides/{slug}": {
+      "get": {
+        "summary": "Fetch a single guide by slug",
+        "parameters": [{ "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Guide detail" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/tokens": {
+      "get": { "summary": "Fetch Primitive and Semantic design tokens", "responses": { "200": { "description": "Token map" } } }
+    },
+    "/api/v1/roadmap": {
+      "get": { "summary": "Fetch AI-Ready Roadmap foundation statuses", "responses": { "200": { "description": "Roadmap profile" } } },
+      "put": { "summary": "Persist updated AI-Ready Roadmap statuses", "responses": { "200": { "description": "Saved roadmap" } } }
+    },
+    "/api/v1/goals": {
+      "get": { "summary": "Fetch Design System Goals Record", "responses": { "200": { "description": "Goals record" } } },
+      "put": { "summary": "Persist updated Design System Goals Record", "responses": { "200": { "description": "Saved goals" } } }
+    },
+    "/api/v1/skills": {
+      "get": { "summary": "List reusable AI Skills (SKILL.md)", "responses": { "200": { "description": "Skills catalog" } } }
+    },
+    "/api/v1/skills/{id}": {
+      "get": {
+        "summary": "Fetch a single Skill as JSON or raw Markdown (?format=markdown)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["json", "markdown"] } }
+        ],
+        "responses": { "200": { "description": "Skill document" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/v1/mcp/context": {
+      "get": { "summary": "Unified AI & Figma MCP context bundle", "responses": { "200": { "description": "MCP context JSON" } } }
+    }
+  }
+}
