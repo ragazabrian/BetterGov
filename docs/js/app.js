@@ -4549,9 +4549,11 @@
   });
   if (studioRailThemeBtn) {
     studioRailThemeBtn.addEventListener("click", () => {
-      const themeBtn = document.getElementById("themeToggleBtn");
-      if (themeBtn) themeBtn.click();
-      setTimeout(syncStudioModeCard, 10);
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
+      syncStudioModeCard();
     });
   }
   const topThemeBtn = document.getElementById("themeToggleBtn");
