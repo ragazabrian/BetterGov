@@ -4517,6 +4517,15 @@
   }
 
   // Studio Workspace Icon Rail & Mode Selector Card
+  const studioCollapseBtn = document.getElementById("studioSidebarCollapseBtn");
+  if (studioCollapseBtn) {
+    studioCollapseBtn.addEventListener("click", () => {
+      const collapsed = document.body.classList.toggle("sidebar-collapsed");
+      studioCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
+      studioCollapseBtn.classList.toggle("is-active", collapsed);
+    });
+  }
+
   const railBtns = document.querySelectorAll(".studio-rail__btn[data-rail-route]");
   railBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
