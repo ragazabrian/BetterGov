@@ -15,7 +15,17 @@
     { title: "Accessibility", category: "Foundations", route: "accessibility", keywords: "wcag contrast voiceover dynamic type touch target" },
     { title: "Icons", category: "Foundations", route: "icons", keywords: "icon lucide svg stroke" },
     { title: "UX Writing & Content", category: "Foundations", route: "found-writing", keywords: "ux writing handbook content voice tone plain language microcopy" },
-    { title: "Token Architecture", category: "Foundations", route: "found-token-arch", keywords: "token architecture primitives semantic component layers modes dark light" },
+    { title: "Primitives & Semantics", category: "Foundations", route: "found-token-arch", keywords: "token architecture primitives semantic component layers modes dark light" },
+    { title: "Elevation & Planes", category: "Foundations", route: "found-elevation", keywords: "elevation planes z-index shadow surface hairline level" },
+    { title: "Motion & Density", category: "Foundations", route: "found-motion-density", keywords: "motion easing duration density compact comfortable spacing" },
+    { title: "Navigation Bars & Rails", category: "Components", route: "comp-nav-bars", keywords: "navigation rail segmented control breadcrumb pagination tab bar" },
+    { title: "Date, Time & Pickers", category: "Components", route: "comp-pickers", keywords: "date picker time slot appointment pht calendar" },
+    { title: "Badges, Avatars & Progress", category: "Components", route: "comp-status", keywords: "badge avatar stack progress bar status pill indicator" },
+    { title: "Multi-Step Wizards", category: "Patterns", route: "pat-wizards", keywords: "wizard stepper onboarding multi-step booking flow" },
+    { title: "Empty, Error & Offline", category: "Patterns", route: "pat-empty-states", keywords: "empty state error recovery offline rural bandwidth" },
+    { title: "Pointer, Focus & Shortcuts", category: "Inputs", route: "inputs-keyboard", keywords: "keyboard shortcut focus ring tab accessibility" },
+    { title: "PH Masks & Validation", category: "Inputs", route: "inputs-validation", keywords: "mask validation philippine mobile +63 bir tin philsys psn" },
+    { title: "Gestures & Touch Targets", category: "Inputs", route: "inputs-gestures", keywords: "touch target 48px 44px mobile gesture ergonomics" },
     { title: "Interaction States", category: "Foundations", route: "found-states", keywords: "states default hover focus active disabled error loading matrix" },
     { title: "Data Visualization", category: "Foundations", route: "found-dataviz", keywords: "data visualization charts colors categorical budget bar telemetry" },
     { title: "Localization (8 PH)", category: "Foundations", route: "found-i18n", keywords: "internationalization localization i18n philippine languages expansion pst php" },
@@ -4657,6 +4667,82 @@
       clearTimeout(sidebarScrollTimer);
       sidebarScrollTimer = setTimeout(() => sidebar.classList.remove("is-scrolling"), 900);
     }, { passive: true });
+  }
+
+  // Interactive Demos for New Foundations, Components, Patterns & Inputs Pages
+  const densityDemoTabs = document.getElementById("dsDensityDemoTabs");
+  const densityPreview = document.getElementById("dsDensityPreview");
+  if (densityDemoTabs && densityPreview) {
+    densityDemoTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-demo-density]");
+      if (!btn) return;
+      densityDemoTabs.querySelectorAll(".bg-chip").forEach((c) => c.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      densityPreview.setAttribute("data-density", btn.dataset.demoDensity);
+    });
+  }
+
+  const segDemo = document.getElementById("dsSegDemo");
+  if (segDemo) {
+    segDemo.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ds-segmented__btn");
+      if (!btn) return;
+      segDemo.querySelectorAll(".ds-segmented__btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+    });
+  }
+
+  const slotPicker = document.getElementById("dsSlotPicker");
+  if (slotPicker) {
+    slotPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest(".bg-chip");
+      if (!btn) return;
+      slotPicker.querySelectorAll(".bg-chip").forEach((c) => c.classList.toggle("is-selected", c === btn));
+    });
+  }
+
+  const wizBody = document.getElementById("dsWizardBody");
+  const wizSteps = document.querySelectorAll("#dsWizardSteps .ds-step");
+  const wizPrev = document.getElementById("dsWizPrev");
+  const wizNext = document.getElementById("dsWizNext");
+  if (wizBody && wizPrev && wizNext) {
+    let wizIdx = 1;
+    const wizCopy = {
+      1: "Step 1 of 3: Enter legal name and PhilSys Number (PSN) to verify identity before choosing a consular branch.",
+      2: "Step 2 of 3: Select nearest DFA Aseana or regional consular office and choose an available PHT time slot.",
+      3: "Step 3 of 3: Confirmed. Your reference code BG-2026-8419 and QR confirmation are ready for offline download."
+    };
+    const renderWiz = () => {
+      wizBody.innerHTML = `<p style="margin:0;color:var(--portal-muted);">${wizCopy[wizIdx]}</p>`;
+      wizSteps.forEach((s) => s.classList.toggle("is-active", Number(s.dataset.step) <= wizIdx));
+      wizPrev.disabled = wizIdx === 1;
+      wizNext.textContent = wizIdx === 3 ? "Restart Flow" : "Continue →";
+    };
+    wizPrev.addEventListener("click", () => { if (wizIdx > 1) { wizIdx -= 1; renderWiz(); } });
+    wizNext.addEventListener("click", () => { wizIdx = wizIdx < 3 ? wizIdx + 1 : 1; renderWiz(); });
+    renderWiz();
+  }
+
+  const maskPhone = document.getElementById("dsMaskPhone");
+  const maskPhoneMsg = document.getElementById("dsMaskPhoneMsg");
+  if (maskPhone && maskPhoneMsg) {
+    maskPhone.addEventListener("input", () => {
+      const ok = /^\+63\s?9\d{2}\s?\d{3}\s?\d{4}$/.test(maskPhone.value.trim());
+      maskPhoneMsg.textContent = ok ? "Valid Philippine mobile format (+63)" : "Format: +63 9XX XXX XXXX";
+      maskPhoneMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
+    });
+  }
+
+  const maskTin = document.getElementById("dsMaskTin");
+  const maskTinMsg = document.getElementById("dsMaskTinMsg");
+  if (maskTin && maskTinMsg) {
+    maskTin.addEventListener("input", () => {
+      const ok = /^\d{3}-\d{3}-\d{3}-\d{3}$/.test(maskTin.value.trim());
+      maskTinMsg.textContent = ok ? "Valid 12-digit BIR TIN format" : "Format: XXX-XXX-XXX-000";
+      maskTinMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
+    });
   }
 
   window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));

@@ -173,6 +173,8 @@
           <button class="nav-item" data-route="found-writing">UX Writing &amp; Content</button>
           <button class="nav-item" data-route="found-token-arch">Primitives &amp; Semantics</button>
           <button class="nav-item" data-route="found-states">Interaction States</button>
+          <button class="nav-item" data-route="found-elevation">Elevation &amp; Planes</button>
+          <button class="nav-item" data-route="found-motion-density">Motion &amp; Density</button>
           <button class="nav-item" data-route="found-dataviz">Data Visualization</button>
           <button class="nav-item" data-route="found-i18n">Localization (8 PH)</button>
         </div>
@@ -187,6 +189,9 @@
           <button class="nav-item" data-route="comp-cards" data-i18n="nav_cards">Cards &amp; Tiles</button>
           <button class="nav-item" data-route="comp-forms" data-i18n="nav_forms">Forms, Alerts &amp; Tables</button>
           <button class="nav-item" data-route="comp-controls" data-i18n="nav_controls">Selection &amp; Controls</button>
+          <button class="nav-item" data-route="comp-nav-bars">Navigation Bars &amp; Rails</button>
+          <button class="nav-item" data-route="comp-pickers">Date, Time &amp; Pickers</button>
+          <button class="nav-item" data-route="comp-status">Badges, Avatars &amp; Progress</button>
           <button class="nav-item" data-route="comp-catalog">Data Display &amp; Workspace</button>
           <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-primitives">Accessible Primitives <span
@@ -209,6 +214,8 @@
           <button class="nav-item" data-route="pat-nav" data-i18n="nav_pat_nav">Navigation &amp; Search</button>
           <button class="nav-item" data-route="pat-flows">Forms, Auth &amp; Upload <span
               class="nav-item__tag">New</span></button>
+          <button class="nav-item" data-route="pat-wizards">Multi-Step Wizards</button>
+          <button class="nav-item" data-route="pat-empty-states">Empty, Error &amp; Offline</button>
           <button class="nav-item" data-route="pat-enterprise">Enterprise &amp; Civic Flows <span
               class="nav-item__tag">6+</span></button>
           <button class="nav-item" data-route="pat-feedback" data-i18n="nav_pat_feedback">Loading &amp;
@@ -224,6 +231,9 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="inputs" data-i18n="nav_input_modes">Touch, Keyboard &amp; Voice</button>
+          <button class="nav-item" data-route="inputs-keyboard">Pointer, Focus &amp; Shortcuts</button>
+          <button class="nav-item" data-route="inputs-validation">PH Masks &amp; Validation</button>
+          <button class="nav-item" data-route="inputs-gestures">Gestures &amp; Touch Targets</button>
         </div>
       </div>
 
@@ -5541,6 +5551,400 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
       </section>
 
       <!-- Terminal Footer (Global across all pages) -->
+      <!-- ================================================================
+           FOUNDATIONS: ELEVATION & PLANES (Material 3 + BetterGov Planes)
+           ================================================================ -->
+      <section class="page-section" id="section-found-elevation">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Foundations · Elevation &amp; Planes</div>
+            <h1 class="doc-header__title">Elevation &amp; Planes.</h1>
+            <p class="doc-header__lead">
+              BetterGov.PH communicates depth through tonal surface shifts, 1px hairline borders, and structured
+              z-index planes rather than heavy drop shadows.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">7-Plane Architectural Stack</h2>
+            <div class="bg-studio-band" style="overflow-x:auto;">
+              <table class="bg-table">
+                <thead>
+                  <tr>
+                    <th>Plane Token</th>
+                    <th>Background</th>
+                    <th>Border Rule</th>
+                    <th>Typical Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>--plane-canvas</code></td><td><code>--color-bg-base-canvas</code></td><td>None</td><td>Root page background</td></tr>
+                  <tr><td><code>--plane-section</code></td><td><code>--color-bg-base-section</code></td><td><code>1px</code> divider</td><td>Alternating content bands</td></tr>
+                  <tr><td><code>--plane-surface</code></td><td><code>--color-bg-base-surface</code></td><td><code>--border-container</code></td><td>Cards, directories, tables</td></tr>
+                  <tr><td><code>--plane-raised</code></td><td><code>--color-bg-base-raised</code></td><td><code>--color-border-base-medium</code></td><td>Interactive tiles, floating bars</td></tr>
+                  <tr><td><code>--plane-overlay</code></td><td><code>--color-bg-base-overlay</code></td><td>None</td><td>Modal &amp; drawer backdrop scrim</td></tr>
+                  <tr><td><code>--plane-elevated</code></td><td><code>--color-bg-base-elevated</code></td><td><code>--color-border-base-medium</code></td><td>Dialogs, popovers, dropdowns</td></tr>
+                  <tr><td><code>--plane-notification</code></td><td><code>--color-bg-base-elevated</code></td><td><code>--color-border-base-medium</code></td><td>Toasts, snackbars, live alerts</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Live Surface Step Comparison</h2>
+            <div class="bg-studio-band">
+              <div class="ds-plane-demo">
+                <div class="ds-plane-card ds-plane-card--canvas"><span class="bg-badge bg-badge--blue">Level 0</span><strong>Canvas</strong><span>Base page layer</span></div>
+                <div class="ds-plane-card ds-plane-card--section"><span class="bg-badge bg-badge--blue">Level 1</span><strong>Section</strong><span>Tonal separation</span></div>
+                <div class="ds-plane-card ds-plane-card--surface"><span class="bg-badge bg-badge--blue">Level 2</span><strong>Surface</strong><span>1px hairline card</span></div>
+                <div class="ds-plane-card ds-plane-card--elevated"><span class="bg-badge bg-badge--blue">Level 3</span><strong>Elevated</strong><span>Dialog / popover plane</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FOUNDATIONS: MOTION & DENSITY (M3 Expressive + Density Modes)
+           ================================================================ -->
+      <section class="page-section" id="section-found-motion-density">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Foundations · Motion &amp; Density</div>
+            <h1 class="doc-header__title">Motion &amp; Density.</h1>
+            <p class="doc-header__lead">
+              Purposeful motion intents paired with live 3-tier spacing density (<code>compact</code>, <code>default</code>,
+              <code>comfortable</code>) across data tables, portals, and mobile apps.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive Density Playground</h2>
+            <div class="bg-studio-band">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="dsDensityDemoTabs">
+                <button class="bg-chip" type="button" data-demo-density="compact">Compact (Data Dense)</button>
+                <button class="bg-chip is-selected" type="button" data-demo-density="default">Default (Standard)</button>
+                <button class="bg-chip" type="button" data-demo-density="comfortable">Comfortable (Touch)</button>
+              </div>
+              <div class="ds-density-preview" id="dsDensityPreview" data-density="default">
+                <div class="ds-density-row">
+                  <strong>DFA ePassport Appointment</strong>
+                  <span class="bg-badge bg-badge--blue">PHP 950</span>
+                </div>
+                <div class="ds-density-row">
+                  <strong>PSA Birth Certificate (CRS)</strong>
+                  <span class="bg-badge bg-badge--blue">PHP 365</span>
+                </div>
+                <div class="ds-density-row">
+                  <strong>NBI Multi-Purpose Clearance</strong>
+                  <span class="bg-badge bg-badge--blue">PHP 130</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Motion Intent Tokens</h2>
+            <div class="bg-studio-band" style="overflow-x:auto;">
+              <table class="bg-table">
+                <thead>
+                  <tr><th>Intent</th><th>Duration</th><th>Easing</th><th>Distance</th><th>Use Case</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>--motion-enter-*</code></td><td><code>240ms</code></td><td>Decelerate</td><td><code>8px</code></td><td>Menus, cards, modals appearing</td></tr>
+                  <tr><td><code>--motion-exit-*</code></td><td><code>160ms</code></td><td>Standard</td><td><code>8px</code></td><td>Dismissing dialogs and toasts</td></tr>
+                  <tr><td><code>--motion-feedback-*</code></td><td><code>160ms</code></td><td>Decelerate</td><td><code>0px</code></td><td>Toggle switches, hover tint, press</td></tr>
+                  <tr><td><code>--motion-emphasize-*</code></td><td><code>240ms</code></td><td>Emphasized</td><td><code>4px</code></td><td>Active tabs, badge highlights</td></tr>
+                  <tr><td><code>--motion-attention-*</code></td><td><code>320ms</code></td><td>Emphasized</td><td><code>8px</code></td><td>Alert banners and validation cues</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           COMPONENTS: NAVIGATION BARS & RAILS (Material 3 + Apple HIG)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-nav-bars">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Navigation</div>
+            <h1 class="doc-header__title">Navigation Bars &amp; Rails.</h1>
+            <p class="doc-header__lead">
+              Responsive navigation architecture combining Material 3 Navigation Rails, Apple Segmented Controls,
+              hierarchical breadcrumbs, and accessible pagination.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Apple Segmented Control &amp; Breadcrumbs</h2>
+            <div class="bg-studio-band" style="display:flex;flex-direction:column;gap:24px;">
+              <div class="ds-segmented" role="tablist" aria-label="Service View" id="dsSegDemo">
+                <button type="button" class="ds-segmented__btn is-active" role="tab" aria-selected="true">All Agencies</button>
+                <button type="button" class="ds-segmented__btn" role="tab" aria-selected="false">National</button>
+                <button type="button" class="ds-segmented__btn" role="tab" aria-selected="false">Regional LGUs</button>
+              </div>
+              <nav class="ds-breadcrumb" aria-label="Breadcrumb">
+                <a href="#overview">Home</a><span>/</span>
+                <a href="#comp-buttons">Components</a><span>/</span>
+                <strong aria-current="page">Navigation Bars &amp; Rails</strong>
+              </nav>
+              <div class="ds-pagination" role="navigation" aria-label="Pagination">
+                <button type="button" class="bg-chip">← Prev</button>
+                <button type="button" class="bg-chip is-selected" aria-current="page">1</button>
+                <button type="button" class="bg-chip">2</button>
+                <button type="button" class="bg-chip">3</button>
+                <button type="button" class="bg-chip">Next →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           COMPONENTS: DATE, TIME & PICKERS (Philippine Appointment Slots)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-pickers">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Pickers</div>
+            <h1 class="doc-header__title">Date, Time &amp; Pickers.</h1>
+            <p class="doc-header__lead">
+              Standardized date, appointment time-slot, and quantity picker patterns calibrated for Philippine Standard
+              Time (UTC+8) and agency booking portals (DFA, PSA, NBI, LTO).
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive Agency Slot Picker (PHT)</h2>
+            <div class="bg-studio-band" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+              <div class="bg-card" style="padding:20px;">
+                <label class="bg-label" for="dsDemoDate">Preferred Appointment Date</label>
+                <input class="bg-input" id="dsDemoDate" type="date" value="2026-12-15" style="margin-top:8px;" />
+                <p style="font-size:13px;color:var(--portal-muted);margin-top:10px;">All times displayed in Philippine Standard Time (UTC+8).</p>
+              </div>
+              <div class="bg-card" style="padding:20px;">
+                <div class="bg-label" style="margin-bottom:10px;">Available Consular Time Slots</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;" id="dsSlotPicker">
+                  <button type="button" class="bg-chip is-selected">09:00 AM</button>
+                  <button type="button" class="bg-chip">10:30 AM</button>
+                  <button type="button" class="bg-chip">01:30 PM</button>
+                  <button type="button" class="bg-chip">03:00 PM</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           COMPONENTS: BADGES, AVATARS & PROGRESS (M3 + Apple Indicators)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-status">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Status &amp; Identity</div>
+            <h1 class="doc-header__title">Badges, Avatars &amp; Progress.</h1>
+            <p class="doc-header__lead">
+              High-contrast status badges, stacked team/agency avatars, and determinate progress indicators for
+              tracking document verification and public works disbursement.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Semantic Status Badges &amp; Avatar Stack</h2>
+            <div class="bg-studio-band" style="display:flex;flex-direction:column;gap:24px;">
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <span class="bg-badge bg-badge--blue">Verified · PhilSys</span>
+                <span class="bg-badge bg-badge--yellow">Pending Review</span>
+                <span class="bg-badge bg-badge--red">Action Required</span>
+                <span class="ds-status-pill ds-status-pill--success">Approved · Released</span>
+              </div>
+              <div class="ds-avatar-stack" aria-label="Civic review team">
+                <span class="ds-avatar">BR</span>
+                <span class="ds-avatar" style="background:#154195;">MC</span>
+                <span class="ds-avatar" style="background:#0f766e;">JL</span>
+                <span class="ds-avatar" style="background:#333338;">+12</span>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+                  <strong>Application Verification Progress</strong>
+                  <span style="font-variant-numeric:tabular-nums;color:var(--bg-blue);font-weight:600;">72%</span>
+                </div>
+                <div class="ds-progress-track" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                  <div class="ds-progress-fill" style="width:72%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PATTERNS: MULTI-STEP WIZARDS (Interactive 3-Step Civic Flow)
+           ================================================================ -->
+      <section class="page-section" id="section-pat-wizards">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Patterns · Guided Workflows</div>
+            <h1 class="doc-header__title">Multi-Step Wizards.</h1>
+            <p class="doc-header__lead">
+              Break complex government filings into predictable, low-cognitive-load steps with persistent progress,
+              clear validation, and a printable reference summary.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive 3-Step Civic Booking Demo</h2>
+            <div class="bg-studio-band" id="dsWizardDemo">
+              <div class="ds-stepper" id="dsWizardSteps">
+                <div class="ds-step is-active" data-step="1"><span>1</span><strong>Citizen Info</strong></div>
+                <div class="ds-step" data-step="2"><span>2</span><strong>Branch &amp; Slot</strong></div>
+                <div class="ds-step" data-step="3"><span>3</span><strong>Confirmation</strong></div>
+              </div>
+              <div class="ds-wizard-pane" id="dsWizardBody">
+                <p style="margin:0 0 14px;color:var(--portal-muted);">Step 1 of 3: Enter legal name and PhilSys Number (PSN) to verify identity before choosing a consular branch.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:12px;margin-top:18px;">
+                <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" id="dsWizPrev">← Previous</button>
+                <button type="button" class="bg-btn bg-btn--blue bg-btn--sm" id="dsWizNext">Continue →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PATTERNS: EMPTY, ERROR & OFFLINE STATES (Rural PH Resilience)
+           ================================================================ -->
+      <section class="page-section" id="section-pat-empty-states">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Patterns · Resilience</div>
+            <h1 class="doc-header__title">Empty, Error &amp; Offline States.</h1>
+            <p class="doc-header__lead">
+              Actionable recovery patterns built for nationwide Philippine connectivity, ensuring citizens never hit
+              dead ends when data is empty, an agency API times out, or mobile signal drops.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Reference Recovery Cards</h2>
+            <div class="bg-studio-band" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+              <div class="bg-card" style="padding:24px;display:flex;flex-direction:column;gap:10px;">
+                <span class="bg-badge bg-badge--blue">Empty State</span>
+                <h3 style="margin:0;font-size:18px;">No scheduled appointments</h3>
+                <p style="margin:0;font-size:14px;color:var(--portal-muted);">Book your DFA passport, PSA certificate, or NBI clearance slot in under 3 minutes.</p>
+                <button type="button" class="bg-btn bg-btn--blue bg-btn--sm" style="align-self:flex-start;margin-top:6px;">Book Appointment</button>
+              </div>
+              <div class="bg-card" style="padding:24px;display:flex;flex-direction:column;gap:10px;">
+                <span class="bg-badge bg-badge--red">Service Error</span>
+                <h3 style="margin:0;font-size:18px;">Agency server busy</h3>
+                <p style="margin:0;font-size:14px;color:var(--portal-muted);">Your draft is safely saved on this device. Retry submitting without re-typing your details.</p>
+                <button type="button" class="bg-btn bg-btn--ink bg-btn--sm" style="align-self:flex-start;margin-top:6px;">Retry Request</button>
+              </div>
+              <div class="bg-card" style="padding:24px;display:flex;flex-direction:column;gap:10px;">
+                <span class="bg-badge bg-badge--yellow">Offline Mode</span>
+                <h3 style="margin:0;font-size:18px;">Viewing cached guides</h3>
+                <p style="margin:0;font-size:14px;color:var(--portal-muted);">Requirements, fees, and emergency hotlines (911 / 8888) remain readable without mobile data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           INPUTS: POINTER, FOCUS & KEYBOARD SHORTCUTS
+           ================================================================ -->
+      <section class="page-section" id="section-inputs-keyboard">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Inputs · Keyboard &amp; Focus</div>
+            <h1 class="doc-header__title">Pointer, Focus &amp; Shortcuts.</h1>
+            <p class="doc-header__lead">
+              Two-tone WCAG 2.1 AA focus rings, predictable tab order, and global keyboard shortcuts for power users
+              and assistive technology.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Keyboard Shortcut Matrix</h2>
+            <div class="bg-studio-band" style="overflow-x:auto;">
+              <table class="bg-table">
+                <thead><tr><th>Shortcut</th><th>Action</th><th>Scope</th></tr></thead>
+                <tbody>
+                  <tr><td><code>⌘K / Ctrl+K</code></td><td>Open global documentation &amp; service search</td><td>Global</td></tr>
+                  <tr><td><code>Esc</code></td><td>Close active modal, dropdown, or search dialog</td><td>Overlay</td></tr>
+                  <tr><td><code>Tab / Shift+Tab</code></td><td>Move focus across controls with visible 2px focus ring</td><td>All pages</td></tr>
+                  <tr><td><code>Arrow Keys</code></td><td>Navigate radio groups, tabs, and dropdown menu items</td><td>Composite widgets</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           INPUTS: PHILIPPINE MASKS & VALIDATION
+           ================================================================ -->
+      <section class="page-section" id="section-inputs-validation">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Inputs · Forms &amp; Masks</div>
+            <h1 class="doc-header__title">PH Masks &amp; Validation.</h1>
+            <p class="doc-header__lead">
+              Live formatting and accessible inline validation for Philippine civic identifiers: PhilSys PSN, mobile
+              numbers (+63), and BIR TIN.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive Philippine Format Validator</h2>
+            <div class="bg-studio-band" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+              <div>
+                <label class="bg-label" for="dsMaskPhone">PH Mobile Number (+63)</label>
+                <input class="bg-input" id="dsMaskPhone" type="tel" placeholder="+63 917 123 4567" style="margin-top:6px;" />
+                <div id="dsMaskPhoneMsg" style="font-size:12px;color:var(--portal-muted);margin-top:6px;">Format: +63 9XX XXX XXXX</div>
+              </div>
+              <div>
+                <label class="bg-label" for="dsMaskTin">BIR TIN (12-Digit)</label>
+                <input class="bg-input" id="dsMaskTin" type="text" placeholder="123-456-789-000" style="margin-top:6px;" />
+                <div id="dsMaskTinMsg" style="font-size:12px;color:var(--portal-muted);margin-top:6px;">Format: XXX-XXX-XXX-000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           INPUTS: GESTURES & TOUCH TARGETS (Apple HIG + M3 48px Rule)
+           ================================================================ -->
+      <section class="page-section" id="section-inputs-gestures">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Inputs · Mobile Ergonomics</div>
+            <h1 class="doc-header__title">Gestures &amp; Touch Targets.</h1>
+            <p class="doc-header__lead">
+              Every mobile tap target meets or exceeds 44px–48px (<code>--size-target-touch</code>) with at least 8px
+              separation so citizens can complete tasks accurately one-handed.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Touch Target Size Specification</h2>
+            <div class="bg-studio-band" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
+              <div class="ds-target-box" style="width:48px;height:48px;">48px</div>
+              <div class="ds-target-box" style="width:44px;height:44px;">44px</div>
+              <div style="max-width:46ch;">
+                <strong style="display:block;margin-bottom:4px;">Minimum Touch Ergonomics</strong>
+                <p style="margin:0;font-size:14px;color:var(--portal-muted);">Use <code>48px</code> (Material 3) for primary mobile buttons, bottom tab bars, and icon-only actions, and <code>44px</code> (Apple HIG) as the absolute floor for compact controls.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer class="bg-footer-terminal" hidden>
         <div style="max-width:var(--page-max-width);margin:0 auto;">
           <div

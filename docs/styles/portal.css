@@ -4677,6 +4677,206 @@ body {
   }
 }
 
+/* New Foundations, Components, Patterns & Inputs Interactive Demos */
+.ds-plane-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.ds-plane-card {
+  padding: 20px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ds-plane-card--canvas { background: var(--portal-bg); border: 1px dashed var(--portal-border); }
+.ds-plane-card--section { background: var(--portal-surface); border: 1px solid var(--portal-border); }
+.ds-plane-card--surface { background: var(--studio-panel-bg); border: 1px solid var(--portal-border); }
+.ds-plane-card--elevated { background: var(--studio-panel-bg); border: 1.5px solid var(--bg-blue); }
+
+.ds-density-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-sm, 8px);
+}
+
+.ds-density-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-inset-sm, 12px) var(--spacing-inset-md, 16px);
+  border-radius: 12px;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  transition: padding 180ms ease;
+}
+
+.ds-segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--portal-bg);
+  border: 1px solid var(--portal-border);
+  align-self: flex-start;
+}
+
+.ds-segmented__btn {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--portal-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ds-segmented__btn.is-active {
+  background: var(--bg-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ds-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--portal-muted);
+}
+
+.ds-breadcrumb a {
+  color: var(--portal-muted);
+  text-decoration: none;
+}
+
+.ds-breadcrumb a:hover {
+  color: var(--bg-blue);
+}
+
+.ds-breadcrumb strong {
+  color: var(--portal-text);
+}
+
+.ds-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ds-status-pill--success {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--sem-status-success-bg, #ecfdf3);
+  color: var(--sem-status-success-fg, #166534);
+}
+
+.ds-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.ds-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: var(--bg-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--portal-bg);
+  margin-left: -8px;
+}
+
+.ds-avatar:first-child {
+  margin-left: 0;
+}
+
+.ds-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--portal-border);
+  overflow: hidden;
+}
+
+.ds-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--bg-blue);
+}
+
+.ds-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ds-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--portal-muted);
+}
+
+.ds-step span {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 1px solid var(--portal-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.ds-step.is-active {
+  color: var(--portal-text);
+}
+
+.ds-step.is-active span {
+  background: var(--bg-blue);
+  border-color: var(--bg-blue);
+  color: #ffffff;
+}
+
+.ds-wizard-pane {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--portal-bg);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-target-box {
+  border-radius: 12px;
+  border: 1.5px dashed var(--bg-blue);
+  background: rgba(41, 110, 241, 0.1);
+  color: var(--bg-blue);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Smooth Scrolling & Section Scroll-Triggered Reveal */
 html {
   scroll-behavior: smooth;
