@@ -4694,10 +4694,25 @@ body {
   font-size: 13px;
 }
 
-.ds-plane-card--canvas { background: var(--portal-bg); border: 1px dashed var(--portal-border); }
-.ds-plane-card--section { background: var(--portal-surface); border: 1px solid var(--portal-border); }
-.ds-plane-card--surface { background: var(--studio-panel-bg); border: 1px solid var(--portal-border); }
-.ds-plane-card--elevated { background: var(--studio-panel-bg); border: 1.5px solid var(--bg-blue); }
+.ds-plane-card--canvas {
+  background: var(--portal-bg);
+  border: 1px dashed var(--portal-border);
+}
+
+.ds-plane-card--section {
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-plane-card--surface {
+  background: var(--studio-panel-bg);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-plane-card--elevated {
+  background: var(--studio-panel-bg);
+  border: 1.5px solid var(--bg-blue);
+}
 
 .ds-density-preview {
   display: flex;
@@ -4904,10 +4919,29 @@ body {
   opacity: 0.88;
 }
 
-.ds-attention--info { background: var(--sem-status-info-bg); color: var(--sem-status-info-fg); border-color: rgba(41, 110, 241, 0.28); }
-.ds-attention--success { background: var(--sem-status-success-bg); color: var(--sem-status-success-fg); border-color: rgba(22, 163, 74, 0.28); }
-.ds-attention--warning { background: var(--sem-status-warning-bg); color: var(--sem-status-warning-fg); border-color: rgba(249, 203, 17, 0.36); }
-.ds-attention--danger { background: var(--sem-status-danger-bg); color: var(--sem-status-danger-fg); border-color: rgba(249, 59, 62, 0.3); }
+.ds-attention--info {
+  background: var(--sem-status-info-bg);
+  color: var(--sem-status-info-fg);
+  border-color: rgba(41, 110, 241, 0.28);
+}
+
+.ds-attention--success {
+  background: var(--sem-status-success-bg);
+  color: var(--sem-status-success-fg);
+  border-color: rgba(22, 163, 74, 0.28);
+}
+
+.ds-attention--warning {
+  background: var(--sem-status-warning-bg);
+  color: var(--sem-status-warning-fg);
+  border-color: rgba(249, 203, 17, 0.36);
+}
+
+.ds-attention--danger {
+  background: var(--sem-status-danger-bg);
+  color: var(--sem-status-danger-fg);
+  border-color: rgba(249, 59, 62, 0.3);
+}
 
 .ds-editable-heading {
   font-size: 20px;
@@ -5125,4 +5159,322 @@ html {
     transform: none;
     transition: none;
   }
+}
+
+/* ==========================================================================
+   GUIDES LIBRARY, AI-READY ROADMAP, GOALS, BORDERS & RADII, AI CONTEXT
+   ========================================================================== */
+.ds-guides-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.ds-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ds-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ds-guide-card:hover {
+  border-color: var(--color-ph-blue);
+  transform: translateY(-1px);
+}
+
+.ds-guide-card[hidden] {
+  display: none;
+}
+
+.ds-guide-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ds-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--portal-bg-soft);
+  color: var(--portal-muted);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-guide-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--portal-text);
+}
+
+.ds-guide-card__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--portal-muted);
+  flex: 1;
+}
+
+.ds-guide-card__link {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ph-blue);
+  cursor: pointer;
+}
+
+.ds-guide-card__link:hover {
+  text-decoration: underline;
+}
+
+/* Interactive AI-Ready Roadmap */
+.ds-roadmap-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--portal-border);
+  font-size: 13.5px;
+  color: var(--portal-muted);
+}
+
+.ds-roadmap-summary strong {
+  color: var(--portal-text);
+}
+
+.ds-roadmap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-roadmap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--portal-bg-soft);
+  border: 1px solid var(--portal-border);
+  color: var(--portal-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ds-roadmap-row:hover {
+  border-color: var(--color-ph-blue);
+}
+
+.ds-roadmap-row span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-roadmap-row strong {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.ds-roadmap-row small {
+  font-size: 12.5px;
+  color: var(--portal-muted);
+}
+
+.ds-rm-badge {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ds-roadmap-row[data-status="verified"] .ds-rm-badge {
+  background: rgba(22, 163, 74, 0.14);
+  color: #16a34a;
+}
+
+.ds-roadmap-row[data-status="progress"] .ds-rm-badge {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--color-ph-blue);
+}
+
+.ds-roadmap-row[data-status="gap"] .ds-rm-badge {
+  background: rgba(220, 38, 38, 0.14);
+  color: #dc2626;
+}
+
+/* Goals Record */
+.ds-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.ds-goal-box {
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-goal-box__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ph-blue);
+  margin-bottom: 8px;
+}
+
+.ds-goal-box h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--portal-text);
+}
+
+.ds-goal-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--portal-muted);
+}
+
+/* Borders & Radii */
+.ds-border-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-border-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-border-row p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--portal-muted);
+}
+
+.ds-border-swatch {
+  width: 64px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  background: var(--portal-bg-soft);
+}
+
+.ds-radius-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .ds-radius-calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ds-radius-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ds-radius-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--portal-muted);
+}
+
+.ds-radius-controls strong {
+  color: var(--portal-text);
+}
+
+.ds-radius-formula {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--portal-bg-soft);
+  border: 1px solid var(--portal-border);
+  font-size: 13px;
+}
+
+.ds-radius-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+}
+
+.ds-radius-outer {
+  width: 100%;
+  max-width: 280px;
+  background: var(--portal-bg-soft);
+  border: 1.5px solid var(--portal-border);
+  transition: border-radius 0.15s ease, padding 0.15s ease;
+}
+
+.ds-radius-inner {
+  padding: 28px 18px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-ph-blue);
+  transition: border-radius 0.15s ease;
+}
+
+.ds-code-block {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--portal-bg-soft);
+  border: 1px solid var(--portal-border);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+  color: var(--portal-text);
 }

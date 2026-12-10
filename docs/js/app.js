@@ -8,6 +8,12 @@
 
   const SEARCH_INDEX = [
     { title: "Get Started", category: "Start", route: "overview", keywords: "get started overview designers developers pm civic cards" },
+    { title: "Guides Library", category: "Start", route: "start-guides", keywords: "guides library playbooks figma ai context prompts handoff foundations" },
+    { title: "AI-Ready Roadmap", category: "Start", route: "start-roadmap", keywords: "ai ready roadmap assessment maturity profile priorities checkpoints" },
+    { title: "Design System Goals", category: "Start", route: "start-goals", keywords: "goals record problem evidence outcomes audience constraints non-goals workshop" },
+    { title: "Borders & Radii", category: "Foundations", route: "found-border-radius", keywords: "border width hairline stroke radius corner nested concentric focus ring" },
+    { title: "AI Context & MCP", category: "Developing", route: "dev-ai-context", keywords: "ai context mcp figma variables tokens handoff prompt guardrail" },
+    { title: "Design Agents & Skills", category: "Developing", route: "dev-agents", keywords: "design agents skills template tests precedence automation review" },
     { title: "Color", category: "Styles", route: "colors", keywords: "blue red yellow white black philippine palette hex" },
     { title: "Typography", category: "Styles", route: "typography", keywords: "font scale helvetica heading body" },
     { title: "Spacing & Radius", category: "Foundations", route: "spacing", keywords: "grid 4px pill 1000px 0px layout" },
@@ -4616,7 +4622,7 @@
       const next = opt.dataset.studioTheme;
       if (!next) return;
       document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
+      try { localStorage.setItem("bettergov_theme", next); } catch (e) { }
       const lbl = document.getElementById("themeToggleLabel");
       if (lbl) lbl.textContent = next === "dark" ? "Light" : "Dark";
       syncStudioModeCard();
@@ -4627,7 +4633,7 @@
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
+      try { localStorage.setItem("bettergov_theme", next); } catch (e) { }
       syncStudioModeCard();
     });
   }
@@ -4732,67 +4738,144 @@
     renderDsWiz();
   }
 
-  const maskPhone = document.getElementById("dsMaskPhone");
-  const maskPhoneMsg = document.getElementById("dsMaskPhoneMsg");
-  if (maskPhone && maskPhoneMsg) {
-    maskPhone.addEventListener("input", () => {
-      const ok = /^\+63\s?9\d{2}\s?\d{3}\s?\d{4}$/.test(maskPhone.value.trim());
-      maskPhoneMsg.textContent = ok ? "Valid Philippine mobile format (+63)" : "Format: +63 9XX XXX XXXX";
-      maskPhoneMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
-    });
-  }
-
-  const maskTin = document.getElementById("dsMaskTin");
-  const maskTinMsg = document.getElementById("dsMaskTinMsg");
-  if (maskTin && maskTinMsg) {
-    maskTin.addEventListener("input", () => {
-      const ok = /^\d{3}-\d{3}-\d{3}-\d{3}$/.test(maskTin.value.trim());
-      maskTinMsg.textContent = ok ? "Valid 12-digit BIR TIN format" : "Format: XXX-XXX-XXX-000";
-      maskTinMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
-    });
-  }
-
-  // Interactive Multi-Select Batch Table Toolbar
-  const batchAll = document.getElementById("dsBatchAll");
-  const batchChks = Array.from(document.querySelectorAll(".ds-batch-chk"));
-  const batchBar = document.getElementById("dsBatchBar");
-  const batchCount = document.getElementById("dsBatchCount");
-  const batchApprove = document.getElementById("dsBatchApprove");
-  const batchClear = document.getElementById("dsBatchClear");
-  if (batchBar && batchCount && batchChks.length) {
-    const syncBatch = () => {
-      const checked = batchChks.filter((c) => c.checked).length;
-      batchBar.hidden = checked === 0;
-      batchCount.textContent = `${checked} ${checked === 1 ? "record" : "records"} selected`;
-      if (batchAll) batchAll.checked = checked === batchChks.length;
-    };
-    if (batchAll) {
-      batchAll.addEventListener("change", () => {
-        batchChks.forEach((c) => { c.checked = batchAll.checked; });
-        syncBatch();
+    const maskPhone = document.getElementById("dsMaskPhone");
+    const maskPhoneMsg = document.getElementById("dsMaskPhoneMsg");
+    if (maskPhone && maskPhoneMsg) {
+      maskPhone.addEventListener("input", () => {
+        const ok = /^\+63\s?9\d{2}\s?\d{3}\s?\d{4}$/.test(maskPhone.value.trim());
+        maskPhoneMsg.textContent = ok ? "Valid Philippine mobile format (+63)" : "Format: +63 9XX XXX XXXX";
+        maskPhoneMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
       });
     }
-    batchChks.forEach((c) => c.addEventListener("change", syncBatch));
-    if (batchClear) {
-      batchClear.addEventListener("click", () => {
-        batchChks.forEach((c) => { c.checked = false; });
-        syncBatch();
+
+    const maskTin = document.getElementById("dsMaskTin");
+    const maskTinMsg = document.getElementById("dsMaskTinMsg");
+    if (maskTin && maskTinMsg) {
+      maskTin.addEventListener("input", () => {
+        const ok = /^\d{3}-\d{3}-\d{3}-\d{3}$/.test(maskTin.value.trim());
+        maskTinMsg.textContent = ok ? "Valid 12-digit BIR TIN format" : "Format: XXX-XXX-XXX-000";
+        maskTinMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
       });
     }
-    if (batchApprove) {
-      batchApprove.addEventListener("click", () => {
-        const n = batchChks.filter((c) => c.checked).length;
-        showToast(`Approved ${n} citizen ${n === 1 ? "record" : "records"}`);
-        batchChks.forEach((c) => { c.checked = false; });
-        syncBatch();
+
+    // Interactive Multi-Select Batch Table Toolbar
+    const batchAll = document.getElementById("dsBatchAll");
+    const batchChks = Array.from(document.querySelectorAll(".ds-batch-chk"));
+    const batchBar = document.getElementById("dsBatchBar");
+    const batchCount = document.getElementById("dsBatchCount");
+    const batchApprove = document.getElementById("dsBatchApprove");
+    const batchClear = document.getElementById("dsBatchClear");
+    if (batchBar && batchCount && batchChks.length) {
+      const syncBatch = () => {
+        const checked = batchChks.filter((c) => c.checked).length;
+        batchBar.hidden = checked === 0;
+        batchCount.textContent = `${checked} ${checked === 1 ? "record" : "records"} selected`;
+        if (batchAll) batchAll.checked = checked === batchChks.length;
+      };
+      if (batchAll) {
+        batchAll.addEventListener("change", () => {
+          batchChks.forEach((c) => { c.checked = batchAll.checked; });
+          syncBatch();
+        });
+      }
+      batchChks.forEach((c) => c.addEventListener("change", syncBatch));
+      if (batchClear) {
+        batchClear.addEventListener("click", () => {
+          batchChks.forEach((c) => { c.checked = false; });
+          syncBatch();
+        });
+      }
+      if (batchApprove) {
+        batchApprove.addEventListener("click", () => {
+          const n = batchChks.filter((c) => c.checked).length;
+          showToast(`Approved ${n} citizen ${n === 1 ? "record" : "records"}`);
+          batchChks.forEach((c) => { c.checked = false; });
+          syncBatch();
+        });
+      }
+    }
+
+    // Interactive Guides Library Filter
+    const guidesFilter = document.getElementById("dsGuidesFilter");
+    if (guidesFilter) {
+      const guideCards = Array.from(document.querySelectorAll("#section-start-guides .ds-guide-card[data-tags]"));
+      guidesFilter.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-guide-tag]");
+        if (!chip) return;
+        const tag = chip.dataset.guideTag;
+        guidesFilter.querySelectorAll("[data-guide-tag]").forEach((btn) => {
+          const active = btn === chip;
+          btn.classList.toggle("is-selected", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        guideCards.forEach((card) => {
+          const tags = (card.dataset.tags || "").split(" ");
+          card.hidden = tag !== "all" && !tags.includes(tag);
+        });
       });
     }
-  }
 
-  window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
+    // Interactive AI-Ready Roadmap Status Cycling
+    const roadmapList = document.getElementById("dsRoadmapList");
+    if (roadmapList) {
+      const rmOrder = ["verified", "progress", "gap"];
+      const rmLabels = { verified: "Verified", progress: "In Progress", gap: "Gap" };
+      const syncRoadmapCounts = () => {
+        const rows = Array.from(roadmapList.querySelectorAll(".ds-roadmap-row"));
+        const v = rows.filter((r) => r.dataset.status === "verified").length;
+        const p = rows.filter((r) => r.dataset.status === "progress").length;
+        const g = rows.filter((r) => r.dataset.status === "gap").length;
+        const elV = document.getElementById("dsRmVerified");
+        const elP = document.getElementById("dsRmProgress");
+        const elG = document.getElementById("dsRmGap");
+        if (elV) elV.textContent = String(v);
+        if (elP) elP.textContent = String(p);
+        if (elG) elG.textContent = String(g);
+      };
+      roadmapList.addEventListener("click", (e) => {
+        const row = e.target.closest(".ds-roadmap-row");
+        if (!row) return;
+        const nextIdx = (rmOrder.indexOf(row.dataset.status) + 1) % rmOrder.length;
+        const next = rmOrder[nextIdx];
+        row.dataset.status = next;
+        const badge = row.querySelector(".ds-rm-badge");
+        if (badge) badge.textContent = rmLabels[next];
+        syncRoadmapCounts();
+      });
+      syncRoadmapCounts();
+    }
 
-  const initialRoute = (window.location.hash || "#overview").replace("#", "");
-  navigate(initialRoute);
-  setTimeout(initSectionScrollReveal, 40);
-  refreshLucide();
-})();
+    // Interactive Nested Corner Radius Calculator
+    const radOuter = document.getElementById("dsRadOuter");
+    const radPad = document.getElementById("dsRadPad");
+    if (radOuter && radPad) {
+      const syncRadiusCalc = () => {
+        const o = Number(radOuter.value);
+        const p = Number(radPad.value);
+        const inner = Math.max(0, o - p);
+        const elOV = document.getElementById("dsRadOuterVal");
+        const elPV = document.getElementById("dsRadPadVal");
+        const elIV = document.getElementById("dsRadInnerVal");
+        const outerBox = document.getElementById("dsRadOuterBox");
+        const innerBox = document.getElementById("dsRadInnerBox");
+        if (elOV) elOV.textContent = `${o}px`;
+        if (elPV) elPV.textContent = `${p}px`;
+        if (elIV) elIV.textContent = `${inner}px`;
+        if (outerBox) {
+          outerBox.style.borderRadius = `${o}px`;
+          outerBox.style.padding = `${p}px`;
+        }
+        if (innerBox) innerBox.style.borderRadius = `${inner}px`;
+      };
+      radOuter.addEventListener("input", syncRadiusCalc);
+      radPad.addEventListener("input", syncRadiusCalc);
+      syncRadiusCalc();
+    }
+
+    window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
+
+    const initialRoute = (window.location.hash || "#overview").replace("#", "");
+    navigate(initialRoute);
+    setTimeout(initSectionScrollReveal, 40);
+    refreshLucide();
+  }) ();

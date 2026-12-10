@@ -152,6 +152,9 @@
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="welcome" data-i18n="nav_welcome" hidden>Welcome</button>
           <button class="nav-item is-active" data-route="overview" data-i18n="nav_overview">Get Started</button>
+          <button class="nav-item" data-route="start-guides">Guides Library</button>
+          <button class="nav-item" data-route="start-roadmap">AI-Ready Roadmap</button>
+          <button class="nav-item" data-route="start-goals">Design System Goals</button>
           <button class="nav-item" data-route="doc-changelog" hidden>Changelog</button>
           <button class="nav-item" data-route="ecosystem-hub" hidden>Products &amp; AI Hub</button>
           <button class="nav-item" data-route="guidelines" data-i18n="nav_rules" hidden>Do's &amp; Don'ts</button>
@@ -167,6 +170,7 @@
               class="nav-item__tag">PH</span></button>
           <button class="nav-item" data-route="typography" data-i18n="nav_typography">Typography</button>
           <button class="nav-item" data-route="spacing" data-i18n="nav_spacing">Layout &amp; Spacing</button>
+          <button class="nav-item" data-route="found-border-radius">Borders &amp; Radii</button>
           <button class="nav-item" data-route="materials" data-i18n="nav_materials">Materials &amp; Surfaces</button>
           <button class="nav-item" data-route="accessibility" data-i18n="nav_a11y">Accessibility</button>
           <button class="nav-item" data-route="icons" data-i18n="nav_icons">Icons</button>
@@ -247,6 +251,8 @@
         </button>
         <div class="nav-accordion__list">
           <button class="nav-item" data-route="dev-guide">Developer Guide</button>
+          <button class="nav-item" data-route="dev-ai-context">AI Context &amp; MCP</button>
+          <button class="nav-item" data-route="dev-agents">Design Agents &amp; Skills</button>
           <button class="nav-item" data-route="dev-api-auth">API, Auth &amp; Webhooks</button>
           <button class="nav-item" data-route="dev-security-test">Storage, Security &amp; Testing</button>
           <button class="nav-item" data-route="dev-resources">Design Kits &amp; Resources</button>
@@ -6342,6 +6348,462 @@ export function verifyAgencyWebhook(rawBody, signatureHeader, signingSecret) {
                   </div>
                   <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Open Live Portal ↗</span></div>
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           START: GUIDES LIBRARY (GENERAL + 8 FOUNDATION PLAYBOOKS)
+           ================================================================ -->
+      <section class="page-section" id="section-start-guides">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Start · Guides &amp; Playbooks</div>
+            <h1 class="doc-header__title">Guides Library.</h1>
+            <p class="doc-header__lead">
+              Step-by-step workflows for every foundation layer, Figma library architecture, AI context attachment,
+              staged prompts, and multi-foundation developer handoff.
+            </p>
+          </div>
+
+          <div class="ds-guides-filter" id="dsGuidesFilter" role="tablist" aria-label="Filter guides by workflow">
+            <button type="button" class="bg-chip is-selected" data-guide-tag="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="bg-chip" data-guide-tag="general" role="tab" aria-selected="false">General</button>
+            <button type="button" class="bg-chip" data-guide-tag="figma" role="tab" aria-selected="false">Figma</button>
+            <button type="button" class="bg-chip" data-guide-tag="ai-context" role="tab" aria-selected="false">AI Context</button>
+            <button type="button" class="bg-chip" data-guide-tag="prompts" role="tab" aria-selected="false">Prompts</button>
+            <button type="button" class="bg-chip" data-guide-tag="handoff" role="tab" aria-selected="false">Handoff</button>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Start Here: Core System Workflows</h2>
+            <p class="doc-section__desc">General guides that apply across every BetterGov.PH foundation layer.</p>
+            <div class="ds-guides-grid" id="dsGuidesGrid">
+              <article class="ds-guide-card" data-tags="general">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span></div>
+                <h3 class="ds-guide-card__title">Get started with the library</h3>
+                <p class="ds-guide-card__desc">How the library is organized across Start, Foundations, Components, Patterns, Inputs, and Developing, and what each layer owns.</p>
+              </article>
+              <article class="ds-guide-card" data-tags="general ai-context">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Give AI the context of your design system</h3>
+                <p class="ds-guide-card__desc">Why AI assistants need explicit token and rule files, how to attach them, and how to combine multiple foundation specs in one session.</p>
+                <button type="button" class="ds-guide-card__link" data-route="dev-ai-context">Open AI Context Guide →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="general">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span></div>
+                <h3 class="ds-guide-card__title">Choose which foundation to build first</h3>
+                <p class="ds-guide-card__desc">Follow the natural dependency order: Color, Typography, Borders &amp; Radii, Elevation, Spacing, Layout, then Motion.</p>
+                <button type="button" class="ds-guide-card__link" data-route="start-roadmap">View Dependency Order →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="general figma">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span><span class="ds-pill-tag">Figma</span></div>
+                <h3 class="ds-guide-card__title">Set up foundation libraries in Figma</h3>
+                <p class="ds-guide-card__desc">Import foundations into your workspace, publish them as team libraries, and keep variable modes synchronized across product files.</p>
+              </article>
+              <article class="ds-guide-card" data-tags="general figma">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span><span class="ds-pill-tag">Figma</span></div>
+                <h3 class="ds-guide-card__title">Keep foundations consistent with each other</h3>
+                <p class="ds-guide-card__desc">Align shared decisions across layers: semantic naming, 4px base grid units, and Light/Dark variable modes so everything reads as one system.</p>
+                <button type="button" class="ds-guide-card__link" data-route="found-token-arch">Inspect Token Architecture →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="general figma ai-context">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Connect your Figma file to AI with MCP</h3>
+                <p class="ds-guide-card__desc">Let AI read live Figma variables directly over MCP so generated UI uses verified semantic tokens instead of guessed hex values.</p>
+                <button type="button" class="ds-guide-card__link" data-route="dev-ai-context">Configure MCP Workflow →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="general prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span><span class="ds-pill-tag">Prompts</span></div>
+                <h3 class="ds-guide-card__title">Run staged prompts from the library</h3>
+                <p class="ds-guide-card__desc">Structure prompts by stage (Audit, Adapt, Verify), attach only the required foundation files, and isolate each check into a clean conversation.</p>
+                <button type="button" class="ds-guide-card__link" data-route="dev-agents">Browse Agent Skills →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="general handoff">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">General</span><span class="ds-pill-tag">Handoff</span></div>
+                <h3 class="ds-guide-card__title">Hand off foundations to developers</h3>
+                <p class="ds-guide-card__desc">Combine handoff output from every foundation into one unified CSS/JSON token package with shared naming and instant theme switching.</p>
+                <button type="button" class="ds-guide-card__link" data-route="dev-resources">Get Token Package →</button>
+              </article>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">8 Foundation Playbooks</h2>
+            <p class="doc-section__desc">Every foundation follows the same 6-step lifecycle: Add to Figma, Adapt to Product, Common Token Changes, Mistakes That Break the System, Team Library Sharing, and Accessibility Review.</p>
+            <div class="ds-guides-grid">
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">01</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Color Foundation</h3>
+                <p class="ds-guide-card__desc">Semantic roles, intent families, Light/Dark contrast verification, and avoiding color-only meaning.</p>
+                <button type="button" class="ds-guide-card__link" data-route="colors">Open Color Foundation →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">02</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Typography Foundation</h3>
+                <p class="ds-guide-card__desc">Responsive text roles, breakpoint scales, reading line-height, and 200% zoom reflow checks.</p>
+                <button type="button" class="ds-guide-card__link" data-route="typography">Open Typography →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">03</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Border Foundation</h3>
+                <p class="ds-guide-card__desc">Width scales, structural roles, weight hierarchy, and visible focus states that never rely on color alone.</p>
+                <button type="button" class="ds-guide-card__link" data-route="found-border-radius">Open Borders &amp; Radii →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">04</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Radius Foundation</h3>
+                <p class="ds-guide-card__desc">Corner scales, shape categories, nested surface math, connected corners, and focus ring geometry.</p>
+                <button type="button" class="ds-guide-card__link" data-route="found-border-radius">Open Borders &amp; Radii →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">05</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Elevation Foundation</h3>
+                <p class="ds-guide-card__desc">Surface planes, light and dark shadow pairs, hairline edges for dark mode, and overlay layering.</p>
+                <button type="button" class="ds-guide-card__link" data-route="found-elevation">Open Elevation →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">06</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Spacing Foundation</h3>
+                <p class="ds-guide-card__desc">4px base scale, semantic spacing families, density modes, and banning hardcoded pixels in components.</p>
+                <button type="button" class="ds-guide-card__link" data-route="spacing">Open Layout &amp; Spacing →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">07</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Layout Foundation</h3>
+                <p class="ds-guide-card__desc">Responsive grids, breakpoints, containers, pane widths, and narrow-viewport reflow accessibility.</p>
+                <button type="button" class="ds-guide-card__link" data-route="spacing">Open Layout &amp; Spacing →</button>
+              </article>
+              <article class="ds-guide-card" data-tags="figma ai-context prompts">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">08</span><span class="ds-pill-tag">Figma</span><span class="ds-pill-tag">AI Context</span></div>
+                <h3 class="ds-guide-card__title">Motion Foundation</h3>
+                <p class="ds-guide-card__desc">Duration, easing, and distance tokens, intent roles, and strict prefers-reduced-motion compliance.</p>
+                <button type="button" class="ds-guide-card__link" data-route="found-motion-density">Open Motion &amp; Density →</button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           START: AI-READY ROADMAP
+           ================================================================ -->
+      <section class="page-section" id="section-start-roadmap">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Start · Maturity &amp; Prioritization</div>
+            <h1 class="doc-header__title">AI-Ready Roadmap.</h1>
+            <p class="doc-header__lead">
+              Assess your design system step by step from real evidence, test what AI can reliably follow,
+              and shortlist the next three to five priorities with clear owners and review checkpoints.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Interactive System Profile (Not a Score)</h2>
+            <p class="doc-section__desc">Click any foundation row to cycle its evidence status between <strong>Gap</strong>, <strong>In Progress</strong>, and <strong>Verified</strong>. Treat your system as a diagnostic profile rather than a vanity score.</p>
+            <div class="showcase-card">
+              <div class="showcase-card__body" style="padding:20px;">
+                <div class="ds-roadmap-summary" id="dsRoadmapSummary">
+                  <span><strong>Verified:</strong> <span id="dsRmVerified">5</span>/8</span>
+                  <span><strong>In Progress:</strong> <span id="dsRmProgress">2</span>/8</span>
+                  <span><strong>Gap:</strong> <span id="dsRmGap">1</span>/8</span>
+                </div>
+                <div class="ds-roadmap-list" id="dsRoadmapList">
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>01 · Color Foundation</strong><small>Semantic roles, Light/Dark modes, WCAG AA/AAA checked</small></span><span class="ds-rm-badge">Verified</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>02 · Typography Foundation</strong><small>Responsive display/body/mono scale with reading line-height</small></span><span class="ds-rm-badge">Verified</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>03 · Border Foundation</strong><small>Hairline, control, and 2px focus ring stroke hierarchy</small></span><span class="ds-rm-badge">Verified</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>04 · Radius Foundation</strong><small>Shape categories, nested corner math, focus geometry</small></span><span class="ds-rm-badge">Verified</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>05 · Elevation Foundation</strong><small>4 surface planes with dark-mode hairline fallbacks</small></span><span class="ds-rm-badge">Verified</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="progress"><span><strong>06 · Spacing Foundation</strong><small>4px base scale &amp; density modes audited across components</small></span><span class="ds-rm-badge">In Progress</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="progress"><span><strong>07 · Layout Foundation</strong><small>Container max-widths, sidebar panes &amp; 320px mobile reflow</small></span><span class="ds-rm-badge">In Progress</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="gap"><span><strong>08 · Motion Foundation</strong><small>Intent tokens verified with automated reduced-motion tests</small></span><span class="ds-rm-badge">Gap</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">4-Step AI Readiness Protocol</h2>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Step 1</span><span class="ds-pill-tag">Evidence</span></div>
+                <h3 class="ds-guide-card__title">Assess with real evidence</h3>
+                <p class="ds-guide-card__desc">Assign each layer a status based on shipped code and Figma libraries, never assumptions. Dig deeper wherever a team is unsure.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Step 2</span><span class="ds-pill-tag">AI Test</span></div>
+                <h3 class="ds-guide-card__title">Test whether AI can follow your system</h3>
+                <p class="ds-guide-card__desc">Give AI one real UI task with your context files attached, grade the output in a fresh conversation, and turn every AI guess into missing documentation.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Step 3</span><span class="ds-pill-tag">Priorities</span></div>
+                <h3 class="ds-guide-card__title">Shortlist 3 to 5 next priorities</h3>
+                <p class="ds-guide-card__desc">Separate blocking gaps from merely visible ones. Give each shortlisted priority a single owner, one concrete next action, and a review date.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Step 4</span><span class="ds-pill-tag">Alignment</span></div>
+                <h3 class="ds-guide-card__title">Share plain-language briefings</h3>
+                <p class="ds-guide-card__desc">Compare how design, engineering, product, and leadership view the system, brief stakeholders without jargon, and re-verify at each checkpoint.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           START: DESIGN SYSTEM GOALS
+           ================================================================ -->
+      <section class="page-section" id="section-start-goals">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Start · Strategy &amp; Alignment</div>
+            <h1 class="doc-header__title">Design System Goals.</h1>
+            <p class="doc-header__lead">
+              Build clear, defensible goals grounded in problem statements, real evidence, measurable outcomes,
+              explicit audience mapping, and firm non-goals that prevent scope creep.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">The BetterGov.PH Goals Record</h2>
+            <div class="ds-goals-grid">
+              <div class="ds-goal-box">
+                <div class="ds-goal-box__label">01 · Problem &amp; Evidence</div>
+                <h3>Turn symptoms into today's cost</h3>
+                <p>State the concrete cost of fragmented government interfaces (duplicate CSS, inconsistent WCAG contrast, slow citizen form completion) and tag every claim as <strong>Verified Evidence</strong> or <strong>Hypothesis</strong>.</p>
+              </div>
+              <div class="ds-goal-box">
+                <div class="ds-goal-box__label">02 · Outcomes &amp; Audience</div>
+                <h3>Write outcomes as changes, not deliverables</h3>
+                <p>Instead of "ship 20 components", define observable changes: "Agency teams ship accessible mobile forms in half the review cycles" with explicit success signals and named teams affected.</p>
+              </div>
+              <div class="ds-goal-box">
+                <div class="ds-goal-box__label">03 · Priorities, Constraints &amp; Non-Goals</div>
+                <h3>Order priorities so deferral is possible</h3>
+                <p>Rank priorities 1 through 5, state hard constraints (rural 3G budgets, zero external runtime dependencies), and explicitly name <strong>Non-Goals</strong> (e.g., no bespoke marketing themes per agency).</p>
+              </div>
+              <div class="ds-goal-box">
+                <div class="ds-goal-box__label">04 · Pressure-Test &amp; Workshop</div>
+                <h3>Run silent problem gathering + AI readiness check</h3>
+                <p>Facilitate silent sticky-note gathering with design and engineering, then pass the filled Goals Record to AI with system context attached to sharpen vague metrics before publishing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           FOUNDATIONS: BORDERS & RADII
+           ================================================================ -->
+      <section class="page-section" id="section-found-border-radius">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Foundations · Geometry &amp; Strokes</div>
+            <h1 class="doc-header__title">Borders &amp; Radii.</h1>
+            <p class="doc-header__lead">
+              A structural border scale with visible focus states paired with a mathematical corner radius system
+              for nested surfaces, connected controls, and accessible focus ring geometry.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Border Width Scale &amp; Structural Roles</h2>
+            <div class="ds-border-scale">
+              <div class="ds-border-row">
+                <div class="ds-border-swatch" style="border-width:1px;border-style:solid;border-color:var(--portal-border);">1px</div>
+                <div><strong>Hairline (`--border-hairline`)</strong><p>Card boundaries, table dividers, and dark-mode surface edge definition.</p></div>
+              </div>
+              <div class="ds-border-row">
+                <div class="ds-border-swatch" style="border-width:1.5px;border-style:solid;border-color:var(--portal-text);">1.5px</div>
+                <div><strong>Control (`--border-control`)</strong><p>Text inputs, checkboxes, selects, and secondary outline buttons.</p></div>
+              </div>
+              <div class="ds-border-row">
+                <div class="ds-border-swatch" style="border-width:2px;border-style:solid;border-color:var(--color-ph-blue);">2px</div>
+                <div><strong>Focus &amp; Selected (`--border-focus`)</strong><p>Keyboard focus rings and active selected state boundaries (never rely on color alone).</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Interactive Nested Corner Radius Calculator</h2>
+            <p class="doc-section__desc">Nested surfaces must maintain optical concentricity using <code>innerRadius = max(0, outerRadius - padding)</code>.</p>
+            <div class="showcase-card">
+              <div class="showcase-card__body" style="padding:24px;">
+                <div class="ds-radius-calc">
+                  <div class="ds-radius-controls">
+                    <label>Outer Radius: <strong id="dsRadOuterVal">24px</strong>
+                      <input type="range" id="dsRadOuter" min="8" max="40" value="24" />
+                    </label>
+                    <label>Container Padding: <strong id="dsRadPadVal">12px</strong>
+                      <input type="range" id="dsRadPad" min="4" max="24" value="12" />
+                    </label>
+                    <div class="ds-radius-formula">Computed Inner Radius: <code id="dsRadInnerVal">12px</code></div>
+                  </div>
+                  <div class="ds-radius-stage">
+                    <div class="ds-radius-outer" id="dsRadOuterBox" style="border-radius:24px;padding:12px;">
+                      <div class="ds-radius-inner" id="dsRadInnerBox" style="border-radius:12px;">
+                        Concentric Inner Surface
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Token Mistakes That Break the System</h2>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Border A11y</span></div>
+                <h3 class="ds-guide-card__title">Never show selection by color alone</h3>
+                <p class="ds-guide-card__desc">Increase border weight from 1px to 2px (or add a checkmark icon) alongside the blue stroke so color-blind users can always identify selected cards.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Radius A11y</span></div>
+                <h3 class="ds-guide-card__title">Match focus ring radius to control radius</h3>
+                <p class="ds-guide-card__desc">Offset focus rings by 2px and add 2px to their corner radius so pill buttons get pill focus rings and 12px cards get 14px focus rings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           DEVELOPING: AI CONTEXT & MCP
+           ================================================================ -->
+      <section class="page-section" id="section-dev-ai-context">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · AI Workflows &amp; Handoff</div>
+            <h1 class="doc-header__title">AI Context &amp; MCP.</h1>
+            <p class="doc-header__lead">
+              Equip AI coding and design assistants with exact BetterGov.PH token files, connect Figma variables
+              live over Model Context Protocol (MCP), and hand off unified multi-foundation CSS to engineering.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Attach System Context Files</h2>
+            <p class="doc-section__desc">When prompting an AI tool to build or audit BetterGov.PH screens, attach only the relevant canonical files so the model never invents arbitrary spacing or colors.</p>
+            <div class="showcase-card">
+              <div class="showcase-card__body" style="padding:20px;">
+                <pre class="ds-code-block"><code># Recommended Context Bundle for AI Sessions
+1. TOKENS.md                   # Semantic token taxonomy &amp; usage rules
+2. tokens/foundations.css      # 9-foundation CSS custom properties (Light &amp; Dark)
+3. tokens/tokens.json          # W3C DTCG machine-readable primitive + semantic map
+4. icons/icons.json            # 58-icon civic sprite manifest (strictly semantic IDs)
+
+# Prompt Guardrail
+"Use only BetterGov.PH semantic variables (--color-*, --space-*, --radius-*).
+Never hardcode hex values or raw pixel spacing. Verify WCAG AA contrast in both
+Light and Dark themes and support prefers-reduced-motion."</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Connect Figma Variables via MCP</h2>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">MCP Step 1</span></div>
+                <h3 class="ds-guide-card__title">Read live Figma variable collections</h3>
+                <p class="ds-guide-card__desc">Use Figma MCP (`get_variable_defs` and `get_design_context`) so AI inspects your actual Light/Dark variables directly from the selected frame.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">MCP Step 2</span></div>
+                <h3 class="ds-guide-card__title">Diff against tokens/foundations.css</h3>
+                <p class="ds-guide-card__desc">Ask AI to compare live Figma variable values against `tokens/foundations.css` and flag any drift before opening a pull request.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Handoff</span></div>
+                <h3 class="ds-guide-card__title">Unified Multi-Foundation Handoff</h3>
+                <p class="ds-guide-card__desc">Merge Color, Typography, Border, Radius, Elevation, Spacing, Layout, and Motion into one versioned token sheet with `[data-theme="dark"]` switching.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           DEVELOPING: DESIGN AGENTS & SKILLS
+           ================================================================ -->
+      <section class="page-section" id="section-dev-agents">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · Reusable AI Automation</div>
+            <h1 class="doc-header__title">Design Agents &amp; Skills.</h1>
+            <p class="doc-header__lead">
+              Turn repeatable design system workflows into tested, reusable AI Skills with clear boundaries,
+              acceptance tests, and deterministic source precedence.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Skill vs. Prompt &amp; Source Precedence</h2>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Decision Rule</span></div>
+                <h3 class="ds-guide-card__title">When to turn a workflow into a Skill</h3>
+                <p class="ds-guide-card__desc">Keep one-off explorations as prompts. Promote a task to a Skill when a team runs it repeatedly, needs strict boundaries, and can grade outputs against a baseline.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Precedence</span></div>
+                <h3 class="ds-guide-card__title">Which source wins when two disagree</h3>
+                <p class="ds-guide-card__desc">Enforce explicit priority: <strong>1. Active Skill Rules</strong> &gt; <strong>2. Project Instructions</strong> &gt; <strong>3. Reference Token Files</strong> &gt; <strong>4. Model Defaults</strong>.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Iteration</span></div>
+                <h3 class="ds-guide-card__title">Test on real cases, change one thing</h3>
+                <p class="ds-guide-card__desc">Run your Skill against 3 real components, log failures in a Tests table, identify the failing Skill section, edit one rule at a time, and keep only verified wins.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Reusable Skill Template (SKILL.md)</h2>
+            <div class="showcase-card">
+              <div class="showcase-card__body" style="padding:20px;">
+                <pre class="ds-code-block"><code>---
+name: bettergov-token-review
+description: Audit a UI component against BetterGov.PH semantic tokens and WCAG AA rules.
+---
+# Scope &amp; Boundaries
+- Only inspect semantic token usage, contrast, focus rings, and 4px spacing alignment.
+- Do not rewrite unrelated business logic or swap the BetterGov.PH font stack.
+
+# Required Context
+- tokens/foundations.css
+- TOKENS.md
+
+# Done Criteria
+1. Zero hardcoded hex colors or raw pixel spacing outside the 4px scale.
+2. Focus rings visible at 2px with >= 3:1 non-text contrast in Light and Dark modes.
+3. Report lists exact file, line, failing rule, and drop-in semantic token replacement.</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">Starter Skills to Adapt for Your Team</h2>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Starter Skill</span></div>
+                <h3 class="ds-guide-card__title">Component Documentation Skill</h3>
+                <p class="ds-guide-card__desc">Generates anatomy specs, state matrices, accessibility checklists, and semantic token tables directly from component source files.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Starter Skill</span></div>
+                <h3 class="ds-guide-card__title">Design Review Skill</h3>
+                <p class="ds-guide-card__desc">Grades pull requests and Figma frames against BetterGov.PH spacing, contrast, touch target (44px/48px), and plain-language microcopy rules.</p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Starter Skill</span></div>
+                <h3 class="ds-guide-card__title">Token Mapping Skill</h3>
+                <p class="ds-guide-card__desc">Maps legacy hardcoded hex codes, borders, and pixel gaps to BetterGov.PH `--prim-*` and `--sem-*` tokens without visual regressions.</p>
               </div>
             </div>
           </div>
