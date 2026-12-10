@@ -349,3 +349,183 @@ strong, b {
   --sem-status-danger-bg: rgba(249, 59, 62, 0.16);
   --sem-status-danger-fg: #ff8a8c;
 }
+
+
+/* ==========================================================================
+   COLOR PRIMITIVES (TONAL RAMPS 0-100) & COLOR SEMANTICS (SURFACE + ROLES)
+   ========================================================================== */
+:root {
+  /* Color Primitives: Tonal Palettes */
+  --prim-blue-10: #001a4d;
+  --prim-blue-20: #002e7a;
+  --prim-blue-30: #0d44a8;
+  --prim-blue-40: #296ef1;
+  --prim-blue-50: #4c86f5;
+  --prim-blue-60: #7aa6f9;
+  --prim-blue-80: #b8d1fd;
+  --prim-blue-90: #dce9ff;
+  --prim-blue-95: #eef4ff;
+
+  --prim-red-10: #410002;
+  --prim-red-30: #93000a;
+  --prim-red-40: #d92629;
+  --prim-red-50: #f93b3e;
+  --prim-red-80: #ffb4ab;
+  --prim-red-90: #ffdad6;
+  --prim-red-95: #ffedea;
+
+  --prim-gold-10: #291d00;
+  --prim-gold-40: #8c6900;
+  --prim-gold-60: #d4a300;
+  --prim-gold-80: #f9cb11;
+  --prim-gold-95: #fff8db;
+
+  --prim-neutral-0: #000000;
+  --prim-neutral-4: #0b0c0e;
+  --prim-neutral-10: #141518;
+  --prim-neutral-12: #1c1d21;
+  --prim-neutral-17: #26282e;
+  --prim-neutral-22: #32343c;
+  --prim-neutral-40: #5e6068;
+  --prim-neutral-60: #8e9099;
+  --prim-neutral-80: #c7c9d1;
+  --prim-neutral-90: #e5e7ec;
+  --prim-neutral-94: #f0f1f4;
+  --prim-neutral-96: #f5f6f8;
+  --prim-neutral-98: #fafbfc;
+  --prim-neutral-100: #ffffff;
+
+  /* Color Semantics: Light Mode Roles */
+  --sem-color-primary: var(--prim-blue-40);
+  --sem-color-on-primary: var(--prim-neutral-100);
+  --sem-color-primary-container: var(--prim-blue-90);
+  --sem-color-on-primary-container: var(--prim-blue-10);
+
+  --sem-color-error: var(--prim-red-40);
+  --sem-color-on-error: var(--prim-neutral-100);
+  --sem-color-error-container: var(--prim-red-90);
+  --sem-color-on-error-container: var(--prim-red-10);
+
+  --sem-surface-lowest: var(--prim-neutral-100);
+  --sem-surface-low: var(--prim-neutral-98);
+  --sem-surface-default: var(--prim-neutral-96);
+  --sem-surface-high: var(--prim-neutral-94);
+  --sem-surface-highest: var(--prim-neutral-90);
+
+  --sem-label-primary: var(--prim-neutral-10);
+  --sem-label-secondary: var(--prim-neutral-40);
+  --sem-label-tertiary: var(--prim-neutral-60);
+  --sem-fill-primary: rgba(20, 21, 24, 0.08);
+  --sem-fill-secondary: rgba(20, 21, 24, 0.05);
+  --sem-outline: var(--prim-neutral-60);
+  --sem-outline-variant: var(--prim-neutral-90);
+
+  /* ========================================================================
+     TYPOGRAPHY PRIMITIVES & SEMANTICS (DYNAMIC TYPE ROLES)
+     ======================================================================== */
+  /* Layer 1: Typography Primitives */
+  --prim-font-display: var(--font-display, "HelveticaNowDisplay", "Helvetica Neue", Inter, sans-serif);
+  --prim-font-body: var(--font-body, "HelveticaNowDisplay", "Helvetica Neue", Inter, sans-serif);
+  --prim-font-mono: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace);
+
+  --prim-text-11: 0.6875rem;
+  --prim-text-12: 0.75rem;
+  --prim-text-13: 0.8125rem;
+  --prim-text-14: 0.875rem;
+  --prim-text-16: 1rem;
+  --prim-text-18: 1.125rem;
+  --prim-text-22: 1.375rem;
+  --prim-text-28: 1.75rem;
+  --prim-text-36: 2.25rem;
+  --prim-text-48: 3rem;
+  --prim-text-64: 4rem;
+
+  --prim-weight-regular: 400;
+  --prim-weight-medium: 500;
+  --prim-weight-semibold: 600;
+  --prim-weight-bold: 700;
+
+  --prim-leading-tight: 1.08;
+  --prim-leading-snug: 1.22;
+  --prim-leading-normal: 1.48;
+  --prim-leading-relaxed: 1.61;
+
+  --prim-tracking-display: -0.028em;
+  --prim-tracking-heading: -0.018em;
+  --prim-tracking-body: 0em;
+  --prim-tracking-label: 0.02em;
+
+  /* Layer 2: Typography Semantics (Role Tokens) */
+  --sem-type-display-lg-size: var(--prim-text-64);
+  --sem-type-display-lg-weight: var(--prim-weight-bold);
+  --sem-type-display-lg-leading: var(--prim-leading-tight);
+  --sem-type-display-lg-tracking: var(--prim-tracking-display);
+
+  --sem-type-display-md-size: var(--prim-text-48);
+  --sem-type-display-md-weight: var(--prim-weight-bold);
+  --sem-type-display-md-leading: var(--prim-leading-tight);
+  --sem-type-display-md-tracking: var(--prim-tracking-display);
+
+  --sem-type-headline-lg-size: var(--prim-text-36);
+  --sem-type-headline-lg-weight: var(--prim-weight-bold);
+  --sem-type-headline-lg-leading: var(--prim-leading-snug);
+  --sem-type-headline-lg-tracking: var(--prim-tracking-heading);
+
+  --sem-type-headline-md-size: var(--prim-text-28);
+  --sem-type-headline-md-weight: var(--prim-weight-bold);
+  --sem-type-headline-md-leading: var(--prim-leading-snug);
+  --sem-type-headline-md-tracking: var(--prim-tracking-heading);
+
+  --sem-type-title-lg-size: var(--prim-text-22);
+  --sem-type-title-lg-weight: var(--prim-weight-semibold);
+  --sem-type-title-lg-leading: var(--prim-leading-snug);
+
+  --sem-type-title-md-size: var(--prim-text-16);
+  --sem-type-title-md-weight: var(--prim-weight-semibold);
+  --sem-type-title-md-leading: var(--prim-leading-normal);
+
+  --sem-type-body-lg-size: var(--prim-text-18);
+  --sem-type-body-lg-weight: var(--prim-weight-regular);
+  --sem-type-body-lg-leading: var(--prim-leading-relaxed);
+
+  --sem-type-body-md-size: var(--prim-text-16);
+  --sem-type-body-md-weight: var(--prim-weight-regular);
+  --sem-type-body-md-leading: var(--prim-leading-normal);
+
+  --sem-type-body-sm-size: var(--prim-text-14);
+  --sem-type-body-sm-weight: var(--prim-weight-regular);
+  --sem-type-body-sm-leading: var(--prim-leading-normal);
+
+  --sem-type-label-lg-size: var(--prim-text-14);
+  --sem-type-label-lg-weight: var(--prim-weight-semibold);
+  --sem-type-label-md-size: var(--prim-text-12);
+  --sem-type-label-md-weight: var(--prim-weight-semibold);
+  --sem-type-caption-size: var(--prim-text-11);
+  --sem-type-caption-weight: var(--prim-weight-medium);
+}
+
+[data-theme="dark"] {
+  --sem-color-primary: var(--prim-blue-60);
+  --sem-color-on-primary: var(--prim-blue-10);
+  --sem-color-primary-container: var(--prim-blue-20);
+  --sem-color-on-primary-container: var(--prim-blue-90);
+
+  --sem-color-error: var(--prim-red-80);
+  --sem-color-on-error: var(--prim-red-10);
+  --sem-color-error-container: var(--prim-red-30);
+  --sem-color-on-error-container: var(--prim-red-90);
+
+  --sem-surface-lowest: var(--prim-neutral-0);
+  --sem-surface-low: var(--prim-neutral-4);
+  --sem-surface-default: var(--prim-neutral-10);
+  --sem-surface-high: var(--prim-neutral-12);
+  --sem-surface-highest: var(--prim-neutral-17);
+
+  --sem-label-primary: var(--prim-neutral-100);
+  --sem-label-secondary: var(--prim-neutral-80);
+  --sem-label-tertiary: var(--prim-neutral-60);
+  --sem-fill-primary: rgba(255, 255, 255, 0.12);
+  --sem-fill-secondary: rgba(255, 255, 255, 0.07);
+  --sem-outline: var(--prim-neutral-60);
+  --sem-outline-variant: var(--prim-neutral-22);
+}

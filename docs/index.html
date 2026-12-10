@@ -963,6 +963,138 @@
               </table>
             </div>
           </div>
+
+          <!-- Color Primitives (Tonal Ramps 0-100) -->
+          <div class="section-block">
+            <h2 class="section-block__title">Layer 1: Color Primitives (Tonal Reference Ramps)</h2>
+            <p class="section-block__sub">
+              Context-free raw tonal palettes (0 to 100 luminance steps). Primitives define the available spectrum and
+              are <strong>never</strong> bound directly inside UI components.
+            </p>
+            <div class="ds-tonal-stack">
+              <div class="ds-tonal-row">
+                <div class="ds-tonal-label">Civic Blue<small>--prim-blue-*</small></div>
+                <div class="ds-tonal-strip">
+                  <div class="ds-tone" style="background:#001a4d;color:#fff;">10</div>
+                  <div class="ds-tone" style="background:#002e7a;color:#fff;">20</div>
+                  <div class="ds-tone" style="background:#0d44a8;color:#fff;">30</div>
+                  <div class="ds-tone" style="background:#296ef1;color:#fff;">40</div>
+                  <div class="ds-tone" style="background:#4c86f5;color:#fff;">50</div>
+                  <div class="ds-tone" style="background:#7aa6f9;color:#001a4d;">60</div>
+                  <div class="ds-tone" style="background:#b8d1fd;color:#001a4d;">80</div>
+                  <div class="ds-tone" style="background:#dce9ff;color:#001a4d;">90</div>
+                  <div class="ds-tone" style="background:#eef4ff;color:#001a4d;">95</div>
+                </div>
+              </div>
+              <div class="ds-tonal-row">
+                <div class="ds-tonal-label">Civic Red<small>--prim-red-*</small></div>
+                <div class="ds-tonal-strip">
+                  <div class="ds-tone" style="background:#410002;color:#fff;">10</div>
+                  <div class="ds-tone" style="background:#93000a;color:#fff;">30</div>
+                  <div class="ds-tone" style="background:#d92629;color:#fff;">40</div>
+                  <div class="ds-tone" style="background:#f93b3e;color:#fff;">50</div>
+                  <div class="ds-tone" style="background:#ffb4ab;color:#410002;">80</div>
+                  <div class="ds-tone" style="background:#ffdad6;color:#410002;">90</div>
+                  <div class="ds-tone" style="background:#ffedea;color:#410002;">95</div>
+                </div>
+              </div>
+              <div class="ds-tonal-row">
+                <div class="ds-tonal-label">Neutral Slate<small>--prim-neutral-*</small></div>
+                <div class="ds-tonal-strip">
+                  <div class="ds-tone" style="background:#000000;color:#fff;">0</div>
+                  <div class="ds-tone" style="background:#0b0c0e;color:#fff;">4</div>
+                  <div class="ds-tone" style="background:#141518;color:#fff;">10</div>
+                  <div class="ds-tone" style="background:#26282e;color:#fff;">17</div>
+                  <div class="ds-tone" style="background:#5e6068;color:#fff;">40</div>
+                  <div class="ds-tone" style="background:#8e9099;color:#fff;">60</div>
+                  <div class="ds-tone" style="background:#c7c9d1;color:#141518;">80</div>
+                  <div class="ds-tone" style="background:#e5e7ec;color:#141518;">90</div>
+                  <div class="ds-tone" style="background:#f5f6f8;color:#141518;">96</div>
+                  <div class="ds-tone" style="background:#ffffff;color:#141518;border:1px solid var(--portal-border);">100</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Semantics (Role-Based Light & Dark Adaptation) -->
+          <div class="section-block">
+            <h2 class="section-block__title">Layer 2: Color Semantics (Roles, Surface Containers &amp; Dynamic Labels)</h2>
+            <p class="section-block__sub">
+              Components consume semantic roles only. Each semantic token automatically resolves to the correct
+              tonal primitive in Light and Dark themes to guarantee WCAG AA/AAA contrast.
+            </p>
+            <div class="bg-table-wrap">
+              <table class="bg-table">
+                <thead>
+                  <tr>
+                    <th>Role Group</th>
+                    <th>Semantic Token</th>
+                    <th>Light Mode Primitive</th>
+                    <th>Dark Mode Primitive</th>
+                    <th>Usage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Accent Role</td>
+                    <td><code>--sem-color-primary</code></td>
+                    <td><span class="ds-inline-dot" style="background:#296ef1;"></span><code>--prim-blue-40</code></td>
+                    <td><span class="ds-inline-dot" style="background:#7aa6f9;"></span><code>--prim-blue-60</code></td>
+                    <td>Primary buttons, active tabs, focus outlines</td>
+                  </tr>
+                  <tr>
+                    <td>Accent Container</td>
+                    <td><code>--sem-color-primary-container</code></td>
+                    <td><span class="ds-inline-dot" style="background:#dce9ff;"></span><code>--prim-blue-90</code></td>
+                    <td><span class="ds-inline-dot" style="background:#002e7a;"></span><code>--prim-blue-20</code></td>
+                    <td>Selected filter chips, AttentionBox callout fills</td>
+                  </tr>
+                  <tr>
+                    <td>Error Role</td>
+                    <td><code>--sem-color-error</code></td>
+                    <td><span class="ds-inline-dot" style="background:#d92629;"></span><code>--prim-red-40</code></td>
+                    <td><span class="ds-inline-dot" style="background:#ffb4ab;"></span><code>--prim-red-80</code></td>
+                    <td>Validation errors, destructive menu actions</td>
+                  </tr>
+                  <tr>
+                    <td>Surface Lowest</td>
+                    <td><code>--sem-surface-lowest</code></td>
+                    <td><span class="ds-inline-dot" style="background:#ffffff;"></span><code>--prim-neutral-100</code></td>
+                    <td><span class="ds-inline-dot" style="background:#000000;"></span><code>--prim-neutral-0</code></td>
+                    <td>Root document canvas</td>
+                  </tr>
+                  <tr>
+                    <td>Surface Default</td>
+                    <td><code>--sem-surface-default</code></td>
+                    <td><span class="ds-inline-dot" style="background:#f5f6f8;"></span><code>--prim-neutral-96</code></td>
+                    <td><span class="ds-inline-dot" style="background:#141518;"></span><code>--prim-neutral-10</code></td>
+                    <td>Standard cards, sidebar panels, widgets</td>
+                  </tr>
+                  <tr>
+                    <td>Surface Highest</td>
+                    <td><code>--sem-surface-highest</code></td>
+                    <td><span class="ds-inline-dot" style="background:#e5e7ec;"></span><code>--prim-neutral-90</code></td>
+                    <td><span class="ds-inline-dot" style="background:#26282e;"></span><code>--prim-neutral-17</code></td>
+                    <td>Hover states, elevated modals, popovers</td>
+                  </tr>
+                  <tr>
+                    <td>Dynamic Labels</td>
+                    <td><code>--sem-label-primary / secondary</code></td>
+                    <td><code>--prim-neutral-10 / 40</code></td>
+                    <td><code>--prim-neutral-100 / 80</code></td>
+                    <td>Primary headings and secondary body metadata</td>
+                  </tr>
+                  <tr>
+                    <td>Outline / Hairline</td>
+                    <td><code>--sem-outline / -variant</code></td>
+                    <td><code>--prim-neutral-60 / 90</code></td>
+                    <td><code>--prim-neutral-60 / 22</code></td>
+                    <td>Input strokes and 1px structural dividers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -999,6 +1131,113 @@
               </div>
             </div>
             <div id="typeSpecimenList"></div>
+          </div>
+
+          <!-- Typography Primitives (Atomic Font, Size, Weight, Leading & Tracking) -->
+          <div class="section-block">
+            <h2 class="section-block__title">Layer 1: Typography Primitives (Atomic Type Scales)</h2>
+            <p class="section-block__sub">
+              Context-free raw typographic building blocks. Primitives define font families, rem sizes, weights,
+              line-heights, and letter-spacing steps. Never hardcode raw pixel sizes in components.
+            </p>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Families</span></div>
+                <h3 class="ds-guide-card__title">Font Stack Primitives</h3>
+                <p class="ds-guide-card__desc">
+                  <code>--prim-font-display</code> (HelveticaNowDisplay / Inter)<br />
+                  <code>--prim-font-body</code> (HelveticaNowDisplay / Inter)<br />
+                  <code>--prim-font-mono</code> (JetBrains Mono)
+                </p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Size Scale</span></div>
+                <h3 class="ds-guide-card__title">Rem Size Primitives</h3>
+                <p class="ds-guide-card__desc">
+                  <code>--prim-text-11</code> (0.6875rem) to <code>--prim-text-18</code> (1.125rem) for UI &amp; body;
+                  <code>--prim-text-22</code> through <code>--prim-text-64</code> (4rem) for headings &amp; display.
+                </p>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Weight &amp; Rhythm</span></div>
+                <h3 class="ds-guide-card__title">Weight, Leading &amp; Tracking</h3>
+                <p class="ds-guide-card__desc">
+                  Weights: <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>.<br />
+                  Leading: <code>1.08</code> (tight), <code>1.22</code> (snug), <code>1.48</code> (normal), <code>1.61</code> (relaxed).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Semantics (Role-Based Dynamic Type Styles) -->
+          <div class="section-block">
+            <h2 class="section-block__title">Layer 2: Typography Semantics (Dynamic Type Roles)</h2>
+            <p class="section-block__sub">
+              Semantic text roles bundle primitive size, weight, line-height, and tracking into five clear hierarchy
+              tiers (Display, Headline, Title, Body, Label/Caption) that scale smoothly up to 200% browser zoom.
+            </p>
+            <div class="bg-table-wrap">
+              <table class="bg-table">
+                <thead>
+                  <tr>
+                    <th>Semantic Role</th>
+                    <th>Token Prefix</th>
+                    <th>Primitive Mapping (Size / Weight / Leading)</th>
+                    <th>Primary Use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Display Large</strong></td>
+                    <td><code>--sem-type-display-lg-*</code></td>
+                    <td><code>--prim-text-64</code> · <code>700</code> · <code>1.08</code> · <code>-0.028em</code></td>
+                    <td>Hero statements and national campaign headers</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Display Medium</strong></td>
+                    <td><code>--sem-type-display-md-*</code></td>
+                    <td><code>--prim-text-48</code> · <code>700</code> · <code>1.08</code> · <code>-0.028em</code></td>
+                    <td>Section spotlight titles and editorial bands</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Headline Large</strong></td>
+                    <td><code>--sem-type-headline-lg-*</code></td>
+                    <td><code>--prim-text-36</code> · <code>700</code> · <code>1.22</code> · <code>-0.018em</code></td>
+                    <td>Page H1 titles across portal and docs</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Headline Medium</strong></td>
+                    <td><code>--sem-type-headline-md-*</code></td>
+                    <td><code>--prim-text-28</code> · <code>700</code> · <code>1.22</code> · <code>-0.018em</code></td>
+                    <td>Major section H2 headings and feature cards</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Title Large / Medium</strong></td>
+                    <td><code>--sem-type-title-lg / md-*</code></td>
+                    <td><code>--prim-text-22 / 16</code> · <code>600</code> · <code>1.22 / 1.48</code></td>
+                    <td>Card titles, dialog headers, navigation groups</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Body Large / Medium</strong></td>
+                    <td><code>--sem-type-body-lg / md-*</code></td>
+                    <td><code>--prim-text-18 / 16</code> · <code>400</code> · <code>1.61 / 1.48</code></td>
+                    <td>Long-form citizen guides, legal advisories, forms</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Body Small</strong></td>
+                    <td><code>--sem-type-body-sm-*</code></td>
+                    <td><code>--prim-text-14</code> · <code>400</code> · <code>1.48</code></td>
+                    <td>Helper text, table cells, secondary metadata</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Label / Caption</strong></td>
+                    <td><code>--sem-type-label-lg / caption-*</code></td>
+                    <td><code>--prim-text-14 / 12 / 11</code> · <code>600 / 500</code> · <code>+0.02em</code></td>
+                    <td>Buttons, badges, form labels, tabular timestamps</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
