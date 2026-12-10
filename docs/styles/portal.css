@@ -1797,6 +1797,21 @@ body.sidebar-collapsed .portal-main {
   gap: 16px;
 }
 
+/* Desktop Studio Rail Category Separation: show only active category in sidebar (unless searching) */
+@media (min-width: 961px) {
+  .portal-sidebar:not(.is-searching) .nav-accordion[data-nav-cat]:not(.is-cat-active) {
+    display: none;
+  }
+
+  .portal-sidebar:not(.is-searching) .nav-accordion[data-nav-cat].is-cat-active {
+    border-bottom: none;
+  }
+
+  .portal-sidebar:not(.is-searching) .nav-accordion[data-nav-cat].is-cat-active .nav-accordion__btn span:last-child {
+    display: none;
+  }
+}
+
 /* Auto-hiding Studio Scrollbar: visible only on hover or while scrolling */
 .portal-sidebar {
   scrollbar-width: thin;
@@ -4583,6 +4598,21 @@ body {
 
 .studio-pill--solid:hover {
   opacity: 0.88;
+}
+
+/* Desktop Studio Rail Category Separation: show only active category in sidebar (unless searching) */
+@media (min-width: 961px) {
+  .portal-sidebar:not(.is-searching) .nav-accordion[data-nav-cat]:not(.is-cat-active) {
+    display: none;
+  }
+
+  .portal-sidebar:not(.is-searching) .nav-accordion[data-nav-cat].is-cat-active {
+    border-bottom: none;
+  }
+
+  .portal-sidebar:not(.is-searching) .nav-accordion[data-nav-cat].is-cat-active .nav-accordion__btn span:last-child {
+    display: none;
+  }
 }
 
 /* Auto-hiding Studio Scrollbar: visible only on hover or while scrolling */

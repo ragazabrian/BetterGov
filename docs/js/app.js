@@ -4528,16 +4528,56 @@
     });
   }
 
-  const railBtns = document.querySelectorAll(".studio-rail__btn[data-rail-route]");
+  const railBtns = document.querySelectorAll(".studio-rail__btn[data-rail-cat]");
+  const navCatGroups = document.querySelectorAll(".nav-accordion[data-nav-cat]");
+
+  function setActiveNavCategory(cat) {
+    if (!cat) return;
+    navCatGroups.forEach((grp) => {
+      const match = grp.dataset.navCat === cat;
+      grp.classList.toggle("is-cat-active", match);
+      if (match) {
+        const list = grp.querySelector(".nav-accordion__list");
+        const btn = grp.querySelector(".nav-accordion__btn");
+        if (list) list.hidden = false;
+        if (btn) btn.setAttribute("aria-expanded", "true");
+      }
+    });
+    railBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.railCat === cat));
+  }
+
+  function syncCategoryFromRoute(routeName) {
+    const activeItem = document.querySelector(`.portal-sidebar .nav-item[data-route="${routeName}"]`);
+    const parentGrp = activeItem ? activeItem.closest(".nav-accordion[data-nav-cat]") : null;
+    if (parentGrp && parentGrp.dataset.navCat) {
+      setActiveNavCategory(parentGrp.dataset.navCat);
+    }
+  }
+
   railBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // Keep sidebar open when clicking any rail navigation icon
+      // Keep sidebar open and switch strictly to the selected category
       document.body.classList.remove("sidebar-collapsed");
+      const cat = btn.dataset.railCat;
+      setActiveNavCategory(cat);
       const r = btn.dataset.railRoute;
       if (r) navigate(r);
-      railBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
     });
   });
+
+  // Allow searching across all categories when typing in sidebar search
+  const sbSearchInput = document.getElementById("sidebarSearchInput");
+  if (sbSearchInput && sidebar) {
+    sbSearchInput.addEventListener("input", () => {
+      sidebar.classList.toggle("is-searching", sbSearchInput.value.trim().length > 0);
+    });
+  }
+
+  window.addEventListener("hashchange", () => {
+    const r = (window.location.hash || "#overview").replace("#", "");
+    syncCategoryFromRoute(r);
+  });
+  syncCategoryFromRoute((window.location.hash || "#overview").replace("#", ""));
 
   const studioRailThemeBtn = document.getElementById("studioRailThemeBtn");
   const studioModeOpts = document.querySelectorAll(".studio-mode-opt[data-studio-theme]");

@@ -78,20 +78,23 @@
     <nav class="studio-rail" id="studioRail" aria-label="Workspace navigation">
       <div class="studio-rail__top">
         <div class="studio-rail__group">
-          <button type="button" class="studio-rail__btn is-active" data-rail-route="overview" title="Get Started" aria-label="Get Started">
+          <button type="button" class="studio-rail__btn is-active" data-rail-cat="start" data-rail-route="overview" title="Start" aria-label="Start">
             <i data-lucide="compass" width="18" height="18"></i>
           </button>
-          <button type="button" class="studio-rail__btn" data-rail-route="found-token-arch" title="Primitives &amp; Semantics" aria-label="Primitives and Semantics">
+          <button type="button" class="studio-rail__btn" data-rail-cat="foundations" data-rail-route="colors" title="Foundations" aria-label="Foundations">
             <i data-lucide="layers" width="18" height="18"></i>
           </button>
-          <button type="button" class="studio-rail__btn" data-rail-route="comp-buttons" title="Components" aria-label="Components">
+          <button type="button" class="studio-rail__btn" data-rail-cat="components" data-rail-route="comp-buttons" title="Components" aria-label="Components">
             <i data-lucide="layout-grid" width="18" height="18"></i>
           </button>
-          <button type="button" class="studio-rail__btn" data-rail-route="pat-nav" title="Patterns" aria-label="Patterns">
+          <button type="button" class="studio-rail__btn" data-rail-cat="patterns" data-rail-route="pat-nav" title="Patterns" aria-label="Patterns">
             <i data-lucide="panels-top-left" width="18" height="18"></i>
           </button>
-          <button type="button" class="studio-rail__btn" data-rail-route="tokens" title="Design Tokens" aria-label="Design Tokens">
-            <i data-lucide="sliders-horizontal" width="18" height="18"></i>
+          <button type="button" class="studio-rail__btn" data-rail-cat="inputs" data-rail-route="inputs" title="Inputs" aria-label="Inputs">
+            <i data-lucide="keyboard" width="18" height="18"></i>
+          </button>
+          <button type="button" class="studio-rail__btn" data-rail-cat="developing" data-rail-route="dev-guide" title="Developing" aria-label="Developing">
+            <i data-lucide="code-2" width="18" height="18"></i>
           </button>
         </div>
       </div>
@@ -141,7 +144,7 @@
         </button>
       </div>
 
-      <div class="nav-accordion">
+      <div class="nav-accordion is-cat-active" data-nav-cat="start">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_start">Start</span><span>−</span>
         </button>
@@ -154,7 +157,7 @@
         </div>
       </div>
 
-      <div class="nav-accordion">
+      <div class="nav-accordion" data-nav-cat="foundations">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_foundations">Foundations</span><span>−</span>
         </button>
@@ -174,7 +177,7 @@
         </div>
       </div>
 
-      <div class="nav-accordion">
+      <div class="nav-accordion" data-nav-cat="components">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_components">Components</span><span>−</span>
         </button>
@@ -197,7 +200,7 @@
         </div>
       </div>
 
-      <div class="nav-accordion">
+      <div class="nav-accordion" data-nav-cat="patterns">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_patterns">Patterns</span><span>−</span>
         </button>
@@ -214,7 +217,7 @@
         </div>
       </div>
 
-      <div class="nav-accordion">
+      <div class="nav-accordion" data-nav-cat="inputs">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_inputs">Inputs</span><span>−</span>
         </button>
@@ -223,7 +226,7 @@
         </div>
       </div>
 
-      <div class="nav-accordion">
+      <div class="nav-accordion" data-nav-cat="developing">
         <button class="nav-accordion__btn" type="button" aria-expanded="true">
           <span data-i18n="nav_developing">Developing</span><span>−</span>
         </button>
