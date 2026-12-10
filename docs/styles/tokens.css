@@ -251,29 +251,66 @@ strong, b {
   --yellow-12: #423100;
 
   /* ------------------------------------------------------------------------
-     Semantic Design Tokens (Auto-Adapting Light & Dark)
+     Layer 1: Primitive Scale Tokens (Raw Values — Never Bind Directly in UI)
+     ------------------------------------------------------------------------ */
+  --prim-color-blue-500: #296ef1;
+  --prim-color-blue-600: #1e57c8;
+  --prim-color-red-500: #f93b3e;
+  --prim-color-yellow-500: #f9cb11;
+  --prim-color-green-500: #16a34a;
+  --prim-color-white: #ffffff;
+  --prim-color-parchment: #f0ede7;
+  --prim-color-mist: #f5f5f7;
+  --prim-color-pebble: #d5d3d4;
+  --prim-color-ash: #8e8e95;
+  --prim-color-obsidian: #100f13;
+  --prim-color-ink: #000d10;
+
+  --prim-space-1: 4px;
+  --prim-space-2: 8px;
+  --prim-space-3: 12px;
+  --prim-space-4: 16px;
+  --prim-space-6: 24px;
+  --prim-space-8: 32px;
+  --prim-space-12: 48px;
+  --prim-space-16: 64px;
+
+  --prim-radius-none: 0px;
+  --prim-radius-sm: 8px;
+  --prim-radius-md: 12px;
+  --prim-radius-lg: 16px;
+  --prim-radius-xl: 24px;
+  --prim-radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     Layer 2: Semantic Design Tokens (Auto-Adapting Light & Dark)
      ------------------------------------------------------------------------ */
   --sem-bg-canvas: var(--gray-1);
   --sem-bg-subtle: var(--gray-2);
   --sem-bg-surface: var(--gray-3);
   --sem-bg-surface-hover: var(--gray-4);
   --sem-bg-elevated: var(--gray-1);
+  --sem-bg-inverse: var(--prim-color-obsidian);
 
   --sem-text-primary: var(--gray-12);
   --sem-text-secondary: var(--gray-10);
   --sem-text-muted: var(--gray-9);
-  --sem-text-on-accent: #ffffff;
+  --sem-text-inverse: var(--prim-color-white);
+  --sem-text-on-accent: var(--prim-color-white);
 
   --sem-border-subtle: var(--gray-5);
   --sem-border-default: var(--gray-6);
   --sem-border-strong: var(--gray-8);
 
-  --sem-action-primary: var(--blue-9);
-  --sem-action-primary-hover: var(--blue-10);
+  --sem-action-primary: var(--prim-color-blue-500);
+  --sem-action-primary-hover: var(--prim-color-blue-600);
   --sem-action-primary-subtle: var(--blue-3);
+  --sem-focus-ring: rgba(41, 110, 241, 0.45);
 
   --sem-status-info-bg: var(--blue-2);
   --sem-status-info-fg: var(--blue-11);
+  --sem-status-success-bg: #ecfdf3;
+  --sem-status-success-fg: #166534;
   --sem-status-warning-bg: var(--yellow-2);
   --sem-status-warning-fg: var(--yellow-12);
   --sem-status-danger-bg: var(--red-2);
@@ -286,10 +323,12 @@ strong, b {
   --sem-bg-surface: #1d1d1f;
   --sem-bg-surface-hover: #2c2c2e;
   --sem-bg-elevated: #2c2c2e;
+  --sem-bg-inverse: var(--prim-color-white);
 
   --sem-text-primary: #ffffff;
   --sem-text-secondary: #a1a1a6;
   --sem-text-muted: #86868b;
+  --sem-text-inverse: var(--prim-color-ink);
   --sem-text-on-accent: #ffffff;
 
   --sem-border-subtle: rgba(255, 255, 255, 0.08);
@@ -299,9 +338,12 @@ strong, b {
   --sem-action-primary: var(--blue-9);
   --sem-action-primary-hover: var(--blue-8);
   --sem-action-primary-subtle: rgba(41, 110, 241, 0.22);
+  --sem-focus-ring: rgba(126, 176, 255, 0.55);
 
   --sem-status-info-bg: rgba(41, 110, 241, 0.16);
   --sem-status-info-fg: #8bb4ff;
+  --sem-status-success-bg: rgba(22, 163, 74, 0.18);
+  --sem-status-success-fg: #86efac;
   --sem-status-warning-bg: rgba(249, 203, 17, 0.14);
   --sem-status-warning-fg: #ffe175;
   --sem-status-danger-bg: rgba(249, 59, 62, 0.16);

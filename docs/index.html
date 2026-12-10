@@ -161,7 +161,7 @@
           <button class="nav-item" data-route="accessibility" data-i18n="nav_a11y">Accessibility</button>
           <button class="nav-item" data-route="icons" data-i18n="nav_icons">Icons</button>
           <button class="nav-item" data-route="found-writing">UX Writing &amp; Content</button>
-          <button class="nav-item" data-route="found-token-arch">Token Architecture</button>
+          <button class="nav-item" data-route="found-token-arch">Primitives &amp; Semantics</button>
           <button class="nav-item" data-route="found-states">Interaction States</button>
           <button class="nav-item" data-route="found-dataviz">Data Visualization</button>
           <button class="nav-item" data-route="found-i18n">Localization (8 PH)</button>
@@ -4807,10 +4807,10 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
       <section class="page-section" id="section-found-token-arch">
         <div class="content-container">
           <div class="doc-header">
-            <h1 class="doc-header__title">Token Architecture.</h1>
+            <h1 class="doc-header__title">Primitives &amp; Semantics.</h1>
             <p class="doc-header__lead">
-              BetterGov.PH organizes every visual value into three decoupled token layers so Light and Dark modes,
-              multi-framework builds, and agency themes stay synchronized from one source of truth.
+              BetterGov.PH separates raw primitive scales from contextual semantic roles so Light and Dark modes,
+              high-contrast surfaces, and multi-agency portals stay synchronized from one token source.
             </p>
           </div>
 
@@ -4822,24 +4822,24 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 1 · Primitives</span></div>
                   <div class="bg-link-tile__content">
                     <h3 class="bg-link-tile__title">Raw Scale Values</h3>
-                    <p class="bg-link-tile__desc">Uncontextualized hex values, 4px spacing increments, and font sizes
-                      (`--blue-9`, `--gray-1`, `--spacing-24`). Never applied directly in feature code.</p>
+                    <p class="bg-link-tile__desc">Uncontextualized color hexes, 4px spacing increments, and radii
+                      (<code>--prim-color-blue-500</code>, <code>--prim-space-4</code>, <code>--prim-radius-lg</code>). Never applied directly in feature UI.</p>
                   </div>
                 </div>
                 <div class="bg-link-tile" style="cursor:default;">
-                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 2 · Semantic</span></div>
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 2 · Semantics</span></div>
                   <div class="bg-link-tile__content">
                     <h3 class="bg-link-tile__title">Intent &amp; Mode Aliases</h3>
-                    <p class="bg-link-tile__desc">Role-based aliases (`--sem-bg-canvas`, `--sem-action-primary`,
-                      `--sem-text-primary`) that automatically remap between Light and Dark modes.</p>
+                    <p class="bg-link-tile__desc">Role-based aliases (<code>--sem-bg-canvas</code>, <code>--sem-action-primary</code>,
+                      <code>--sem-text-primary</code>) that automatically remap between Light and Dark themes.</p>
                   </div>
                 </div>
                 <div class="bg-link-tile" style="cursor:default;">
                   <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Layer 3 · Component</span></div>
                   <div class="bg-link-tile__content">
                     <h3 class="bg-link-tile__title">Scoped Component Slots</h3>
-                    <p class="bg-link-tile__desc">Targeted overrides (`--radius-cards`, `--radius-pill`,
-                      `--topbar-height`) that keep buttons, cards, and inputs predictable across teams.</p>
+                    <p class="bg-link-tile__desc">Targeted component bindings (<code>--radius-cards</code>, <code>--radius-pill</code>,
+                      <code>--topbar-height</code>) that keep buttons, cards, and inputs predictable across agencies.</p>
                   </div>
                 </div>
               </div>
@@ -4856,6 +4856,154 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
                 <button class="bg-chip" type="button" data-trace="border">Hairline Divider</button>
               </div>
               <div class="ds-trace-grid" id="tokenTracePanel"></div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Layer 1 · Primitive Tokens</h2>
+            <div class="bg-studio-band" style="overflow-x:auto;">
+              <table class="bg-table">
+                <thead>
+                  <tr>
+                    <th>Primitive Token</th>
+                    <th>Category</th>
+                    <th>Raw Value</th>
+                    <th>Preview</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>--prim-color-blue-500</code></td>
+                    <td>Color · Brand</td>
+                    <td><code>#296ef1</code></td>
+                    <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:#296ef1;border:1px solid var(--portal-border);vertical-align:middle;"></span></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-color-red-500</code></td>
+                    <td>Color · Alert</td>
+                    <td><code>#f93b3e</code></td>
+                    <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:#f93b3e;border:1px solid var(--portal-border);vertical-align:middle;"></span></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-color-yellow-500</code></td>
+                    <td>Color · Advisory</td>
+                    <td><code>#f9cb11</code></td>
+                    <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:#f9cb11;border:1px solid var(--portal-border);vertical-align:middle;"></span></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-color-green-500</code></td>
+                    <td>Color · Success</td>
+                    <td><code>#16a34a</code></td>
+                    <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:#16a34a;border:1px solid var(--portal-border);vertical-align:middle;"></span></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-color-parchment</code></td>
+                    <td>Color · Neutral</td>
+                    <td><code>#f0ede7</code></td>
+                    <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:#f0ede7;border:1px solid var(--portal-border);vertical-align:middle;"></span></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-color-obsidian</code></td>
+                    <td>Color · Neutral</td>
+                    <td><code>#100f13</code></td>
+                    <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:#100f13;border:1px solid var(--portal-border);vertical-align:middle;"></span></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-space-1 .. --prim-space-16</code></td>
+                    <td>Spacing · 4px Base</td>
+                    <td><code>4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px</code></td>
+                    <td><code>4px grid</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--prim-radius-sm .. --prim-radius-pill</code></td>
+                    <td>Radius · Geometry</td>
+                    <td><code>8px, 12px, 16px, 24px, 9999px</code></td>
+                    <td><code>Flat zero-shadow</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Layer 2 · Semantic Tokens (Light &amp; Dark)</h2>
+            <div class="bg-studio-band" style="overflow-x:auto;">
+              <table class="bg-table">
+                <thead>
+                  <tr>
+                    <th>Semantic Token</th>
+                    <th>UI Role</th>
+                    <th>Light Mode</th>
+                    <th>Dark Mode</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>--sem-bg-canvas</code></td>
+                    <td>Primary page background</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#ffffff;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--gray-1 (#ffffff)</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#000000;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#000000</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-bg-surface</code></td>
+                    <td>Card &amp; panel container</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#f5f5f7;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--gray-3 (#f5f5f7)</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#1d1d1f;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#1d1d1f</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-text-primary</code></td>
+                    <td>Headings &amp; primary copy</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#1d1d1f;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--gray-12</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#ffffff;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#ffffff</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-text-muted</code></td>
+                    <td>Captions &amp; metadata</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#6e6e73;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--gray-9</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#86868b;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#86868b</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-border-default</code></td>
+                    <td>1px hairline dividers</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#d5d3d4;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--gray-6</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,0.14);border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>rgba(255,255,255,0.14)</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-action-primary</code></td>
+                    <td>Primary CTA &amp; active links</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#296ef1;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--prim-color-blue-500</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#296ef1;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--blue-9</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-status-success-fg</code></td>
+                    <td>Verified &amp; completed states</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#166534;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#166534</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#86efac;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#86efac</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>--sem-status-danger-fg</code></td>
+                    <td>Errors &amp; urgent alerts</td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#f93b3e;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>--red-11</code></td>
+                    <td><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#ff8a8c;border:1px solid var(--portal-border);vertical-align:middle;margin-right:6px;"></span><code>#ff8a8c</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Primitives &amp; Semantics · Do's &amp; Don'ts</h2>
+            <div class="bg-feature-grid">
+              <div class="bg-feature-block">
+                <span class="bg-badge bg-badge--blue">Do</span>
+                <h3 class="bg-feature-block__title">Bind UI components to Semantic tokens</h3>
+                <p class="bg-feature-block__body">Use <code>var(--sem-bg-surface)</code>, <code>var(--sem-text-primary)</code>, and <code>var(--sem-border-default)</code> in stylesheets so Light and Dark modes adapt automatically with zero overrides.</p>
+              </div>
+              <div class="bg-feature-block">
+                <span class="bg-badge bg-badge--red">Don't</span>
+                <h3 class="bg-feature-block__title">Hardcode Primitive hexes in feature code</h3>
+                <p class="bg-feature-block__body">Avoid placing raw <code>#ffffff</code>, <code>#000d10</code>, or <code>--prim-color-*</code> directly on cards and text, which breaks Dark Mode contrast and fragments agency theming.</p>
+              </div>
             </div>
           </div>
         </div>
