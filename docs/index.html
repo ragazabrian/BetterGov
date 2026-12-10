@@ -194,6 +194,8 @@
           <button class="nav-item" data-route="comp-status">Badges, Avatars &amp; Progress</button>
           <button class="nav-item" data-route="comp-attention">AttentionBox &amp; Tooltips</button>
           <button class="nav-item" data-route="comp-batch-table">Tables &amp; Batch Toolbars</button>
+          <button class="nav-item" data-route="comp-menus">Menus, Context &amp; Popovers</button>
+          <button class="nav-item" data-route="comp-system-exp">Widgets &amp; Live Activities</button>
           <button class="nav-item" data-route="comp-catalog">Data Display &amp; Workspace</button>
           <button class="nav-item" data-route="comp-overlays" data-i18n="nav_overlays">Sheets &amp; Overlays</button>
           <button class="nav-item" data-route="comp-primitives">Accessible Primitives <span
@@ -247,6 +249,7 @@
           <button class="nav-item" data-route="dev-guide">Developer Guide</button>
           <button class="nav-item" data-route="dev-api-auth">API, Auth &amp; Webhooks</button>
           <button class="nav-item" data-route="dev-security-test">Storage, Security &amp; Testing</button>
+          <button class="nav-item" data-route="dev-resources">Design Kits &amp; Resources</button>
           <button class="nav-item" data-route="tokens" data-i18n="nav_tokens">Design Tokens</button>
           <button class="nav-item" data-route="dev-layout-text">Layout, Text &amp; A11y</button>
           <button class="nav-item" data-route="dev-anatomy">Component Anatomy</button>
@@ -6173,6 +6176,173 @@ export function verifyAgencyWebhook(rawBody, signatureHeader, signingSecret) {
                   <tr><td><strong>Release Packaging</strong></td><td>Immutable versioned tarballs + standalone CSS/JSON token archives</td><td><code>npm pack</code> &amp; GitHub Releases</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           COMPONENTS: MENUS, CONTEXT MENUS & LIQUID GLASS POPOVERS
+           ================================================================ -->
+      <section class="page-section" id="section-comp-menus">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Menus &amp; Presentation</div>
+            <h1 class="doc-header__title">Menus, Context &amp; Popovers.</h1>
+            <p class="doc-header__lead">
+              Verb-first context menus with leading icons, keyboard shortcut hints, separated destructive actions, and
+              translucent glass popovers that preserve underlying workspace context.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Context Menu &amp; Translucent Glass Popover</h2>
+            <div class="bg-studio-band" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start;">
+              <div class="ds-glass-menu" role="menu" aria-label="Document actions">
+                <button type="button" class="ds-glass-menu__item" role="menuitem">
+                  <span><i data-lucide="eye" width="15" height="15"></i> View Certificate</span>
+                  <kbd>⌘O</kbd>
+                </button>
+                <button type="button" class="ds-glass-menu__item" role="menuitem">
+                  <span><i data-lucide="copy" width="15" height="15"></i> Copy Reference ID</span>
+                  <kbd>⌘C</kbd>
+                </button>
+                <button type="button" class="ds-glass-menu__item" role="menuitem">
+                  <span><i data-lucide="download" width="15" height="15"></i> Download Signed PDF</span>
+                  <kbd>⌘S</kbd>
+                </button>
+                <div class="ds-glass-menu__sep" role="separator"></div>
+                <button type="button" class="ds-glass-menu__item is-danger" role="menuitem">
+                  <span><i data-lucide="trash-2" width="15" height="15"></i> Cancel Application</span>
+                  <kbd>⌫</kbd>
+                </button>
+              </div>
+
+              <div class="ds-glass-popover">
+                <div class="ds-glass-popover__head">
+                  <strong>Translucent Popover</strong>
+                  <span class="bg-badge bg-badge--blue">Glass Surface</span>
+                </div>
+                <p style="margin:0 0 12px;font-size:13.5px;color:var(--portal-muted);line-height:1.5;">
+                  Anchored to its trigger control without blocking the full screen. Automatically adapts border opacity
+                  and backdrop blur in Light and Dark modes.
+                </p>
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                  <button type="button" class="studio-pill studio-pill--ghost">Dismiss</button>
+                  <button type="button" class="studio-pill studio-pill--solid">Confirm</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           COMPONENTS: WIDGETS & LIVE ACTIVITIES (System Experiences)
+           ================================================================ -->
+      <section class="page-section" id="section-comp-system-exp">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · System Experiences</div>
+            <h1 class="doc-header__title">Widgets &amp; Live Activities.</h1>
+            <p class="doc-header__lead">
+              Glanceable home-screen widgets and real-time lock-screen Live Activities engineered for Philippine public
+              advisories, queue tracking, and live national data.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Civic Live Activity &amp; Glanceable Widgets</h2>
+            <div class="bg-studio-band" style="display:flex;flex-direction:column;gap:20px;">
+              <!-- Live Activity Pill -->
+              <div class="ds-live-activity" aria-label="DFA Passport Queue Live Activity">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span class="ds-live-dot" aria-hidden="true"></span>
+                  <div>
+                    <div style="font-size:11px;opacity:0.7;text-transform:uppercase;letter-spacing:0.07em;">DFA Aseana · Live Queue</div>
+                    <strong style="font-size:15px;">Now Serving #104 · Counter 12</strong>
+                  </div>
+                </div>
+                <div style="text-align:right;font-variant-numeric:tabular-nums;">
+                  <div style="font-size:18px;font-weight:700;color:#7eb0ff;">8 min</div>
+                  <div style="font-size:11px;opacity:0.7;">Est. Wait</div>
+                </div>
+              </div>
+
+              <!-- 3-Up Civic Widgets -->
+              <div class="ds-widget-grid">
+                <div class="ds-widget ds-widget--blue">
+                  <div class="ds-widget__kicker">PAGASA · Metro Manila</div>
+                  <div class="ds-widget__big tabular">31°C</div>
+                  <div class="ds-widget__sub">Partly Cloudy · Heat Index 36°C</div>
+                </div>
+                <div class="ds-widget">
+                  <div class="ds-widget__kicker">BSP Reference Rate</div>
+                  <div class="ds-widget__big tabular">₱57.85</div>
+                  <div class="ds-widget__sub">1 USD · Updated Daily 09:00 PHT</div>
+                </div>
+                <div class="ds-widget">
+                  <div class="ds-widget__kicker">Next PH Holiday</div>
+                  <div class="ds-widget__big">Dec 25</div>
+                  <div class="ds-widget__sub">Christmas Day · Regular Holiday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           DEVELOPING: DESIGN KITS & RESOURCES HUB
+           ================================================================ -->
+      <section class="page-section" id="section-dev-resources">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Developing · Downloads &amp; Kits</div>
+            <h1 class="doc-header__title">Design Kits &amp; Resources.</h1>
+            <p class="doc-header__lead">
+              Official BetterGov.PH token packages, vector iconography, brand marks, and live portal reference builds
+              for cross-functional agency design and engineering teams.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Downloadable System Packages</h2>
+            <div class="bg-studio-band">
+              <div class="bg-tile-grid">
+                <a class="bg-link-tile" href="https://github.com/ragazabrian/BetterGov/releases/tag/v1.1.0" target="_blank" rel="noopener">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Release v1.1.0</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Design System Package (.tgz &amp; .zip)</h3>
+                    <p class="bg-link-tile__desc">Complete npm-compatible tarball and standalone CSS/JSON design token archive.</p>
+                  </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Download Release ↗</span></div>
+                </a>
+                <a class="bg-link-tile" href="styles/foundations.css" target="_blank" rel="noopener">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">9 Foundations · CSS</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Foundations &amp; Semantic Tokens</h3>
+                    <p class="bg-link-tile__desc">12 color palettes, 177 semantic tokens, 3 density modes, motion, and elevation planes.</p>
+                  </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Inspect foundations.css ↗</span></div>
+                </a>
+                <a class="bg-link-tile" href="icons/sprite.svg" target="_blank" rel="noopener">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">58 Symbols · SVG</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">Civic Vector Icon Sprite</h3>
+                    <p class="bg-link-tile__desc">Lightweight single-file SVG symbol sprite paired with JSON manifest and stroke tokens.</p>
+                  </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Open sprite.svg ↗</span></div>
+                </a>
+                <a class="bg-link-tile" href="./portal/" target="_blank" rel="noopener">
+                  <div class="bg-link-tile__header"><span class="bg-link-tile__kicker">Reference Build</span></div>
+                  <div class="bg-link-tile__content">
+                    <h3 class="bg-link-tile__title">BetterGov.PH Citizen Portal</h3>
+                    <p class="bg-link-tile__desc">Live multi-page civic portal built with BetterGov.PH components and 8 Philippine languages.</p>
+                  </div>
+                  <div class="bg-link-tile__footer"><span class="bg-link-tile__action-text">Open Live Portal ↗</span></div>
+                </a>
+              </div>
             </div>
           </div>
         </div>

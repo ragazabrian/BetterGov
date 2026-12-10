@@ -23,6 +23,9 @@
     { title: "Badges, Avatars & Progress", category: "Components", route: "comp-status", keywords: "badge avatar stack progress bar status pill indicator" },
     { title: "AttentionBox & Tooltips", category: "Components", route: "comp-attention", keywords: "attentionbox alert callout tooltip editable heading chip" },
     { title: "Tables & Batch Toolbars", category: "Components", route: "comp-batch-table", keywords: "table checkbox multi-select batch toolbar bulk actions" },
+    { title: "Menus, Context & Popovers", category: "Components", route: "comp-menus", keywords: "context menu popover liquid glass translucent shortcut destructive" },
+    { title: "Widgets & Live Activities", category: "Components", route: "comp-system-exp", keywords: "widget live activity queue pagasa bsp holiday system experience" },
+    { title: "Design Kits & Resources", category: "Developing", route: "dev-resources", keywords: "design kit resources downloads tokens sprite svg release package" },
     { title: "API, Auth & Webhooks", category: "Developing", route: "dev-api-auth", keywords: "api oauth philsys jwt webhook signing secret rest" },
     { title: "Storage, Security & Testing", category: "Developing", route: "dev-security-test", keywords: "storage security privacy ra 10173 playwright testing audit" },
     { title: "Multi-Step Wizards", category: "Patterns", route: "pat-wizards", keywords: "wizard stepper onboarding multi-step booking flow" },
@@ -4707,26 +4710,26 @@
     });
   }
 
-  const wizBody = document.getElementById("dsWizardBody");
-  const wizSteps = document.querySelectorAll("#dsWizardSteps .ds-step");
-  const wizPrev = document.getElementById("dsWizPrev");
-  const wizNext = document.getElementById("dsWizNext");
-  if (wizBody && wizPrev && wizNext) {
-    let wizIdx = 1;
-    const wizCopy = {
+  const dsWizBody = document.getElementById("dsWizardBody");
+  const dsWizSteps = document.querySelectorAll("#dsWizardSteps .ds-step");
+  const dsWizPrev = document.getElementById("dsWizPrev");
+  const dsWizNext = document.getElementById("dsWizNext");
+  if (dsWizBody && dsWizPrev && dsWizNext) {
+    let dsWizIdx = 1;
+    const dsWizCopy = {
       1: "Step 1 of 3: Enter legal name and PhilSys Number (PSN) to verify identity before choosing a consular branch.",
       2: "Step 2 of 3: Select nearest DFA Aseana or regional consular office and choose an available PHT time slot.",
       3: "Step 3 of 3: Confirmed. Your reference code BG-2026-8419 and QR confirmation are ready for offline download."
     };
-    const renderWiz = () => {
-      wizBody.innerHTML = `<p style="margin:0;color:var(--portal-muted);">${wizCopy[wizIdx]}</p>`;
-      wizSteps.forEach((s) => s.classList.toggle("is-active", Number(s.dataset.step) <= wizIdx));
-      wizPrev.disabled = wizIdx === 1;
-      wizNext.textContent = wizIdx === 3 ? "Restart Flow" : "Continue →";
+    const renderDsWiz = () => {
+      dsWizBody.innerHTML = `<p style="margin:0;color:var(--portal-muted);">${dsWizCopy[dsWizIdx]}</p>`;
+      dsWizSteps.forEach((s) => s.classList.toggle("is-active", Number(s.dataset.step) <= dsWizIdx));
+      dsWizPrev.disabled = dsWizIdx === 1;
+      dsWizNext.textContent = dsWizIdx === 3 ? "Restart Flow" : "Continue →";
     };
-    wizPrev.addEventListener("click", () => { if (wizIdx > 1) { wizIdx -= 1; renderWiz(); } });
-    wizNext.addEventListener("click", () => { wizIdx = wizIdx < 3 ? wizIdx + 1 : 1; renderWiz(); });
-    renderWiz();
+    dsWizPrev.addEventListener("click", () => { if (dsWizIdx > 1) { dsWizIdx -= 1; renderDsWiz(); } });
+    dsWizNext.addEventListener("click", () => { dsWizIdx = dsWizIdx < 3 ? dsWizIdx + 1 : 1; renderDsWiz(); });
+    renderDsWiz();
   }
 
   const maskPhone = document.getElementById("dsMaskPhone");

@@ -4967,6 +4967,137 @@ body {
   flex-wrap: wrap;
 }
 
+/* Liquid Glass Context Menus, Popovers, Live Activities & Civic Widgets */
+.ds-glass-menu,
+.ds-glass-popover {
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--portal-topbar-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--portal-border);
+}
+
+.ds-glass-popover {
+  padding: 18px;
+}
+
+.ds-glass-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ds-glass-menu__item {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--portal-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.ds-glass-menu__item span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-glass-menu__item kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--portal-muted);
+}
+
+.ds-glass-menu__item:hover {
+  background: var(--portal-surface);
+}
+
+.ds-glass-menu__item.is-danger {
+  color: #f93b3e;
+}
+
+.ds-glass-menu__sep {
+  height: 1px;
+  background: var(--portal-border);
+  margin: 6px 8px;
+}
+
+.ds-live-activity {
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: #0b0d12;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ds-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+  flex-shrink: 0;
+}
+
+.ds-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.ds-widget {
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--portal-bg);
+  border: 1px solid var(--portal-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-widget--blue {
+  background: var(--bg-blue);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.ds-widget__kicker {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+
+.ds-widget__big {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.ds-widget__sub {
+  font-size: 12.5px;
+  opacity: 0.78;
+}
+
 /* Smooth Scrolling & Section Scroll-Triggered Reveal */
 html {
   scroll-behavior: smooth;
