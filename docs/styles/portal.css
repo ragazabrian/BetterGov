@@ -4145,14 +4145,14 @@ body {
   overflow-x: clip;
 }
 
-.pds-hero__grid > *,
-.axa-split > *,
-.bg-tile-grid > *,
-.pds-entry-grid > *,
-.axa-principles-grid > *,
-.axa-gateway-grid > *,
-.dodont-grid > *,
-.bg-feature-grid > * {
+.pds-hero__grid>*,
+.axa-split>*,
+.bg-tile-grid>*,
+.pds-entry-grid>*,
+.axa-principles-grid>*,
+.axa-gateway-grid>*,
+.dodont-grid>*,
+.bg-feature-grid>* {
   min-width: 0;
 }
 
@@ -4207,6 +4207,7 @@ html:not([lang="en"]) .pds-hero__title {
 }
 
 @media (max-width: 640px) {
+
   .pds-hero__title,
   html:not([lang="en"]) .pds-hero__title {
     white-space: normal;
@@ -4331,8 +4332,9 @@ body {
 .sidebar-top-row {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
 }
 
 .sidebar-top-row .sidebar-search-wrap {
@@ -4342,24 +4344,23 @@ body {
 }
 
 .sidebar-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--studio-panel-border);
-  background: var(--studio-card-bg);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
   color: var(--portal-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, opacity 140ms ease;
 }
 
 .sidebar-close-btn:hover {
-  background: var(--portal-surface);
+  background: transparent;
   color: var(--portal-text);
-  border-color: var(--portal-border);
 }
 
 .studio-rail__btn {
