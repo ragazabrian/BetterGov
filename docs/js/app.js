@@ -4520,15 +4520,19 @@
   const studioCollapseBtn = document.getElementById("studioSidebarCollapseBtn");
   if (studioCollapseBtn) {
     studioCollapseBtn.addEventListener("click", () => {
-      const collapsed = document.body.classList.toggle("sidebar-collapsed");
-      studioCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
-      studioCollapseBtn.classList.toggle("is-active", collapsed);
+      if (window.innerWidth <= 960) {
+        setDrawerOpen(false);
+      } else {
+        document.body.classList.add("sidebar-collapsed");
+      }
     });
   }
 
   const railBtns = document.querySelectorAll(".studio-rail__btn[data-rail-route]");
   railBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
+      // Keep sidebar open when clicking any rail navigation icon
+      document.body.classList.remove("sidebar-collapsed");
       const r = btn.dataset.railRoute;
       if (r) navigate(r);
       railBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
