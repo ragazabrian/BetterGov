@@ -1797,6 +1797,39 @@ body.sidebar-collapsed .portal-main {
   gap: 16px;
 }
 
+/* Auto-hiding Studio Scrollbar: visible only on hover or while scrolling */
+.portal-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.portal-sidebar:hover,
+.portal-sidebar.is-scrolling {
+  scrollbar-color: rgba(128, 128, 136, 0.42) transparent;
+}
+
+.portal-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.portal-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.portal-sidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.portal-sidebar:hover::-webkit-scrollbar-thumb,
+.portal-sidebar.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 136, 0.42);
+}
+
+.portal-sidebar:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 136, 0.65);
+}
+
 @media (max-width: 960px) {
   .refero-split {
     grid-template-columns: 1fr;
@@ -4550,6 +4583,39 @@ body {
 
 .studio-pill--solid:hover {
   opacity: 0.88;
+}
+
+/* Auto-hiding Studio Scrollbar: visible only on hover or while scrolling */
+.portal-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.portal-sidebar:hover,
+.portal-sidebar.is-scrolling {
+  scrollbar-color: rgba(128, 128, 136, 0.42) transparent;
+}
+
+.portal-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.portal-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.portal-sidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.portal-sidebar:hover::-webkit-scrollbar-thumb,
+.portal-sidebar.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 136, 0.42);
+}
+
+.portal-sidebar:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 136, 0.65);
 }
 
 @media (max-width: 960px) {

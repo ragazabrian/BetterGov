@@ -4604,6 +4604,16 @@
     }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+  // Show sidebar scrollbar only while actively scrolling or hovered
+  if (sidebar) {
+    let sidebarScrollTimer = null;
+    sidebar.addEventListener("scroll", () => {
+      sidebar.classList.add("is-scrolling");
+      clearTimeout(sidebarScrollTimer);
+      sidebarScrollTimer = setTimeout(() => sidebar.classList.remove("is-scrolling"), 900);
+    }, { passive: true });
+  }
+
   window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");
