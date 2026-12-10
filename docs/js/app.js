@@ -4516,6 +4516,50 @@
     });
   }
 
+  // Studio Workspace Icon Rail & Mode Selector Card
+  const railBtns = document.querySelectorAll(".studio-rail__btn[data-rail-route]");
+  railBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const r = btn.dataset.railRoute;
+      if (r) navigate(r);
+      railBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+    });
+  });
+
+  const studioRailThemeBtn = document.getElementById("studioRailThemeBtn");
+  const studioModeOpts = document.querySelectorAll(".studio-mode-opt[data-studio-theme]");
+  function syncStudioModeCard() {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    studioModeOpts.forEach((opt) => {
+      const match = opt.dataset.studioTheme === cur;
+      opt.classList.toggle("is-selected", match);
+      opt.setAttribute("aria-checked", String(match));
+    });
+  }
+  studioModeOpts.forEach((opt) => {
+    opt.addEventListener("click", () => {
+      const next = opt.dataset.studioTheme;
+      if (!next) return;
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("bettergov_theme", next); } catch (e) {}
+      const lbl = document.getElementById("themeToggleLabel");
+      if (lbl) lbl.textContent = next === "dark" ? "Light" : "Dark";
+      syncStudioModeCard();
+    });
+  });
+  if (studioRailThemeBtn) {
+    studioRailThemeBtn.addEventListener("click", () => {
+      const themeBtn = document.getElementById("themeToggleBtn");
+      if (themeBtn) themeBtn.click();
+      setTimeout(syncStudioModeCard, 10);
+    });
+  }
+  const topThemeBtn = document.getElementById("themeToggleBtn");
+  if (topThemeBtn) {
+    topThemeBtn.addEventListener("click", () => setTimeout(syncStudioModeCard, 10));
+  }
+  syncStudioModeCard();
+
   window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

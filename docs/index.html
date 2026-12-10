@@ -101,6 +101,40 @@
   </header>
 
   <div class="portal-shell">
+    <!-- Far-Left Studio Workspace Icon Rail (Desktop > 960px) -->
+    <nav class="studio-rail" id="studioRail" aria-label="Workspace navigation">
+      <div class="studio-rail__top">
+        <a href="#overview" class="studio-rail__brand" data-route="overview" aria-label="BetterGov.PH Home" title="BetterGov.PH Design System">
+          <img src="assets/favicon.svg" alt="BetterGov.PH" width="22" height="22" />
+        </a>
+        <div class="studio-rail__group">
+          <button type="button" class="studio-rail__btn is-active" data-rail-route="overview" title="Get Started" aria-label="Get Started">
+            <i data-lucide="compass" width="18" height="18"></i>
+          </button>
+          <button type="button" class="studio-rail__btn" data-rail-route="found-token-arch" title="Primitives &amp; Semantics" aria-label="Primitives and Semantics">
+            <i data-lucide="layers" width="18" height="18"></i>
+          </button>
+          <button type="button" class="studio-rail__btn" data-rail-route="comp-buttons" title="Components" aria-label="Components">
+            <i data-lucide="layout-grid" width="18" height="18"></i>
+          </button>
+          <button type="button" class="studio-rail__btn" data-rail-route="pat-nav" title="Patterns" aria-label="Patterns">
+            <i data-lucide="panels-top-left" width="18" height="18"></i>
+          </button>
+          <button type="button" class="studio-rail__btn" data-rail-route="tokens" title="Design Tokens" aria-label="Design Tokens">
+            <i data-lucide="sliders-horizontal" width="18" height="18"></i>
+          </button>
+        </div>
+      </div>
+      <div class="studio-rail__bottom">
+        <button type="button" class="studio-rail__btn" id="studioRailThemeBtn" title="Switch Light / Dark Mode" aria-label="Switch Light or Dark Mode">
+          <i data-lucide="contrast" width="18" height="18"></i>
+        </button>
+        <a href="./portal/" class="studio-rail__avatar" title="Open BetterGov.PH Citizen Portal" aria-label="Open Citizen Portal">
+          PH
+        </a>
+      </div>
+    </nav>
+
     <!-- Collapsible Left Navigation Sidebar -->
     <aside class="portal-sidebar" id="sidebar" aria-label="Design System Navigation">
       <!-- Mobile-only Language & Framework Controls inside Drawer (<= 640px) -->
@@ -231,6 +265,34 @@
           <button class="nav-item" data-route="dev-hooks" hidden>Hooks</button>
           <button class="nav-item" data-route="dev-skill" hidden>Agent Skill <span
               class="nav-item__tag">AI</span></button>
+        </div>
+      </div>
+
+      <!-- Studio Workspace Mode & Quick Token Selector Card -->
+      <div class="studio-mode-card" id="studioModeCard" aria-label="Workspace Appearance">
+        <div class="studio-mode-card__head">
+          <div class="studio-mode-card__title">Surface Appearance</div>
+          <div class="studio-mode-card__sub">Switch live semantic tokens across all docs.</div>
+        </div>
+        <div class="studio-mode-list" role="radiogroup" aria-label="Theme mode">
+          <button type="button" class="studio-mode-opt" data-studio-theme="dark" role="radio" aria-checked="false">
+            <span class="studio-mode-opt__copy">
+              <strong>Obsidian Studio</strong>
+              <span>Dark surfaces, hairline borders, high contrast</span>
+            </span>
+            <span class="studio-mode-opt__check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="studio-mode-opt is-selected" data-studio-theme="light" role="radio" aria-checked="true">
+            <span class="studio-mode-opt__copy">
+              <strong>Civic Light</strong>
+              <span>Gallery white canvas, parchment &amp; blue</span>
+            </span>
+            <span class="studio-mode-opt__check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <div class="studio-mode-card__foot">
+          <button type="button" class="studio-pill studio-pill--ghost" data-route="found-token-arch">Tokens</button>
+          <a href="./portal/" class="studio-pill studio-pill--solid">Portal ↗</a>
         </div>
       </div>
     </aside>
