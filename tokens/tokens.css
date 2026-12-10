@@ -251,7 +251,7 @@ strong, b {
   --yellow-12: #423100;
 
   /* ------------------------------------------------------------------------
-     Layer 1: Primitive Scale Tokens (Raw Values — Never Bind Directly in UI)
+     Layer 1: Primitive Scale Tokens (Raw Values: Never Bind Directly in UI)
      ------------------------------------------------------------------------ */
   --prim-color-blue-500: #296ef1;
   --prim-color-blue-600: #1e57c8;

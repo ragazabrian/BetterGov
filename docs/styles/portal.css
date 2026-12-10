@@ -1851,7 +1851,7 @@ body.sidebar-collapsed .portal-main {
   }
 }
 
-/* Component Configurator Preview Stages — True Surface Isolation (White / Mist / Dark) */
+/* Component Configurator Preview Stages: True Surface Isolation (White / Mist / Dark) */
 .pds-configurator__stage {
   background-color: #ffffff !important;
   background-image: radial-gradient(rgba(16, 15, 19, 0.08) 1px, transparent 1px);
