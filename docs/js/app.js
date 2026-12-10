@@ -4530,6 +4530,7 @@
 
   const railBtns = document.querySelectorAll(".studio-rail__btn[data-rail-cat]");
   const navCatGroups = document.querySelectorAll(".nav-accordion[data-nav-cat]");
+  const sidebarCatHeading = document.getElementById("sidebarCatHeading");
 
   function setActiveNavCategory(cat) {
     if (!cat) return;
@@ -4541,6 +4542,10 @@
         const btn = grp.querySelector(".nav-accordion__btn");
         if (list) list.hidden = false;
         if (btn) btn.setAttribute("aria-expanded", "true");
+        if (sidebarCatHeading && btn) {
+          const titleSpan = btn.querySelector("span:first-child");
+          if (titleSpan) sidebarCatHeading.textContent = titleSpan.textContent.trim();
+        }
       }
     });
     railBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.railCat === cat));
