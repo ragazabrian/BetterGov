@@ -21,6 +21,10 @@
     { title: "Navigation Bars & Rails", category: "Components", route: "comp-nav-bars", keywords: "navigation rail segmented control breadcrumb pagination tab bar" },
     { title: "Date, Time & Pickers", category: "Components", route: "comp-pickers", keywords: "date picker time slot appointment pht calendar" },
     { title: "Badges, Avatars & Progress", category: "Components", route: "comp-status", keywords: "badge avatar stack progress bar status pill indicator" },
+    { title: "AttentionBox & Tooltips", category: "Components", route: "comp-attention", keywords: "attentionbox alert callout tooltip editable heading chip" },
+    { title: "Tables & Batch Toolbars", category: "Components", route: "comp-batch-table", keywords: "table checkbox multi-select batch toolbar bulk actions" },
+    { title: "API, Auth & Webhooks", category: "Developing", route: "dev-api-auth", keywords: "api oauth philsys jwt webhook signing secret rest" },
+    { title: "Storage, Security & Testing", category: "Developing", route: "dev-security-test", keywords: "storage security privacy ra 10173 playwright testing audit" },
     { title: "Multi-Step Wizards", category: "Patterns", route: "pat-wizards", keywords: "wizard stepper onboarding multi-step booking flow" },
     { title: "Empty, Error & Offline", category: "Patterns", route: "pat-empty-states", keywords: "empty state error recovery offline rural bandwidth" },
     { title: "Pointer, Focus & Shortcuts", category: "Inputs", route: "inputs-keyboard", keywords: "keyboard shortcut focus ring tab accessibility" },
@@ -4743,6 +4747,43 @@
       maskTinMsg.textContent = ok ? "Valid 12-digit BIR TIN format" : "Format: XXX-XXX-XXX-000";
       maskTinMsg.style.color = ok ? "#16a34a" : "var(--portal-muted)";
     });
+  }
+
+  // Interactive Multi-Select Batch Table Toolbar
+  const batchAll = document.getElementById("dsBatchAll");
+  const batchChks = Array.from(document.querySelectorAll(".ds-batch-chk"));
+  const batchBar = document.getElementById("dsBatchBar");
+  const batchCount = document.getElementById("dsBatchCount");
+  const batchApprove = document.getElementById("dsBatchApprove");
+  const batchClear = document.getElementById("dsBatchClear");
+  if (batchBar && batchCount && batchChks.length) {
+    const syncBatch = () => {
+      const checked = batchChks.filter((c) => c.checked).length;
+      batchBar.hidden = checked === 0;
+      batchCount.textContent = `${checked} ${checked === 1 ? "record" : "records"} selected`;
+      if (batchAll) batchAll.checked = checked === batchChks.length;
+    };
+    if (batchAll) {
+      batchAll.addEventListener("change", () => {
+        batchChks.forEach((c) => { c.checked = batchAll.checked; });
+        syncBatch();
+      });
+    }
+    batchChks.forEach((c) => c.addEventListener("change", syncBatch));
+    if (batchClear) {
+      batchClear.addEventListener("click", () => {
+        batchChks.forEach((c) => { c.checked = false; });
+        syncBatch();
+      });
+    }
+    if (batchApprove) {
+      batchApprove.addEventListener("click", () => {
+        const n = batchChks.filter((c) => c.checked).length;
+        showToast(`Approved ${n} citizen ${n === 1 ? "record" : "records"}`);
+        batchChks.forEach((c) => { c.checked = false; });
+        syncBatch();
+      });
+    }
   }
 
   window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));

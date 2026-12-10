@@ -4877,6 +4877,96 @@ body {
   justify-content: center;
 }
 
+/* AttentionBox, Tooltips, Editable Heading & Floating Batch Toolbar */
+.ds-attention {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--portal-border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ds-attention svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ds-attention strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.ds-attention p {
+  margin: 0;
+  opacity: 0.88;
+}
+
+.ds-attention--info { background: var(--sem-status-info-bg); color: var(--sem-status-info-fg); border-color: rgba(41, 110, 241, 0.28); }
+.ds-attention--success { background: var(--sem-status-success-bg); color: var(--sem-status-success-fg); border-color: rgba(22, 163, 74, 0.28); }
+.ds-attention--warning { background: var(--sem-status-warning-bg); color: var(--sem-status-warning-fg); border-color: rgba(249, 203, 17, 0.36); }
+.ds-attention--danger { background: var(--sem-status-danger-bg); color: var(--sem-status-danger-fg); border-color: rgba(249, 59, 62, 0.3); }
+
+.ds-editable-heading {
+  font-size: 20px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px dashed transparent;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.ds-editable-heading:hover,
+.ds-editable-heading:focus {
+  border-color: var(--bg-blue);
+  background: var(--portal-bg);
+  outline: none;
+}
+
+.ds-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ds-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #100f13;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 20;
+}
+
+.ds-tooltip-wrap:hover .ds-tooltip,
+.ds-tooltip-wrap:focus-within .ds-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ds-batch-bar {
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--studio-pill-solid-bg, #100f13);
+  color: var(--studio-pill-solid-fg, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
 /* Smooth Scrolling & Section Scroll-Triggered Reveal */
 html {
   scroll-behavior: smooth;
