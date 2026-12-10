@@ -211,6 +211,8 @@
           <button class="nav-item" data-route="comp-effects">Adaptive Effects</button>
           <button class="nav-item" data-route="comp-motion-vault">Motion Vault <span
               class="nav-item__tag">FX</span></button>
+          <button class="nav-item" data-route="comp-taxonomy">Component Taxonomy <span
+              class="nav-item__tag">48</span></button>
         </div>
       </div>
 
@@ -230,6 +232,8 @@
             Feedback</button>
           <button class="nav-item" data-route="pat-editorial">Editorial &amp; Community</button>
           <button class="nav-item" data-route="patterns" data-i18n="nav_pat_templates">Civic Page Templates</button>
+          <button class="nav-item" data-route="pat-directories">System Directories <span
+              class="nav-item__tag">10</span></button>
         </div>
       </div>
 
@@ -7157,6 +7161,209 @@ description: Audit a UI component against BetterGov.PH semantic tokens and WCAG 
           </div>
         </div>
       </section>
+
+      <!-- ================================================================
+           COMPONENTS: COMPLETE 48-COMPONENT TAXONOMY
+           ================================================================ -->
+      <section class="page-section" id="section-comp-taxonomy">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Components · Canonical Inventory</div>
+            <h1 class="doc-header__title">Component Taxonomy (48).</h1>
+            <p class="doc-header__lead">
+              Complete cross-system inventory of 48 canonical UI components mapped to BetterGov.PH semantic tokens,
+              WAI-ARIA roles, and WCAG AA/AAA accessibility standards.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <div id="bgTaxFilters" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="bg-btn bg-btn--blue bg-btn--sm" data-tax-cat="All">All (48)</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="Actions">Actions</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="Navigation">Navigation</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="Inputs">Inputs</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="Data Display">Data Display</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="Feedback">Feedback</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="Overlays">Overlays</button>
+                <button type="button" class="bg-btn bg-btn--ghost-dark bg-btn--sm" data-tax-cat="AI &amp; Civic">AI &amp; Civic</button>
+              </div>
+              <input id="bgTaxSearch" type="search" placeholder="Search 48 components or ARIA roles..."
+                style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border-subtle,rgba(255,255,255,0.14));background:var(--surface-2,rgba(255,255,255,0.04));color:inherit;font:inherit;font-size:13px;min-width:240px;" />
+            </div>
+            <div id="bgTaxGrid" class="ds-guides-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PATTERNS: DESIGN SYSTEM DIRECTORIES & BENCHMARKS
+           ================================================================ -->
+      <section class="page-section" id="section-pat-directories">
+        <div class="content-container">
+          <div class="doc-header">
+            <div class="doc-header__eyebrow">Patterns · Architecture &amp; Directories</div>
+            <h1 class="doc-header__title">Design System Directories.</h1>
+            <p class="doc-header__lead">
+              Ten structured directories organizing foundations, components, tokens, accessibility, motion,
+              civic service patterns, AI agents, and cross-industry benchmarks.
+            </p>
+          </div>
+
+          <div class="doc-section">
+            <h2 class="doc-section__title">10 Core System Directories</h2>
+            <div class="ds-guides-grid">
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">8 Layers</span></div>
+                <h3 class="ds-guide-card__title">Foundations Directory</h3>
+                <p class="ds-guide-card__desc">Color, Typography, Spacing, Layout, Borders, Radius, Elevation, and Motion aligned across Light and Obsidian Studio Dark modes.</p>
+                <button type="button" class="ds-guide-card__link" data-route="colors">Explore Foundations &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">48 Specs</span></div>
+                <h3 class="ds-guide-card__title">Components Directory</h3>
+                <p class="ds-guide-card__desc">Full canonical UI component inventory covering Actions, Navigation, Inputs, Data Display, Feedback, Overlays, and AI.</p>
+                <button type="button" class="ds-guide-card__link" data-route="comp-taxonomy">Open Taxonomy &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">14 Flows</span></div>
+                <h3 class="ds-guide-card__title">Patterns Directory</h3>
+                <p class="ds-guide-card__desc">Navigation, multi-step wizards, authentication, empty states, loading skeletons, batch tables, and civic service templates.</p>
+                <button type="button" class="ds-guide-card__link" data-route="pat-nav">Inspect Patterns &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">W3C DTCG</span></div>
+                <h3 class="ds-guide-card__title">Token Architecture</h3>
+                <p class="ds-guide-card__desc">Three-tier Primitives (--prim-*) to Semantics (--sem-*) to Component tokens exportable to CSS, JSON, iOS, and Android.</p>
+                <button type="button" class="ds-guide-card__link" data-route="tokens">View Tokens &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">WCAG AA/AAA</span></div>
+                <h3 class="ds-guide-card__title">Accessibility &amp; HIG</h3>
+                <p class="ds-guide-card__desc">44px/48px touch targets, Dynamic Type scaling, Increase Contrast, Reduce Motion, and keyboard focus-visible rings.</p>
+                <button type="button" class="ds-guide-card__link" data-route="accessibility">Audit A11y &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">AI &amp; MCP</span></div>
+                <h3 class="ds-guide-card__title">AI Agents &amp; Skills</h3>
+                <p class="ds-guide-card__desc">Streaming conversational UI, voice waveforms, MCP server tools, and reusable Skills for component docs and token audits.</p>
+                <button type="button" class="ds-guide-card__link" data-route="dev-agents">Open Skills &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Motion Vault</span></div>
+                <h3 class="ds-guide-card__title">Motion &amp; Micro-Interactions</h3>
+                <p class="ds-guide-card__desc">Purposeful spring curves, tactile press feedback, staggered reveals, and full prefers-reduced-motion compliance.</p>
+                <button type="button" class="ds-guide-card__link" data-route="comp-motion-vault">Open Motion Vault &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">PH Civic</span></div>
+                <h3 class="ds-guide-card__title">Civic Portal &amp; i18n</h3>
+                <p class="ds-guide-card__desc">Bilingual English/Filipino government service patterns, PH input masks, holiday calendars, and citizen queues.</p>
+                <button type="button" class="ds-guide-card__link" data-route="comp-civic">Open Civic Kit &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">REST API v1</span></div>
+                <h3 class="ds-guide-card__title">Developer &amp; API Directory</h3>
+                <p class="ds-guide-card__desc">OpenAPI 3.1 endpoints, live API Explorer, CLI scaffolding, Docker/Render deployment, and security verification.</p>
+                <button type="button" class="ds-guide-card__link" data-route="dev-security-test">Open Dev Tools &rarr;</button>
+              </div>
+              <div class="ds-guide-card">
+                <div class="ds-guide-card__tags"><span class="ds-pill-tag">Benchmarks</span></div>
+                <h3 class="ds-guide-card__title">Industry System Benchmarks</h3>
+                <p class="ds-guide-card__desc">Cross-system craft aligned with Apple HIG, Material 3, Stripe UI Extensions, IBM Carbon, Shopify Polaris, GitHub Primer, and Radix.</p>
+                <button type="button" class="ds-guide-card__link" data-route="start-roadmap">View Roadmap &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        (function () {
+          var TAXONOMY = [
+            { n: "Button", c: "Actions", a: "button", t: "--sem-accent-primary", d: "Primary, secondary, ghost, and destructive pill triggers." },
+            { n: "Button Group", c: "Actions", a: "group", t: "--sem-border-default", d: "Joined action bars for density, view modes, and exports." },
+            { n: "Floating Action", c: "Actions", a: "button", t: "--sem-elevation-lg", d: "Pinned high-priority mobile and workspace trigger." },
+            { n: "Link", c: "Actions", a: "link", t: "--sem-accent-primary", d: "Inline navigation with visited and external-link cues." },
+            { n: "Split Button", c: "Actions", a: "button+menu", t: "--sem-surface-2", d: "Primary action paired with secondary dropdown options." },
+            { n: "Toggle Button", c: "Actions", a: "aria-pressed", t: "--sem-accent-soft", d: "Stateful binary toggle for filters and view switches." },
+            { n: "Breadcrumb", c: "Navigation", a: "navigation", t: "--sem-text-muted", d: "Hierarchical location trail for deep portal and doc pages." },
+            { n: "Command Palette", c: "Navigation", a: "dialog", t: "--sem-surface-1", d: "⌘K keyboard-first fuzzy search across routes and actions." },
+            { n: "Navigation Rail", c: "Navigation", a: "navigation", t: "--sem-surface-0", d: "Compact vertical icon rail with tooltips and active state." },
+            { n: "Pagination", c: "Navigation", a: "navigation", t: "--sem-border-default", d: "Page controls for large citizen and procurement tables." },
+            { n: "Segmented Control", c: "Navigation", a: "tablist", t: "--sem-surface-2", d: "Mutually exclusive inline view switcher." },
+            { n: "Sidebar", c: "Navigation", a: "complementary", t: "--sem-surface-1", d: "Collapsible categorized navigation with single-line items." },
+            { n: "Stepper", c: "Navigation", a: "list", t: "--sem-accent-primary", d: "Multi-step wizard progress and completion state." },
+            { n: "Tabs", c: "Navigation", a: "tablist", t: "--sem-accent-primary", d: "Horizontal panel switching with keyboard arrow support." },
+            { n: "Checkbox", c: "Inputs", a: "checkbox", t: "--sem-accent-primary", d: "Multi-select controls with indeterminate state support." },
+            { n: "Combobox", c: "Inputs", a: "combobox", t: "--sem-surface-2", d: "Searchable autocomplete selector for agencies and specs." },
+            { n: "Date Picker", c: "Inputs", a: "textbox", t: "--sem-border-strong", d: "Calendar and appointment slot selector." },
+            { n: "File Upload", c: "Inputs", a: "button", t: "--sem-border-strong", d: "Drag-and-drop PDF, ID, and CSV document dropzone." },
+            { n: "Radio Group", c: "Inputs", a: "radiogroup", t: "--sem-accent-primary", d: "Single-choice option list with clear labels." },
+            { n: "Search Input", c: "Inputs", a: "searchbox", t: "--sem-surface-2", d: "Instant filter field with clear button and shortcut hint." },
+            { n: "Select", c: "Inputs", a: "listbox", t: "--sem-surface-2", d: "Native-accessible dropdown with unified custom chevron." },
+            { n: "Slider", c: "Inputs", a: "slider", t: "--sem-accent-primary", d: "Continuous range control with live tabular readout." },
+            { n: "Switch", c: "Inputs", a: "switch", t: "--sem-accent-primary", d: "Tactile on/off toggle for preferences and accessibility." },
+            { n: "Text Input", c: "Inputs", a: "textbox", t: "--sem-border-strong", d: "Single-line input with PH masks and inline validation." },
+            { n: "Textarea", c: "Inputs", a: "textbox", t: "--sem-border-strong", d: "Multi-line narrative and comment editor." },
+            { n: "Accordion", c: "Data Display", a: "region", t: "--sem-border-default", d: "Expandable disclosure panels for dense FAQ and specs." },
+            { n: "Avatar", c: "Data Display", a: "img", t: "--sem-border-default", d: "User and agency portraits with initials fallback." },
+            { n: "Badge & Pill", c: "Data Display", a: "status", t: "--sem-status-ok", d: "Compact semantic status indicators and counters." },
+            { n: "Card", c: "Data Display", a: "article", t: "--sem-surface-1", d: "Elevated container with hairline border and clear hierarchy." },
+            { n: "Chart & Sparkline", c: "Data Display", a: "img", t: "--sem-accent-primary", d: "Interactive KPI trends, heatmaps, and distribution bars." },
+            { n: "Chip / Tag", c: "Data Display", a: "button", t: "--sem-surface-2", d: "Removable filter tokens and taxonomy tags." },
+            { n: "Data Table", c: "Data Display", a: "grid", t: "--sem-border-default", d: "Sortable, filterable tabular records with batch actions." },
+            { n: "List & PropertyList", c: "Data Display", a: "list", t: "--sem-border-default", d: "Two-column key-value metadata rows with copy buttons." },
+            { n: "Timeline", c: "Data Display", a: "list", t: "--sem-accent-primary", d: "Chronological milestone and delivery tracker." },
+            { n: "Tree View", c: "Data Display", a: "tree", t: "--sem-border-default", d: "Nested hierarchy explorer for tokens and departments." },
+            { n: "Alert / Banner", c: "Feedback", a: "alert", t: "--sem-status-warn", d: "High-visibility inline notice with CTA and dismiss." },
+            { n: "Empty State", c: "Feedback", a: "status", t: "--sem-text-muted", d: "Clear zero-result message with recovery action." },
+            { n: "Progress Bar", c: "Feedback", a: "progressbar", t: "--sem-accent-primary", d: "Determinate completion indicator for tasks and uploads." },
+            { n: "Skeleton", c: "Feedback", a: "status", t: "--sem-surface-2", d: "Shimmer placeholder preventing layout shift on load." },
+            { n: "Spinner", c: "Feedback", a: "status", t: "--sem-accent-primary", d: "Compact indeterminate loading indicator." },
+            { n: "Toast / Snackbar", c: "Feedback", a: "status", t: "--sem-surface-1", d: "Non-blocking floating confirmation toast." },
+            { n: "Dialog / Modal", c: "Overlays", a: "dialog", t: "--sem-surface-1", d: "Focus-trapped modal with Esc dismissal and backdrop." },
+            { n: "Drawer / Sheet", c: "Overlays", a: "dialog", t: "--sem-surface-1", d: "Slide-over side sheet or mobile bottom sheet." },
+            { n: "Dropdown Menu", c: "Overlays", a: "menu", t: "--sem-surface-1", d: "Contextual action list with keyboard arrow navigation." },
+            { n: "Popover", c: "Overlays", a: "dialog", t: "--sem-surface-1", d: "Anchored rich content overlay for quick details." },
+            { n: "Tooltip", c: "Overlays", a: "tooltip", t: "--sem-text-primary", d: "Concise hover and focus hint for icon controls." },
+            { n: "AI Chat & Voice", c: "AI & Civic", a: "complementary", t: "--sem-accent-primary", d: "Streaming AI composer, mascot states, and voice waves." },
+            { n: "Civic Queue Card", c: "AI & Civic", a: "region", t: "--sem-surface-1", d: "Agency service card, bilingual toggle, and holiday feed." }
+          ];
+          var curCat = "All";
+          var grid = document.getElementById("bgTaxGrid");
+          var search = document.getElementById("bgTaxSearch");
+          var filterWrap = document.getElementById("bgTaxFilters");
+          if (!grid || !search || !filterWrap) return;
+          function renderTax() {
+            var q = (search.value || "").trim().toLowerCase();
+            var list = TAXONOMY.filter(function (it) {
+              if (curCat !== "All" && it.c !== curCat) return false;
+              if (q && (it.n + " " + it.c + " " + it.a + " " + it.d).toLowerCase().indexOf(q) === -1) return false;
+              return true;
+            });
+            grid.innerHTML = list.length ? list.map(function (it) {
+              return '<div class="ds-guide-card">' +
+                '<div class="ds-guide-card__tags"><span class="ds-pill-tag">' + it.c + '</span><span class="ds-pill-tag">role: ' + it.a + '</span></div>' +
+                '<h3 class="ds-guide-card__title">' + it.n + '</h3>' +
+                '<p class="ds-guide-card__desc">' + it.d + '</p>' +
+                '<div style="font-size:11.5px;opacity:0.7;margin-top:6px;"><code>' + it.t + '</code></div>' +
+              '</div>';
+            }).join("") : '<div class="ds-guide-card" style="grid-column:1/-1;text-align:center;"><strong>No matching components</strong><p class="ds-guide-card__desc">Clear your search filter to view all 48 components.</p></div>';
+          }
+          filterWrap.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-tax-cat]");
+            if (!btn) return;
+            curCat = btn.getAttribute("data-tax-cat");
+            filterWrap.querySelectorAll("[data-tax-cat]").forEach(function (b) {
+              b.className = "bg-btn bg-btn--sm " + (b === btn ? "bg-btn--blue" : "bg-btn--ghost-dark");
+            });
+            renderTax();
+          });
+          search.addEventListener("input", renderTax);
+          renderTax();
+        })();
+      </script>
 
       <footer class="bg-footer-terminal" hidden>
         <div style="max-width:var(--page-max-width);margin:0 auto;">
