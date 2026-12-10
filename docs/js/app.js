@@ -4911,6 +4911,95 @@
       syncRadiusCalc();
     }
 
+    // Interactive Security & Testing Pre-Ship Gate Checklist
+    const secChecklist = document.getElementById("dsSecChecklist");
+    if (secChecklist) {
+      const syncSecCount = () => {
+        const passed = secChecklist.querySelectorAll('.ds-roadmap-row[data-status="verified"]').length;
+        const el = document.getElementById("dsSecPassed");
+        if (el) el.textContent = String(passed);
+      };
+      secChecklist.addEventListener("click", (e) => {
+        const row = e.target.closest(".ds-roadmap-row");
+        if (!row) return;
+        const isPassed = row.dataset.status === "verified";
+        row.dataset.status = isPassed ? "progress" : "verified";
+        const badge = row.querySelector(".ds-rm-badge");
+        if (badge) badge.textContent = isPassed ? "Pending" : "Passed";
+        syncSecCount();
+      });
+      syncSecCount();
+    }
+
+    // Interactive Design Agents & Skills Workbench (Switch, Copy, Download SKILL.md)
+    const skillPicker = document.getElementById("dsSkillPicker");
+    const skillCodeEl = document.getElementById("dsAgentSkillCode");
+    const skillFileEl = document.getElementById("dsAgentSkillFilename");
+    const downloadSkillBtn = document.getElementById("dsDownloadSkillBtn");
+    if (skillPicker && skillCodeEl && skillFileEl) {
+      const AGENT_SKILLS = {
+        "token-review": {
+          file: "bettergov-token-review/SKILL.md",
+          downloadName: "bettergov-token-review-SKILL.md",
+          content: `---\nname: bettergov-token-review\ndescription: Audit a UI component against BetterGov.PH semantic tokens and WCAG AA rules.\n---\n# Scope & Boundaries\n- Only inspect semantic token usage, contrast, focus rings, and 4px spacing alignment.\n- Do not rewrite unrelated business logic or swap the BetterGov.PH font stack.\n\n# Required Context\n- tokens/foundations.css\n- tokens/tokens.css\n- TOKENS.md\n\n# Done Criteria\n1. Zero hardcoded hex colors or raw pixel spacing outside the 4px scale.\n2. Focus rings visible at 2px with >= 3:1 non-text contrast in Light and Dark modes.\n3. Report lists exact file, line, failing rule, and drop-in semantic token replacement.`
+        },
+        "component-docs": {
+          file: "bettergov-component-docs/SKILL.md",
+          downloadName: "bettergov-component-docs-SKILL.md",
+          content: `---\nname: bettergov-component-docs\ndescription: Generate BetterGov.PH anatomy specs, state matrices, and WCAG tables from component code.\n---\n# Scope & Boundaries\n- Read the target component CSS/JSX and extract slots, states, keyboard bindings, and ARIA roles.\n- Keep copy concise, plain-language, and free of em-dashes or third-party brand mentions.\n\n# Required Context\n- tokens/tokens.css\n- docs/index.html (existing component section structure)\n\n# Done Criteria\n1. Anatomy table lists every slot, semantic token, and min touch target (44px/48px).\n2. State matrix covers Default, Hover, Focus-Visible, Active, Disabled, and Error.\n3. Accessibility section specifies ARIA roles, keyboard shortcuts, and screen reader labels.`
+        },
+        "design-review": {
+          file: "bettergov-design-review/SKILL.md",
+          downloadName: "bettergov-design-review-SKILL.md",
+          content: `---\nname: bettergov-design-review\ndescription: Grade pull requests and Figma frames against BetterGov.PH foundations and citizen UX rules.\n---\n# Scope & Boundaries\n- Evaluate spacing, concentric corner radii, Light/Dark contrast, mobile reflow (320px), and 8-language i18n readiness.\n- Prioritize blocking accessibility defects over subjective visual preferences.\n\n# Required Context\n- tokens/foundations.css\n- Figma MCP get_variable_defs (when reviewing Figma frames)\n\n# Done Criteria\n1. Every finding cites the exact BetterGov.PH foundation rule and severity (Blocker / Warning).\n2. Verifies nested radius formula: innerRadius = max(0, outerRadius - padding).\n3. Confirms zero horizontal overflow at 320px and prefers-reduced-motion compliance.`
+        }
+      };
+
+      let activeSkillId = "token-review";
+      const loadSkill = (id) => {
+        const item = AGENT_SKILLS[id];
+        if (!item) return;
+        activeSkillId = id;
+        skillFileEl.textContent = item.file;
+        skillCodeEl.textContent = item.content;
+        skillPicker.querySelectorAll("[data-skill-id]").forEach((btn) => {
+          const active = btn.dataset.skillId === id;
+          btn.classList.toggle("is-selected", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      };
+
+      skillPicker.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-skill-id]");
+        if (btn) loadSkill(btn.dataset.skillId);
+      });
+
+      document.querySelectorAll("[data-load-skill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadSkill(btn.dataset.loadSkill);
+          const wb = document.getElementById("dsAgentSkillWorkbench");
+          if (wb) wb.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast(`Loaded ${AGENT_SKILLS[btn.dataset.loadSkill].file}`);
+        });
+      });
+
+      if (downloadSkillBtn) {
+        downloadSkillBtn.addEventListener("click", () => {
+          const item = AGENT_SKILLS[activeSkillId] || AGENT_SKILLS["token-review"];
+          const blob = new Blob([item.content], { type: "text/markdown;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = item.downloadName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`Downloaded ${item.downloadName}`);
+        });
+      }
+    }
+
     window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
 
     const initialRoute = (window.location.hash || "#overview").replace("#", "");

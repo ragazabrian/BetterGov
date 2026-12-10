@@ -6375,8 +6375,11 @@ localStorage.setItem("bettergov_theme", "dark");</code></pre>
           <div class="section-block">
             <h2 class="section-heading">2. Webhook Signature Verification Pattern</h2>
             <div class="workbench__code">
-              <div class="workbench__code-bar"><span>JavaScript (Node.js)</span></div>
-              <pre><code>import crypto from "node:crypto";
+              <div class="workbench__code-bar">
+                <span>JavaScript (Node.js)</span>
+                <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsWebhookCode">Copy Code</button>
+              </div>
+              <pre><code id="dsWebhookCode">import crypto from "node:crypto";
 
 export function verifyAgencyWebhook(rawBody, signatureHeader, signingSecret) {
   const expected = crypto
@@ -6421,6 +6424,43 @@ export function verifyAgencyWebhook(rawBody, signatureHeader, signingSecret) {
                   <tr><td><strong>Release Packaging</strong></td><td>Immutable versioned tarballs + standalone CSS/JSON token archives</td><td><code>npm pack</code> &amp; GitHub Releases</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Interactive Pre-Ship Verification Gate</h2>
+            <div class="showcase-card">
+              <div class="showcase-card__body" style="padding:20px;">
+                <div class="ds-roadmap-summary" style="margin-bottom:14px;">
+                  <span><strong>Release Gate Status:</strong> <span id="dsSecPassed">2</span>/4 Checks Passed</span>
+                </div>
+                <div class="ds-roadmap-list" id="dsSecChecklist">
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>RA 10173 PII Hygiene</strong><small>Zero citizen IDs, tokens, or secrets in client-side localStorage</small></span><span class="ds-rm-badge">Passed</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="verified"><span><strong>Design Token Lint</strong><small>node scripts/dss-check.mjs passes with zero hardcoded hex values</small></span><span class="ds-rm-badge">Passed</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="progress"><span><strong>WCAG 2.1 AA Keyboard &amp; Contrast</strong><small>2px focus rings verified in both Light and Dark themes</small></span><span class="ds-rm-badge">Pending</span></button>
+                  <button type="button" class="ds-roadmap-row" data-status="progress"><span><strong>320px Mobile Reflow</strong><small>Zero horizontal overflow across all citizen portal routes</small></span><span class="ds-rm-badge">Pending</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-heading">Playwright + axe-core Verification Snippet</h2>
+            <div class="workbench__code">
+              <div class="workbench__code-bar">
+                <span>tests/a11y.spec.mjs</span>
+                <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsPlaywrightCode">Copy Test</button>
+              </div>
+              <pre><code id="dsPlaywrightCode">import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("BetterGov portal meets WCAG 2.1 AA", async ({ page }) => {
+  await page.goto("https://ragazabrian.github.io/BetterGov/portal/#/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});</code></pre>
             </div>
           </div>
         </div>
@@ -6926,26 +6966,57 @@ export function verifyAgencyWebhook(rawBody, signatureHeader, signingSecret) {
           </div>
 
           <div class="doc-section">
-            <h2 class="doc-section__title">Attach System Context Files</h2>
+            <h2 class="doc-section__title">1. Attach System Context Files</h2>
             <p class="doc-section__desc">When prompting an AI tool to build or audit BetterGov.PH screens, attach only the relevant canonical files so the model never invents arbitrary spacing or colors.</p>
-            <div class="showcase-card">
-              <div class="showcase-card__body" style="padding:20px;">
-                <pre class="ds-code-block"><code># Recommended Context Bundle for AI Sessions
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <a href="styles/foundations.css" download class="bg-btn bg-btn--ghost bg-btn--sm">Download foundations.css ↓</a>
+              <a href="styles/tokens.css" download class="bg-btn bg-btn--ghost bg-btn--sm">Download tokens.css ↓</a>
+              <a href="icons/sprite.svg" download class="bg-btn bg-btn--ghost bg-btn--sm">Download icons/sprite.svg ↓</a>
+            </div>
+            <div class="workbench__code">
+              <div class="workbench__code-bar">
+                <span>AI Session Context Prompt</span>
+                <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsAiContextCode">Copy Prompt</button>
+              </div>
+              <pre><code id="dsAiContextCode"># Recommended Context Bundle for AI Sessions
 1. TOKENS.md                   # Semantic token taxonomy &amp; usage rules
 2. tokens/foundations.css      # 9-foundation CSS custom properties (Light &amp; Dark)
-3. tokens/tokens.json          # W3C DTCG machine-readable primitive + semantic map
-4. icons/icons.json            # 58-icon civic sprite manifest (strictly semantic IDs)
+3. tokens/tokens.css           # Primitive (--prim-*) &amp; Semantic (--sem-*) layers
+4. icons/sprite.svg            # 58-icon civic sprite manifest (strictly semantic IDs)
 
 # Prompt Guardrail
-"Use only BetterGov.PH semantic variables (--color-*, --space-*, --radius-*).
+"Use only BetterGov.PH semantic variables (--sem-*, --color-*, --space-*, --radius-*).
 Never hardcode hex values or raw pixel spacing. Verify WCAG AA contrast in both
 Light and Dark themes and support prefers-reduced-motion."</code></pre>
-              </div>
             </div>
           </div>
 
           <div class="doc-section">
-            <h2 class="doc-section__title">Connect Figma Variables via MCP</h2>
+            <h2 class="doc-section__title">2. Connect Figma Variables via MCP</h2>
+            <p class="doc-section__desc">Add the Figma Desktop or Remote MCP server to your AI client so it inspects live Figma variable collections (`get_variable_defs`, `get_design_context`) directly instead of guessing values.</p>
+            <div class="workbench__code" style="margin-bottom:16px;">
+              <div class="workbench__code-bar">
+                <span>mcp.json (Figma MCP Configuration)</span>
+                <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsMcpConfigCode">Copy MCP Config</button>
+              </div>
+              <pre><code id="dsMcpConfigCode">{
+  "mcpServers": {
+    "figma-dev-mode": {
+      "url": "http://127.0.0.1:3845/mcp",
+      "transport": "sse"
+    }
+  }
+}</code></pre>
+            </div>
+            <div class="workbench__code" style="margin-bottom:20px;">
+              <div class="workbench__code-bar">
+                <span>Live Figma-to-Code Token Diff Prompt</span>
+                <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsMcpAuditPrompt">Copy Audit Prompt</button>
+              </div>
+              <pre><code id="dsMcpAuditPrompt">Call get_variable_defs on the selected Figma frame, compare every color,
+radius, border, and spacing variable against BetterGov tokens/tokens.css
+and tokens/foundations.css, and report any token drift before opening a PR.</code></pre>
+            </div>
             <div class="ds-guides-grid">
               <div class="ds-guide-card">
                 <div class="ds-guide-card__tags"><span class="ds-pill-tag">MCP Step 1</span></div>
@@ -7002,11 +7073,22 @@ Light and Dark themes and support prefers-reduced-motion."</code></pre>
             </div>
           </div>
 
-          <div class="doc-section">
-            <h2 class="doc-section__title">Reusable Skill Template (SKILL.md)</h2>
-            <div class="showcase-card">
-              <div class="showcase-card__body" style="padding:20px;">
-                <pre class="ds-code-block"><code>---
+          <div class="doc-section" id="dsAgentSkillWorkbench">
+            <h2 class="doc-section__title">Interactive Skill Workbench (Copy or Download SKILL.md)</h2>
+            <div class="ds-guides-filter" id="dsSkillPicker" role="tablist" aria-label="Select starter AI Skill" style="margin-bottom:14px;">
+              <button type="button" class="bg-chip is-selected" data-skill-id="token-review" role="tab" aria-selected="true">Token Review Skill</button>
+              <button type="button" class="bg-chip" data-skill-id="component-docs" role="tab" aria-selected="false">Component Docs Skill</button>
+              <button type="button" class="bg-chip" data-skill-id="design-review" role="tab" aria-selected="false">Design Review Skill</button>
+            </div>
+            <div class="workbench__code">
+              <div class="workbench__code-bar">
+                <span id="dsAgentSkillFilename">bettergov-token-review/SKILL.md</span>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="bg-btn bg-btn--ghost bg-btn--sm" data-copy-target="dsAgentSkillCode">Copy SKILL.md</button>
+                  <button type="button" class="bg-btn bg-btn--blue bg-btn--sm" id="dsDownloadSkillBtn">Download .md ↓</button>
+                </div>
+              </div>
+              <pre><code id="dsAgentSkillCode">---
 name: bettergov-token-review
 description: Audit a UI component against BetterGov.PH semantic tokens and WCAG AA rules.
 ---
@@ -7016,13 +7098,13 @@ description: Audit a UI component against BetterGov.PH semantic tokens and WCAG 
 
 # Required Context
 - tokens/foundations.css
+- tokens/tokens.css
 - TOKENS.md
 
 # Done Criteria
 1. Zero hardcoded hex colors or raw pixel spacing outside the 4px scale.
-2. Focus rings visible at 2px with >= 3:1 non-text contrast in Light and Dark modes.
+2. Focus rings visible at 2px with &gt;= 3:1 non-text contrast in Light and Dark modes.
 3. Report lists exact file, line, failing rule, and drop-in semantic token replacement.</code></pre>
-              </div>
             </div>
           </div>
 
@@ -7033,16 +7115,19 @@ description: Audit a UI component against BetterGov.PH semantic tokens and WCAG 
                 <div class="ds-guide-card__tags"><span class="ds-pill-tag">Starter Skill</span></div>
                 <h3 class="ds-guide-card__title">Component Documentation Skill</h3>
                 <p class="ds-guide-card__desc">Generates anatomy specs, state matrices, accessibility checklists, and semantic token tables directly from component source files.</p>
+                <button type="button" class="ds-guide-card__link" data-load-skill="component-docs">Load in Workbench ↑</button>
               </div>
               <div class="ds-guide-card">
                 <div class="ds-guide-card__tags"><span class="ds-pill-tag">Starter Skill</span></div>
                 <h3 class="ds-guide-card__title">Design Review Skill</h3>
                 <p class="ds-guide-card__desc">Grades pull requests and Figma frames against BetterGov.PH spacing, contrast, touch target (44px/48px), and plain-language microcopy rules.</p>
+                <button type="button" class="ds-guide-card__link" data-load-skill="design-review">Load in Workbench ↑</button>
               </div>
               <div class="ds-guide-card">
                 <div class="ds-guide-card__tags"><span class="ds-pill-tag">Starter Skill</span></div>
                 <h3 class="ds-guide-card__title">Token Mapping Skill</h3>
                 <p class="ds-guide-card__desc">Maps legacy hardcoded hex codes, borders, and pixel gaps to BetterGov.PH `--prim-*` and `--sem-*` tokens without visual regressions.</p>
+                <button type="button" class="ds-guide-card__link" data-load-skill="token-review">Load in Workbench ↑</button>
               </div>
             </div>
           </div>
