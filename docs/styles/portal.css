@@ -4338,16 +4338,15 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 4px 12px 10px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--studio-panel-border);
+  padding: 2px 4px 6px 12px;
+  margin-bottom: 8px;
 }
 
 .sidebar-cat-heading {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: none;
+  letter-spacing: -0.015em;
   color: var(--portal-text);
 }
 
