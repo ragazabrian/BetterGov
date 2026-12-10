@@ -4585,6 +4585,21 @@
     });
   });
 
+  function syncPreviewStagesToTheme() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const targetSurface = isDark ? "dark" : "light";
+    document.querySelectorAll(".wb-toggle").forEach((toggle) => {
+      const targetBtn = toggle.querySelector(`button[data-surface="${targetSurface}"]`);
+      if (targetBtn) targetBtn.click();
+    });
+  }
+  syncPreviewStagesToTheme();
+  new MutationObserver((mutations) => {
+    if (mutations.some((m) => m.attributeName === "data-theme")) {
+      syncPreviewStagesToTheme();
+    }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
   window.addEventListener("hashchange", () => setTimeout(initSectionScrollReveal, 40));
 
   const initialRoute = (window.location.hash || "#overview").replace("#", "");

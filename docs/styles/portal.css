@@ -1803,23 +1803,52 @@ body.sidebar-collapsed .portal-main {
   }
 }
 
-/* Component Configurator Preview Stages in Dark Mode */
-[data-theme="dark"] .pds-configurator__stage:not(.is-light-force) {
-  background: #000000 !important;
-  color: #ffffff;
+/* Component Configurator Preview Stages — True Surface Isolation (White / Mist / Dark) */
+.pds-configurator__stage {
+  background-color: #ffffff !important;
+  background-image: radial-gradient(rgba(16, 15, 19, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #1d1d1f !important;
+  border: 1px solid var(--portal-border);
 }
 
-[data-theme="dark"] .pds-configurator__stage.is-parchment {
-  background: #141416 !important;
-  color: #ffffff;
+.pds-configurator__stage.is-parchment {
+  background-color: #f0ede7 !important;
+  background-image: radial-gradient(rgba(16, 15, 19, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #1d1d1f !important;
 }
 
-[data-theme="dark"] .pds-configurator__stage.is-dark {
-  background: #1d1d1f !important;
-  color: #ffffff;
+.pds-configurator__stage.is-dark {
+  background-color: #0b0d12 !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #ffffff !important;
 }
 
-[data-theme="dark"] .bg-m3-btn--ink,
+/* Keep Light button tokens accurate inside White & Mist stages even when site is in Dark Mode */
+[data-theme="dark"] .pds-configurator__stage:not(.is-dark) .bg-m3-btn--ink {
+  --btn-solid: #1d1d1f;
+  --btn-solid-fg: #ffffff;
+  --btn-tonal: #e8e8ed;
+  --btn-tonal-fg: #1d1d1f;
+}
+
+[data-theme="dark"] .pds-configurator__stage:not(.is-dark) .bg-m3-btn--blue {
+  --btn-tonal: #e4edfe;
+  --btn-tonal-fg: #1952c4;
+}
+
+[data-theme="dark"] .pds-configurator__stage:not(.is-dark) .bg-m3-btn--red {
+  --btn-tonal: #fee7e8;
+  --btn-tonal-fg: #c81e21;
+}
+
+[data-theme="dark"] .pds-configurator__stage:not(.is-dark) .bg-m3-btn--yellow {
+  --btn-tonal: #fef7d6;
+  --btn-tonal-fg: #5c4600;
+}
+
 .pds-configurator__stage.is-dark .bg-m3-btn--ink {
   --btn-solid: #ffffff;
   --btn-solid-fg: #1d1d1f;
@@ -1827,19 +1856,16 @@ body.sidebar-collapsed .portal-main {
   --btn-tonal-fg: #ffffff;
 }
 
-[data-theme="dark"] .bg-m3-btn--blue,
 .pds-configurator__stage.is-dark .bg-m3-btn--blue {
   --btn-tonal: rgba(41, 110, 241, 0.24);
   --btn-tonal-fg: #8bb4ff;
 }
 
-[data-theme="dark"] .bg-m3-btn--red,
 .pds-configurator__stage.is-dark .bg-m3-btn--red {
   --btn-tonal: rgba(249, 59, 62, 0.22);
   --btn-tonal-fg: #ff8a8c;
 }
 
-[data-theme="dark"] .bg-m3-btn--yellow,
 .pds-configurator__stage.is-dark .bg-m3-btn--yellow {
   --btn-tonal: rgba(249, 203, 17, 0.2);
   --btn-tonal-fg: #ffe175;
